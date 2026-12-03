@@ -1,0 +1,1066 @@
+FUNCTION gml_Script_gamedata_load base=0x7dc038 offset=0x4 end=0xc38
+00004 push.v [-15] argument0
+0000c call.i is_array argc=1
+00014 conv.v 
+00018 bf.d -> 000a4
+0001c pushi.e 0
+00020 pop.v [-7] _i
+00028 push.v [-15] argument0
+00030 call.i array_length argc=1
+00038 conv.v 
+0003c dup.i 0
+00040 push.i 0
+00048 cmp.i <=
+0004c bt.d -> 0009c
+00050 pushi.e -15
+00054 pushloc.v [-7] _i
+0005c conv.v 
+00060 push.v [0] argument0
+00068 call.i gml_Script_gamedata_load argc=1
+00070 popz.v 
+00074 push.v [-7] _i
+0007c push.e 1
+00080 add.i 
+00084 pop.v [-7] _i
+0008c pushi.e 1
+00090 sub.i 
+00094 dup.i 0
+00098 bt.e -> 00050
+0009c popz.i 
+000a0 exit.i 
+000a4 push.v [-15] argument0
+000ac call.i file_exists argc=1
+000b4 conv.v 
+000b8 not.b 
+000bc bf.d -> 000ec
+000c0 push.s '" doesn\'t exist'
+000c8 conv.s 
+000cc push.v [-15] argument0
+000d4 push.s '"'
+000dc conv.s 
+000e0 call.i gml_Script_trace_error argc=3
+000e8 popz.v 
+000ec push.s '"'
+000f4 conv.s 
+000f8 push.v [-15] argument0
+00100 push.s 'Gamedata: Loading "'
+00108 conv.s 
+0010c call.i gml_Script_trace argc=3
+00114 popz.v 
+00118 push.v [-15] argument0
+00120 call.i gml_Script_SnapStringFromFile argc=1
+00128 call.i json_parse argc=1
+00130 pop.v [-7] _json
+00138 pushloc.v [-7] _json
+00140 pushi.e -9
+00144 push.v [0] usage
+0014c push.s 'npc'
+00154 cmp.s ==
+00158 bt.d -> 00180
+0015c pushloc.v [-7] _json
+00164 pushi.e -9
+00168 push.v [0] usage
+00170 push.s 'npc_preset'
+00178 cmp.s ==
+0017c b.d -> 00184
+00180 push.e 1
+00184 pop.v [-7] _npc_format
+0018c pushloc.v [-7] _json
+00194 pushi.e -9
+00198 push.v [0] version
+001a0 pushi.e 0
+001a4 cmp.i !=
+001a8 bf.d -> 001e8
+001ac pushloc.v [-7] _npc_format
+001b4 conv.v 
+001b8 bf.d -> 001dc
+001bc pushloc.v [-7] _json
+001c4 pushi.e -9
+001c8 push.v [0] version
+001d0 pushi.e 1
+001d4 cmp.i ==
+001d8 b.d -> 001e0
+001dc push.e 0
+001e0 not.b 
+001e4 b.d -> 001ec
+001e8 push.e 0
+001ec bf.d -> 0021c
+001f0 push.s '"'
+001f8 conv.s 
+001fc push.v [-15] argument0
+00204 push.s 'Gamedata:\nVersion mismatch for "'
+0020c conv.s 
+00210 call.i gml_Script_trace_error argc=3
+00218 popz.v 
+0021c pushloc.v [-7] _json
+00224 pushi.e -9
+00228 push.v [0] usage
+00230 dup.v 0
+00234 push.s 'ai_profiles'
+0023c cmp.s ==
+00240 bt.d -> 00454
+00244 dup.v 0
+00248 push.s 'npc'
+00250 cmp.s ==
+00254 bt.d -> 00478
+00258 dup.v 0
+0025c push.s 'npc_preset'
+00264 cmp.s ==
+00268 bt.d -> 0049c
+0026c dup.v 0
+00270 push.s 'item'
+00278 cmp.s ==
+0027c bt.d -> 004c0
+00280 dup.v 0
+00284 push.s 'caliber'
+0028c cmp.s ==
+00290 bt.d -> 004e4
+00294 dup.v 0
+00298 push.s 'mod_positions'
+002a0 cmp.s ==
+002a4 bt.d -> 00508
+002a8 dup.v 0
+002ac push.s 'mod_types'
+002b4 cmp.s ==
+002b8 bt.d -> 0052c
+002bc dup.v 0
+002c0 push.s 'weapon_types'
+002c8 cmp.s ==
+002cc bt.d -> 00550
+002d0 dup.v 0
+002d4 push.s 'weapon_glance_stats'
+002dc cmp.s ==
+002e0 bt.d -> 00574
+002e4 dup.v 0
+002e8 push.s 'loadouts'
+002f0 cmp.s ==
+002f4 bt.d -> 00598
+002f8 dup.v 0
+002fc push.s 'item_categories'
+00304 cmp.s ==
+00308 bt.d -> 005bc
+0030c dup.v 0
+00310 push.s 'traders'
+00318 cmp.s ==
+0031c bt.d -> 005e0
+00320 dup.v 0
+00324 push.s 'trader_pages'
+0032c cmp.s ==
+00330 bt.d -> 00604
+00334 dup.v 0
+00338 push.s 'chest_sounds'
+00340 cmp.s ==
+00344 bt.d -> 00628
+00348 dup.v 0
+0034c push.s 'chests'
+00354 cmp.s ==
+00358 bt.d -> 0064c
+0035c dup.v 0
+00360 push.s 'speakers'
+00368 cmp.s ==
+0036c bt.d -> 00670
+00370 dup.v 0
+00374 push.s 'stats'
+0037c cmp.s ==
+00380 bt.d -> 00694
+00384 dup.v 0
+00388 push.s 'gamepad'
+00390 cmp.s ==
+00394 bt.d -> 006b8
+00398 dup.v 0
+0039c push.s 'languages'
+003a4 cmp.s ==
+003a8 bt.d -> 006dc
+003ac dup.v 0
+003b0 push.s 'skills'
+003b8 cmp.s ==
+003bc bt.d -> 00700
+003c0 dup.v 0
+003c4 push.s 'skills_masteries'
+003cc cmp.s ==
+003d0 bt.d -> 00724
+003d4 dup.v 0
+003d8 push.s 'skills_gun_passives'
+003e0 cmp.s ==
+003e4 bt.d -> 00748
+003e8 dup.v 0
+003ec push.s 'skills_hunter'
+003f4 cmp.s ==
+003f8 bt.d -> 0076c
+003fc dup.v 0
+00400 push.s 'xp'
+00408 cmp.s ==
+0040c bt.d -> 00790
+00410 dup.v 0
+00414 push.s 'weather'
+0041c cmp.s ==
+00420 bt.d -> 007b4
+00424 dup.v 0
+00428 push.s 'radio_music'
+00430 cmp.s ==
+00434 bt.d -> 007d8
+00438 dup.v 0
+0043c push.s 'index'
+00444 cmp.s ==
+00448 bt.d -> 007fc
+0044c b.d -> 00930
+00450 b.d -> 0096c
+00454 pushglb.v [-5] ai_profile_data
+0045c pop.v [-7] _struct_target
+00464 pushglb.v [-5] ai_profile_data_array
+0046c pop.v [-7] _array_target
+00474 b.d -> 0096c
+00478 pushglb.v [-5] npc_data
+00480 pop.v [-7] _struct_target
+00488 pushglb.v [-5] npc_data_array
+00490 pop.v [-7] _array_target
+00498 b.d -> 0096c
+0049c pushglb.v [-5] npc_preset
+004a4 pop.v [-7] _struct_target
+004ac pushglb.v [-5] npc_preset_array
+004b4 pop.v [-7] _array_target
+004bc b.d -> 0096c
+004c0 pushglb.v [-5] item_data
+004c8 pop.v [-7] _struct_target
+004d0 pushglb.v [-5] item_data_array
+004d8 pop.v [-7] _array_target
+004e0 b.d -> 0096c
+004e4 pushglb.v [-5] caliber_data
+004ec pop.v [-7] _struct_target
+004f4 pushglb.v [-5] caliber_data_array
+004fc pop.v [-7] _array_target
+00504 b.d -> 0096c
+00508 pushglb.v [-5] mod_pos_data
+00510 pop.v [-7] _struct_target
+00518 pushglb.v [-5] mod_pos_data_array
+00520 pop.v [-7] _array_target
+00528 b.d -> 0096c
+0052c pushglb.v [-5] mod_type_data
+00534 pop.v [-7] _struct_target
+0053c pushglb.v [-5] mod_type_data_array
+00544 pop.v [-7] _array_target
+0054c b.d -> 0096c
+00550 pushglb.v [-5] weapon_type_data
+00558 pop.v [-7] _struct_target
+00560 pushglb.v [-5] weapon_type_data_array
+00568 pop.v [-7] _array_target
+00570 b.d -> 0096c
+00574 pushglb.v [-5] weapon_glance_stat
+0057c pop.v [-7] _struct_target
+00584 pushglb.v [-5] weapon_glance_stat_array
+0058c pop.v [-7] _array_target
+00594 b.d -> 0096c
+00598 pushglb.v [-5] loadout_data
+005a0 pop.v [-7] _struct_target
+005a8 pushglb.v [-5] loadout_data_array
+005b0 pop.v [-7] _array_target
+005b8 b.d -> 0096c
+005bc pushglb.v [-5] category_data
+005c4 pop.v [-7] _struct_target
+005cc pushglb.v [-5] category_data_array
+005d4 pop.v [-7] _array_target
+005dc b.d -> 0096c
+005e0 pushglb.v [-5] trader_data
+005e8 pop.v [-7] _struct_target
+005f0 pushglb.v [-5] trader_data_array
+005f8 pop.v [-7] _array_target
+00600 b.d -> 0096c
+00604 pushglb.v [-5] trader_pages_data
+0060c pop.v [-7] _struct_target
+00614 pushglb.v [-5] trader_pages_data_array
+0061c pop.v [-7] _array_target
+00624 b.d -> 0096c
+00628 pushglb.v [-5] chest_sound_data
+00630 pop.v [-7] _struct_target
+00638 pushglb.v [-5] chest_sound_data_array
+00640 pop.v [-7] _array_target
+00648 b.d -> 0096c
+0064c pushglb.v [-5] chest_data
+00654 pop.v [-7] _struct_target
+0065c pushglb.v [-5] chest_data_array
+00664 pop.v [-7] _array_target
+0066c b.d -> 0096c
+00670 pushglb.v [-5] speaker_data
+00678 pop.v [-7] _struct_target
+00680 pushglb.v [-5] speaker_data_array
+00688 pop.v [-7] _array_target
+00690 b.d -> 0096c
+00694 pushglb.v [-5] stat_data
+0069c pop.v [-7] _struct_target
+006a4 pushglb.v [-5] stat_data_array
+006ac pop.v [-7] _array_target
+006b4 b.d -> 0096c
+006b8 pushglb.v [-5] gamepad_data
+006c0 pop.v [-7] _struct_target
+006c8 pushglb.v [-5] gamepad_data_array
+006d0 pop.v [-7] _array_target
+006d8 b.d -> 0096c
+006dc pushglb.v [-5] language_data
+006e4 pop.v [-7] _struct_target
+006ec pushglb.v [-5] language_data_array
+006f4 pop.v [-7] _array_target
+006fc b.d -> 0096c
+00700 pushglb.v [-5] skills_data
+00708 pop.v [-7] _struct_target
+00710 pushglb.v [-5] skills_data_array
+00718 pop.v [-7] _array_target
+00720 b.d -> 0096c
+00724 pushglb.v [-5] skills_masteries_data
+0072c pop.v [-7] _struct_target
+00734 pushglb.v [-5] skills_masteries_data_array
+0073c pop.v [-7] _array_target
+00744 b.d -> 0096c
+00748 pushglb.v [-5] skills_gun_passives_data
+00750 pop.v [-7] _struct_target
+00758 pushglb.v [-5] skills_gun_passives_data_array
+00760 pop.v [-7] _array_target
+00768 b.d -> 0096c
+0076c pushglb.v [-5] skills_hunter_data
+00774 pop.v [-7] _struct_target
+0077c pushglb.v [-5] skills_hunter_data_array
+00784 pop.v [-7] _array_target
+0078c b.d -> 0096c
+00790 pushglb.v [-5] xp_data
+00798 pop.v [-7] _struct_target
+007a0 pushglb.v [-5] xp_data_array
+007a8 pop.v [-7] _array_target
+007b0 b.d -> 0096c
+007b4 pushglb.v [-5] weather_data
+007bc pop.v [-7] _struct_target
+007c4 pushglb.v [-5] weather_array
+007cc pop.v [-7] _array_target
+007d4 b.d -> 0096c
+007d8 pushglb.v [-5] radio_music
+007e0 pop.v [-7] _struct_target
+007e8 pushglb.v [-5] radio_music_array
+007f0 pop.v [-7] _array_target
+007f8 b.d -> 0096c
+007fc push.v [-15] argument0
+00804 call.i filename_dir argc=1
+0080c pop.v [-7] _directory
+00814 pushloc.v [-7] _json
+0081c pushi.e -9
+00820 push.v [0] data
+00828 pop.v [-7] _array
+00830 pushi.e 0
+00834 pop.v [-7] _i
+0083c pushloc.v [-7] _array
+00844 call.i array_length argc=1
+0084c conv.v 
+00850 dup.i 0
+00854 push.i 0
+0085c cmp.i <=
+00860 bt.d -> 00920
+00864 pushi.e -7
+00868 pushloc.v [-7] _i
+00870 conv.v 
+00874 push.v [0] _array
+0087c pop.v [-7] _path
+00884 pushloc.v [-7] _path
+0088c call.i filename_drive argc=1
+00894 pop.v [-7] _drive
+0089c pushloc.v [-7] _drive
+008a4 push.s ''
+008ac cmp.s ==
+008b0 bf.d -> 008e4
+008b4 pushloc.v [-7] _directory
+008bc push.s '/'
+008c4 add.s 
+008c8 pushloc.v [-7] _path
+008d0 add.v 
+008d4 call.i gml_Script_gamedata_load argc=1
+008dc popz.v 
+008e0 b.d -> 008f8
+008e4 pushloc.v [-7] _path
+008ec call.i gml_Script_gamedata_load argc=1
+008f4 popz.v 
+008f8 push.v [-7] _i
+00900 push.e 1
+00904 add.i 
+00908 pop.v [-7] _i
+00910 pushi.e 1
+00914 sub.i 
+00918 dup.i 0
+0091c bt.e -> 00864
+00920 popz.i 
+00924 popz.v 
+00928 exit.i 
+0092c b.d -> 0096c
+00930 push.s '"'
+00938 conv.s 
+0093c pushloc.v [-7] _json
+00944 pushi.e -9
+00948 push.v [0] usage
+00950 push.s 'Gamedata:\nUnrecognised usage "'
+00958 conv.s 
+0095c call.i gml_Script_trace_error argc=3
+00964 popz.v 
+00968 b.d -> 0096c
+0096c popz.v 
+00970 pushloc.v [-7] _npc_format
+00978 conv.v 
+0097c bf.d -> 0099c
+00980 push.v [-15] argument0
+00988 pushloc.v [-7] _json
+00990 call.i gml_Script_npc_data_prepare argc=2
+00998 b.d -> 009b0
+0099c pushloc.v [-7] _json
+009a4 pushi.e -9
+009a8 push.v [0] data
+009b0 pop.v [-7] _data
+009b8 pushloc.v [-7] _data
+009c0 call.i variable_struct_get_names argc=1
+009c8 pop.v [-7] _names_array
+009d0 pushloc.v [-7] _names_array
+009d8 call.i array_length argc=1
+009e0 pop.v [-7] _size
+009e8 pushi.e 0
+009ec pop.v [-7] _i
+009f4 pushloc.v [-7] _size
+009fc conv.v 
+00a00 dup.i 0
+00a04 push.i 0
+00a0c cmp.i <=
+00a10 bt.d -> 00ad0
+00a14 pushi.e -7
+00a18 pushloc.v [-7] _i
+00a20 conv.v 
+00a24 push.v [0] _names_array
+00a2c pop.v [-7] _name
+00a34 pushloc.v [-7] _name
+00a3c pushloc.v [-7] _struct_target
+00a44 call.i variable_struct_exists argc=2
+00a4c conv.v 
+00a50 not.b 
+00a54 bf.d -> 00a74
+00a58 pushloc.v [-7] _name
+00a60 pushloc.v [-7] _array_target
+00a68 call.i array_push argc=2
+00a70 popz.v 
+00a74 pushloc.v [-7] _name
+00a7c pushloc.v [-7] _data
+00a84 call.i variable_struct_get argc=2
+00a8c pushloc.v [-7] _name
+00a94 pushloc.v [-7] _struct_target
+00a9c call.i variable_struct_set argc=3
+00aa4 popz.v 
+00aa8 push.v [-7] _i
+00ab0 push.e 1
+00ab4 add.i 
+00ab8 pop.v [-7] _i
+00ac0 pushi.e 1
+00ac4 sub.i 
+00ac8 dup.i 0
+00acc bt.e -> 00a14
+00ad0 popz.i 
+00ad4 pushloc.v [-7] _npc_format
+00adc conv.v 
+00ae0 bf.d -> 00b00
+00ae4 push.v [-15] argument0
+00aec pushloc.v [-7] _json
+00af4 call.i gml_Script___npc_data_queue_validation argc=2
+00afc popz.v 
+00b00 push.i order
+00b08 conv.i 
+00b0c pushloc.v [-7] _json
+00b14 call.i struct_get_from_hash argc=2
+00b1c pop.v [-7] _order_array
+00b24 pushloc.v [-7] _order_array
+00b2c call.i is_array argc=1
+00b34 conv.v 
+00b38 bf.d -> 00c34
+00b3c pushi.e 0
+00b40 pop.v [-7] _i
+00b48 pushloc.v [-7] _order_array
+00b50 call.i array_length argc=1
+00b58 conv.v 
+00b5c dup.i 0
+00b60 push.i 0
+00b68 cmp.i <=
+00b6c bt.d -> 00c30
+00b70 pushi.e -7
+00b74 pushloc.v [-7] _i
+00b7c conv.v 
+00b80 push.v [0] _order_array
+00b88 pop.v [-7] _name
+00b90 pushloc.v [-7] _name
+00b98 pushloc.v [-7] _array_target
+00ba0 call.i gml_Script_array_find_index_our argc=2
+00ba8 pop.v [-7] _index
+00bb0 pushloc.v [-7] _index
+00bb8 pushbltn.v [-6] undefined
+00bc0 cmp.v !=
+00bc4 bf.d -> 00bec
+00bc8 pushi.e 1
+00bcc conv.i 
+00bd0 pushloc.v [-7] _index
+00bd8 pushloc.v [-7] _array_target
+00be0 call.i array_delete argc=3
+00be8 popz.v 
+00bec pushloc.v [-7] _name
+00bf4 pushloc.v [-7] _array_target
+00bfc call.i array_push argc=2
+00c04 popz.v 
+00c08 push.v [-7] _i
+00c10 push.e 1
+00c14 add.i 
+00c18 pop.v [-7] _i
+00c20 pushi.e 1
+00c24 sub.i 
+00c28 dup.i 0
+00c2c bt.e -> 00b70
+00c30 popz.i 
+00c34 exit.i 
+
+FUNCTION gml_Script_gamedata_initialize_and_load base=0x7db76c offset=0x4 end=0xfc
+00004 call.i gml_Script_gamedata_clear argc=0
+0000c popz.v 
+00010 push.s 'gamedata_order.json'
+00018 conv.s 
+0001c call.i gml_Script_gamedata_load argc=1
+00024 popz.v 
+00028 call.i gml_Script_npc_data_validate argc=0
+00030 popz.v 
+00034 call.i gml_Script_gamedata_build_all_weapon_array argc=0
+0003c popz.v 
+00040 call.i gml_Script_gamedata_build_possible_mod_dictionary argc=0
+00048 popz.v 
+0004c call.i gml_Script_gamedata_fill_out_debug_spawner argc=0
+00054 popz.v 
+00058 call.i gml_Script_gamedata_setup_chests argc=0
+00060 popz.v 
+00064 call.i gml_Script_gamedata_build_caliber_lookup argc=0
+0006c popz.v 
+00070 call.i gml_Script_gamedata_build_languages argc=0
+00078 popz.v 
+0007c call.i gml_Script_stat_reset_all_values argc=0
+00084 popz.v 
+00088 push.s 'id'
+00090 conv.s 
+00094 pushglb.v [-5] weather_data
+0009c pushi.e -9
+000a0 push.v [0] map
+000a8 call.i variable_struct_remove argc=2
+000b0 popz.v 
+000b4 push.s 'id'
+000bc conv.s 
+000c0 pushglb.v [-5] weather_data
+000c8 pushi.e -9
+000cc push.v [0] type
+000d4 call.i variable_struct_remove argc=2
+000dc popz.v 
+000e0 call.i gml_Script_gamedata_weather_particle_array argc=0
+000e8 popz.v 
+000ec call.i gml_Script_gamedata_load_train_skin argc=0
+000f4 popz.v 
+000f8 exit.i 
+
+FUNCTION gml_Script_gamedata_build_languages base=0x7da988 offset=0x14 end=0x434
+00014 call.i gml_Script_language_apply_epic_initial_locale argc=0
+0001c popz.v 
+00020 push.s 'language'
+00028 conv.s 
+0002c call.i gml_Script_settings_get argc=1
+00034 call.i string_lower argc=1
+0003c pop.v [-5] language_current
+00044 pushglb.v [-5] languages_last_compiled
+0004c pushglb.v [-5] language_current
+00054 cmp.v ==
+00058 bf.d -> 00078
+0005c pushglb.v [-5] language_data_current
+00064 call.i variable_struct_names_count argc=1
+0006c pushi.e 0
+00070 cmp.i >
+00074 b.d -> 0007c
+00078 push.e 0
+0007c bf.d -> 00084
+00080 exit.i 
+00084 pushglb.v [-5] language_current
+0008c push.i languages
+00094 conv.i 
+00098 pushglb.v [-5] language_data
+000a0 call.i struct_get_from_hash argc=2
+000a8 call.i variable_struct_exists argc=2
+000b0 conv.v 
+000b4 not.b 
+000b8 bf.d -> 000cc
+000bc push.s 'english'
+000c4 pop.v [-5] language_current
+000cc push.i csv
+000d4 conv.i 
+000d8 pushglb.v [-5] language_current
+000e0 push.i languages
+000e8 conv.i 
+000ec pushglb.v [-5] language_data
+000f4 call.i struct_get_from_hash argc=2
+000fc call.i variable_struct_get argc=2
+00104 call.i struct_get_from_hash argc=2
+0010c pop.v [-7] _file
+00114 pushloc.v [-7] _file
+0011c call.i file_exists argc=1
+00124 conv.v 
+00128 bf.d -> 00170
+0012c call.i @@NewGMLObject@@ argc=0
+00134 pop.v [-5] language_data_current
+0013c pushglb.v [-5] language_data_current
+00144 pushloc.v [-7] _file
+0014c call.i gml_Script___language_load_csv_into argc=2
+00154 popz.v 
+00158 call.i gml_Script_language_load_alias argc=0
+00160 popz.v 
+00164 call.i gml_Script_language_load_english_master argc=0
+0016c popz.v 
+00170 pushi.e 0
+00174 conv.b 
+00178 call.i font_add_enable_aa argc=1
+00180 popz.v 
+00184 push.i font
+0018c conv.i 
+00190 pushglb.v [-5] language_current
+00198 push.i languages
+001a0 conv.i 
+001a4 pushglb.v [-5] language_data
+001ac call.i struct_get_from_hash argc=2
+001b4 call.i variable_struct_get argc=2
+001bc call.i struct_get_from_hash argc=2
+001c4 pop.v [-7] _file
+001cc push.i font_sizes
+001d4 conv.i 
+001d8 pushglb.v [-5] language_current
+001e0 push.i languages
+001e8 conv.i 
+001ec pushglb.v [-5] language_data
+001f4 call.i struct_get_from_hash argc=2
+001fc call.i variable_struct_get argc=2
+00204 call.i struct_get_from_hash argc=2
+0020c pop.v [-7] _font_sizes
+00214 pushloc.v [-7] _file
+0021c call.i file_exists argc=1
+00224 conv.v 
+00228 bf.d -> 003f8
+0022c pushi.e 0
+00230 pop.v [-7] i
+00238 pushloc.v [-7] i
+00240 pushglb.v [-5] language_font_scale
+00248 call.i array_length argc=1
+00250 cmp.v <
+00254 bf.d -> 003ac
+00258 call.i @@Global@@ argc=0
+00260 pushi.e -9
+00264 pushloc.v [-7] i
+0026c conv.v 
+00270 push.v [0] language_fonts
+00278 call.i is_undefined argc=1
+00280 conv.v 
+00284 not.b 
+00288 bf.d -> 002bc
+0028c call.i @@Global@@ argc=0
+00294 pushi.e -9
+00298 pushloc.v [-7] i
+002a0 conv.v 
+002a4 push.v [0] language_fonts
+002ac call.i font_exists argc=1
+002b4 conv.v 
+002b8 b.d -> 002c0
+002bc push.e 0
+002c0 bf.d -> 002f0
+002c4 call.i @@Global@@ argc=0
+002cc pushi.e -9
+002d0 pushloc.v [-7] i
+002d8 conv.v 
+002dc push.v [0] language_fonts
+002e4 call.i font_delete argc=1
+002ec popz.v 
+002f0 pushi.e 255
+002f4 conv.i 
+002f8 pushi.e 32
+002fc conv.i 
+00300 pushi.e 0
+00304 conv.b 
+00308 pushi.e 0
+0030c conv.b 
+00310 pushi.e -7
+00314 pushloc.v [-7] i
+0031c conv.v 
+00320 push.v [0] _font_sizes
+00328 push.i font
+00330 conv.i 
+00334 pushglb.v [-5] language_current
+0033c push.i languages
+00344 conv.i 
+00348 pushglb.v [-5] language_data
+00350 call.i struct_get_from_hash argc=2
+00358 call.i variable_struct_get argc=2
+00360 call.i struct_get_from_hash argc=2
+00368 call.i font_add argc=6
+00370 call.i @@Global@@ argc=0
+00378 pushi.e -9
+0037c pushloc.v [-7] i
+00384 conv.v 
+00388 pop.v [0] language_fonts
+00390 push.v [-7] i
+00398 push.e 1
+0039c add.i 
+003a0 pop.v [-7] i
+003a8 b.e -> 00238
+003ac push.i font_offset
+003b4 conv.i 
+003b8 pushglb.v [-5] language_current
+003c0 push.i languages
+003c8 conv.i 
+003cc pushglb.v [-5] language_data
+003d4 call.i struct_get_from_hash argc=2
+003dc call.i variable_struct_get argc=2
+003e4 call.i struct_get_from_hash argc=2
+003ec pop.v [-5] language_font_offset_array
+003f4 b.d -> 00420
+003f8 pushi.e 1
+003fc conv.b 
+00400 push.s 'Missing font: '
+00408 pushloc.v [-7] _file
+00410 add.v 
+00414 call.i show_error argc=2
+0041c popz.v 
+00420 pushglb.v [-5] language_current
+00428 pop.v [-5] languages_last_compiled
+00430 exit.i 
+
+FUNCTION gml_Script___MODS_LanguageCreate base=0x968ce0 offset=0x12554 end=0x12ac4
+12554 push.v [-15] argument0
+1255c pushglb.v [-5] Mods_Languages
+12564 call.i variable_struct_exists argc=2
+1256c conv.v 
+12570 not.b 
+12574 bf.d -> 12a70
+12578 pushglb.v [-5] __Mods_Path_Current
+12580 push.v [-15] argument2
+12588 add.v 
+1258c call.i file_exists argc=1
+12594 conv.v 
+12598 not.b 
+1259c bf.d -> 12600
+125a0 push.s 'Mod "'
+125a8 pushglb.v [-5] __Mods_Context_Current
+125b0 pushi.e -9
+125b4 push.v [0] mod_name
+125bc add.v 
+125c0 push.s '" tried to create a language with a CSV file that does not exist, "'
+125c8 add.s 
+125cc push.v [-15] argument0
+125d4 add.v 
+125d8 push.s '", missing CSV, '
+125e0 add.s 
+125e4 push.v [-15] argument2
+125ec add.v 
+125f0 call.i gml_Script_mods_trace_error argc=1
+125f8 popz.v 
+125fc exit.i 
+12600 pushglb.v [-5] __Mods_Path_Current
+12608 push.v [-15] argument3
+12610 add.v 
+12614 call.i file_exists argc=1
+1261c conv.v 
+12620 not.b 
+12624 bf.d -> 12688
+12628 push.s 'Mod "'
+12630 pushglb.v [-5] __Mods_Context_Current
+12638 pushi.e -9
+1263c push.v [0] mod_name
+12644 add.v 
+12648 push.s '" tried to create a language with a font file that does not exist, "'
+12650 add.s 
+12654 push.v [-15] argument0
+1265c add.v 
+12660 push.s '", missing font, '
+12668 add.s 
+1266c push.v [-15] argument3
+12674 add.v 
+12678 call.i gml_Script_mods_trace_error argc=1
+12680 popz.v 
+12684 exit.i 
+12688 b.d -> 126bc
+1268c call.i @@SetStatic@@ argc=0
+12694 pushi.e 0
+12698 pop.v [-1] x
+126a0 pushi.e 10
+126a4 pop.v [-1] y
+126ac pushi.e 73
+126b0 pop.v [-1] linebreak_height
+126b8 exit.i 
+126bc push.i gml_Script____struct___1198@__MODS_LanguageCreate@scr_mods_users
+126c4 conv.i 
+126c8 call.i @@NullObject@@ argc=0
+126d0 call.i method argc=2
+126d8 dup.v 0
+126dc pop.v [-5] ___struct___1198
+126e4 call.i @@NewGMLObject@@ argc=1
+126ec b.d -> 12720
+126f0 call.i @@SetStatic@@ argc=0
+126f8 pushi.e 0
+126fc pop.v [-1] x
+12704 pushi.e 6
+12708 pop.v [-1] y
+12710 pushi.e 41
+12714 pop.v [-1] linebreak_height
+1271c exit.i 
+12720 push.i gml_Script____struct___1197@__MODS_LanguageCreate@scr_mods_users
+12728 conv.i 
+1272c call.i @@NullObject@@ argc=0
+12734 call.i method argc=2
+1273c dup.v 0
+12740 pop.v [-5] ___struct___1197
+12748 call.i @@NewGMLObject@@ argc=1
+12750 b.d -> 12784
+12754 call.i @@SetStatic@@ argc=0
+1275c pushi.e 0
+12760 pop.v [-1] x
+12768 pushi.e 5
+1276c pop.v [-1] y
+12774 pushi.e 32
+12778 pop.v [-1] linebreak_height
+12780 exit.i 
+12784 push.i gml_Script____struct___1196@__MODS_LanguageCreate@scr_mods_users
+1278c conv.i 
+12790 call.i @@NullObject@@ argc=0
+12798 call.i method argc=2
+127a0 dup.v 0
+127a4 pop.v [-5] ___struct___1196
+127ac call.i @@NewGMLObject@@ argc=1
+127b4 b.d -> 127e8
+127b8 call.i @@SetStatic@@ argc=0
+127c0 pushi.e 0
+127c4 pop.v [-1] x
+127cc pushi.e 3
+127d0 pop.v [-1] y
+127d8 pushi.e 23
+127dc pop.v [-1] linebreak_height
+127e4 exit.i 
+127e8 push.i gml_Script____struct___1195@__MODS_LanguageCreate@scr_mods_users
+127f0 conv.i 
+127f4 call.i @@NullObject@@ argc=0
+127fc call.i method argc=2
+12804 dup.v 0
+12808 pop.v [-5] ___struct___1195
+12810 call.i @@NewGMLObject@@ argc=1
+12818 b.d -> 1284c
+1281c call.i @@SetStatic@@ argc=0
+12824 pushi.e 0
+12828 pop.v [-1] x
+12830 pushi.e 2
+12834 pop.v [-1] y
+1283c pushi.e 20
+12840 pop.v [-1] linebreak_height
+12848 exit.i 
+1284c push.i gml_Script____struct___1194@__MODS_LanguageCreate@scr_mods_users
+12854 conv.i 
+12858 call.i @@NullObject@@ argc=0
+12860 call.i method argc=2
+12868 dup.v 0
+1286c pop.v [-5] ___struct___1194
+12874 call.i @@NewGMLObject@@ argc=1
+1287c b.d -> 128b0
+12880 call.i @@SetStatic@@ argc=0
+12888 pushi.e 0
+1288c pop.v [-1] x
+12894 pushi.e 2
+12898 pop.v [-1] y
+128a0 pushi.e 18
+128a4 pop.v [-1] linebreak_height
+128ac exit.i 
+128b0 push.i gml_Script____struct___1193@__MODS_LanguageCreate@scr_mods_users
+128b8 conv.i 
+128bc call.i @@NullObject@@ argc=0
+128c4 call.i method argc=2
+128cc dup.v 0
+128d0 pop.v [-5] ___struct___1193
+128d8 call.i @@NewGMLObject@@ argc=1
+128e0 call.i @@NewGMLArray@@ argc=6
+128e8 pushi.e 68
+128ec conv.i 
+128f0 pushi.e 36
+128f4 conv.i 
+128f8 pushi.e 27
+128fc conv.i 
+12900 pushi.e 18
+12904 conv.i 
+12908 pushi.e 15
+1290c conv.i 
+12910 pushi.e 13
+12914 conv.i 
+12918 call.i @@NewGMLArray@@ argc=6
+12920 pushglb.v [-5] __Mods_Path_Current
+12928 push.v [-15] argument3
+12930 add.v 
+12934 pushglb.v [-5] __Mods_Path_Current
+1293c push.v [-15] argument2
+12944 add.v 
+12948 push.v [-15] argument1
+12950 b.d -> 129d8
+12954 call.i @@SetStatic@@ argc=0
+1295c pushi.e -15
+12960 pushi.e 0
+12964 push.v [0] argument
+1296c pop.v [-1] display_name
+12974 pushi.e -15
+12978 pushi.e 1
+1297c push.v [0] argument
+12984 pop.v [-1] csv
+1298c pushi.e -15
+12990 pushi.e 2
+12994 push.v [0] argument
+1299c pop.v [-1] font
+129a4 pushi.e -15
+129a8 pushi.e 3
+129ac push.v [0] argument
+129b4 pop.v [-1] font_sizes
+129bc pushi.e -15
+129c0 pushi.e 4
+129c4 push.v [0] argument
+129cc pop.v [-1] font_offset
+129d4 exit.i 
+129d8 push.i gml_Script____struct___1192@__MODS_LanguageCreate@scr_mods_users
+129e0 conv.i 
+129e4 call.i @@NullObject@@ argc=0
+129ec call.i method argc=2
+129f4 dup.v 0
+129f8 pop.v [-5] ___struct___1192
+12a00 call.i @@NewGMLObject@@ argc=6
+12a08 push.v [-15] argument0
+12a10 pushglb.v [-5] Mods_Languages
+12a18 call.i variable_struct_set argc=3
+12a20 popz.v 
+12a24 push.v [-15] argument0
+12a2c pushglb.v [-5] Mods_Languages
+12a34 call.i variable_struct_get argc=2
+12a3c push.v [-15] argument0
+12a44 push.i languages
+12a4c conv.i 
+12a50 pushglb.v [-5] language_data
+12a58 call.i struct_get_from_hash argc=2
+12a60 call.i variable_struct_set argc=3
+12a68 popz.v 
+12a6c exit.i 
+12a70 push.s 'Mod "'
+12a78 pushglb.v [-5] __Mods_Context_Current
+12a80 pushi.e -9
+12a84 push.v [0] mod_name
+12a8c add.v 
+12a90 push.s '" tried to create a language that already exists, "'
+12a98 add.s 
+12a9c push.v [-15] argument0
+12aa4 add.v 
+12aa8 push.s '"'
+12ab0 add.s 
+12ab4 call.i gml_Script_mods_trace_error argc=1
+12abc popz.v 
+12ac0 exit.i 
+
+FUNCTION gml_Script___MODS_LanguageSetFontSizes base=0x968ce0 offset=0x12af4 end=0x12bf0
+12af4 pushbltn.v [-6] argument1
+12afc pushbltn.v [-6] undefined
+12b04 cmp.v ==
+12b08 bf.d -> 12b4c
+12b0c pushi.e 68
+12b10 conv.i 
+12b14 pushi.e 36
+12b18 conv.i 
+12b1c pushi.e 27
+12b20 conv.i 
+12b24 pushi.e 18
+12b28 conv.i 
+12b2c pushi.e 15
+12b30 conv.i 
+12b34 pushi.e 13
+12b38 conv.i 
+12b3c call.i @@NewGMLArray@@ argc=6
+12b44 pop.v [-6] argument1
+12b4c push.v [-15] argument0
+12b54 pushglb.v [-5] Mods_Languages
+12b5c call.i variable_struct_exists argc=2
+12b64 conv.v 
+12b68 bf.d -> 12b9c
+12b6c push.v [-15] argument1
+12b74 push.v [-15] argument0
+12b7c pushglb.v [-5] Mods_Languages
+12b84 call.i variable_struct_get argc=2
+12b8c pushi.e -9
+12b90 pop.v [0] font_sizes
+12b98 exit.i 
+12b9c push.s 'Mod "'
+12ba4 pushglb.v [-5] __Mods_Context_Current
+12bac pushi.e -9
+12bb0 push.v [0] mod_name
+12bb8 add.v 
+12bbc push.s '" tried to modify a language that doesn\'t exists, "'
+12bc4 add.s 
+12bc8 push.v [-15] argument0
+12bd0 add.v 
+12bd4 push.s '"'
+12bdc add.s 
+12be0 call.i gml_Script_mods_trace_error argc=1
+12be8 popz.v 
+12bec exit.i 
+
+FUNCTION gml_Script___MODS_LanguageSetFontOffsets base=0x968ce0 offset=0x12c20 end=0x12cc4
+12c20 push.v [-15] argument0
+12c28 pushglb.v [-5] Mods_Languages
+12c30 call.i variable_struct_exists argc=2
+12c38 conv.v 
+12c3c bf.d -> 12c70
+12c40 push.v [-15] argument1
+12c48 push.v [-15] argument0
+12c50 pushglb.v [-5] Mods_Languages
+12c58 call.i variable_struct_get argc=2
+12c60 pushi.e -9
+12c64 pop.v [0] font_offset
+12c6c exit.i 
+12c70 push.s 'Mod "'
+12c78 pushglb.v [-5] __Mods_Context_Current
+12c80 pushi.e -9
+12c84 push.v [0] mod_name
+12c8c add.v 
+12c90 push.s '" tried to modify a language that doesn\'t exists, "'
+12c98 add.s 
+12c9c push.v [-15] argument0
+12ca4 add.v 
+12ca8 push.s '"'
+12cb0 add.s 
+12cb4 call.i gml_Script_mods_trace_error argc=1
+12cbc popz.v 
+12cc0 exit.i 
+
+FUNCTION gml_Script_mods_reload_gamedata base=0x97cfcc offset=0xe930 end=0xe970
+0e930 push.s 'mod_unload'
+0e938 conv.s 
+0e93c call.i gml_Script_mods_perform_event argc=1
+0e944 popz.v 
+0e948 call.i gml_Script_mods_free_assets argc=0
+0e950 popz.v 
+0e954 call.i gml_Script_gamedata_initialize_and_load argc=0
+0e95c popz.v 
+0e960 call.i gml_Script_mods_rebuild_data argc=0
+0e968 popz.v 
+0e96c exit.i 
+
+FUNCTION gml_Object_obj_mods_Create_0 base=0xa679dc offset=0x0 end=0x78
+00000 call.i gml_Script_mods_init argc=0
+00008 popz.v 
+0000c call.i gml_Script_ai_profiles_mod_autoload argc=0
+00014 popz.v 
+00018 call.i gml_Script_npc_data_mod_autoload argc=0
+00020 popz.v 
+00024 push.s 'init'
+0002c conv.s 
+00030 call.i gml_Script_mods_perform_event_file argc=1
+00038 popz.v 
+0003c call.i gml_Script_mods_autoload_chests argc=0
+00044 popz.v 
+00048 call.i gml_Script_ai_barks_mod_autoload argc=0
+00050 popz.v 
+00054 call.i gml_Script_ai_roaming_mod_autoload argc=0
+0005c popz.v 
+00060 call.i gml_Script_npc_data_validate argc=0
+00068 popz.v 
+0006c call.i gml_Script_mods_check_npc_ai_profiles argc=0
+00074 popz.v 
+

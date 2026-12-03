@@ -1,0 +1,13 @@
+{
+  "language_id": "chinese_simplified",
+  "font_sizes": [11, 13, 14, 23, 29, 54],
+  "font_offset": [
+    {"x": 0, "y": 0, "linebreak_height": 17},
+    {"x": 0, "y": 0, "linebreak_height": 20},
+    {"x": 0, "y": 0, "linebreak_height": 22},
+    {"x": 0, "y": 0, "linebreak_height": 34},
+    {"x": 0, "y": 0, "linebreak_height": 43},
+    {"x": 0, "y": 0, "linebreak_height": 78}
+  ],
+  "antialias": true
+}

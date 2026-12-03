@@ -1,0 +1,6617 @@
+FUNCTION gml_Script_mods_expose_functions base=0x97cfcc offset=0x30d8 end=0xc458
+030d8 pushglb.v [-5] __katspeak__
+030e0 pushi.e -9
+030e4 push.v [0] interface
+030ec push.i gml_Script___MODS_GameGetVersion
+030f4 conv.i 
+030f8 push.s 'GameGetVersion'
+03100 conv.s 
+03104 dup.v 34818
+03108 dup.v 0
+0310c push.v [-9] exposeFunction
+03114 callv.v 2
+03118 popz.v 
+0311c pushglb.v [-5] __katspeak__
+03124 pushi.e -9
+03128 push.v [0] interface
+03130 push.i gml_Script___MODS_ModApiGetVersion
+03138 conv.i 
+0313c push.s 'ModApiGetVersion'
+03144 conv.s 
+03148 dup.v 34818
+0314c dup.v 0
+03150 push.v [-9] exposeFunction
+03158 callv.v 2
+0315c popz.v 
+03160 pushglb.v [-5] __katspeak__
+03168 pushi.e -9
+0316c push.v [0] interface
+03174 push.i gml_Script___MODS_SoundLoad
+0317c conv.i 
+03180 push.s 'SoundLoad'
+03188 conv.s 
+0318c dup.v 34818
+03190 dup.v 0
+03194 push.v [-9] exposeFunction
+0319c callv.v 2
+031a0 popz.v 
+031a4 pushglb.v [-5] __katspeak__
+031ac pushi.e -9
+031b0 push.v [0] interface
+031b8 push.i gml_Script___MODS_SoundGet
+031c0 conv.i 
+031c4 push.s 'SoundGet'
+031cc conv.s 
+031d0 dup.v 34818
+031d4 dup.v 0
+031d8 push.v [-9] exposeFunction
+031e0 callv.v 2
+031e4 popz.v 
+031e8 pushglb.v [-5] __katspeak__
+031f0 pushi.e -9
+031f4 push.v [0] interface
+031fc push.i gml_Script___MODS_SoundPlay
+03204 conv.i 
+03208 push.s 'SoundPlay'
+03210 conv.s 
+03214 dup.v 34818
+03218 dup.v 0
+0321c push.v [-9] exposeFunction
+03224 callv.v 2
+03228 popz.v 
+0322c pushglb.v [-5] __katspeak__
+03234 pushi.e -9
+03238 push.v [0] interface
+03240 push.i gml_Script___MODS_SoundPlayAt
+03248 conv.i 
+0324c push.s 'SoundPlayAt'
+03254 conv.s 
+03258 dup.v 34818
+0325c dup.v 0
+03260 push.v [-9] exposeFunction
+03268 callv.v 2
+0326c popz.v 
+03270 pushglb.v [-5] __katspeak__
+03278 pushi.e -9
+0327c push.v [0] interface
+03284 push.i gml_Script___MODS_SpriteLoad
+0328c conv.i 
+03290 push.s 'SpriteLoad'
+03298 conv.s 
+0329c dup.v 34818
+032a0 dup.v 0
+032a4 push.v [-9] exposeFunction
+032ac callv.v 2
+032b0 popz.v 
+032b4 pushglb.v [-5] __katspeak__
+032bc pushi.e -9
+032c0 push.v [0] interface
+032c8 push.i gml_Script___MODS_SpriteGet
+032d0 conv.i 
+032d4 push.s 'SpriteGet'
+032dc conv.s 
+032e0 dup.v 34818
+032e4 dup.v 0
+032e8 push.v [-9] exposeFunction
+032f0 callv.v 2
+032f4 popz.v 
+032f8 pushglb.v [-5] __katspeak__
+03300 pushi.e -9
+03304 push.v [0] interface
+0330c push.i gml_Script___MODS_SpriteSetSpeed
+03314 conv.i 
+03318 push.s 'SpriteSetSpeed'
+03320 conv.s 
+03324 dup.v 34818
+03328 dup.v 0
+0332c push.v [-9] exposeFunction
+03334 callv.v 2
+03338 popz.v 
+0333c pushglb.v [-5] __katspeak__
+03344 pushi.e -9
+03348 push.v [0] interface
+03350 push.i gml_Script___MODS_SpriteSetOrigin
+03358 conv.i 
+0335c push.s 'SpriteSetOrigin'
+03364 conv.s 
+03368 dup.v 34818
+0336c dup.v 0
+03370 push.v [-9] exposeFunction
+03378 callv.v 2
+0337c popz.v 
+03380 pushglb.v [-5] __katspeak__
+03388 pushi.e -9
+0338c push.v [0] interface
+03394 push.i gml_Script___MODS_SpriteGetWidth
+0339c conv.i 
+033a0 push.s 'SpriteGetWidth'
+033a8 conv.s 
+033ac dup.v 34818
+033b0 dup.v 0
+033b4 push.v [-9] exposeFunction
+033bc callv.v 2
+033c0 popz.v 
+033c4 pushglb.v [-5] __katspeak__
+033cc pushi.e -9
+033d0 push.v [0] interface
+033d8 push.i gml_Script___MODS_SpriteGetHeight
+033e0 conv.i 
+033e4 push.s 'SpriteGetHeight'
+033ec conv.s 
+033f0 dup.v 34818
+033f4 dup.v 0
+033f8 push.v [-9] exposeFunction
+03400 callv.v 2
+03404 popz.v 
+03408 pushglb.v [-5] __katspeak__
+03410 pushi.e -9
+03414 push.v [0] interface
+0341c push.i gml_Script___MODS_SpeakerCreate
+03424 conv.i 
+03428 push.s 'SpeakerCreate'
+03430 conv.s 
+03434 dup.v 34818
+03438 dup.v 0
+0343c push.v [-9] exposeFunction
+03444 callv.v 2
+03448 popz.v 
+0344c pushglb.v [-5] __katspeak__
+03454 pushi.e -9
+03458 push.v [0] interface
+03460 push.i gml_Script___MODS_SpeakerExists
+03468 conv.i 
+0346c push.s 'SpeakerExists'
+03474 conv.s 
+03478 dup.v 34818
+0347c dup.v 0
+03480 push.v [-9] exposeFunction
+03488 callv.v 2
+0348c popz.v 
+03490 pushglb.v [-5] __katspeak__
+03498 pushi.e -9
+0349c push.v [0] interface
+034a4 push.i gml_Script___MODS_SpeakerGetIndex
+034ac conv.i 
+034b0 push.s 'SpeakerGetIndex'
+034b8 conv.s 
+034bc dup.v 34818
+034c0 dup.v 0
+034c4 push.v [-9] exposeFunction
+034cc callv.v 2
+034d0 popz.v 
+034d4 pushglb.v [-5] __katspeak__
+034dc pushi.e -9
+034e0 push.v [0] interface
+034e8 push.i gml_Script___MODS_SpeakerAddDialogueChoice
+034f0 conv.i 
+034f4 push.s 'SpeakerAddDialogueChoice'
+034fc conv.s 
+03500 dup.v 34818
+03504 dup.v 0
+03508 push.v [-9] exposeFunction
+03510 callv.v 2
+03514 popz.v 
+03518 pushglb.v [-5] __katspeak__
+03520 pushi.e -9
+03524 push.v [0] interface
+0352c push.i gml_Script___MODS_SpeakerAddQuestion
+03534 conv.i 
+03538 push.s 'SpeakerAddQuestion'
+03540 conv.s 
+03544 dup.v 34818
+03548 dup.v 0
+0354c push.v [-9] exposeFunction
+03554 callv.v 2
+03558 popz.v 
+0355c pushglb.v [-5] __katspeak__
+03564 pushi.e -9
+03568 push.v [0] interface
+03570 push.i gml_Script___MODS_SpeakerAddHello
+03578 conv.i 
+0357c push.s 'SpeakerAddHello'
+03584 conv.s 
+03588 dup.v 34818
+0358c dup.v 0
+03590 push.v [-9] exposeFunction
+03598 callv.v 2
+0359c popz.v 
+035a0 pushglb.v [-5] __katspeak__
+035a8 pushi.e -9
+035ac push.v [0] interface
+035b4 push.i gml_Script___MODS_SpeakerSetMoves
+035bc conv.i 
+035c0 push.s 'SpeakerSetMoves'
+035c8 conv.s 
+035cc dup.v 34818
+035d0 dup.v 0
+035d4 push.v [-9] exposeFunction
+035dc callv.v 2
+035e0 popz.v 
+035e4 pushglb.v [-5] __katspeak__
+035ec pushi.e -9
+035f0 push.v [0] interface
+035f8 push.i gml_Script___MODS_SpeakerAddQuest
+03600 conv.i 
+03604 push.s 'SpeakerAddQuest'
+0360c conv.s 
+03610 dup.v 34818
+03614 dup.v 0
+03618 push.v [-9] exposeFunction
+03620 callv.v 2
+03624 popz.v 
+03628 pushglb.v [-5] __katspeak__
+03630 pushi.e -9
+03634 push.v [0] interface
+0363c push.i gml_Script___MODS_CraftingRecipeCreate
+03644 conv.i 
+03648 push.s 'CraftingRecipeCreate'
+03650 conv.s 
+03654 dup.v 34818
+03658 dup.v 0
+0365c push.v [-9] exposeFunction
+03664 callv.v 2
+03668 popz.v 
+0366c pushglb.v [-5] __katspeak__
+03674 pushi.e -9
+03678 push.v [0] interface
+03680 pushi.e -1
+03684 conv.i 
+03688 push.s 'Base_Module_None'
+03690 conv.s 
+03694 dup.v 34818
+03698 dup.v 0
+0369c push.v [-9] exposeConstant
+036a4 callv.v 2
+036a8 popz.v 
+036ac pushglb.v [-5] __katspeak__
+036b4 pushi.e -9
+036b8 push.v [0] interface
+036c0 push.l 1
+036cc conv.l 
+036d0 push.s 'Base_Module_Medical'
+036d8 conv.s 
+036dc dup.v 34818
+036e0 dup.v 0
+036e4 push.v [-9] exposeConstant
+036ec callv.v 2
+036f0 popz.v 
+036f4 pushglb.v [-5] __katspeak__
+036fc pushi.e -9
+03700 push.v [0] interface
+03708 push.l 2
+03714 conv.l 
+03718 push.s 'Base_Module_Storage'
+03720 conv.s 
+03724 dup.v 34818
+03728 dup.v 0
+0372c push.v [-9] exposeConstant
+03734 callv.v 2
+03738 popz.v 
+0373c pushglb.v [-5] __katspeak__
+03744 pushi.e -9
+03748 push.v [0] interface
+03750 push.l 3
+0375c conv.l 
+03760 push.s 'Base_Module_Bed'
+03768 conv.s 
+0376c dup.v 34818
+03770 dup.v 0
+03774 push.v [-9] exposeConstant
+0377c callv.v 2
+03780 popz.v 
+03784 pushglb.v [-5] __katspeak__
+0378c pushi.e -9
+03790 push.v [0] interface
+03798 push.l 4
+037a4 conv.l 
+037a8 push.s 'Base_Module_Kitchen'
+037b0 conv.s 
+037b4 dup.v 34818
+037b8 dup.v 0
+037bc push.v [-9] exposeConstant
+037c4 callv.v 2
+037c8 popz.v 
+037cc pushglb.v [-5] __katspeak__
+037d4 pushi.e -9
+037d8 push.v [0] interface
+037e0 push.l 5
+037ec conv.l 
+037f0 push.s 'Base_Module_Recyling'
+037f8 conv.s 
+037fc dup.v 34818
+03800 dup.v 0
+03804 push.v [-9] exposeConstant
+0380c callv.v 2
+03810 popz.v 
+03814 pushglb.v [-5] __katspeak__
+0381c pushi.e -9
+03820 push.v [0] interface
+03828 push.l 6
+03834 conv.l 
+03838 push.s 'Base_Module_Gym'
+03840 conv.s 
+03844 dup.v 34818
+03848 dup.v 0
+0384c push.v [-9] exposeConstant
+03854 callv.v 2
+03858 popz.v 
+0385c pushglb.v [-5] __katspeak__
+03864 pushi.e -9
+03868 push.v [0] interface
+03870 push.l 7
+0387c conv.l 
+03880 push.s 'Base_Module_ShootingRange'
+03888 conv.s 
+0388c dup.v 34818
+03890 dup.v 0
+03894 push.v [-9] exposeConstant
+0389c callv.v 2
+038a0 popz.v 
+038a4 pushglb.v [-5] __katspeak__
+038ac pushi.e -9
+038b0 push.v [0] interface
+038b8 push.l 8
+038c4 conv.l 
+038c8 push.s 'Base_Module_Forge'
+038d0 conv.s 
+038d4 dup.v 34818
+038d8 dup.v 0
+038dc push.v [-9] exposeConstant
+038e4 callv.v 2
+038e8 popz.v 
+038ec pushglb.v [-5] __katspeak__
+038f4 pushi.e -9
+038f8 push.v [0] interface
+03900 push.l 9
+0390c conv.l 
+03910 push.s 'Base_Module_Scavenger'
+03918 conv.s 
+0391c dup.v 34818
+03920 dup.v 0
+03924 push.v [-9] exposeConstant
+0392c callv.v 2
+03930 popz.v 
+03934 pushglb.v [-5] __katspeak__
+0393c pushi.e -9
+03940 push.v [0] interface
+03948 push.l 10
+03954 conv.l 
+03958 push.s 'Base_Module_Garden'
+03960 conv.s 
+03964 dup.v 34818
+03968 dup.v 0
+0396c push.v [-9] exposeConstant
+03974 callv.v 2
+03978 popz.v 
+0397c pushglb.v [-5] __katspeak__
+03984 pushi.e -9
+03988 push.v [0] interface
+03990 push.l 11
+0399c conv.l 
+039a0 push.s 'Base_Module_Ammo'
+039a8 conv.s 
+039ac dup.v 34818
+039b0 dup.v 0
+039b4 push.v [-9] exposeConstant
+039bc callv.v 2
+039c0 popz.v 
+039c4 pushglb.v [-5] __katspeak__
+039cc pushi.e -9
+039d0 push.v [0] interface
+039d8 push.l 12
+039e4 conv.l 
+039e8 push.s 'Base_Module_Workshop'
+039f0 conv.s 
+039f4 dup.v 34818
+039f8 dup.v 0
+039fc push.v [-9] exposeConstant
+03a04 callv.v 2
+03a08 popz.v 
+03a0c pushglb.v [-5] __katspeak__
+03a14 pushi.e -9
+03a18 push.v [0] interface
+03a20 push.l 0
+03a2c conv.l 
+03a30 push.s 'CraftingType_Medication'
+03a38 conv.s 
+03a3c dup.v 34818
+03a40 dup.v 0
+03a44 push.v [-9] exposeConstant
+03a4c callv.v 2
+03a50 popz.v 
+03a54 pushglb.v [-5] __katspeak__
+03a5c pushi.e -9
+03a60 push.v [0] interface
+03a68 push.l 1
+03a74 conv.l 
+03a78 push.s 'CraftingType_Ammo'
+03a80 conv.s 
+03a84 dup.v 34818
+03a88 dup.v 0
+03a8c push.v [-9] exposeConstant
+03a94 callv.v 2
+03a98 popz.v 
+03a9c pushglb.v [-5] __katspeak__
+03aa4 pushi.e -9
+03aa8 push.v [0] interface
+03ab0 push.l 2
+03abc conv.l 
+03ac0 push.s 'CraftingType_Food'
+03ac8 conv.s 
+03acc dup.v 34818
+03ad0 dup.v 0
+03ad4 push.v [-9] exposeConstant
+03adc callv.v 2
+03ae0 popz.v 
+03ae4 pushglb.v [-5] __katspeak__
+03aec pushi.e -9
+03af0 push.v [0] interface
+03af8 push.l 5
+03b04 conv.l 
+03b08 push.s 'CraftingType_ModWeapon'
+03b10 conv.s 
+03b14 dup.v 34818
+03b18 dup.v 0
+03b1c push.v [-9] exposeConstant
+03b24 callv.v 2
+03b28 popz.v 
+03b2c pushglb.v [-5] __katspeak__
+03b34 pushi.e -9
+03b38 push.v [0] interface
+03b40 push.l 6
+03b4c conv.l 
+03b50 push.s 'CraftingType_BaseUpgrade1'
+03b58 conv.s 
+03b5c dup.v 34818
+03b60 dup.v 0
+03b64 push.v [-9] exposeConstant
+03b6c callv.v 2
+03b70 popz.v 
+03b74 pushglb.v [-5] __katspeak__
+03b7c pushi.e -9
+03b80 push.v [0] interface
+03b88 push.l 7
+03b94 conv.l 
+03b98 push.s 'CraftingType_BaseUpgrade2'
+03ba0 conv.s 
+03ba4 dup.v 34818
+03ba8 dup.v 0
+03bac push.v [-9] exposeConstant
+03bb4 callv.v 2
+03bb8 popz.v 
+03bbc pushglb.v [-5] __katspeak__
+03bc4 pushi.e -9
+03bc8 push.v [0] interface
+03bd0 push.l 8
+03bdc conv.l 
+03be0 push.s 'CraftingType_BaseUpgrade3'
+03be8 conv.s 
+03bec dup.v 34818
+03bf0 dup.v 0
+03bf4 push.v [-9] exposeConstant
+03bfc callv.v 2
+03c00 popz.v 
+03c04 pushglb.v [-5] __katspeak__
+03c0c pushi.e -9
+03c10 push.v [0] interface
+03c18 push.l 9
+03c24 conv.l 
+03c28 push.s 'CraftingType_Containers'
+03c30 conv.s 
+03c34 dup.v 34818
+03c38 dup.v 0
+03c3c push.v [-9] exposeConstant
+03c44 callv.v 2
+03c48 popz.v 
+03c4c pushglb.v [-5] __katspeak__
+03c54 pushi.e -9
+03c58 push.v [0] interface
+03c60 push.l 10
+03c6c conv.l 
+03c70 push.s 'CraftingType_Extras'
+03c78 conv.s 
+03c7c dup.v 34818
+03c80 dup.v 0
+03c84 push.v [-9] exposeConstant
+03c8c callv.v 2
+03c90 popz.v 
+03c94 pushglb.v [-5] __katspeak__
+03c9c pushi.e -9
+03ca0 push.v [0] interface
+03ca8 push.i gml_Script___MODS_ItemCreate
+03cb0 conv.i 
+03cb4 push.s 'ItemCreate'
+03cbc conv.s 
+03cc0 dup.v 34818
+03cc4 dup.v 0
+03cc8 push.v [-9] exposeFunction
+03cd0 callv.v 2
+03cd4 popz.v 
+03cd8 pushglb.v [-5] __katspeak__
+03ce0 pushi.e -9
+03ce4 push.v [0] interface
+03cec push.i gml_Script___MODS_ItemExists
+03cf4 conv.i 
+03cf8 push.s 'ItemExists'
+03d00 conv.s 
+03d04 dup.v 34818
+03d08 dup.v 0
+03d0c push.v [-9] exposeFunction
+03d14 callv.v 2
+03d18 popz.v 
+03d1c pushglb.v [-5] __katspeak__
+03d24 pushi.e -9
+03d28 push.v [0] interface
+03d30 push.i gml_Script___MODS_ItemGetName
+03d38 conv.i 
+03d3c push.s 'ItemGetName'
+03d44 conv.s 
+03d48 dup.v 34818
+03d4c dup.v 0
+03d50 push.v [-9] exposeFunction
+03d58 callv.v 2
+03d5c popz.v 
+03d60 pushglb.v [-5] __katspeak__
+03d68 pushi.e -9
+03d6c push.v [0] interface
+03d74 push.i gml_Script___MODS_ItemGetDescription
+03d7c conv.i 
+03d80 push.s 'ItemGetDescription'
+03d88 conv.s 
+03d8c dup.v 34818
+03d90 dup.v 0
+03d94 push.v [-9] exposeFunction
+03d9c callv.v 2
+03da0 popz.v 
+03da4 pushglb.v [-5] __katspeak__
+03dac pushi.e -9
+03db0 push.v [0] interface
+03db8 push.i gml_Script___MODS_ItemGetCategory
+03dc0 conv.i 
+03dc4 push.s 'ItemGetCategory'
+03dcc conv.s 
+03dd0 dup.v 34818
+03dd4 dup.v 0
+03dd8 push.v [-9] exposeFunction
+03de0 callv.v 2
+03de4 popz.v 
+03de8 pushglb.v [-5] __katspeak__
+03df0 pushi.e -9
+03df4 push.v [0] interface
+03dfc push.i gml_Script___MODS_ItemGetPriceValue
+03e04 conv.i 
+03e08 push.s 'ItemGetPriceValue'
+03e10 conv.s 
+03e14 dup.v 34818
+03e18 dup.v 0
+03e1c push.v [-9] exposeFunction
+03e24 callv.v 2
+03e28 popz.v 
+03e2c pushglb.v [-5] __katspeak__
+03e34 pushi.e -9
+03e38 push.v [0] interface
+03e40 push.i gml_Script___MODS_ItemGetWeight
+03e48 conv.i 
+03e4c push.s 'ItemGetWeight'
+03e54 conv.s 
+03e58 dup.v 34818
+03e5c dup.v 0
+03e60 push.v [-9] exposeFunction
+03e68 callv.v 2
+03e6c popz.v 
+03e70 pushglb.v [-5] __katspeak__
+03e78 pushi.e -9
+03e7c push.v [0] interface
+03e84 push.i gml_Script___MODS_ItemGetStackLimit
+03e8c conv.i 
+03e90 push.s 'ItemGetStackLimit'
+03e98 conv.s 
+03e9c dup.v 34818
+03ea0 dup.v 0
+03ea4 push.v [-9] exposeFunction
+03eac callv.v 2
+03eb0 popz.v 
+03eb4 pushglb.v [-5] __katspeak__
+03ebc pushi.e -9
+03ec0 push.v [0] interface
+03ec8 push.i gml_Script___MODS_ItemCanBeSold
+03ed0 conv.i 
+03ed4 push.s 'ItemCanBeSold'
+03edc conv.s 
+03ee0 dup.v 34818
+03ee4 dup.v 0
+03ee8 push.v [-9] exposeFunction
+03ef0 callv.v 2
+03ef4 popz.v 
+03ef8 pushglb.v [-5] __katspeak__
+03f00 pushi.e -9
+03f04 push.v [0] interface
+03f0c push.i gml_Script___MODS_ItemIsQuestItem
+03f14 conv.i 
+03f18 push.s 'ItemIsQuestItem'
+03f20 conv.s 
+03f24 dup.v 34818
+03f28 dup.v 0
+03f2c push.v [-9] exposeFunction
+03f34 callv.v 2
+03f38 popz.v 
+03f3c pushglb.v [-5] __katspeak__
+03f44 pushi.e -9
+03f48 push.v [0] interface
+03f50 push.i gml_Script___MODS_ItemSetSpriteInventory
+03f58 conv.i 
+03f5c push.s 'ItemSetSpriteInventory'
+03f64 conv.s 
+03f68 dup.v 34818
+03f6c dup.v 0
+03f70 push.v [-9] exposeFunction
+03f78 callv.v 2
+03f7c popz.v 
+03f80 pushglb.v [-5] __katspeak__
+03f88 pushi.e -9
+03f8c push.v [0] interface
+03f94 push.i gml_Script___MODS_ItemSetSpriteIngame
+03f9c conv.i 
+03fa0 push.s 'ItemSetSpriteIngame'
+03fa8 conv.s 
+03fac dup.v 34818
+03fb0 dup.v 0
+03fb4 push.v [-9] exposeFunction
+03fbc callv.v 2
+03fc0 popz.v 
+03fc4 pushglb.v [-5] __katspeak__
+03fcc pushi.e -9
+03fd0 push.v [0] interface
+03fd8 push.i gml_Script___MODS_ItemSetName
+03fe0 conv.i 
+03fe4 push.s 'ItemSetName'
+03fec conv.s 
+03ff0 dup.v 34818
+03ff4 dup.v 0
+03ff8 push.v [-9] exposeFunction
+04000 callv.v 2
+04004 popz.v 
+04008 pushglb.v [-5] __katspeak__
+04010 pushi.e -9
+04014 push.v [0] interface
+0401c push.i gml_Script___MODS_ItemSetDescription
+04024 conv.i 
+04028 push.s 'ItemSetDescription'
+04030 conv.s 
+04034 dup.v 34818
+04038 dup.v 0
+0403c push.v [-9] exposeFunction
+04044 callv.v 2
+04048 popz.v 
+0404c pushglb.v [-5] __katspeak__
+04054 pushi.e -9
+04058 push.v [0] interface
+04060 push.i gml_Script___MODS_ItemSetWeight
+04068 conv.i 
+0406c push.s 'ItemSetWeight'
+04074 conv.s 
+04078 dup.v 34818
+0407c dup.v 0
+04080 push.v [-9] exposeFunction
+04088 callv.v 2
+0408c popz.v 
+04090 pushglb.v [-5] __katspeak__
+04098 pushi.e -9
+0409c push.v [0] interface
+040a4 push.i gml_Script___MODS_ItemSetPriceValue
+040ac conv.i 
+040b0 push.s 'ItemSetPriceValue'
+040b8 conv.s 
+040bc dup.v 34818
+040c0 dup.v 0
+040c4 push.v [-9] exposeFunction
+040cc callv.v 2
+040d0 popz.v 
+040d4 pushglb.v [-5] __katspeak__
+040dc pushi.e -9
+040e0 push.v [0] interface
+040e8 push.i gml_Script___MODS_ItemSetStackLimit
+040f0 conv.i 
+040f4 push.s 'ItemSetStackLimit'
+040fc conv.s 
+04100 dup.v 34818
+04104 dup.v 0
+04108 push.v [-9] exposeFunction
+04110 callv.v 2
+04114 popz.v 
+04118 pushglb.v [-5] __katspeak__
+04120 pushi.e -9
+04124 push.v [0] interface
+0412c push.i gml_Script___MODS_ItemSetConsumableSound
+04134 conv.i 
+04138 push.s 'ItemSetConsumableSound'
+04140 conv.s 
+04144 dup.v 34818
+04148 dup.v 0
+0414c push.v [-9] exposeFunction
+04154 callv.v 2
+04158 popz.v 
+0415c pushglb.v [-5] __katspeak__
+04164 pushi.e -9
+04168 push.v [0] interface
+04170 push.i gml_Script___MODS_InventoryItemExists
+04178 conv.i 
+0417c push.s 'InventoryItemExists'
+04184 conv.s 
+04188 dup.v 34818
+0418c dup.v 0
+04190 push.v [-9] exposeFunction
+04198 callv.v 2
+0419c popz.v 
+041a0 pushglb.v [-5] __katspeak__
+041a8 pushi.e -9
+041ac push.v [0] interface
+041b4 push.i gml_Script___MODS_InventoryItemCount
+041bc conv.i 
+041c0 push.s 'InventoryItemCount'
+041c8 conv.s 
+041cc dup.v 34818
+041d0 dup.v 0
+041d4 push.v [-9] exposeFunction
+041dc callv.v 2
+041e0 popz.v 
+041e4 pushglb.v [-5] __katspeak__
+041ec pushi.e -9
+041f0 push.v [0] interface
+041f8 push.i gml_Script___MODS_StashItemExists
+04200 conv.i 
+04204 push.s 'StashItemExists'
+0420c conv.s 
+04210 dup.v 34818
+04214 dup.v 0
+04218 push.v [-9] exposeFunction
+04220 callv.v 2
+04224 popz.v 
+04228 pushglb.v [-5] __katspeak__
+04230 pushi.e -9
+04234 push.v [0] interface
+0423c push.i gml_Script___MODS_StashItemCount
+04244 conv.i 
+04248 push.s 'StashItemCount'
+04250 conv.s 
+04254 dup.v 34818
+04258 dup.v 0
+0425c push.v [-9] exposeFunction
+04264 callv.v 2
+04268 popz.v 
+0426c pushglb.v [-5] __katspeak__
+04274 pushi.e -9
+04278 push.v [0] interface
+04280 push.i gml_Script___MODS_InventoryAndStashItemCount
+04288 conv.i 
+0428c push.s 'InventoryAndStashItemCount'
+04294 conv.s 
+04298 dup.v 34818
+0429c dup.v 0
+042a0 push.v [-9] exposeFunction
+042a8 callv.v 2
+042ac popz.v 
+042b0 pushglb.v [-5] __katspeak__
+042b8 pushi.e -9
+042bc push.v [0] interface
+042c4 push.i gml_Script___MODS_InventoryHasSpace
+042cc conv.i 
+042d0 push.s 'InventoryHasSpace'
+042d8 conv.s 
+042dc dup.v 34818
+042e0 dup.v 0
+042e4 push.v [-9] exposeFunction
+042ec callv.v 2
+042f0 popz.v 
+042f4 pushglb.v [-5] __katspeak__
+042fc pushi.e -9
+04300 push.v [0] interface
+04308 push.i gml_Script___MODS_ItemMedicalCreate
+04310 conv.i 
+04314 push.s 'ItemMedicalCreate'
+0431c conv.s 
+04320 dup.v 34818
+04324 dup.v 0
+04328 push.v [-9] exposeFunction
+04330 callv.v 2
+04334 popz.v 
+04338 pushglb.v [-5] __katspeak__
+04340 pushi.e -9
+04344 push.v [0] interface
+0434c push.i gml_Script___MODS_ItemMedicalSetAnimation
+04354 conv.i 
+04358 push.s 'ItemMedicalSetAnimation'
+04360 conv.s 
+04364 dup.v 34818
+04368 dup.v 0
+0436c push.v [-9] exposeFunction
+04374 callv.v 2
+04378 popz.v 
+0437c pushglb.v [-5] __katspeak__
+04384 pushi.e -9
+04388 push.v [0] interface
+04390 push.i gml_Script___MODS_ItemMedicalSetWound
+04398 conv.i 
+0439c push.s 'ItemMedicalSetWound'
+043a4 conv.s 
+043a8 dup.v 34818
+043ac dup.v 0
+043b0 push.v [-9] exposeFunction
+043b8 callv.v 2
+043bc popz.v 
+043c0 pushglb.v [-5] __katspeak__
+043c8 pushi.e -9
+043cc push.v [0] interface
+043d4 push.i gml_Script___MODS_ItemMedicalSetRadiation
+043dc conv.i 
+043e0 push.s 'ItemMedicalSetRadiation'
+043e8 conv.s 
+043ec dup.v 34818
+043f0 dup.v 0
+043f4 push.v [-9] exposeFunction
+043fc callv.v 2
+04400 popz.v 
+04404 pushglb.v [-5] __katspeak__
+0440c pushi.e -9
+04410 push.v [0] interface
+04418 push.i gml_Script___MODS_ItemMedicalSetMoveSpeedMultiplier
+04420 conv.i 
+04424 push.s 'ItemMedicalSetMoveSpeedMultiplier'
+0442c conv.s 
+04430 dup.v 34818
+04434 dup.v 0
+04438 push.v [-9] exposeFunction
+04440 callv.v 2
+04444 popz.v 
+04448 pushglb.v [-5] __katspeak__
+04450 pushi.e -9
+04454 push.v [0] interface
+0445c push.i gml_Script___MODS_ItemMedicalSetDuration
+04464 conv.i 
+04468 push.s 'ItemMedicalSetDuration'
+04470 conv.s 
+04474 dup.v 34818
+04478 dup.v 0
+0447c push.v [-9] exposeFunction
+04484 callv.v 2
+04488 popz.v 
+0448c pushglb.v [-5] __katspeak__
+04494 pushi.e -9
+04498 push.v [0] interface
+044a0 push.i gml_Script___MODS_ItemMedicalSetCanMove
+044a8 conv.i 
+044ac push.s 'ItemMedicalSetCanMove'
+044b4 conv.s 
+044b8 dup.v 34818
+044bc dup.v 0
+044c0 push.v [-9] exposeFunction
+044c8 callv.v 2
+044cc popz.v 
+044d0 pushglb.v [-5] __katspeak__
+044d8 pushi.e -9
+044dc push.v [0] interface
+044e4 push.i gml_Script___MODS_ItemMedicalSetBleed
+044ec conv.i 
+044f0 push.s 'ItemMedicalSetBleed'
+044f8 conv.s 
+044fc dup.v 34818
+04500 dup.v 0
+04504 push.v [-9] exposeFunction
+0450c callv.v 2
+04510 popz.v 
+04514 pushglb.v [-5] __katspeak__
+0451c pushi.e -9
+04520 push.v [0] interface
+04528 push.i gml_Script___MODS_ItemMedicalSetHp
+04530 conv.i 
+04534 push.s 'ItemMedicalSetHp'
+0453c conv.s 
+04540 dup.v 34818
+04544 dup.v 0
+04548 push.v [-9] exposeFunction
+04550 callv.v 2
+04554 popz.v 
+04558 pushglb.v [-5] __katspeak__
+04560 pushi.e -9
+04564 push.v [0] interface
+0456c push.i gml_Script___MODS_ItemInjectorCreate
+04574 conv.i 
+04578 push.s 'ItemInjectorCreate'
+04580 conv.s 
+04584 dup.v 34818
+04588 dup.v 0
+0458c push.v [-9] exposeFunction
+04594 callv.v 2
+04598 popz.v 
+0459c pushglb.v [-5] __katspeak__
+045a4 pushi.e -9
+045a8 push.v [0] interface
+045b0 push.i gml_Script___MODS_ItemInjectorSetBleedImmune
+045b8 conv.i 
+045bc push.s 'ItemInjectorSetBleedImmune'
+045c4 conv.s 
+045c8 dup.v 34818
+045cc dup.v 0
+045d0 push.v [-9] exposeFunction
+045d8 callv.v 2
+045dc popz.v 
+045e0 pushglb.v [-5] __katspeak__
+045e8 pushi.e -9
+045ec push.v [0] interface
+045f4 push.i gml_Script___MODS_ItemInjectorSetBleedRec
+045fc conv.i 
+04600 push.s 'ItemInjectorSetBleedRec'
+04608 conv.s 
+0460c dup.v 34818
+04610 dup.v 0
+04614 push.v [-9] exposeFunction
+0461c callv.v 2
+04620 popz.v 
+04624 pushglb.v [-5] __katspeak__
+0462c pushi.e -9
+04630 push.v [0] interface
+04638 push.i gml_Script___MODS_ItemInjectorSetDuration
+04640 conv.i 
+04644 push.s 'ItemInjectorSetDuration'
+0464c conv.s 
+04650 dup.v 34818
+04654 dup.v 0
+04658 push.v [-9] exposeFunction
+04660 callv.v 2
+04664 popz.v 
+04668 pushglb.v [-5] __katspeak__
+04670 pushi.e -9
+04674 push.v [0] interface
+0467c push.i gml_Script___MODS_ItemInjectorSetHpRegen
+04684 conv.i 
+04688 push.s 'ItemInjectorSetHpRegen'
+04690 conv.s 
+04694 dup.v 34818
+04698 dup.v 0
+0469c push.v [-9] exposeFunction
+046a4 callv.v 2
+046a8 popz.v 
+046ac pushglb.v [-5] __katspeak__
+046b4 pushi.e -9
+046b8 push.v [0] interface
+046c0 push.i gml_Script___MODS_ItemInjectorSetHunger
+046c8 conv.i 
+046cc push.s 'ItemInjectorSetHunger'
+046d4 conv.s 
+046d8 dup.v 34818
+046dc dup.v 0
+046e0 push.v [-9] exposeFunction
+046e8 callv.v 2
+046ec popz.v 
+046f0 pushglb.v [-5] __katspeak__
+046f8 pushi.e -9
+046fc push.v [0] interface
+04704 push.i gml_Script___MODS_ItemInjectorSetHungerRegen
+0470c conv.i 
+04710 push.s 'ItemInjectorSetHungerRegen'
+04718 conv.s 
+0471c dup.v 34818
+04720 dup.v 0
+04724 push.v [-9] exposeFunction
+0472c callv.v 2
+04730 popz.v 
+04734 pushglb.v [-5] __katspeak__
+0473c pushi.e -9
+04740 push.v [0] interface
+04748 push.i gml_Script___MODS_ItemInjectorSetMaxHp
+04750 conv.i 
+04754 push.s 'ItemInjectorSetMaxHp'
+0475c conv.s 
+04760 dup.v 34818
+04764 dup.v 0
+04768 push.v [-9] exposeFunction
+04770 callv.v 2
+04774 popz.v 
+04778 pushglb.v [-5] __katspeak__
+04780 pushi.e -9
+04784 push.v [0] interface
+0478c push.i gml_Script___MODS_ItemInjectorSetMaxWeight
+04794 conv.i 
+04798 push.s 'ItemInjectorSetMaxWeight'
+047a0 conv.s 
+047a4 dup.v 34818
+047a8 dup.v 0
+047ac push.v [-9] exposeFunction
+047b4 callv.v 2
+047b8 popz.v 
+047bc pushglb.v [-5] __katspeak__
+047c4 pushi.e -9
+047c8 push.v [0] interface
+047d0 push.i gml_Script___MODS_ItemInjectorSetRadDef
+047d8 conv.i 
+047dc push.s 'ItemInjectorSetRadDef'
+047e4 conv.s 
+047e8 dup.v 34818
+047ec dup.v 0
+047f0 push.v [-9] exposeFunction
+047f8 callv.v 2
+047fc popz.v 
+04800 pushglb.v [-5] __katspeak__
+04808 pushi.e -9
+0480c push.v [0] interface
+04814 push.i gml_Script___MODS_ItemInjectorSetRadRegen
+0481c conv.i 
+04820 push.s 'ItemInjectorSetRadRegen'
+04828 conv.s 
+0482c dup.v 34818
+04830 dup.v 0
+04834 push.v [-9] exposeFunction
+0483c callv.v 2
+04840 popz.v 
+04844 pushglb.v [-5] __katspeak__
+0484c pushi.e -9
+04850 push.v [0] interface
+04858 push.i gml_Script___MODS_ItemInjectorSetStaminaMax
+04860 conv.i 
+04864 push.s 'ItemInjectorSetStaminaMax'
+0486c conv.s 
+04870 dup.v 34818
+04874 dup.v 0
+04878 push.v [-9] exposeFunction
+04880 callv.v 2
+04884 popz.v 
+04888 pushglb.v [-5] __katspeak__
+04890 pushi.e -9
+04894 push.v [0] interface
+0489c push.i gml_Script___MODS_ItemInjectorSetStaminaRegen
+048a4 conv.i 
+048a8 push.s 'ItemInjectorSetStaminaRegen'
+048b0 conv.s 
+048b4 dup.v 34818
+048b8 dup.v 0
+048bc push.v [-9] exposeFunction
+048c4 callv.v 2
+048c8 popz.v 
+048cc pushglb.v [-5] __katspeak__
+048d4 pushi.e -9
+048d8 push.v [0] interface
+048e0 push.i gml_Script___MODS_ItemInjectorSetThirst
+048e8 conv.i 
+048ec push.s 'ItemInjectorSetThirst'
+048f4 conv.s 
+048f8 dup.v 34818
+048fc dup.v 0
+04900 push.v [-9] exposeFunction
+04908 callv.v 2
+0490c popz.v 
+04910 pushglb.v [-5] __katspeak__
+04918 pushi.e -9
+0491c push.v [0] interface
+04924 push.i gml_Script___MODS_ItemInjectorSetThirstRegen
+0492c conv.i 
+04930 push.s 'ItemInjectorSetThirstRegen'
+04938 conv.s 
+0493c dup.v 34818
+04940 dup.v 0
+04944 push.v [-9] exposeFunction
+0494c callv.v 2
+04950 popz.v 
+04954 pushglb.v [-5] __katspeak__
+0495c pushi.e -9
+04960 push.v [0] interface
+04968 push.i gml_Script___MODS_ItemBackpackCreate
+04970 conv.i 
+04974 push.s 'ItemBackpackCreate'
+0497c conv.s 
+04980 dup.v 34818
+04984 dup.v 0
+04988 push.v [-9] exposeFunction
+04990 callv.v 2
+04994 popz.v 
+04998 pushglb.v [-5] __katspeak__
+049a0 pushi.e -9
+049a4 push.v [0] interface
+049ac push.i gml_Script___MODS_ItemBackpackSetErgonomic
+049b4 conv.i 
+049b8 push.s 'ItemBackpackSetErgonomic'
+049c0 conv.s 
+049c4 dup.v 34818
+049c8 dup.v 0
+049cc push.v [-9] exposeFunction
+049d4 callv.v 2
+049d8 popz.v 
+049dc pushglb.v [-5] __katspeak__
+049e4 pushi.e -9
+049e8 push.v [0] interface
+049f0 push.i gml_Script___MODS_ItemBackpackSetMovementSpeed
+049f8 conv.i 
+049fc push.s 'ItemBackpackSetMovementSpeed'
+04a04 conv.s 
+04a08 dup.v 34818
+04a0c dup.v 0
+04a10 push.v [-9] exposeFunction
+04a18 callv.v 2
+04a1c popz.v 
+04a20 pushglb.v [-5] __katspeak__
+04a28 pushi.e -9
+04a2c push.v [0] interface
+04a34 push.i gml_Script___MODS_ItemBackpackSetSpriteGame
+04a3c conv.i 
+04a40 push.s 'ItemBackpackSetSpriteGame'
+04a48 conv.s 
+04a4c dup.v 34818
+04a50 dup.v 0
+04a54 push.v [-9] exposeFunction
+04a5c callv.v 2
+04a60 popz.v 
+04a64 pushglb.v [-5] __katspeak__
+04a6c pushi.e -9
+04a70 push.v [0] interface
+04a78 push.i gml_Script___MODS_ItemBackpackSetWeight
+04a80 conv.i 
+04a84 push.s 'ItemBackpackSetWeight'
+04a8c conv.s 
+04a90 dup.v 34818
+04a94 dup.v 0
+04a98 push.v [-9] exposeFunction
+04aa0 callv.v 2
+04aa4 popz.v 
+04aa8 pushglb.v [-5] __katspeak__
+04ab0 pushi.e -9
+04ab4 push.v [0] interface
+04abc push.i gml_Script___MODS_ItemArmorCreate
+04ac4 conv.i 
+04ac8 push.s 'ItemArmorCreate'
+04ad0 conv.s 
+04ad4 dup.v 34818
+04ad8 dup.v 0
+04adc push.v [-9] exposeFunction
+04ae4 callv.v 2
+04ae8 popz.v 
+04aec pushglb.v [-5] __katspeak__
+04af4 pushi.e -9
+04af8 push.v [0] interface
+04b00 push.i gml_Script___MODS_ItemArmorSetAnomaly
+04b08 conv.i 
+04b0c push.s 'ItemArmorSetAnomaly'
+04b14 conv.s 
+04b18 dup.v 34818
+04b1c dup.v 0
+04b20 push.v [-9] exposeFunction
+04b28 callv.v 2
+04b2c popz.v 
+04b30 pushglb.v [-5] __katspeak__
+04b38 pushi.e -9
+04b3c push.v [0] interface
+04b44 push.i gml_Script___MODS_ItemArmorSetClass
+04b4c conv.i 
+04b50 push.s 'ItemArmorSetClass'
+04b58 conv.s 
+04b5c dup.v 34818
+04b60 dup.v 0
+04b64 push.v [-9] exposeFunction
+04b6c callv.v 2
+04b70 popz.v 
+04b74 pushglb.v [-5] __katspeak__
+04b7c pushi.e -9
+04b80 push.v [0] interface
+04b88 push.i gml_Script___MODS_ItemArmorSetFragility
+04b90 conv.i 
+04b94 push.s 'ItemArmorSetFragility'
+04b9c conv.s 
+04ba0 dup.v 34818
+04ba4 dup.v 0
+04ba8 push.v [-9] exposeFunction
+04bb0 callv.v 2
+04bb4 popz.v 
+04bb8 pushglb.v [-5] __katspeak__
+04bc0 pushi.e -9
+04bc4 push.v [0] interface
+04bcc push.i gml_Script___MODS_ItemArmorSetPierce
+04bd4 conv.i 
+04bd8 push.s 'ItemArmorSetPierce'
+04be0 conv.s 
+04be4 dup.v 34818
+04be8 dup.v 0
+04bec push.v [-9] exposeFunction
+04bf4 callv.v 2
+04bf8 popz.v 
+04bfc pushglb.v [-5] __katspeak__
+04c04 pushi.e -9
+04c08 push.v [0] interface
+04c10 push.i gml_Script___MODS_ItemArmorSetRadiation
+04c18 conv.i 
+04c1c push.s 'ItemArmorSetRadiation'
+04c24 conv.s 
+04c28 dup.v 34818
+04c2c dup.v 0
+04c30 push.v [-9] exposeFunction
+04c38 callv.v 2
+04c3c popz.v 
+04c40 pushglb.v [-5] __katspeak__
+04c48 pushi.e -9
+04c4c push.v [0] interface
+04c54 push.i gml_Script___MODS_ItemArmorSetSpriteDead
+04c5c conv.i 
+04c60 push.s 'ItemArmorSetSpriteDead'
+04c68 conv.s 
+04c6c dup.v 34818
+04c70 dup.v 0
+04c74 push.v [-9] exposeFunction
+04c7c callv.v 2
+04c80 popz.v 
+04c84 pushglb.v [-5] __katspeak__
+04c8c pushi.e -9
+04c90 push.v [0] interface
+04c98 push.i gml_Script___MODS_ItemArmorSetSpriteIdle
+04ca0 conv.i 
+04ca4 push.s 'ItemArmorSetSpriteIdle'
+04cac conv.s 
+04cb0 dup.v 34818
+04cb4 dup.v 0
+04cb8 push.v [-9] exposeFunction
+04cc0 callv.v 2
+04cc4 popz.v 
+04cc8 pushglb.v [-5] __katspeak__
+04cd0 pushi.e -9
+04cd4 push.v [0] interface
+04cdc push.i gml_Script___MODS_ItemArmorSetSpriteRun
+04ce4 conv.i 
+04ce8 push.s 'ItemArmorSetSpriteRun'
+04cf0 conv.s 
+04cf4 dup.v 34818
+04cf8 dup.v 0
+04cfc push.v [-9] exposeFunction
+04d04 callv.v 2
+04d08 popz.v 
+04d0c pushglb.v [-5] __katspeak__
+04d14 pushi.e -9
+04d18 push.v [0] interface
+04d20 push.i gml_Script___MODS_ItemBarterCreate
+04d28 conv.i 
+04d2c push.s 'ItemBarterCreate'
+04d34 conv.s 
+04d38 dup.v 34818
+04d3c dup.v 0
+04d40 push.v [-9] exposeFunction
+04d48 callv.v 2
+04d4c popz.v 
+04d50 pushglb.v [-5] __katspeak__
+04d58 pushi.e -9
+04d5c push.v [0] interface
+04d64 push.i gml_Script___MODS_ItemConsumableCreate
+04d6c conv.i 
+04d70 push.s 'ItemConsumableCreate'
+04d78 conv.s 
+04d7c dup.v 34818
+04d80 dup.v 0
+04d84 push.v [-9] exposeFunction
+04d8c callv.v 2
+04d90 popz.v 
+04d94 pushglb.v [-5] __katspeak__
+04d9c pushi.e -9
+04da0 push.v [0] interface
+04da8 push.i gml_Script___MODS_ItemConsumableSetAnimation
+04db0 conv.i 
+04db4 push.s 'ItemConsumableSetAnimation'
+04dbc conv.s 
+04dc0 dup.v 34818
+04dc4 dup.v 0
+04dc8 push.v [-9] exposeFunction
+04dd0 callv.v 2
+04dd4 popz.v 
+04dd8 pushglb.v [-5] __katspeak__
+04de0 pushi.e -9
+04de4 push.v [0] interface
+04dec push.i gml_Script___MODS_ItemConsumableSetEnergy
+04df4 conv.i 
+04df8 push.s 'ItemConsumableSetEnergy'
+04e00 conv.s 
+04e04 dup.v 34818
+04e08 dup.v 0
+04e0c push.v [-9] exposeFunction
+04e14 callv.v 2
+04e18 popz.v 
+04e1c pushglb.v [-5] __katspeak__
+04e24 pushi.e -9
+04e28 push.v [0] interface
+04e30 push.i gml_Script___MODS_ItemConsumableSetFatigue
+04e38 conv.i 
+04e3c push.s 'ItemConsumableSetFatigue'
+04e44 conv.s 
+04e48 dup.v 34818
+04e4c dup.v 0
+04e50 push.v [-9] exposeFunction
+04e58 callv.v 2
+04e5c popz.v 
+04e60 pushglb.v [-5] __katspeak__
+04e68 pushi.e -9
+04e6c push.v [0] interface
+04e74 push.i gml_Script___MODS_ItemConsumableSetRadiation
+04e7c conv.i 
+04e80 push.s 'ItemConsumableSetRadiation'
+04e88 conv.s 
+04e8c dup.v 34818
+04e90 dup.v 0
+04e94 push.v [-9] exposeFunction
+04e9c callv.v 2
+04ea0 popz.v 
+04ea4 pushglb.v [-5] __katspeak__
+04eac pushi.e -9
+04eb0 push.v [0] interface
+04eb8 push.i gml_Script___MODS_ItemConsumableSetSound
+04ec0 conv.i 
+04ec4 push.s 'ItemConsumableSetSound'
+04ecc conv.s 
+04ed0 dup.v 34818
+04ed4 dup.v 0
+04ed8 push.v [-9] exposeFunction
+04ee0 callv.v 2
+04ee4 popz.v 
+04ee8 pushglb.v [-5] __katspeak__
+04ef0 pushi.e -9
+04ef4 push.v [0] interface
+04efc push.i gml_Script___MODS_ItemConsumableSetThirst
+04f04 conv.i 
+04f08 push.s 'ItemConsumableSetThirst'
+04f10 conv.s 
+04f14 dup.v 34818
+04f18 dup.v 0
+04f1c push.v [-9] exposeFunction
+04f24 callv.v 2
+04f28 popz.v 
+04f2c pushglb.v [-5] __katspeak__
+04f34 pushi.e -9
+04f38 push.v [0] interface
+04f40 push.i gml_Script___MODS_ItemConsumableSetEvent
+04f48 conv.i 
+04f4c push.s 'ItemConsumableSetEvent'
+04f54 conv.s 
+04f58 dup.v 34818
+04f5c dup.v 0
+04f60 push.v [-9] exposeFunction
+04f68 callv.v 2
+04f6c popz.v 
+04f70 pushglb.v [-5] __katspeak__
+04f78 pushi.e -9
+04f7c push.v [0] interface
+04f84 push.i gml_Script___MODS_ItemHeadsetCreate
+04f8c conv.i 
+04f90 push.s 'ItemHeadsetCreate'
+04f98 conv.s 
+04f9c dup.v 34818
+04fa0 dup.v 0
+04fa4 push.v [-9] exposeFunction
+04fac callv.v 2
+04fb0 popz.v 
+04fb4 pushglb.v [-5] __katspeak__
+04fbc pushi.e -9
+04fc0 push.v [0] interface
+04fc8 push.i gml_Script___MODS_ItemHeadsetSetLightID
+04fd0 conv.i 
+04fd4 push.s 'ItemHeadsetSetLightID'
+04fdc conv.s 
+04fe0 dup.v 34818
+04fe4 dup.v 0
+04fe8 push.v [-9] exposeFunction
+04ff0 callv.v 2
+04ff4 popz.v 
+04ff8 pushglb.v [-5] __katspeak__
+05000 pushi.e -9
+05004 push.v [0] interface
+0500c push.i gml_Script___MODS_ItemHeadsetSetType
+05014 conv.i 
+05018 push.s 'ItemHeadsetSetType'
+05020 conv.s 
+05024 dup.v 34818
+05028 dup.v 0
+0502c push.v [-9] exposeFunction
+05034 callv.v 2
+05038 popz.v 
+0503c pushglb.v [-5] __katspeak__
+05044 pushi.e -9
+05048 push.v [0] interface
+05050 push.i gml_Script___MODS_ItemHeadsetSetVisionValues
+05058 conv.i 
+0505c push.s 'ItemHeadsetSetVisionValues'
+05064 conv.s 
+05068 dup.v 34818
+0506c dup.v 0
+05070 push.v [-9] exposeFunction
+05078 callv.v 2
+0507c popz.v 
+05080 pushglb.v [-5] __katspeak__
+05088 pushi.e -9
+0508c push.v [0] interface
+05094 push.i gml_Script___MODS_ItemArmourRepairCreate
+0509c conv.i 
+050a0 push.s 'ItemArmourRepairCreate'
+050a8 conv.s 
+050ac dup.v 34818
+050b0 dup.v 0
+050b4 push.v [-9] exposeFunction
+050bc callv.v 2
+050c0 popz.v 
+050c4 pushglb.v [-5] __katspeak__
+050cc pushi.e -9
+050d0 push.v [0] interface
+050d8 push.i gml_Script___MODS_ItemArmourRepairCreate
+050e0 conv.i 
+050e4 push.s 'ItemArmorRepairCreate'
+050ec conv.s 
+050f0 dup.v 34818
+050f4 dup.v 0
+050f8 push.v [-9] exposeFunction
+05100 callv.v 2
+05104 popz.v 
+05108 pushglb.v [-5] __katspeak__
+05110 pushi.e -9
+05114 push.v [0] interface
+0511c push.i gml_Script___MODS_ItemWeaponRepairCreate
+05124 conv.i 
+05128 push.s 'ItemWeaponRepairCreate'
+05130 conv.s 
+05134 dup.v 34818
+05138 dup.v 0
+0513c push.v [-9] exposeFunction
+05144 callv.v 2
+05148 popz.v 
+0514c pushglb.v [-5] __katspeak__
+05154 pushi.e -9
+05158 push.v [0] interface
+05160 push.i gml_Script___MODS_ItemKeyCreate
+05168 conv.i 
+0516c push.s 'ItemKeyCreate'
+05174 conv.s 
+05178 dup.v 34818
+0517c dup.v 0
+05180 push.v [-9] exposeFunction
+05188 callv.v 2
+0518c popz.v 
+05190 pushglb.v [-5] __katspeak__
+05198 pushi.e -9
+0519c push.v [0] interface
+051a4 push.i gml_Script___MODS_ItemDocumentCreate
+051ac conv.i 
+051b0 push.s 'ItemDocumentCreate'
+051b8 conv.s 
+051bc dup.v 34818
+051c0 dup.v 0
+051c4 push.v [-9] exposeFunction
+051cc callv.v 2
+051d0 popz.v 
+051d4 pushglb.v [-5] __katspeak__
+051dc pushi.e -9
+051e0 push.v [0] interface
+051e8 push.i gml_Script___MODS_ItemCreateAmmo
+051f0 conv.i 
+051f4 push.s 'ItemCreateAmmo'
+051fc conv.s 
+05200 dup.v 34818
+05204 dup.v 0
+05208 push.v [-9] exposeFunction
+05210 callv.v 2
+05214 popz.v 
+05218 pushglb.v [-5] __katspeak__
+05220 pushi.e -9
+05224 push.v [0] interface
+0522c push.i gml_Script___MODS_WeaponGetDamage
+05234 conv.i 
+05238 push.s 'WeaponGetDamage'
+05240 conv.s 
+05244 dup.v 34818
+05248 dup.v 0
+0524c push.v [-9] exposeFunction
+05254 callv.v 2
+05258 popz.v 
+0525c pushglb.v [-5] __katspeak__
+05264 pushi.e -9
+05268 push.v [0] interface
+05270 push.i gml_Script___MODS_WeaponGetCaliber
+05278 conv.i 
+0527c push.s 'WeaponGetCaliber'
+05284 conv.s 
+05288 dup.v 34818
+0528c dup.v 0
+05290 push.v [-9] exposeFunction
+05298 callv.v 2
+0529c popz.v 
+052a0 pushglb.v [-5] __katspeak__
+052a8 pushi.e -9
+052ac push.v [0] interface
+052b4 push.i gml_Script___MODS_WeaponGetRateOfFire
+052bc conv.i 
+052c0 push.s 'WeaponGetRateOfFire'
+052c8 conv.s 
+052cc dup.v 34818
+052d0 dup.v 0
+052d4 push.v [-9] exposeFunction
+052dc callv.v 2
+052e0 popz.v 
+052e4 pushglb.v [-5] __katspeak__
+052ec pushi.e -9
+052f0 push.v [0] interface
+052f8 push.i gml_Script___MODS_WeaponGetReloadTime
+05300 conv.i 
+05304 push.s 'WeaponGetReloadTime'
+0530c conv.s 
+05310 dup.v 34818
+05314 dup.v 0
+05318 push.v [-9] exposeFunction
+05320 callv.v 2
+05324 popz.v 
+05328 pushglb.v [-5] __katspeak__
+05330 pushi.e -9
+05334 push.v [0] interface
+0533c push.i gml_Script___MODS_WeaponGetRecoil
+05344 conv.i 
+05348 push.s 'WeaponGetRecoil'
+05350 conv.s 
+05354 dup.v 34818
+05358 dup.v 0
+0535c push.v [-9] exposeFunction
+05364 callv.v 2
+05368 popz.v 
+0536c pushglb.v [-5] __katspeak__
+05374 pushi.e -9
+05378 push.v [0] interface
+05380 push.i gml_Script___MODS_WeaponGetErgonomics
+05388 conv.i 
+0538c push.s 'WeaponGetErgonomics'
+05394 conv.s 
+05398 dup.v 34818
+0539c dup.v 0
+053a0 push.v [-9] exposeFunction
+053a8 callv.v 2
+053ac popz.v 
+053b0 pushglb.v [-5] __katspeak__
+053b8 pushi.e -9
+053bc push.v [0] interface
+053c4 push.i gml_Script___MODS_WeaponGetPrecision
+053cc conv.i 
+053d0 push.s 'WeaponGetPrecision'
+053d8 conv.s 
+053dc dup.v 34818
+053e0 dup.v 0
+053e4 push.v [-9] exposeFunction
+053ec callv.v 2
+053f0 popz.v 
+053f4 pushglb.v [-5] __katspeak__
+053fc pushi.e -9
+05400 push.v [0] interface
+05408 push.i gml_Script___MODS_WeaponGetFireMode
+05410 conv.i 
+05414 push.s 'WeaponGetFireMode'
+0541c conv.s 
+05420 dup.v 34818
+05424 dup.v 0
+05428 push.v [-9] exposeFunction
+05430 callv.v 2
+05434 popz.v 
+05438 pushglb.v [-5] __katspeak__
+05440 pushi.e -9
+05444 push.v [0] interface
+0544c push.i gml_Script___MODS_WeaponGetReloadType
+05454 conv.i 
+05458 push.s 'WeaponGetReloadType'
+05460 conv.s 
+05464 dup.v 34818
+05468 dup.v 0
+0546c push.v [-9] exposeFunction
+05474 callv.v 2
+05478 popz.v 
+0547c pushglb.v [-5] __katspeak__
+05484 pushi.e -9
+05488 push.v [0] interface
+05490 push.i gml_Script___MODS_WeaponGetWeaponType
+05498 conv.i 
+0549c push.s 'WeaponGetWeaponType'
+054a4 conv.s 
+054a8 dup.v 34818
+054ac dup.v 0
+054b0 push.v [-9] exposeFunction
+054b8 callv.v 2
+054bc popz.v 
+054c0 pushglb.v [-5] __katspeak__
+054c8 pushi.e -9
+054cc push.v [0] interface
+054d4 push.i gml_Script___MODS_WeaponIsModdable
+054dc conv.i 
+054e0 push.s 'WeaponIsModdable'
+054e8 conv.s 
+054ec dup.v 34818
+054f0 dup.v 0
+054f4 push.v [-9] exposeFunction
+054fc callv.v 2
+05500 popz.v 
+05504 pushglb.v [-5] __katspeak__
+0550c pushi.e -9
+05510 push.v [0] interface
+05518 push.i gml_Script___MODS_WeaponCreate
+05520 conv.i 
+05524 push.s 'WeaponCreate'
+0552c conv.s 
+05530 dup.v 34818
+05534 dup.v 0
+05538 push.v [-9] exposeFunction
+05540 callv.v 2
+05544 popz.v 
+05548 pushglb.v [-5] __katspeak__
+05550 pushi.e -9
+05554 push.v [0] interface
+0555c push.i gml_Script___MODS_WeaponCopy
+05564 conv.i 
+05568 push.s 'WeaponCopy'
+05570 conv.s 
+05574 dup.v 34818
+05578 dup.v 0
+0557c push.v [-9] exposeFunction
+05584 callv.v 2
+05588 popz.v 
+0558c pushglb.v [-5] __katspeak__
+05594 pushi.e -9
+05598 push.v [0] interface
+055a0 push.i gml_Script___MODS_WeaponModCreate
+055a8 conv.i 
+055ac push.s 'WeaponModCreate'
+055b4 conv.s 
+055b8 dup.v 34818
+055bc dup.v 0
+055c0 push.v [-9] exposeFunction
+055c8 callv.v 2
+055cc popz.v 
+055d0 pushglb.v [-5] __katspeak__
+055d8 pushi.e -9
+055dc push.v [0] interface
+055e4 push.i gml_Script___MODS_WeaponModCompatibleWeaponsConfigure
+055ec conv.i 
+055f0 push.s 'WeaponModCompatibleWeaponsConfigure'
+055f8 conv.s 
+055fc dup.v 34818
+05600 dup.v 0
+05604 push.v [-9] exposeFunction
+0560c callv.v 2
+05610 popz.v 
+05614 pushglb.v [-5] __katspeak__
+0561c pushi.e -9
+05620 push.v [0] interface
+05628 push.i gml_Script___MODS_WeaponModMagazineConfigure
+05630 conv.i 
+05634 push.s 'WeaponModMagazineConfigure'
+0563c conv.s 
+05640 dup.v 34818
+05644 dup.v 0
+05648 push.v [-9] exposeFunction
+05650 callv.v 2
+05654 popz.v 
+05658 pushglb.v [-5] __katspeak__
+05660 pushi.e -9
+05664 push.v [0] interface
+0566c push.i gml_Script___MODS_WeaponSetWeaponModData
+05674 conv.i 
+05678 push.s 'WeaponSetWeaponModData'
+05680 conv.s 
+05684 dup.v 34818
+05688 dup.v 0
+0568c push.v [-9] exposeFunction
+05694 callv.v 2
+05698 popz.v 
+0569c pushglb.v [-5] __katspeak__
+056a4 pushi.e -9
+056a8 push.v [0] interface
+056b0 push.i gml_Script___MODS_WeaponSetMagazineModCapacity
+056b8 conv.i 
+056bc push.s 'WeaponSetMagazineModCapacity'
+056c4 conv.s 
+056c8 dup.v 34818
+056cc dup.v 0
+056d0 push.v [-9] exposeFunction
+056d8 callv.v 2
+056dc popz.v 
+056e0 pushglb.v [-5] __katspeak__
+056e8 pushi.e -9
+056ec push.v [0] interface
+056f4 push.i gml_Script___MODS_WeaponSetSounds
+056fc conv.i 
+05700 push.s 'WeaponSetSounds'
+05708 conv.s 
+0570c dup.v 34818
+05710 dup.v 0
+05714 push.v [-9] exposeFunction
+0571c callv.v 2
+05720 popz.v 
+05724 pushglb.v [-5] __katspeak__
+0572c pushi.e -9
+05730 push.v [0] interface
+05738 push.i gml_Script___MODS_WeaponSetDamage
+05740 conv.i 
+05744 push.s 'WeaponSetDamage'
+0574c conv.s 
+05750 dup.v 34818
+05754 dup.v 0
+05758 push.v [-9] exposeFunction
+05760 callv.v 2
+05764 popz.v 
+05768 pushglb.v [-5] __katspeak__
+05770 pushi.e -9
+05774 push.v [0] interface
+0577c push.i gml_Script___MODS_WeaponSetReloadTime
+05784 conv.i 
+05788 push.s 'WeaponSetReloadTime'
+05790 conv.s 
+05794 dup.v 34818
+05798 dup.v 0
+0579c push.v [-9] exposeFunction
+057a4 callv.v 2
+057a8 popz.v 
+057ac pushglb.v [-5] __katspeak__
+057b4 pushi.e -9
+057b8 push.v [0] interface
+057c0 push.i gml_Script___MODS_WeaponSetCaliber
+057c8 conv.i 
+057cc push.s 'WeaponSetCaliber'
+057d4 conv.s 
+057d8 dup.v 34818
+057dc dup.v 0
+057e0 push.v [-9] exposeFunction
+057e8 callv.v 2
+057ec popz.v 
+057f0 pushglb.v [-5] __katspeak__
+057f8 pushi.e -9
+057fc push.v [0] interface
+05804 push.i gml_Script___MODS_WeaponSetRateOfFire
+0580c conv.i 
+05810 push.s 'WeaponSetRateOfFire'
+05818 conv.s 
+0581c dup.v 34818
+05820 dup.v 0
+05824 push.v [-9] exposeFunction
+0582c callv.v 2
+05830 popz.v 
+05834 pushglb.v [-5] __katspeak__
+0583c pushi.e -9
+05840 push.v [0] interface
+05848 push.i gml_Script___MODS_WeaponSetAmmo
+05850 conv.i 
+05854 push.s 'WeaponSetAmmo'
+0585c conv.s 
+05860 dup.v 34818
+05864 dup.v 0
+05868 push.v [-9] exposeFunction
+05870 callv.v 2
+05874 popz.v 
+05878 pushglb.v [-5] __katspeak__
+05880 pushi.e -9
+05884 push.v [0] interface
+0588c push.i gml_Script___MODS_WeaponSetFireMode
+05894 conv.i 
+05898 push.s 'WeaponSetFireMode'
+058a0 conv.s 
+058a4 dup.v 34818
+058a8 dup.v 0
+058ac push.v [-9] exposeFunction
+058b4 callv.v 2
+058b8 popz.v 
+058bc pushglb.v [-5] __katspeak__
+058c4 pushi.e -9
+058c8 push.v [0] interface
+058d0 push.i gml_Script___MODS_WeaponSetPrecision
+058d8 conv.i 
+058dc push.s 'WeaponSetPrecision'
+058e4 conv.s 
+058e8 dup.v 34818
+058ec dup.v 0
+058f0 push.v [-9] exposeFunction
+058f8 callv.v 2
+058fc popz.v 
+05900 pushglb.v [-5] __katspeak__
+05908 pushi.e -9
+0590c push.v [0] interface
+05914 push.i gml_Script___MODS_WeaponSetReloadType
+0591c conv.i 
+05920 push.s 'WeaponSetReloadType'
+05928 conv.s 
+0592c dup.v 34818
+05930 dup.v 0
+05934 push.v [-9] exposeFunction
+0593c callv.v 2
+05940 popz.v 
+05944 pushglb.v [-5] __katspeak__
+0594c pushi.e -9
+05950 push.v [0] interface
+05958 push.i gml_Script___MODS_WeaponSetErgonomics
+05960 conv.i 
+05964 push.s 'WeaponSetErgonomics'
+0596c conv.s 
+05970 dup.v 34818
+05974 dup.v 0
+05978 push.v [-9] exposeFunction
+05980 callv.v 2
+05984 popz.v 
+05988 pushglb.v [-5] __katspeak__
+05990 pushi.e -9
+05994 push.v [0] interface
+0599c push.i gml_Script___MODS_WeaponSetRecoil
+059a4 conv.i 
+059a8 push.s 'WeaponSetRecoil'
+059b0 conv.s 
+059b4 dup.v 34818
+059b8 dup.v 0
+059bc push.v [-9] exposeFunction
+059c4 callv.v 2
+059c8 popz.v 
+059cc pushglb.v [-5] __katspeak__
+059d4 pushi.e -9
+059d8 push.v [0] interface
+059e0 push.i gml_Script___MODS_WeaponSetModdable
+059e8 conv.i 
+059ec push.s 'WeaponSetModdable'
+059f4 conv.s 
+059f8 dup.v 34818
+059fc dup.v 0
+05a00 push.v [-9] exposeFunction
+05a08 callv.v 2
+05a0c popz.v 
+05a10 pushglb.v [-5] __katspeak__
+05a18 pushi.e -9
+05a1c push.v [0] interface
+05a24 push.i gml_Script___MODS_WeaponSetWeaponType
+05a2c conv.i 
+05a30 push.s 'WeaponSetWeaponType'
+05a38 conv.s 
+05a3c dup.v 34818
+05a40 dup.v 0
+05a44 push.v [-9] exposeFunction
+05a4c callv.v 2
+05a50 popz.v 
+05a54 pushglb.v [-5] __katspeak__
+05a5c pushi.e -9
+05a60 push.v [0] interface
+05a68 push.i gml_Script___MODS_WeaponTypeGlanceConfigure
+05a70 conv.i 
+05a74 push.s 'WeaponTypeGlanceConfigure'
+05a7c conv.s 
+05a80 dup.v 34818
+05a84 dup.v 0
+05a88 push.v [-9] exposeFunction
+05a90 callv.v 2
+05a94 popz.v 
+05a98 pushglb.v [-5] __katspeak__
+05aa0 pushi.e -9
+05aa4 push.v [0] interface
+05aac push.i gml_Script___MODS_WeaponModScopeConfigure
+05ab4 conv.i 
+05ab8 push.s 'WeaponModScopeConfigure'
+05ac0 conv.s 
+05ac4 dup.v 34818
+05ac8 dup.v 0
+05acc push.v [-9] exposeFunction
+05ad4 callv.v 2
+05ad8 popz.v 
+05adc pushglb.v [-5] __katspeak__
+05ae4 pushi.e -9
+05ae8 push.v [0] interface
+05af0 push.i gml_Script___MODS_WeaponModLaserConfigure
+05af8 conv.i 
+05afc push.s 'WeaponModLaserConfigure'
+05b04 conv.s 
+05b08 dup.v 34818
+05b0c dup.v 0
+05b10 push.v [-9] exposeFunction
+05b18 callv.v 2
+05b1c popz.v 
+05b20 pushglb.v [-5] __katspeak__
+05b28 pushi.e -9
+05b2c push.v [0] interface
+05b34 push.i gml_Script___MODS_WeaponModSilencerConfigure
+05b3c conv.i 
+05b40 push.s 'WeaponModSilencerConfigure'
+05b48 conv.s 
+05b4c dup.v 34818
+05b50 dup.v 0
+05b54 push.v [-9] exposeFunction
+05b5c callv.v 2
+05b60 popz.v 
+05b64 pushglb.v [-5] __katspeak__
+05b6c pushi.e -9
+05b70 push.v [0] interface
+05b78 push.i gml_Script___MODS_WeaponSetScript
+05b80 conv.i 
+05b84 push.s 'WeaponSetScript'
+05b8c conv.s 
+05b90 dup.v 34818
+05b94 dup.v 0
+05b98 push.v [-9] exposeFunction
+05ba0 callv.v 2
+05ba4 popz.v 
+05ba8 pushglb.v [-5] __katspeak__
+05bb0 pushi.e -9
+05bb4 push.v [0] interface
+05bbc push.i gml_Script___MODS_WeaponAddScript
+05bc4 conv.i 
+05bc8 push.s 'WeaponAddScript'
+05bd0 conv.s 
+05bd4 dup.v 34818
+05bd8 dup.v 0
+05bdc push.v [-9] exposeFunction
+05be4 callv.v 2
+05be8 popz.v 
+05bec pushglb.v [-5] __katspeak__
+05bf4 pushi.e -9
+05bf8 push.v [0] interface
+05c00 push.i gml_Script___MODS_CaliberCreate
+05c08 conv.i 
+05c0c push.s 'CaliberCreate'
+05c14 conv.s 
+05c18 dup.v 34818
+05c1c dup.v 0
+05c20 push.v [-9] exposeFunction
+05c28 callv.v 2
+05c2c popz.v 
+05c30 pushglb.v [-5] __katspeak__
+05c38 pushi.e -9
+05c3c push.v [0] interface
+05c44 push.i gml_Script___MODS_CaliberExists
+05c4c conv.i 
+05c50 push.s 'CaliberExists'
+05c58 conv.s 
+05c5c dup.v 34818
+05c60 dup.v 0
+05c64 push.v [-9] exposeFunction
+05c6c callv.v 2
+05c70 popz.v 
+05c74 pushglb.v [-5] __katspeak__
+05c7c pushi.e -9
+05c80 push.v [0] interface
+05c88 push.i gml_Script___MODS_CaliberSetName
+05c90 conv.i 
+05c94 push.s 'CaliberSetName'
+05c9c conv.s 
+05ca0 dup.v 34818
+05ca4 dup.v 0
+05ca8 push.v [-9] exposeFunction
+05cb0 callv.v 2
+05cb4 popz.v 
+05cb8 pushglb.v [-5] __katspeak__
+05cc0 pushi.e -9
+05cc4 push.v [0] interface
+05ccc push.i gml_Script___MODS_NpcCreate
+05cd4 conv.i 
+05cd8 push.s 'NpcCreate'
+05ce0 conv.s 
+05ce4 dup.v 34818
+05ce8 dup.v 0
+05cec push.v [-9] exposeFunction
+05cf4 callv.v 2
+05cf8 popz.v 
+05cfc pushglb.v [-5] __katspeak__
+05d04 pushi.e -9
+05d08 push.v [0] interface
+05d10 push.i gml_Script___MODS_NpcExists
+05d18 conv.i 
+05d1c push.s 'NpcExists'
+05d24 conv.s 
+05d28 dup.v 34818
+05d2c dup.v 0
+05d30 push.v [-9] exposeFunction
+05d38 callv.v 2
+05d3c popz.v 
+05d40 pushglb.v [-5] __katspeak__
+05d48 pushi.e -9
+05d4c push.v [0] interface
+05d54 push.i gml_Script___MODS_NpcCopy
+05d5c conv.i 
+05d60 push.s 'NpcCopy'
+05d68 conv.s 
+05d6c dup.v 34818
+05d70 dup.v 0
+05d74 push.v [-9] exposeFunction
+05d7c callv.v 2
+05d80 popz.v 
+05d84 pushglb.v [-5] __katspeak__
+05d8c pushi.e -9
+05d90 push.v [0] interface
+05d98 push.i gml_Script___MODS_NpcSetSpeaker
+05da0 conv.i 
+05da4 push.s 'NpcSetSpeaker'
+05dac conv.s 
+05db0 dup.v 34818
+05db4 dup.v 0
+05db8 push.v [-9] exposeFunction
+05dc0 callv.v 2
+05dc4 popz.v 
+05dc8 pushglb.v [-5] __katspeak__
+05dd0 pushi.e -9
+05dd4 push.v [0] interface
+05ddc push.i gml_Script___MODS_NpcSetFootstep
+05de4 conv.i 
+05de8 push.s 'NpcSetFootstep'
+05df0 conv.s 
+05df4 dup.v 34818
+05df8 dup.v 0
+05dfc push.v [-9] exposeFunction
+05e04 callv.v 2
+05e08 popz.v 
+05e0c pushglb.v [-5] __katspeak__
+05e14 pushi.e -9
+05e18 push.v [0] interface
+05e20 push.i gml_Script___MODS_NpcSetFaction
+05e28 conv.i 
+05e2c push.s 'NpcSetFaction'
+05e34 conv.s 
+05e38 dup.v 34818
+05e3c dup.v 0
+05e40 push.v [-9] exposeFunction
+05e48 callv.v 2
+05e4c popz.v 
+05e50 pushglb.v [-5] __katspeak__
+05e58 pushi.e -9
+05e5c push.v [0] interface
+05e64 push.i gml_Script___MODS_NpcSetChestDropped
+05e6c conv.i 
+05e70 push.s 'NpcSetChestDropped'
+05e78 conv.s 
+05e7c dup.v 34818
+05e80 dup.v 0
+05e84 push.v [-9] exposeFunction
+05e8c callv.v 2
+05e90 popz.v 
+05e94 pushglb.v [-5] __katspeak__
+05e9c pushi.e -9
+05ea0 push.v [0] interface
+05ea8 push.i gml_Script___MODS_NpcSetImageSpeed
+05eb0 conv.i 
+05eb4 push.s 'NpcSetImageSpeed'
+05ebc conv.s 
+05ec0 dup.v 34818
+05ec4 dup.v 0
+05ec8 push.v [-9] exposeFunction
+05ed0 callv.v 2
+05ed4 popz.v 
+05ed8 pushglb.v [-5] __katspeak__
+05ee0 pushi.e -9
+05ee4 push.v [0] interface
+05eec push.i gml_Script___MODS_NpcSetWeapon
+05ef4 conv.i 
+05ef8 push.s 'NpcSetWeapon'
+05f00 conv.s 
+05f04 dup.v 34818
+05f08 dup.v 0
+05f0c push.v [-9] exposeFunction
+05f14 callv.v 2
+05f18 popz.v 
+05f1c pushglb.v [-5] __katspeak__
+05f24 pushi.e -9
+05f28 push.v [0] interface
+05f30 push.i gml_Script___MODS_NpcSetTraderId
+05f38 conv.i 
+05f3c push.s 'NpcSetTraderId'
+05f44 conv.s 
+05f48 dup.v 34818
+05f4c dup.v 0
+05f50 push.v [-9] exposeFunction
+05f58 callv.v 2
+05f5c popz.v 
+05f60 pushglb.v [-5] __katspeak__
+05f68 pushi.e -9
+05f6c push.v [0] interface
+05f74 push.i gml_Script___MODS_NpcSetName
+05f7c conv.i 
+05f80 push.s 'NpcSetName'
+05f88 conv.s 
+05f8c dup.v 34818
+05f90 dup.v 0
+05f94 push.v [-9] exposeFunction
+05f9c callv.v 2
+05fa0 popz.v 
+05fa4 pushglb.v [-5] __katspeak__
+05fac pushi.e -9
+05fb0 push.v [0] interface
+05fb8 push.i gml_Script___MODS_NpcSetSpriteIdle
+05fc0 conv.i 
+05fc4 push.s 'NpcSetSpriteIdle'
+05fcc conv.s 
+05fd0 dup.v 34818
+05fd4 dup.v 0
+05fd8 push.v [-9] exposeFunction
+05fe0 callv.v 2
+05fe4 popz.v 
+05fe8 pushglb.v [-5] __katspeak__
+05ff0 pushi.e -9
+05ff4 push.v [0] interface
+05ffc push.i gml_Script___MODS_NpcSetSpriteMoving
+06004 conv.i 
+06008 push.s 'NpcSetSpriteMoving'
+06010 conv.s 
+06014 dup.v 34818
+06018 dup.v 0
+0601c push.v [-9] exposeFunction
+06024 callv.v 2
+06028 popz.v 
+0602c pushglb.v [-5] __katspeak__
+06034 pushi.e -9
+06038 push.v [0] interface
+06040 push.i gml_Script___MODS_NpcSetSpriteDead
+06048 conv.i 
+0604c push.s 'NpcSetSpriteDead'
+06054 conv.s 
+06058 dup.v 34818
+0605c dup.v 0
+06060 push.v [-9] exposeFunction
+06068 callv.v 2
+0606c popz.v 
+06070 pushglb.v [-5] __katspeak__
+06078 pushi.e -9
+0607c push.v [0] interface
+06084 push.i gml_Script___MODS_NpcSetArmor
+0608c conv.i 
+06090 push.s 'NpcSetArmor'
+06098 conv.s 
+0609c dup.v 34818
+060a0 dup.v 0
+060a4 push.v [-9] exposeFunction
+060ac callv.v 2
+060b0 popz.v 
+060b4 pushglb.v [-5] __katspeak__
+060bc pushi.e -9
+060c0 push.v [0] interface
+060c8 push.i gml_Script___MODS_NpcSetHp
+060d0 conv.i 
+060d4 push.s 'NpcSetHp'
+060dc conv.s 
+060e0 dup.v 34818
+060e4 dup.v 0
+060e8 push.v [-9] exposeFunction
+060f0 callv.v 2
+060f4 popz.v 
+060f8 pushglb.v [-5] __katspeak__
+06100 pushi.e -9
+06104 push.v [0] interface
+0610c push.i gml_Script___MODS_NpcSetPreset
+06114 conv.i 
+06118 push.s 'NpcSetPreset'
+06120 conv.s 
+06124 dup.v 34818
+06128 dup.v 0
+0612c push.v [-9] exposeFunction
+06134 callv.v 2
+06138 popz.v 
+0613c pushglb.v [-5] __katspeak__
+06144 pushi.e -9
+06148 push.v [0] interface
+06150 push.i gml_Script___MODS_NpcSetAi
+06158 conv.i 
+0615c push.s 'NpcSetAi'
+06164 conv.s 
+06168 dup.v 34818
+0616c dup.v 0
+06170 push.v [-9] exposeFunction
+06178 callv.v 2
+0617c popz.v 
+06180 pushglb.v [-5] __katspeak__
+06188 pushi.e -9
+0618c push.v [0] interface
+06194 push.i gml_Script___MODS_RoamingGetRaidInfo
+0619c conv.i 
+061a0 push.s 'RoamingGetRaidInfo'
+061a8 conv.s 
+061ac dup.v 34818
+061b0 dup.v 0
+061b4 push.v [-9] exposeFunction
+061bc callv.v 2
+061c0 popz.v 
+061c4 pushglb.v [-5] __katspeak__
+061cc pushi.e -9
+061d0 push.v [0] interface
+061d8 push.i gml_Script___MODS_RoamingGetGroups
+061e0 conv.i 
+061e4 push.s 'RoamingGetGroups'
+061ec conv.s 
+061f0 dup.v 34818
+061f4 dup.v 0
+061f8 push.v [-9] exposeFunction
+06200 callv.v 2
+06204 popz.v 
+06208 pushglb.v [-5] __katspeak__
+06210 pushi.e -9
+06214 push.v [0] interface
+0621c push.i gml_Script___MODS_RoamingSpawnGroup
+06224 conv.i 
+06228 push.s 'RoamingSpawnGroup'
+06230 conv.s 
+06234 dup.v 34818
+06238 dup.v 0
+0623c push.v [-9] exposeFunction
+06244 callv.v 2
+06248 popz.v 
+0624c pushglb.v [-5] __katspeak__
+06254 pushi.e -9
+06258 push.v [0] interface
+06260 push.i gml_Script___MODS_RoamingAddNoise
+06268 conv.i 
+0626c push.s 'RoamingAddNoise'
+06274 conv.s 
+06278 dup.v 34818
+0627c dup.v 0
+06280 push.v [-9] exposeFunction
+06288 callv.v 2
+0628c popz.v 
+06290 pushglb.v [-5] __katspeak__
+06298 pushi.e -9
+0629c push.v [0] interface
+062a4 push.i gml_Script___MODS_NpcSetRecoilCrosshairDelay
+062ac conv.i 
+062b0 push.s 'NpcSetRecoilCrosshairDelay'
+062b8 conv.s 
+062bc dup.v 34818
+062c0 dup.v 0
+062c4 push.v [-9] exposeFunction
+062cc callv.v 2
+062d0 popz.v 
+062d4 pushglb.v [-5] __katspeak__
+062dc pushi.e -9
+062e0 push.v [0] interface
+062e8 push.i gml_Script___MODS_NpcSetRecoilAimRadius
+062f0 conv.i 
+062f4 push.s 'NpcSetRecoilAimRadius'
+062fc conv.s 
+06300 dup.v 34818
+06304 dup.v 0
+06308 push.v [-9] exposeFunction
+06310 callv.v 2
+06314 popz.v 
+06318 pushglb.v [-5] __katspeak__
+06320 pushi.e -9
+06324 push.v [0] interface
+0632c push.i gml_Script___MODS_NpcSetSweetAngleChance
+06334 conv.i 
+06338 push.s 'NpcSetSweetAngleChance'
+06340 conv.s 
+06344 dup.v 34818
+06348 dup.v 0
+0634c push.v [-9] exposeFunction
+06354 callv.v 2
+06358 popz.v 
+0635c pushglb.v [-5] __katspeak__
+06364 pushi.e -9
+06368 push.v [0] interface
+06370 push.i gml_Script___MODS_NpcSetRotatingAngleRate
+06378 conv.i 
+0637c push.s 'NpcSetRotatingAngleRate'
+06384 conv.s 
+06388 dup.v 34818
+0638c dup.v 0
+06390 push.v [-9] exposeFunction
+06398 callv.v 2
+0639c popz.v 
+063a0 pushglb.v [-5] __katspeak__
+063a8 pushi.e -9
+063ac push.v [0] interface
+063b4 push.i gml_Script___MODS_NpcSetMeleeDamage
+063bc conv.i 
+063c0 push.s 'NpcSetMeleeDamage'
+063c8 conv.s 
+063cc dup.v 34818
+063d0 dup.v 0
+063d4 push.v [-9] exposeFunction
+063dc callv.v 2
+063e0 popz.v 
+063e4 pushglb.v [-5] __katspeak__
+063ec pushi.e -9
+063f0 push.v [0] interface
+063f8 push.i gml_Script___MODS_NpcSetExperience
+06400 conv.i 
+06404 push.s 'NpcSetExperience'
+0640c conv.s 
+06410 dup.v 34818
+06414 dup.v 0
+06418 push.v [-9] exposeFunction
+06420 callv.v 2
+06424 popz.v 
+06428 pushglb.v [-5] __katspeak__
+06430 pushi.e -9
+06434 push.v [0] interface
+0643c push.i gml_Script___MODS_NpcSetDamageReductionFromNpcs
+06444 conv.i 
+06448 push.s 'NpcSetDamageReductionFromNpcs'
+06450 conv.s 
+06454 dup.v 34818
+06458 dup.v 0
+0645c push.v [-9] exposeFunction
+06464 callv.v 2
+06468 popz.v 
+0646c pushglb.v [-5] __katspeak__
+06474 pushi.e -9
+06478 push.v [0] interface
+06480 push.i gml_Script___MODS_NpcSpawn
+06488 conv.i 
+0648c push.s 'NpcSpawn'
+06494 conv.s 
+06498 dup.v 34818
+0649c dup.v 0
+064a0 push.v [-9] exposeFunction
+064a8 callv.v 2
+064ac popz.v 
+064b0 pushglb.v [-5] __katspeak__
+064b8 pushi.e -9
+064bc push.v [0] interface
+064c4 push.i gml_Script_npc_spawn_near_player
+064cc conv.i 
+064d0 push.s 'NpcObjectSpawnNearPlayer'
+064d8 conv.s 
+064dc dup.v 34818
+064e0 dup.v 0
+064e4 push.v [-9] exposeFunction
+064ec callv.v 2
+064f0 popz.v 
+064f4 pushglb.v [-5] __katspeak__
+064fc pushi.e -9
+06500 push.v [0] interface
+06508 push.i gml_Script_npc_delete
+06510 conv.i 
+06514 push.s 'NpcObjectDestroy'
+0651c conv.s 
+06520 dup.v 34818
+06524 dup.v 0
+06528 push.v [-9] exposeFunction
+06530 callv.v 2
+06534 popz.v 
+06538 pushglb.v [-5] __katspeak__
+06540 pushi.e -9
+06544 push.v [0] interface
+0654c push.i gml_Script___MODS_ChestCreate
+06554 conv.i 
+06558 push.s 'ChestCreate'
+06560 conv.s 
+06564 dup.v 34818
+06568 dup.v 0
+0656c push.v [-9] exposeFunction
+06574 callv.v 2
+06578 popz.v 
+0657c pushglb.v [-5] __katspeak__
+06584 pushi.e -9
+06588 push.v [0] interface
+06590 push.i gml_Script___MODS_ChestExists
+06598 conv.i 
+0659c push.s 'ChestExists'
+065a4 conv.s 
+065a8 dup.v 34818
+065ac dup.v 0
+065b0 push.v [-9] exposeFunction
+065b8 callv.v 2
+065bc popz.v 
+065c0 pushglb.v [-5] __katspeak__
+065c8 pushi.e -9
+065cc push.v [0] interface
+065d4 push.i gml_Script___MODS_ChestSetAlwaysSeen
+065dc conv.i 
+065e0 push.s 'ChestSetAlwaysSeen'
+065e8 conv.s 
+065ec dup.v 34818
+065f0 dup.v 0
+065f4 push.v [-9] exposeFunction
+065fc callv.v 2
+06600 popz.v 
+06604 pushglb.v [-5] __katspeak__
+0660c pushi.e -9
+06610 push.v [0] interface
+06618 push.i gml_Script___MODS_ChestSetDestroyWhenEmpty
+06620 conv.i 
+06624 push.s 'ChestSetDestroyWhenEmpty'
+0662c conv.s 
+06630 dup.v 34818
+06634 dup.v 0
+06638 push.v [-9] exposeFunction
+06640 callv.v 2
+06644 popz.v 
+06648 pushglb.v [-5] __katspeak__
+06650 pushi.e -9
+06654 push.v [0] interface
+0665c push.i gml_Script___MODS_ChestSetFromEnemy
+06664 conv.i 
+06668 push.s 'ChestSetFromEnemy'
+06670 conv.s 
+06674 dup.v 34818
+06678 dup.v 0
+0667c push.v [-9] exposeFunction
+06684 callv.v 2
+06688 popz.v 
+0668c pushglb.v [-5] __katspeak__
+06694 pushi.e -9
+06698 push.v [0] interface
+066a0 push.i gml_Script___MODS_ChestSetIsDrop
+066a8 conv.i 
+066ac push.s 'ChestSetIsDrop'
+066b4 conv.s 
+066b8 dup.v 34818
+066bc dup.v 0
+066c0 push.v [-9] exposeFunction
+066c8 callv.v 2
+066cc popz.v 
+066d0 pushglb.v [-5] __katspeak__
+066d8 pushi.e -9
+066dc push.v [0] interface
+066e4 push.i gml_Script___MODS_ChestSetItemCount
+066ec conv.i 
+066f0 push.s 'ChestSetItemCount'
+066f8 conv.s 
+066fc dup.v 34818
+06700 dup.v 0
+06704 push.v [-9] exposeFunction
+0670c callv.v 2
+06710 popz.v 
+06714 pushglb.v [-5] __katspeak__
+0671c pushi.e -9
+06720 push.v [0] interface
+06728 push.i gml_Script___MODS_ChestSetItemDropChance
+06730 conv.i 
+06734 push.s 'ChestSetItemDropChance'
+0673c conv.s 
+06740 dup.v 34818
+06744 dup.v 0
+06748 push.v [-9] exposeFunction
+06750 callv.v 2
+06754 popz.v 
+06758 pushglb.v [-5] __katspeak__
+06760 pushi.e -9
+06764 push.v [0] interface
+0676c push.i gml_Script___MODS_ChestSetItemsDecay
+06774 conv.i 
+06778 push.s 'ChestSetItemsDecay'
+06780 conv.s 
+06784 dup.v 34818
+06788 dup.v 0
+0678c push.v [-9] exposeFunction
+06794 callv.v 2
+06798 popz.v 
+0679c pushglb.v [-5] __katspeak__
+067a4 pushi.e -9
+067a8 push.v [0] interface
+067b0 push.i gml_Script___MODS_ChestSetItemsPreset
+067b8 conv.i 
+067bc push.s 'ChestSetItemsPreset'
+067c4 conv.s 
+067c8 dup.v 34818
+067cc dup.v 0
+067d0 push.v [-9] exposeFunction
+067d8 callv.v 2
+067dc popz.v 
+067e0 pushglb.v [-5] __katspeak__
+067e8 pushi.e -9
+067ec push.v [0] interface
+067f4 push.i gml_Script___MODS_ChestSetSoundType
+067fc conv.i 
+06800 push.s 'ChestSetSoundType'
+06808 conv.s 
+0680c dup.v 34818
+06810 dup.v 0
+06814 push.v [-9] exposeFunction
+0681c callv.v 2
+06820 popz.v 
+06824 pushglb.v [-5] __katspeak__
+0682c pushi.e -9
+06830 push.v [0] interface
+06838 push.i gml_Script___MODS_ChestSetSprite
+06840 conv.i 
+06844 push.s 'ChestSetSprite'
+0684c conv.s 
+06850 dup.v 34818
+06854 dup.v 0
+06858 push.v [-9] exposeFunction
+06860 callv.v 2
+06864 popz.v 
+06868 pushglb.v [-5] __katspeak__
+06870 pushi.e -9
+06874 push.v [0] interface
+0687c push.i gml_Script___MODS_ChestSetName
+06884 conv.i 
+06888 push.s 'ChestSetName'
+06890 conv.s 
+06894 dup.v 34818
+06898 dup.v 0
+0689c push.v [-9] exposeFunction
+068a4 callv.v 2
+068a8 popz.v 
+068ac pushglb.v [-5] __katspeak__
+068b4 pushi.e -9
+068b8 push.v [0] interface
+068c0 push.i gml_Script___MODS_ChestAddItem
+068c8 conv.i 
+068cc push.s 'ChestAddItem'
+068d4 conv.s 
+068d8 dup.v 34818
+068dc dup.v 0
+068e0 push.v [-9] exposeFunction
+068e8 callv.v 2
+068ec popz.v 
+068f0 pushglb.v [-5] __katspeak__
+068f8 pushi.e -9
+068fc push.v [0] interface
+06904 push.i gml_Script___MODS_ChestAddSpecialItem
+0690c conv.i 
+06910 push.s 'ChestAddSpecialItem'
+06918 conv.s 
+0691c dup.v 34818
+06920 dup.v 0
+06924 push.v [-9] exposeFunction
+0692c callv.v 2
+06930 popz.v 
+06934 pushglb.v [-5] __katspeak__
+0693c pushi.e -9
+06940 push.v [0] interface
+06948 push.i gml_Script___MODS_FactionCreate
+06950 conv.i 
+06954 push.s 'FactionCreate'
+0695c conv.s 
+06960 dup.v 34818
+06964 dup.v 0
+06968 push.v [-9] exposeFunction
+06970 callv.v 2
+06974 popz.v 
+06978 pushglb.v [-5] __katspeak__
+06980 pushi.e -9
+06984 push.v [0] interface
+0698c push.i gml_Script___MODS_FactionSetName
+06994 conv.i 
+06998 push.s 'FactionSetName'
+069a0 conv.s 
+069a4 dup.v 34818
+069a8 dup.v 0
+069ac push.v [-9] exposeFunction
+069b4 callv.v 2
+069b8 popz.v 
+069bc pushglb.v [-5] __katspeak__
+069c4 pushi.e -9
+069c8 push.v [0] interface
+069d0 push.i gml_Script___MODS_FactionSetRelationship
+069d8 conv.i 
+069dc push.s 'FactionSetRelationship'
+069e4 conv.s 
+069e8 dup.v 34818
+069ec dup.v 0
+069f0 push.v [-9] exposeFunction
+069f8 callv.v 2
+069fc popz.v 
+06a00 pushglb.v [-5] __katspeak__
+06a08 pushi.e -9
+06a0c push.v [0] interface
+06a14 push.i gml_Script___MODS_FactionExists
+06a1c conv.i 
+06a20 push.s 'FactionExists'
+06a28 conv.s 
+06a2c dup.v 34818
+06a30 dup.v 0
+06a34 push.v [-9] exposeFunction
+06a3c callv.v 2
+06a40 popz.v 
+06a44 pushglb.v [-5] __katspeak__
+06a4c pushi.e -9
+06a50 push.v [0] interface
+06a58 push.i gml_Script___MODS_QuestIsComplete
+06a60 conv.i 
+06a64 push.s 'QuestIsComplete'
+06a6c conv.s 
+06a70 dup.v 34818
+06a74 dup.v 0
+06a78 push.v [-9] exposeFunction
+06a80 callv.v 2
+06a84 popz.v 
+06a88 pushglb.v [-5] __katspeak__
+06a90 pushi.e -9
+06a94 push.v [0] interface
+06a9c push.i gml_Script___MODS_QuestExists
+06aa4 conv.i 
+06aa8 push.s 'QuestExists'
+06ab0 conv.s 
+06ab4 dup.v 34818
+06ab8 dup.v 0
+06abc push.v [-9] exposeFunction
+06ac4 callv.v 2
+06ac8 popz.v 
+06acc pushglb.v [-5] __katspeak__
+06ad4 pushi.e -9
+06ad8 push.v [0] interface
+06ae0 push.i gml_Script___MODS_QuestCreate
+06ae8 conv.i 
+06aec push.s 'QuestCreate'
+06af4 conv.s 
+06af8 dup.v 34818
+06afc dup.v 0
+06b00 push.v [-9] exposeFunction
+06b08 callv.v 2
+06b0c popz.v 
+06b10 pushglb.v [-5] __katspeak__
+06b18 pushi.e -9
+06b1c push.v [0] interface
+06b24 push.i gml_Script___MODS_QuestSetName
+06b2c conv.i 
+06b30 push.s 'QuestSetName'
+06b38 conv.s 
+06b3c dup.v 34818
+06b40 dup.v 0
+06b44 push.v [-9] exposeFunction
+06b4c callv.v 2
+06b50 popz.v 
+06b54 pushglb.v [-5] __katspeak__
+06b5c pushi.e -9
+06b60 push.v [0] interface
+06b68 push.i gml_Script___MODS_QuestSetText
+06b70 conv.i 
+06b74 push.s 'QuestSetText'
+06b7c conv.s 
+06b80 dup.v 34818
+06b84 dup.v 0
+06b88 push.v [-9] exposeFunction
+06b90 callv.v 2
+06b94 popz.v 
+06b98 pushglb.v [-5] __katspeak__
+06ba0 pushi.e -9
+06ba4 push.v [0] interface
+06bac push.i gml_Script___MODS_QuestAddReward
+06bb4 conv.i 
+06bb8 push.s 'QuestAddReward'
+06bc0 conv.s 
+06bc4 dup.v 34818
+06bc8 dup.v 0
+06bcc push.v [-9] exposeFunction
+06bd4 callv.v 2
+06bd8 popz.v 
+06bdc pushglb.v [-5] __katspeak__
+06be4 pushi.e -9
+06be8 push.v [0] interface
+06bf0 push.i gml_Script___MODS_QuestAddObjective
+06bf8 conv.i 
+06bfc push.s 'QuestAddObjective'
+06c04 conv.s 
+06c08 dup.v 34818
+06c0c dup.v 0
+06c10 push.v [-9] exposeFunction
+06c18 callv.v 2
+06c1c popz.v 
+06c20 pushglb.v [-5] __katspeak__
+06c28 pushi.e -9
+06c2c push.v [0] interface
+06c34 push.i gml_Script___MODS_QuestObjectiveTypeKill
+06c3c conv.i 
+06c40 push.s 'QuestObjectiveTypeKill'
+06c48 conv.s 
+06c4c dup.v 34818
+06c50 dup.v 0
+06c54 push.v [-9] exposeFunction
+06c5c callv.v 2
+06c60 popz.v 
+06c64 pushglb.v [-5] __katspeak__
+06c6c pushi.e -9
+06c70 push.v [0] interface
+06c78 push.i gml_Script___MODS_QuestObjectiveTypeCollect
+06c80 conv.i 
+06c84 push.s 'QuestObjectiveTypeCollect'
+06c8c conv.s 
+06c90 dup.v 34818
+06c94 dup.v 0
+06c98 push.v [-9] exposeFunction
+06ca0 callv.v 2
+06ca4 popz.v 
+06ca8 pushglb.v [-5] __katspeak__
+06cb0 pushi.e -9
+06cb4 push.v [0] interface
+06cbc push.i gml_Script___MODS_QuestObjectiveTypeSurviveMap
+06cc4 conv.i 
+06cc8 push.s 'QuestObjectiveTypeSurviveMap'
+06cd0 conv.s 
+06cd4 dup.v 34818
+06cd8 dup.v 0
+06cdc push.v [-9] exposeFunction
+06ce4 callv.v 2
+06ce8 popz.v 
+06cec pushglb.v [-5] __katspeak__
+06cf4 pushi.e -9
+06cf8 push.v [0] interface
+06d00 push.i gml_Script___MODS_QuestObjectiveTypeSurviveMinimumMoney
+06d08 conv.i 
+06d0c push.s 'QuestObjectiveTypeSurviveMinimumMoney'
+06d14 conv.s 
+06d18 dup.v 34818
+06d1c dup.v 0
+06d20 push.v [-9] exposeFunction
+06d28 callv.v 2
+06d2c popz.v 
+06d30 pushglb.v [-5] __katspeak__
+06d38 pushi.e -9
+06d3c push.v [0] interface
+06d44 push.i gml_Script___MODS_QuestObjectiveTypeSurviveMinimumExperience
+06d4c conv.i 
+06d50 push.s 'QuestObjectiveTypeSurviveMinimumExperience'
+06d58 conv.s 
+06d5c dup.v 34818
+06d60 dup.v 0
+06d64 push.v [-9] exposeFunction
+06d6c callv.v 2
+06d70 popz.v 
+06d74 pushglb.v [-5] __katspeak__
+06d7c pushi.e -9
+06d80 push.v [0] interface
+06d88 push.i gml_Script___MODS_QuestObjectiveTypeApproach
+06d90 conv.i 
+06d94 push.s 'QuestObjectiveTypeApproach'
+06d9c conv.s 
+06da0 dup.v 34818
+06da4 dup.v 0
+06da8 push.v [-9] exposeFunction
+06db0 callv.v 2
+06db4 popz.v 
+06db8 pushglb.v [-5] __katspeak__
+06dc0 pushi.e -9
+06dc4 push.v [0] interface
+06dcc push.i gml_Script___MODS_ScriptGet
+06dd4 conv.i 
+06dd8 push.s 'ScriptGet'
+06de0 conv.s 
+06de4 dup.v 34818
+06de8 dup.v 0
+06dec push.v [-9] exposeFunction
+06df4 callv.v 2
+06df8 popz.v 
+06dfc pushglb.v [-5] __katspeak__
+06e04 pushi.e -9
+06e08 push.v [0] interface
+06e10 push.i gml_Script___MODS_ScriptExpose
+06e18 conv.i 
+06e1c push.s 'ScriptExpose'
+06e24 conv.s 
+06e28 dup.v 34818
+06e2c dup.v 0
+06e30 push.v [-9] exposeFunction
+06e38 callv.v 2
+06e3c popz.v 
+06e40 pushglb.v [-5] __katspeak__
+06e48 pushi.e -9
+06e4c push.v [0] interface
+06e54 push.i gml_Script___MODS_ScriptExecute
+06e5c conv.i 
+06e60 push.s 'ScriptExecute'
+06e68 conv.s 
+06e6c dup.v 34818
+06e70 dup.v 0
+06e74 push.v [-9] exposeFunction
+06e7c callv.v 2
+06e80 popz.v 
+06e84 pushglb.v [-5] __katspeak__
+06e8c pushi.e -9
+06e90 push.v [0] interface
+06e98 push.i gml_Script___MODS_TraderCreate
+06ea0 conv.i 
+06ea4 push.s 'TraderCreate'
+06eac conv.s 
+06eb0 dup.v 34818
+06eb4 dup.v 0
+06eb8 push.v [-9] exposeFunction
+06ec0 callv.v 2
+06ec4 popz.v 
+06ec8 pushglb.v [-5] __katspeak__
+06ed0 pushi.e -9
+06ed4 push.v [0] interface
+06edc push.i gml_Script___MODS_TraderExists
+06ee4 conv.i 
+06ee8 push.s 'TraderExists'
+06ef0 conv.s 
+06ef4 dup.v 34818
+06ef8 dup.v 0
+06efc push.v [-9] exposeFunction
+06f04 callv.v 2
+06f08 popz.v 
+06f0c pushglb.v [-5] __katspeak__
+06f14 pushi.e -9
+06f18 push.v [0] interface
+06f20 push.i gml_Script___MODS_TraderSetFaction
+06f28 conv.i 
+06f2c push.s 'TraderSetFaction'
+06f34 conv.s 
+06f38 dup.v 34818
+06f3c dup.v 0
+06f40 push.v [-9] exposeFunction
+06f48 callv.v 2
+06f4c popz.v 
+06f50 pushglb.v [-5] __katspeak__
+06f58 pushi.e -9
+06f5c push.v [0] interface
+06f64 push.i gml_Script___MODS_TraderSetFormatPages
+06f6c conv.i 
+06f70 push.s 'TraderSetFormatPages'
+06f78 conv.s 
+06f7c dup.v 34818
+06f80 dup.v 0
+06f84 push.v [-9] exposeFunction
+06f8c callv.v 2
+06f90 popz.v 
+06f94 pushglb.v [-5] __katspeak__
+06f9c pushi.e -9
+06fa0 push.v [0] interface
+06fa8 push.i gml_Script___MODS_TraderSetMoney
+06fb0 conv.i 
+06fb4 push.s 'TraderSetMoney'
+06fbc conv.s 
+06fc0 dup.v 34818
+06fc4 dup.v 0
+06fc8 push.v [-9] exposeFunction
+06fd0 callv.v 2
+06fd4 popz.v 
+06fd8 pushglb.v [-5] __katspeak__
+06fe0 pushi.e -9
+06fe4 push.v [0] interface
+06fec push.i gml_Script___MODS_TraderSetName
+06ff4 conv.i 
+06ff8 push.s 'TraderSetName'
+07000 conv.s 
+07004 dup.v 34818
+07008 dup.v 0
+0700c push.v [-9] exposeFunction
+07014 callv.v 2
+07018 popz.v 
+0701c pushglb.v [-5] __katspeak__
+07024 pushi.e -9
+07028 push.v [0] interface
+07030 push.i gml_Script___MODS_TraderAddItem
+07038 conv.i 
+0703c push.s 'TraderAddItem'
+07044 conv.s 
+07048 dup.v 34818
+0704c dup.v 0
+07050 push.v [-9] exposeFunction
+07058 callv.v 2
+0705c popz.v 
+07060 pushglb.v [-5] __katspeak__
+07068 pushi.e -9
+0706c push.v [0] interface
+07074 push.i gml_Script___MODS_RoomGetCurrent
+0707c conv.i 
+07080 push.s 'RoomGetCurrent'
+07088 conv.s 
+0708c dup.v 34818
+07090 dup.v 0
+07094 push.v [-9] exposeFunction
+0709c callv.v 2
+070a0 popz.v 
+070a4 pushglb.v [-5] __katspeak__
+070ac pushi.e -9
+070b0 push.v [0] interface
+070b8 push.i gml_Script___MODS_PlayerExists
+070c0 conv.i 
+070c4 push.s 'PlayerExists'
+070cc conv.s 
+070d0 dup.v 34818
+070d4 dup.v 0
+070d8 push.v [-9] exposeFunction
+070e0 callv.v 2
+070e4 popz.v 
+070e8 pushglb.v [-5] __katspeak__
+070f0 pushi.e -9
+070f4 push.v [0] interface
+070fc push.i gml_Script___MODS_PlayerGetHP
+07104 conv.i 
+07108 push.s 'PlayerGetHP'
+07110 conv.s 
+07114 dup.v 34818
+07118 dup.v 0
+0711c push.v [-9] exposeFunction
+07124 callv.v 2
+07128 popz.v 
+0712c pushglb.v [-5] __katspeak__
+07134 pushi.e -9
+07138 push.v [0] interface
+07140 push.i gml_Script___MODS_PlayerGetMaxHP
+07148 conv.i 
+0714c push.s 'PlayerGetMaxHP'
+07154 conv.s 
+07158 dup.v 34818
+0715c dup.v 0
+07160 push.v [-9] exposeFunction
+07168 callv.v 2
+0716c popz.v 
+07170 pushglb.v [-5] __katspeak__
+07178 pushi.e -9
+0717c push.v [0] interface
+07184 push.i gml_Script___MODS_PlayerGetMoney
+0718c conv.i 
+07190 push.s 'PlayerGetMoney'
+07198 conv.s 
+0719c dup.v 34818
+071a0 dup.v 0
+071a4 push.v [-9] exposeFunction
+071ac callv.v 2
+071b0 popz.v 
+071b4 pushglb.v [-5] __katspeak__
+071bc pushi.e -9
+071c0 push.v [0] interface
+071c8 push.i gml_Script___MODS_PlayerGetExperience
+071d0 conv.i 
+071d4 push.s 'PlayerGetExperience'
+071dc conv.s 
+071e0 dup.v 34818
+071e4 dup.v 0
+071e8 push.v [-9] exposeFunction
+071f0 callv.v 2
+071f4 popz.v 
+071f8 pushglb.v [-5] __katspeak__
+07200 pushi.e -9
+07204 push.v [0] interface
+0720c push.i gml_Script___MODS_PlayerGetLevel
+07214 conv.i 
+07218 push.s 'PlayerGetLevel'
+07220 conv.s 
+07224 dup.v 34818
+07228 dup.v 0
+0722c push.v [-9] exposeFunction
+07234 callv.v 2
+07238 popz.v 
+0723c pushglb.v [-5] __katspeak__
+07244 pushi.e -9
+07248 push.v [0] interface
+07250 push.i gml_Script___MODS_GameIsInHub
+07258 conv.i 
+0725c push.s 'GameIsInHub'
+07264 conv.s 
+07268 dup.v 34818
+0726c dup.v 0
+07270 push.v [-9] exposeFunction
+07278 callv.v 2
+0727c popz.v 
+07280 pushglb.v [-5] __katspeak__
+07288 pushi.e -9
+0728c push.v [0] interface
+07294 push.i gml_Script___MODS_GameIsInRaid
+0729c conv.i 
+072a0 push.s 'GameIsInRaid'
+072a8 conv.s 
+072ac dup.v 34818
+072b0 dup.v 0
+072b4 push.v [-9] exposeFunction
+072bc callv.v 2
+072c0 popz.v 
+072c4 pushglb.v [-5] __katspeak__
+072cc pushi.e -9
+072d0 push.v [0] interface
+072d8 push.s 'back'
+072e0 conv.s 
+072e4 push.s 'DIALOGUE_TYPE_back'
+072ec conv.s 
+072f0 dup.v 34818
+072f4 dup.v 0
+072f8 push.v [-9] exposeConstant
+07300 callv.v 2
+07304 popz.v 
+07308 pushglb.v [-5] __katspeak__
+07310 pushi.e -9
+07314 push.v [0] interface
+0731c push.s 'question'
+07324 conv.s 
+07328 push.s 'DIALOGUE_TYPE_question'
+07330 conv.s 
+07334 dup.v 34818
+07338 dup.v 0
+0733c push.v [-9] exposeConstant
+07344 callv.v 2
+07348 popz.v 
+0734c pushglb.v [-5] __katspeak__
+07354 pushi.e -9
+07358 push.v [0] interface
+07360 push.s 'task'
+07368 conv.s 
+0736c push.s 'DIALOGUE_TYPE_task'
+07374 conv.s 
+07378 dup.v 34818
+0737c dup.v 0
+07380 push.v [-9] exposeConstant
+07388 callv.v 2
+0738c popz.v 
+07390 pushglb.v [-5] __katspeak__
+07398 pushi.e -9
+0739c push.v [0] interface
+073a4 push.s 'trade'
+073ac conv.s 
+073b0 push.s 'DIALOGUE_TYPE_trade'
+073b8 conv.s 
+073bc dup.v 34818
+073c0 dup.v 0
+073c4 push.v [-9] exposeConstant
+073cc callv.v 2
+073d0 popz.v 
+073d4 pushglb.v [-5] __katspeak__
+073dc pushi.e -9
+073e0 push.v [0] interface
+073e8 push.s 'repair_armor'
+073f0 conv.s 
+073f4 push.s 'DIALOGUE_TYPE_repair_armor'
+073fc conv.s 
+07400 dup.v 34818
+07404 dup.v 0
+07408 push.v [-9] exposeConstant
+07410 callv.v 2
+07414 popz.v 
+07418 pushglb.v [-5] __katspeak__
+07420 pushi.e -9
+07424 push.v [0] interface
+0742c push.s 'heal'
+07434 conv.s 
+07438 push.s 'DIALOGUE_TYPE_heal'
+07440 conv.s 
+07444 dup.v 34818
+07448 dup.v 0
+0744c push.v [-9] exposeConstant
+07454 callv.v 2
+07458 popz.v 
+0745c pushglb.v [-5] __katspeak__
+07464 pushi.e -9
+07468 push.v [0] interface
+07470 push.s 'choose_map'
+07478 conv.s 
+0747c push.s 'DIALOGUE_TYPE_choose_map'
+07484 conv.s 
+07488 dup.v 34818
+0748c dup.v 0
+07490 push.v [-9] exposeConstant
+07498 callv.v 2
+0749c popz.v 
+074a0 pushglb.v [-5] __katspeak__
+074a8 pushi.e -9
+074ac push.v [0] interface
+074b4 push.i part_system_create
+074bc conv.i 
+074c0 push.s 'ParticleSystemCreate'
+074c8 conv.s 
+074cc dup.v 34818
+074d0 dup.v 0
+074d4 push.v [-9] exposeFunction
+074dc callv.v 2
+074e0 popz.v 
+074e4 pushglb.v [-5] __katspeak__
+074ec pushi.e -9
+074f0 push.v [0] interface
+074f8 push.i part_system_destroy
+07500 conv.i 
+07504 push.s 'ParticleSystemDestroy'
+0750c conv.s 
+07510 dup.v 34818
+07514 dup.v 0
+07518 push.v [-9] exposeFunction
+07520 callv.v 2
+07524 popz.v 
+07528 pushglb.v [-5] __katspeak__
+07530 pushi.e -9
+07534 push.v [0] interface
+0753c push.i part_system_clear
+07544 conv.i 
+07548 push.s 'ParticleSystemClear'
+07550 conv.s 
+07554 dup.v 34818
+07558 dup.v 0
+0755c push.v [-9] exposeFunction
+07564 callv.v 2
+07568 popz.v 
+0756c pushglb.v [-5] __katspeak__
+07574 pushi.e -9
+07578 push.v [0] interface
+07580 push.i part_system_position
+07588 conv.i 
+0758c push.s 'ParticleSystemPosition'
+07594 conv.s 
+07598 dup.v 34818
+0759c dup.v 0
+075a0 push.v [-9] exposeFunction
+075a8 callv.v 2
+075ac popz.v 
+075b0 pushglb.v [-5] __katspeak__
+075b8 pushi.e -9
+075bc push.v [0] interface
+075c4 push.i part_system_update
+075cc conv.i 
+075d0 push.s 'ParticleSystemUpdate'
+075d8 conv.s 
+075dc dup.v 34818
+075e0 dup.v 0
+075e4 push.v [-9] exposeFunction
+075ec callv.v 2
+075f0 popz.v 
+075f4 pushglb.v [-5] __katspeak__
+075fc pushi.e -9
+07600 push.v [0] interface
+07608 push.i part_system_exists
+07610 conv.i 
+07614 push.s 'ParticleSystemExists'
+0761c conv.s 
+07620 dup.v 34818
+07624 dup.v 0
+07628 push.v [-9] exposeFunction
+07630 callv.v 2
+07634 popz.v 
+07638 pushglb.v [-5] __katspeak__
+07640 pushi.e -9
+07644 push.v [0] interface
+0764c push.i part_system_depth
+07654 conv.i 
+07658 push.s 'ParticleSystemDepth'
+07660 conv.s 
+07664 dup.v 34818
+07668 dup.v 0
+0766c push.v [-9] exposeFunction
+07674 callv.v 2
+07678 popz.v 
+0767c pushglb.v [-5] __katspeak__
+07684 pushi.e -9
+07688 push.v [0] interface
+07690 push.i part_particles_count
+07698 conv.i 
+0769c push.s 'ParticleSystemCount'
+076a4 conv.s 
+076a8 dup.v 34818
+076ac dup.v 0
+076b0 push.v [-9] exposeFunction
+076b8 callv.v 2
+076bc popz.v 
+076c0 pushglb.v [-5] __katspeak__
+076c8 pushi.e -9
+076cc push.v [0] interface
+076d4 push.i part_type_create
+076dc conv.i 
+076e0 push.s 'ParticleTypeCreate'
+076e8 conv.s 
+076ec dup.v 34818
+076f0 dup.v 0
+076f4 push.v [-9] exposeFunction
+076fc callv.v 2
+07700 popz.v 
+07704 pushglb.v [-5] __katspeak__
+0770c pushi.e -9
+07710 push.v [0] interface
+07718 push.i part_type_alpha1
+07720 conv.i 
+07724 push.s 'ParticleTypeAlpha1'
+0772c conv.s 
+07730 dup.v 34818
+07734 dup.v 0
+07738 push.v [-9] exposeFunction
+07740 callv.v 2
+07744 popz.v 
+07748 pushglb.v [-5] __katspeak__
+07750 pushi.e -9
+07754 push.v [0] interface
+0775c push.i part_type_alpha2
+07764 conv.i 
+07768 push.s 'ParticleTypeAlpha2'
+07770 conv.s 
+07774 dup.v 34818
+07778 dup.v 0
+0777c push.v [-9] exposeFunction
+07784 callv.v 2
+07788 popz.v 
+0778c pushglb.v [-5] __katspeak__
+07794 pushi.e -9
+07798 push.v [0] interface
+077a0 push.i part_type_alpha3
+077a8 conv.i 
+077ac push.s 'ParticleTypeAlpha3'
+077b4 conv.s 
+077b8 dup.v 34818
+077bc dup.v 0
+077c0 push.v [-9] exposeFunction
+077c8 callv.v 2
+077cc popz.v 
+077d0 pushglb.v [-5] __katspeak__
+077d8 pushi.e -9
+077dc push.v [0] interface
+077e4 push.i part_type_color1
+077ec conv.i 
+077f0 push.s 'ParticleTypeColor1'
+077f8 conv.s 
+077fc dup.v 34818
+07800 dup.v 0
+07804 push.v [-9] exposeFunction
+0780c callv.v 2
+07810 popz.v 
+07814 pushglb.v [-5] __katspeak__
+0781c pushi.e -9
+07820 push.v [0] interface
+07828 push.i part_type_color2
+07830 conv.i 
+07834 push.s 'ParticleTypeColor2'
+0783c conv.s 
+07840 dup.v 34818
+07844 dup.v 0
+07848 push.v [-9] exposeFunction
+07850 callv.v 2
+07854 popz.v 
+07858 pushglb.v [-5] __katspeak__
+07860 pushi.e -9
+07864 push.v [0] interface
+0786c push.i part_type_color3
+07874 conv.i 
+07878 push.s 'ParticleTypeColor3'
+07880 conv.s 
+07884 dup.v 34818
+07888 dup.v 0
+0788c push.v [-9] exposeFunction
+07894 callv.v 2
+07898 popz.v 
+0789c pushglb.v [-5] __katspeak__
+078a4 pushi.e -9
+078a8 push.v [0] interface
+078b0 push.i part_type_blend
+078b8 conv.i 
+078bc push.s 'ParticleTypeBlend'
+078c4 conv.s 
+078c8 dup.v 34818
+078cc dup.v 0
+078d0 push.v [-9] exposeFunction
+078d8 callv.v 2
+078dc popz.v 
+078e0 pushglb.v [-5] __katspeak__
+078e8 pushi.e -9
+078ec push.v [0] interface
+078f4 push.i part_type_clear
+078fc conv.i 
+07900 push.s 'ParticleTypeClear'
+07908 conv.s 
+0790c dup.v 34818
+07910 dup.v 0
+07914 push.v [-9] exposeFunction
+0791c callv.v 2
+07920 popz.v 
+07924 pushglb.v [-5] __katspeak__
+0792c pushi.e -9
+07930 push.v [0] interface
+07938 push.i part_type_destroy
+07940 conv.i 
+07944 push.s 'ParticleTypeDestroy'
+0794c conv.s 
+07950 dup.v 34818
+07954 dup.v 0
+07958 push.v [-9] exposeFunction
+07960 callv.v 2
+07964 popz.v 
+07968 pushglb.v [-5] __katspeak__
+07970 pushi.e -9
+07974 push.v [0] interface
+0797c push.i part_type_speed
+07984 conv.i 
+07988 push.s 'ParticleTypeSpeed'
+07990 conv.s 
+07994 dup.v 34818
+07998 dup.v 0
+0799c push.v [-9] exposeFunction
+079a4 callv.v 2
+079a8 popz.v 
+079ac pushglb.v [-5] __katspeak__
+079b4 pushi.e -9
+079b8 push.v [0] interface
+079c0 push.i part_type_life
+079c8 conv.i 
+079cc push.s 'ParticleTypeLife'
+079d4 conv.s 
+079d8 dup.v 34818
+079dc dup.v 0
+079e0 push.v [-9] exposeFunction
+079e8 callv.v 2
+079ec popz.v 
+079f0 pushglb.v [-5] __katspeak__
+079f8 pushi.e -9
+079fc push.v [0] interface
+07a04 push.i part_type_orientation
+07a0c conv.i 
+07a10 push.s 'ParticleTypeOrientation'
+07a18 conv.s 
+07a1c dup.v 34818
+07a20 dup.v 0
+07a24 push.v [-9] exposeFunction
+07a2c callv.v 2
+07a30 popz.v 
+07a34 pushglb.v [-5] __katspeak__
+07a3c pushi.e -9
+07a40 push.v [0] interface
+07a48 push.i part_type_direction
+07a50 conv.i 
+07a54 push.s 'ParticleTypeDirection'
+07a5c conv.s 
+07a60 dup.v 34818
+07a64 dup.v 0
+07a68 push.v [-9] exposeFunction
+07a70 callv.v 2
+07a74 popz.v 
+07a78 pushglb.v [-5] __katspeak__
+07a80 pushi.e -9
+07a84 push.v [0] interface
+07a8c push.i part_type_scale
+07a94 conv.i 
+07a98 push.s 'ParticleTypeScale'
+07aa0 conv.s 
+07aa4 dup.v 34818
+07aa8 dup.v 0
+07aac push.v [-9] exposeFunction
+07ab4 callv.v 2
+07ab8 popz.v 
+07abc pushglb.v [-5] __katspeak__
+07ac4 pushi.e -9
+07ac8 push.v [0] interface
+07ad0 push.i part_type_size
+07ad8 conv.i 
+07adc push.s 'ParticleTypeSize'
+07ae4 conv.s 
+07ae8 dup.v 34818
+07aec dup.v 0
+07af0 push.v [-9] exposeFunction
+07af8 callv.v 2
+07afc popz.v 
+07b00 pushglb.v [-5] __katspeak__
+07b08 pushi.e -9
+07b0c push.v [0] interface
+07b14 push.i part_type_gravity
+07b1c conv.i 
+07b20 push.s 'ParticleTypeGravity'
+07b28 conv.s 
+07b2c dup.v 34818
+07b30 dup.v 0
+07b34 push.v [-9] exposeFunction
+07b3c callv.v 2
+07b40 popz.v 
+07b44 pushglb.v [-5] __katspeak__
+07b4c pushi.e -9
+07b50 push.v [0] interface
+07b58 push.i part_type_step
+07b60 conv.i 
+07b64 push.s 'ParticleTypeStep'
+07b6c conv.s 
+07b70 dup.v 34818
+07b74 dup.v 0
+07b78 push.v [-9] exposeFunction
+07b80 callv.v 2
+07b84 popz.v 
+07b88 pushglb.v [-5] __katspeak__
+07b90 pushi.e -9
+07b94 push.v [0] interface
+07b9c push.i part_type_sprite
+07ba4 conv.i 
+07ba8 push.s 'ParticleTypeSprite'
+07bb0 conv.s 
+07bb4 dup.v 34818
+07bb8 dup.v 0
+07bbc push.v [-9] exposeFunction
+07bc4 callv.v 2
+07bc8 popz.v 
+07bcc pushglb.v [-5] __katspeak__
+07bd4 pushi.e -9
+07bd8 push.v [0] interface
+07be0 push.i part_type_shape
+07be8 conv.i 
+07bec push.s 'ParticleTypeShape'
+07bf4 conv.s 
+07bf8 dup.v 34818
+07bfc dup.v 0
+07c00 push.v [-9] exposeFunction
+07c08 callv.v 2
+07c0c popz.v 
+07c10 pushglb.v [-5] __katspeak__
+07c18 pushi.e -9
+07c1c push.v [0] interface
+07c24 push.i part_type_death
+07c2c conv.i 
+07c30 push.s 'ParticleTypeDeath'
+07c38 conv.s 
+07c3c dup.v 34818
+07c40 dup.v 0
+07c44 push.v [-9] exposeFunction
+07c4c callv.v 2
+07c50 popz.v 
+07c54 pushglb.v [-5] __katspeak__
+07c5c pushi.e -9
+07c60 push.v [0] interface
+07c68 push.i part_type_exists
+07c70 conv.i 
+07c74 push.s 'ParticleTypeExists'
+07c7c conv.s 
+07c80 dup.v 34818
+07c84 dup.v 0
+07c88 push.v [-9] exposeFunction
+07c90 callv.v 2
+07c94 popz.v 
+07c98 pushglb.v [-5] __katspeak__
+07ca0 pushi.e -9
+07ca4 push.v [0] interface
+07cac push.i part_emitter_create
+07cb4 conv.i 
+07cb8 push.s 'ParticleEmitterCreate'
+07cc0 conv.s 
+07cc4 dup.v 34818
+07cc8 dup.v 0
+07ccc push.v [-9] exposeFunction
+07cd4 callv.v 2
+07cd8 popz.v 
+07cdc pushglb.v [-5] __katspeak__
+07ce4 pushi.e -9
+07ce8 push.v [0] interface
+07cf0 push.i part_emitter_destroy
+07cf8 conv.i 
+07cfc push.s 'ParticleEmitterDestroy'
+07d04 conv.s 
+07d08 dup.v 34818
+07d0c dup.v 0
+07d10 push.v [-9] exposeFunction
+07d18 callv.v 2
+07d1c popz.v 
+07d20 pushglb.v [-5] __katspeak__
+07d28 pushi.e -9
+07d2c push.v [0] interface
+07d34 push.i part_emitter_destroy_all
+07d3c conv.i 
+07d40 push.s 'ParticleEmitterDestroyAll'
+07d48 conv.s 
+07d4c dup.v 34818
+07d50 dup.v 0
+07d54 push.v [-9] exposeFunction
+07d5c callv.v 2
+07d60 popz.v 
+07d64 pushglb.v [-5] __katspeak__
+07d6c pushi.e -9
+07d70 push.v [0] interface
+07d78 push.i part_emitter_exists
+07d80 conv.i 
+07d84 push.s 'ParticleEmitterExists'
+07d8c conv.s 
+07d90 dup.v 34818
+07d94 dup.v 0
+07d98 push.v [-9] exposeFunction
+07da0 callv.v 2
+07da4 popz.v 
+07da8 pushglb.v [-5] __katspeak__
+07db0 pushi.e -9
+07db4 push.v [0] interface
+07dbc push.i part_emitter_burst
+07dc4 conv.i 
+07dc8 push.s 'ParticleEmitterBurst'
+07dd0 conv.s 
+07dd4 dup.v 34818
+07dd8 dup.v 0
+07ddc push.v [-9] exposeFunction
+07de4 callv.v 2
+07de8 popz.v 
+07dec pushglb.v [-5] __katspeak__
+07df4 pushi.e -9
+07df8 push.v [0] interface
+07e00 push.i part_emitter_clear
+07e08 conv.i 
+07e0c push.s 'ParticleEmitterClear'
+07e14 conv.s 
+07e18 dup.v 34818
+07e1c dup.v 0
+07e20 push.v [-9] exposeFunction
+07e28 callv.v 2
+07e2c popz.v 
+07e30 pushglb.v [-5] __katspeak__
+07e38 pushi.e -9
+07e3c push.v [0] interface
+07e44 push.i part_emitter_region
+07e4c conv.i 
+07e50 push.s 'ParticleEmitterRegion'
+07e58 conv.s 
+07e5c dup.v 34818
+07e60 dup.v 0
+07e64 push.v [-9] exposeFunction
+07e6c callv.v 2
+07e70 popz.v 
+07e74 pushglb.v [-5] __katspeak__
+07e7c pushi.e -9
+07e80 push.v [0] interface
+07e88 push.i part_emitter_stream
+07e90 conv.i 
+07e94 push.s 'ParticleEmitterStream'
+07e9c conv.s 
+07ea0 dup.v 34818
+07ea4 dup.v 0
+07ea8 push.v [-9] exposeFunction
+07eb0 callv.v 2
+07eb4 popz.v 
+07eb8 pushglb.v [-5] __katspeak__
+07ec0 pushi.e -9
+07ec4 push.v [0] interface
+07ecc push.i part_particles_create
+07ed4 conv.i 
+07ed8 push.s 'ParticleParticlesCreate'
+07ee0 conv.s 
+07ee4 dup.v 34818
+07ee8 dup.v 0
+07eec push.v [-9] exposeFunction
+07ef4 callv.v 2
+07ef8 popz.v 
+07efc pushglb.v [-5] __katspeak__
+07f04 pushi.e -9
+07f08 push.v [0] interface
+07f10 pushi.e 5
+07f14 conv.i 
+07f18 push.s 'pt_shape_circle'
+07f20 conv.s 
+07f24 dup.v 34818
+07f28 dup.v 0
+07f2c push.v [-9] exposeConstant
+07f34 callv.v 2
+07f38 popz.v 
+07f3c pushglb.v [-5] __katspeak__
+07f44 pushi.e -9
+07f48 push.v [0] interface
+07f50 pushi.e 0
+07f54 conv.i 
+07f58 push.s 'pt_shape_pixel'
+07f60 conv.s 
+07f64 dup.v 34818
+07f68 dup.v 0
+07f6c push.v [-9] exposeFunction
+07f74 callv.v 2
+07f78 popz.v 
+07f7c pushglb.v [-5] __katspeak__
+07f84 pushi.e -9
+07f88 push.v [0] interface
+07f90 pushi.e 1
+07f94 conv.i 
+07f98 push.s 'pt_shape_disk'
+07fa0 conv.s 
+07fa4 dup.v 34818
+07fa8 dup.v 0
+07fac push.v [-9] exposeFunction
+07fb4 callv.v 2
+07fb8 popz.v 
+07fbc pushglb.v [-5] __katspeak__
+07fc4 pushi.e -9
+07fc8 push.v [0] interface
+07fd0 pushi.e 2
+07fd4 conv.i 
+07fd8 push.s 'pt_shape_square'
+07fe0 conv.s 
+07fe4 dup.v 34818
+07fe8 dup.v 0
+07fec push.v [-9] exposeFunction
+07ff4 callv.v 2
+07ff8 popz.v 
+07ffc pushglb.v [-5] __katspeak__
+08004 pushi.e -9
+08008 push.v [0] interface
+08010 pushi.e 3
+08014 conv.i 
+08018 push.s 'pt_shape_line'
+08020 conv.s 
+08024 dup.v 34818
+08028 dup.v 0
+0802c push.v [-9] exposeFunction
+08034 callv.v 2
+08038 popz.v 
+0803c pushglb.v [-5] __katspeak__
+08044 pushi.e -9
+08048 push.v [0] interface
+08050 pushi.e 4
+08054 conv.i 
+08058 push.s 'pt_shape_star'
+08060 conv.s 
+08064 dup.v 34818
+08068 dup.v 0
+0806c push.v [-9] exposeFunction
+08074 callv.v 2
+08078 popz.v 
+0807c pushglb.v [-5] __katspeak__
+08084 pushi.e -9
+08088 push.v [0] interface
+08090 pushi.e 5
+08094 conv.i 
+08098 push.s 'pt_shape_circle'
+080a0 conv.s 
+080a4 dup.v 34818
+080a8 dup.v 0
+080ac push.v [-9] exposeFunction
+080b4 callv.v 2
+080b8 popz.v 
+080bc pushglb.v [-5] __katspeak__
+080c4 pushi.e -9
+080c8 push.v [0] interface
+080d0 pushi.e 6
+080d4 conv.i 
+080d8 push.s 'pt_shape_ring'
+080e0 conv.s 
+080e4 dup.v 34818
+080e8 dup.v 0
+080ec push.v [-9] exposeFunction
+080f4 callv.v 2
+080f8 popz.v 
+080fc pushglb.v [-5] __katspeak__
+08104 pushi.e -9
+08108 push.v [0] interface
+08110 pushi.e 7
+08114 conv.i 
+08118 push.s 'pt_shape_sphere'
+08120 conv.s 
+08124 dup.v 34818
+08128 dup.v 0
+0812c push.v [-9] exposeFunction
+08134 callv.v 2
+08138 popz.v 
+0813c pushglb.v [-5] __katspeak__
+08144 pushi.e -9
+08148 push.v [0] interface
+08150 pushi.e 8
+08154 conv.i 
+08158 push.s 'pt_shape_flare'
+08160 conv.s 
+08164 dup.v 34818
+08168 dup.v 0
+0816c push.v [-9] exposeFunction
+08174 callv.v 2
+08178 popz.v 
+0817c pushglb.v [-5] __katspeak__
+08184 pushi.e -9
+08188 push.v [0] interface
+08190 pushi.e 9
+08194 conv.i 
+08198 push.s 'pt_shape_spark'
+081a0 conv.s 
+081a4 dup.v 34818
+081a8 dup.v 0
+081ac push.v [-9] exposeFunction
+081b4 callv.v 2
+081b8 popz.v 
+081bc pushglb.v [-5] __katspeak__
+081c4 pushi.e -9
+081c8 push.v [0] interface
+081d0 pushi.e 10
+081d4 conv.i 
+081d8 push.s 'pt_shape_explosion'
+081e0 conv.s 
+081e4 dup.v 34818
+081e8 dup.v 0
+081ec push.v [-9] exposeFunction
+081f4 callv.v 2
+081f8 popz.v 
+081fc pushglb.v [-5] __katspeak__
+08204 pushi.e -9
+08208 push.v [0] interface
+08210 pushi.e 11
+08214 conv.i 
+08218 push.s 'pt_shape_cloud'
+08220 conv.s 
+08224 dup.v 34818
+08228 dup.v 0
+0822c push.v [-9] exposeFunction
+08234 callv.v 2
+08238 popz.v 
+0823c pushglb.v [-5] __katspeak__
+08244 pushi.e -9
+08248 push.v [0] interface
+08250 pushi.e 12
+08254 conv.i 
+08258 push.s 'pt_shape_smoke'
+08260 conv.s 
+08264 dup.v 34818
+08268 dup.v 0
+0826c push.v [-9] exposeFunction
+08274 callv.v 2
+08278 popz.v 
+0827c pushglb.v [-5] __katspeak__
+08284 pushi.e -9
+08288 push.v [0] interface
+08290 pushi.e 13
+08294 conv.i 
+08298 push.s 'pt_shape_snow'
+082a0 conv.s 
+082a4 dup.v 34818
+082a8 dup.v 0
+082ac push.v [-9] exposeFunction
+082b4 callv.v 2
+082b8 popz.v 
+082bc pushglb.v [-5] __katspeak__
+082c4 pushi.e -9
+082c8 push.v [0] interface
+082d0 pushi.e 0
+082d4 conv.i 
+082d8 push.s 'ps_distr_linear'
+082e0 conv.s 
+082e4 dup.v 34818
+082e8 dup.v 0
+082ec push.v [-9] exposeFunction
+082f4 callv.v 2
+082f8 popz.v 
+082fc pushglb.v [-5] __katspeak__
+08304 pushi.e -9
+08308 push.v [0] interface
+08310 pushi.e 1
+08314 conv.i 
+08318 push.s 'ps_distr_gaussian'
+08320 conv.s 
+08324 dup.v 34818
+08328 dup.v 0
+0832c push.v [-9] exposeFunction
+08334 callv.v 2
+08338 popz.v 
+0833c pushglb.v [-5] __katspeak__
+08344 pushi.e -9
+08348 push.v [0] interface
+08350 pushi.e 2
+08354 conv.i 
+08358 push.s 'ps_distr_invgaussian'
+08360 conv.s 
+08364 dup.v 34818
+08368 dup.v 0
+0836c push.v [-9] exposeFunction
+08374 callv.v 2
+08378 popz.v 
+0837c pushglb.v [-5] __katspeak__
+08384 pushi.e -9
+08388 push.v [0] interface
+08390 pushi.e 0
+08394 conv.i 
+08398 push.s 'ps_shape_rectangle'
+083a0 conv.s 
+083a4 dup.v 34818
+083a8 dup.v 0
+083ac push.v [-9] exposeFunction
+083b4 callv.v 2
+083b8 popz.v 
+083bc pushglb.v [-5] __katspeak__
+083c4 pushi.e -9
+083c8 push.v [0] interface
+083d0 pushi.e 1
+083d4 conv.i 
+083d8 push.s 'ps_shape_ellipse'
+083e0 conv.s 
+083e4 dup.v 34818
+083e8 dup.v 0
+083ec push.v [-9] exposeFunction
+083f4 callv.v 2
+083f8 popz.v 
+083fc pushglb.v [-5] __katspeak__
+08404 pushi.e -9
+08408 push.v [0] interface
+08410 pushi.e 2
+08414 conv.i 
+08418 push.s 'ps_shape_diamond'
+08420 conv.s 
+08424 dup.v 34818
+08428 dup.v 0
+0842c push.v [-9] exposeFunction
+08434 callv.v 2
+08438 popz.v 
+0843c pushglb.v [-5] __katspeak__
+08444 pushi.e -9
+08448 push.v [0] interface
+08450 pushi.e 3
+08454 conv.i 
+08458 push.s 'ps_shape_line'
+08460 conv.s 
+08464 dup.v 34818
+08468 dup.v 0
+0846c push.v [-9] exposeFunction
+08474 callv.v 2
+08478 popz.v 
+0847c pushglb.v [-5] __katspeak__
+08484 pushi.e -9
+08488 push.v [0] interface
+08490 push.i gml_Script___MODS_ObjectCreate
+08498 conv.i 
+0849c push.s 'ObjectCreate'
+084a4 conv.s 
+084a8 dup.v 34818
+084ac dup.v 0
+084b0 push.v [-9] exposeFunction
+084b8 callv.v 2
+084bc popz.v 
+084c0 pushglb.v [-5] __katspeak__
+084c8 pushi.e -9
+084cc push.v [0] interface
+084d4 push.i gml_Script___MODS_ObjectSetScript
+084dc conv.i 
+084e0 push.s 'ObjectSetScript'
+084e8 conv.s 
+084ec dup.v 34818
+084f0 dup.v 0
+084f4 push.v [-9] exposeFunction
+084fc callv.v 2
+08500 popz.v 
+08504 pushglb.v [-5] __katspeak__
+0850c pushi.e -9
+08510 push.v [0] interface
+08518 push.i gml_Script___MODS_ObjectAddScript
+08520 conv.i 
+08524 push.s 'ObjectAddScript'
+0852c conv.s 
+08530 dup.v 34818
+08534 dup.v 0
+08538 push.v [-9] exposeFunction
+08540 callv.v 2
+08544 popz.v 
+08548 pushglb.v [-5] __katspeak__
+08550 pushi.e -9
+08554 push.v [0] interface
+0855c push.i gml_Script___MODS_ObjectSetType
+08564 conv.i 
+08568 push.s 'ObjectSetType'
+08570 conv.s 
+08574 dup.v 34818
+08578 dup.v 0
+0857c push.v [-9] exposeFunction
+08584 callv.v 2
+08588 popz.v 
+0858c pushglb.v [-5] __katspeak__
+08594 pushi.e -9
+08598 push.v [0] interface
+085a0 push.i gml_Script___MODS_ObjectSpawn
+085a8 conv.i 
+085ac push.s 'ObjectSpawn'
+085b4 conv.s 
+085b8 dup.v 34818
+085bc dup.v 0
+085c0 push.v [-9] exposeFunction
+085c8 callv.v 2
+085cc popz.v 
+085d0 pushglb.v [-5] __katspeak__
+085d8 pushi.e -9
+085dc push.v [0] interface
+085e4 push.i gml_Script___MODS_ObjectExists
+085ec conv.i 
+085f0 push.s 'ObjectExists'
+085f8 conv.s 
+085fc dup.v 34818
+08600 dup.v 0
+08604 push.v [-9] exposeFunction
+0860c callv.v 2
+08610 popz.v 
+08614 pushglb.v [-5] __katspeak__
+0861c pushi.e -9
+08620 push.v [0] interface
+08628 push.i gml_Script___MODS_ObjectGetAllInstances
+08630 conv.i 
+08634 push.s 'ObjectGetAllInstances'
+0863c conv.s 
+08640 dup.v 34818
+08644 dup.v 0
+08648 push.v [-9] exposeFunction
+08650 callv.v 2
+08654 popz.v 
+08658 pushglb.v [-5] __katspeak__
+08660 pushi.e -9
+08664 push.v [0] interface
+0866c push.i gml_Script___MODS_InstanceContext
+08674 conv.i 
+08678 push.s 'InstanceContext'
+08680 conv.s 
+08684 dup.v 34818
+08688 dup.v 0
+0868c push.v [-9] exposeFunction
+08694 callv.v 2
+08698 popz.v 
+0869c pushglb.v [-5] __katspeak__
+086a4 pushi.e -9
+086a8 push.v [0] interface
+086b0 push.i gml_Script___MODS_InstanceCreate
+086b8 conv.i 
+086bc push.s 'InstanceCreate'
+086c4 conv.s 
+086c8 dup.v 34818
+086cc dup.v 0
+086d0 push.v [-9] exposeFunction
+086d8 callv.v 2
+086dc popz.v 
+086e0 pushglb.v [-5] __katspeak__
+086e8 pushi.e -9
+086ec push.v [0] interface
+086f4 push.i gml_Script___MODS_ItemGrenadeCreate
+086fc conv.i 
+08700 push.s 'ItemGrenadeCreate'
+08708 conv.s 
+0870c dup.v 34818
+08710 dup.v 0
+08714 push.v [-9] exposeFunction
+0871c callv.v 2
+08720 popz.v 
+08724 pushglb.v [-5] __katspeak__
+0872c pushi.e -9
+08730 push.v [0] interface
+08738 push.i gml_Script___MODS_ItemGrenadeSetAnimation
+08740 conv.i 
+08744 push.s 'ItemGrenadeSetAnimation'
+0874c conv.s 
+08750 dup.v 34818
+08754 dup.v 0
+08758 push.v [-9] exposeFunction
+08760 callv.v 2
+08764 popz.v 
+08768 pushglb.v [-5] __katspeak__
+08770 pushi.e -9
+08774 push.v [0] interface
+0877c push.i gml_Script___MODS_ItemGrenadeSetThrowMin
+08784 conv.i 
+08788 push.s 'ItemGrenadeSetThrowMin'
+08790 conv.s 
+08794 dup.v 34818
+08798 dup.v 0
+0879c push.v [-9] exposeFunction
+087a4 callv.v 2
+087a8 popz.v 
+087ac pushglb.v [-5] __katspeak__
+087b4 pushi.e -9
+087b8 push.v [0] interface
+087c0 push.i gml_Script___MODS_ItemGrenadeSetThrowMax
+087c8 conv.i 
+087cc push.s 'ItemGrenadeSetThrowMax'
+087d4 conv.s 
+087d8 dup.v 34818
+087dc dup.v 0
+087e0 push.v [-9] exposeFunction
+087e8 callv.v 2
+087ec popz.v 
+087f0 pushglb.v [-5] __katspeak__
+087f8 pushi.e -9
+087fc push.v [0] interface
+08804 push.i gml_Script___MODS_ItemGrenadeSetFuseTime
+0880c conv.i 
+08810 push.s 'ItemGrenadeSetFuseTime'
+08818 conv.s 
+0881c dup.v 34818
+08820 dup.v 0
+08824 push.v [-9] exposeFunction
+0882c callv.v 2
+08830 popz.v 
+08834 pushglb.v [-5] __katspeak__
+0883c pushi.e -9
+08840 push.v [0] interface
+08848 push.i gml_Script___MODS_ItemGrenadeSetThrowType
+08850 conv.i 
+08854 push.s 'ItemGrenadeSetThrowType'
+0885c conv.s 
+08860 dup.v 34818
+08864 dup.v 0
+08868 push.v [-9] exposeFunction
+08870 callv.v 2
+08874 popz.v 
+08878 pushglb.v [-5] __katspeak__
+08880 pushi.e -9
+08884 push.v [0] interface
+0888c push.i gml_Script___MODS_ItemGrenadeSetDamageMax
+08894 conv.i 
+08898 push.s 'ItemGrenadeSetDamageMax'
+088a0 conv.s 
+088a4 dup.v 34818
+088a8 dup.v 0
+088ac push.v [-9] exposeFunction
+088b4 callv.v 2
+088b8 popz.v 
+088bc pushglb.v [-5] __katspeak__
+088c4 pushi.e -9
+088c8 push.v [0] interface
+088d0 push.i gml_Script___MODS_ItemGrenadeSetDamageMin
+088d8 conv.i 
+088dc push.s 'ItemGrenadeSetDamageMin'
+088e4 conv.s 
+088e8 dup.v 34818
+088ec dup.v 0
+088f0 push.v [-9] exposeFunction
+088f8 callv.v 2
+088fc popz.v 
+08900 pushglb.v [-5] __katspeak__
+08908 pushi.e -9
+0890c push.v [0] interface
+08914 push.i gml_Script___MODS_ItemGrenadeSetDetonationType
+0891c conv.i 
+08920 push.s 'ItemGrenadeSetDetonationType'
+08928 conv.s 
+0892c dup.v 34818
+08930 dup.v 0
+08934 push.v [-9] exposeFunction
+0893c callv.v 2
+08940 popz.v 
+08944 pushglb.v [-5] __katspeak__
+0894c pushi.e -9
+08950 push.v [0] interface
+08958 push.i gml_Script___MODS_ItemGrenadeSetDetonationDuration
+08960 conv.i 
+08964 push.s 'ItemGrenadeSetDetonationDuration'
+0896c conv.s 
+08970 dup.v 34818
+08974 dup.v 0
+08978 push.v [-9] exposeFunction
+08980 callv.v 2
+08984 popz.v 
+08988 pushglb.v [-5] __katspeak__
+08990 pushi.e -9
+08994 push.v [0] interface
+0899c push.i gml_Script___MODS_ItemGrenadeSetRadiusMaxDamage
+089a4 conv.i 
+089a8 push.s 'ItemGrenadeSetRadiusMaxDamage'
+089b0 conv.s 
+089b4 dup.v 34818
+089b8 dup.v 0
+089bc push.v [-9] exposeFunction
+089c4 callv.v 2
+089c8 popz.v 
+089cc pushglb.v [-5] __katspeak__
+089d4 pushi.e -9
+089d8 push.v [0] interface
+089e0 push.i gml_Script___MODS_ItemGrenadeSetRadiusMinDamage
+089e8 conv.i 
+089ec push.s 'ItemGrenadeSetRadiusMinDamage'
+089f4 conv.s 
+089f8 dup.v 34818
+089fc dup.v 0
+08a00 push.v [-9] exposeFunction
+08a08 callv.v 2
+08a0c popz.v 
+08a10 pushglb.v [-5] __katspeak__
+08a18 pushi.e -9
+08a1c push.v [0] interface
+08a24 push.i gml_Script___MODS_LanguageCreate
+08a2c conv.i 
+08a30 push.s 'LanguageCreate'
+08a38 conv.s 
+08a3c dup.v 34818
+08a40 dup.v 0
+08a44 push.v [-9] exposeFunction
+08a4c callv.v 2
+08a50 popz.v 
+08a54 pushglb.v [-5] __katspeak__
+08a5c pushi.e -9
+08a60 push.v [0] interface
+08a68 push.i gml_Script___MODS_LanguageSetFontSizes
+08a70 conv.i 
+08a74 push.s 'LanguageSetFontSizes'
+08a7c conv.s 
+08a80 dup.v 34818
+08a84 dup.v 0
+08a88 push.v [-9] exposeFunction
+08a90 callv.v 2
+08a94 popz.v 
+08a98 pushglb.v [-5] __katspeak__
+08aa0 pushi.e -9
+08aa4 push.v [0] interface
+08aac push.i gml_Script___MODS_LanguageSetFontOffsets
+08ab4 conv.i 
+08ab8 push.s 'LanguageSetFontOffsets'
+08ac0 conv.s 
+08ac4 dup.v 34818
+08ac8 dup.v 0
+08acc push.v [-9] exposeFunction
+08ad4 callv.v 2
+08ad8 popz.v 
+08adc pushglb.v [-5] __katspeak__
+08ae4 pushi.e -9
+08ae8 push.v [0] interface
+08af0 push.i gml_Script___MODS_LoadoutClear
+08af8 conv.i 
+08afc push.s 'LoadoutClear'
+08b04 conv.s 
+08b08 dup.v 34818
+08b0c dup.v 0
+08b10 push.v [-9] exposeFunction
+08b18 callv.v 2
+08b1c popz.v 
+08b20 pushglb.v [-5] __katspeak__
+08b28 pushi.e -9
+08b2c push.v [0] interface
+08b34 push.i gml_Script___MODS_LoadoutAddItem
+08b3c conv.i 
+08b40 push.s 'LoadoutAddItem'
+08b48 conv.s 
+08b4c dup.v 34818
+08b50 dup.v 0
+08b54 push.v [-9] exposeFunction
+08b5c callv.v 2
+08b60 popz.v 
+08b64 pushglb.v [-5] __katspeak__
+08b6c pushi.e -9
+08b70 push.v [0] interface
+08b78 push.i gml_Script_scr_check_position_free
+08b80 conv.i 
+08b84 push.s 'CollisionWalkable'
+08b8c conv.s 
+08b90 dup.v 34818
+08b94 dup.v 0
+08b98 push.v [-9] exposeFunction
+08ba0 callv.v 2
+08ba4 popz.v 
+08ba8 pushglb.v [-5] __katspeak__
+08bb0 pushi.e -9
+08bb4 push.v [0] interface
+08bbc push.i gml_Script___MODS_EventAssignFunction
+08bc4 conv.i 
+08bc8 push.s 'EventAssignFunction'
+08bd0 conv.s 
+08bd4 dup.v 34818
+08bd8 dup.v 0
+08bdc push.v [-9] exposeFunction
+08be4 callv.v 2
+08be8 popz.v 
+08bec pushglb.v [-5] __katspeak__
+08bf4 pushi.e -9
+08bf8 push.v [0] interface
+08c00 push.i gml_Script___MODS_TimerCreate
+08c08 conv.i 
+08c0c push.s 'TimerCreate'
+08c14 conv.s 
+08c18 dup.v 34818
+08c1c dup.v 0
+08c20 push.v [-9] exposeFunction
+08c28 callv.v 2
+08c2c popz.v 
+08c30 pushglb.v [-5] __katspeak__
+08c38 pushi.e -9
+08c3c push.v [0] interface
+08c44 push.i gml_Script___MODS_TimerCancel
+08c4c conv.i 
+08c50 push.s 'TimerCancel'
+08c58 conv.s 
+08c5c dup.v 34818
+08c60 dup.v 0
+08c64 push.v [-9] exposeFunction
+08c6c callv.v 2
+08c70 popz.v 
+08c74 pushglb.v [-5] __katspeak__
+08c7c pushi.e -9
+08c80 push.v [0] interface
+08c88 push.i gml_Script___MODS_TimerExists
+08c90 conv.i 
+08c94 push.s 'TimerExists'
+08c9c conv.s 
+08ca0 dup.v 34818
+08ca4 dup.v 0
+08ca8 push.v [-9] exposeFunction
+08cb0 callv.v 2
+08cb4 popz.v 
+08cb8 pushglb.v [-5] __katspeak__
+08cc0 pushi.e -9
+08cc4 push.v [0] interface
+08ccc b.d -> 08d1c
+08cd0 break.i -11 944
+08cd8 pushi.e -9
+08cdc pushenv.d -> 08d08
+08ce0 push.v [-6] game_time_played
+08ce8 call.i date_get_year argc=1
+08cf0 pop.v [-7] $$$$temp$$$$
+08cf8 popenv.d -> -3f7308
+08cfc push.v [-7] $$$$temp$$$$
+08d04 ret.v 
+08d08 popenv.e -> 08ce0
+08d0c pushi.e 0
+08d10 conv.i 
+08d14 ret.v 
+08d18 exit.i 
+08d1c push.i gml_Script_anon@47181@mods_expose_functions@scr_mods
+08d24 conv.i 
+08d28 pushi.e -1
+08d2c conv.i 
+08d30 call.i method argc=2
+08d38 push.s 'TimeGetYear'
+08d40 conv.s 
+08d44 dup.v 34818
+08d48 dup.v 0
+08d4c push.v [-9] exposeFunction
+08d54 callv.v 2
+08d58 popz.v 
+08d5c pushglb.v [-5] __katspeak__
+08d64 pushi.e -9
+08d68 push.v [0] interface
+08d70 b.d -> 08dc0
+08d74 break.i -11 944
+08d7c pushi.e -9
+08d80 pushenv.d -> 08dac
+08d84 push.v [-6] game_time_played
+08d8c call.i date_get_month argc=1
+08d94 pop.v [-7] $$$$temp$$$$
+08d9c popenv.d -> -3f7264
+08da0 push.v [-7] $$$$temp$$$$
+08da8 ret.v 
+08dac popenv.e -> 08d84
+08db0 pushi.e 0
+08db4 conv.i 
+08db8 ret.v 
+08dbc exit.i 
+08dc0 push.i gml_Script_anon@47361@mods_expose_functions@scr_mods
+08dc8 conv.i 
+08dcc pushi.e -1
+08dd0 conv.i 
+08dd4 call.i method argc=2
+08ddc push.s 'TimeGetMonth'
+08de4 conv.s 
+08de8 dup.v 34818
+08dec dup.v 0
+08df0 push.v [-9] exposeFunction
+08df8 callv.v 2
+08dfc popz.v 
+08e00 pushglb.v [-5] __katspeak__
+08e08 pushi.e -9
+08e0c push.v [0] interface
+08e14 push.i gml_Script_time_get_hours_fraction
+08e1c conv.i 
+08e20 push.s 'TimeGetHour'
+08e28 conv.s 
+08e2c dup.v 34818
+08e30 dup.v 0
+08e34 push.v [-9] exposeFunction
+08e3c callv.v 2
+08e40 popz.v 
+08e44 pushglb.v [-5] __katspeak__
+08e4c pushi.e -9
+08e50 push.v [0] interface
+08e58 push.i gml_Script_time_get_days
+08e60 conv.i 
+08e64 push.s 'TimeGetDay'
+08e6c conv.s 
+08e70 dup.v 34818
+08e74 dup.v 0
+08e78 push.v [-9] exposeFunction
+08e80 callv.v 2
+08e84 popz.v 
+08e88 pushglb.v [-5] __katspeak__
+08e90 pushi.e -9
+08e94 push.v [0] interface
+08e9c push.i gml_Script_time_get_minutes
+08ea4 conv.i 
+08ea8 push.s 'TimeGetMinute'
+08eb0 conv.s 
+08eb4 dup.v 34818
+08eb8 dup.v 0
+08ebc push.v [-9] exposeFunction
+08ec4 callv.v 2
+08ec8 popz.v 
+08ecc pushglb.v [-5] __katspeak__
+08ed4 pushi.e -9
+08ed8 push.v [0] interface
+08ee0 push.i gml_Script_time_get_seconds
+08ee8 conv.i 
+08eec push.s 'TimeGetSecond'
+08ef4 conv.s 
+08ef8 dup.v 34818
+08efc dup.v 0
+08f00 push.v [-9] exposeFunction
+08f08 callv.v 2
+08f0c popz.v 
+08f10 pushglb.v [-5] __katspeak__
+08f18 pushi.e -9
+08f1c push.v [0] interface
+08f24 push.i show_message
+08f2c conv.i 
+08f30 push.s 'ShowMessage'
+08f38 conv.s 
+08f3c dup.v 34818
+08f40 dup.v 0
+08f44 push.v [-9] exposeFunction
+08f4c callv.v 2
+08f50 popz.v 
+08f54 pushglb.v [-5] __katspeak__
+08f5c pushi.e -9
+08f60 push.v [0] interface
+08f68 push.i show_debug_message
+08f70 conv.i 
+08f74 push.s 'ShowDebugMessage'
+08f7c conv.s 
+08f80 dup.v 34818
+08f84 dup.v 0
+08f88 push.v [-9] exposeFunction
+08f90 callv.v 2
+08f94 popz.v 
+08f98 pushglb.v [-5] __katspeak__
+08fa0 pushi.e -9
+08fa4 push.v [0] interface
+08fac push.i string
+08fb4 conv.i 
+08fb8 push.s 'String'
+08fc0 conv.s 
+08fc4 dup.v 34818
+08fc8 dup.v 0
+08fcc push.v [-9] exposeFunction
+08fd4 callv.v 2
+08fd8 popz.v 
+08fdc pushglb.v [-5] __katspeak__
+08fe4 pushi.e -9
+08fe8 push.v [0] interface
+08ff0 push.i real
+08ff8 conv.i 
+08ffc push.s 'Real'
+09004 conv.s 
+09008 dup.v 34818
+0900c dup.v 0
+09010 push.v [-9] exposeFunction
+09018 callv.v 2
+0901c popz.v 
+09020 pushglb.v [-5] __katspeak__
+09028 pushi.e -9
+0902c push.v [0] interface
+09034 push.i object_get_name
+0903c conv.i 
+09040 push.s 'ObjectGetName'
+09048 conv.s 
+0904c dup.v 34818
+09050 dup.v 0
+09054 push.v [-9] exposeFunction
+0905c callv.v 2
+09060 popz.v 
+09064 pushglb.v [-5] __katspeak__
+0906c pushi.e -9
+09070 push.v [0] interface
+09078 push.i place_meeting
+09080 conv.i 
+09084 push.s 'PlaceMeeting'
+0908c conv.s 
+09090 dup.v 34818
+09094 dup.v 0
+09098 push.v [-9] exposeFunction
+090a0 callv.v 2
+090a4 popz.v 
+090a8 pushglb.v [-5] __katspeak__
+090b0 pushi.e -9
+090b4 push.v [0] interface
+090bc push.i instance_exists
+090c4 conv.i 
+090c8 push.s 'InstanceExists'
+090d0 conv.s 
+090d4 dup.v 34818
+090d8 dup.v 0
+090dc push.v [-9] exposeFunction
+090e4 callv.v 2
+090e8 popz.v 
+090ec pushglb.v [-5] __katspeak__
+090f4 pushi.e -9
+090f8 push.v [0] interface
+09100 push.i lengthdir_x
+09108 conv.i 
+0910c push.s 'LengthDirX'
+09114 conv.s 
+09118 dup.v 34818
+0911c dup.v 0
+09120 push.v [-9] exposeFunction
+09128 callv.v 2
+0912c popz.v 
+09130 pushglb.v [-5] __katspeak__
+09138 pushi.e -9
+0913c push.v [0] interface
+09144 push.i lengthdir_y
+0914c conv.i 
+09150 push.s 'LengthDirY'
+09158 conv.s 
+0915c dup.v 34818
+09160 dup.v 0
+09164 push.v [-9] exposeFunction
+0916c callv.v 2
+09170 popz.v 
+09174 pushglb.v [-5] __katspeak__
+0917c pushi.e -9
+09180 push.v [0] interface
+09188 push.i point_direction
+09190 conv.i 
+09194 push.s 'PointDirection'
+0919c conv.s 
+091a0 dup.v 34818
+091a4 dup.v 0
+091a8 push.v [-9] exposeFunction
+091b0 callv.v 2
+091b4 popz.v 
+091b8 pushglb.v [-5] __katspeak__
+091c0 pushi.e -9
+091c4 push.v [0] interface
+091cc push.i point_distance
+091d4 conv.i 
+091d8 push.s 'PointDistance'
+091e0 conv.s 
+091e4 dup.v 34818
+091e8 dup.v 0
+091ec push.v [-9] exposeFunction
+091f4 callv.v 2
+091f8 popz.v 
+091fc pushglb.v [-5] __katspeak__
+09204 pushi.e -9
+09208 push.v [0] interface
+09210 push.i min
+09218 conv.i 
+0921c push.s 'Min'
+09224 conv.s 
+09228 dup.v 34818
+0922c dup.v 0
+09230 push.v [-9] exposeFunction
+09238 callv.v 2
+0923c popz.v 
+09240 pushglb.v [-5] __katspeak__
+09248 pushi.e -9
+0924c push.v [0] interface
+09254 push.i max
+0925c conv.i 
+09260 push.s 'Max'
+09268 conv.s 
+0926c dup.v 34818
+09270 dup.v 0
+09274 push.v [-9] exposeFunction
+0927c callv.v 2
+09280 popz.v 
+09284 pushglb.v [-5] __katspeak__
+0928c pushi.e -9
+09290 push.v [0] interface
+09298 push.i round
+092a0 conv.i 
+092a4 push.s 'Round'
+092ac conv.s 
+092b0 dup.v 34818
+092b4 dup.v 0
+092b8 push.v [-9] exposeFunction
+092c0 callv.v 2
+092c4 popz.v 
+092c8 pushglb.v [-5] __katspeak__
+092d0 pushi.e -9
+092d4 push.v [0] interface
+092dc push.i floor
+092e4 conv.i 
+092e8 push.s 'Floor'
+092f0 conv.s 
+092f4 dup.v 34818
+092f8 dup.v 0
+092fc push.v [-9] exposeFunction
+09304 callv.v 2
+09308 popz.v 
+0930c pushglb.v [-5] __katspeak__
+09314 pushi.e -9
+09318 push.v [0] interface
+09320 push.i ceil
+09328 conv.i 
+0932c push.s 'Ceil'
+09334 conv.s 
+09338 dup.v 34818
+0933c dup.v 0
+09340 push.v [-9] exposeFunction
+09348 callv.v 2
+0934c popz.v 
+09350 pushglb.v [-5] __katspeak__
+09358 pushi.e -9
+0935c push.v [0] interface
+09364 push.i mean
+0936c conv.i 
+09370 push.s 'Mean'
+09378 conv.s 
+0937c dup.v 34818
+09380 dup.v 0
+09384 push.v [-9] exposeFunction
+0938c callv.v 2
+09390 popz.v 
+09394 pushglb.v [-5] __katspeak__
+0939c pushi.e -9
+093a0 push.v [0] interface
+093a8 push.i median
+093b0 conv.i 
+093b4 push.s 'Median'
+093bc conv.s 
+093c0 dup.v 34818
+093c4 dup.v 0
+093c8 push.v [-9] exposeFunction
+093d0 callv.v 2
+093d4 popz.v 
+093d8 pushglb.v [-5] __katspeak__
+093e0 pushi.e -9
+093e4 push.v [0] interface
+093ec push.i clamp
+093f4 conv.i 
+093f8 push.s 'Clamp'
+09400 conv.s 
+09404 dup.v 34818
+09408 dup.v 0
+0940c push.v [-9] exposeFunction
+09414 callv.v 2
+09418 popz.v 
+0941c pushglb.v [-5] __katspeak__
+09424 pushi.e -9
+09428 push.v [0] interface
+09430 push.i frac
+09438 conv.i 
+0943c push.s 'Frac'
+09444 conv.s 
+09448 dup.v 34818
+0944c dup.v 0
+09450 push.v [-9] exposeFunction
+09458 callv.v 2
+0945c popz.v 
+09460 pushglb.v [-5] __katspeak__
+09468 pushi.e -9
+0946c push.v [0] interface
+09474 push.i abs
+0947c conv.i 
+09480 push.s 'Abs'
+09488 conv.s 
+0948c dup.v 34818
+09490 dup.v 0
+09494 push.v [-9] exposeFunction
+0949c callv.v 2
+094a0 popz.v 
+094a4 pushglb.v [-5] __katspeak__
+094ac pushi.e -9
+094b0 push.v [0] interface
+094b8 push.i sign
+094c0 conv.i 
+094c4 push.s 'Sign'
+094cc conv.s 
+094d0 dup.v 34818
+094d4 dup.v 0
+094d8 push.v [-9] exposeFunction
+094e0 callv.v 2
+094e4 popz.v 
+094e8 pushglb.v [-5] __katspeak__
+094f0 pushi.e -9
+094f4 push.v [0] interface
+094fc push.i lerp
+09504 conv.i 
+09508 push.s 'Lerp'
+09510 conv.s 
+09514 dup.v 34818
+09518 dup.v 0
+0951c push.v [-9] exposeFunction
+09524 callv.v 2
+09528 popz.v 
+0952c pushglb.v [-5] __katspeak__
+09534 pushi.e -9
+09538 push.v [0] interface
+09540 push.i exp
+09548 conv.i 
+0954c push.s 'Exp'
+09554 conv.s 
+09558 dup.v 34818
+0955c dup.v 0
+09560 push.v [-9] exposeFunction
+09568 callv.v 2
+0956c popz.v 
+09570 pushglb.v [-5] __katspeak__
+09578 pushi.e -9
+0957c push.v [0] interface
+09584 push.i ln
+0958c conv.i 
+09590 push.s 'Ln'
+09598 conv.s 
+0959c dup.v 34818
+095a0 dup.v 0
+095a4 push.v [-9] exposeFunction
+095ac callv.v 2
+095b0 popz.v 
+095b4 pushglb.v [-5] __katspeak__
+095bc pushi.e -9
+095c0 push.v [0] interface
+095c8 push.i power
+095d0 conv.i 
+095d4 push.s 'Power'
+095dc conv.s 
+095e0 dup.v 34818
+095e4 dup.v 0
+095e8 push.v [-9] exposeFunction
+095f0 callv.v 2
+095f4 popz.v 
+095f8 pushglb.v [-5] __katspeak__
+09600 pushi.e -9
+09604 push.v [0] interface
+0960c push.i sqr
+09614 conv.i 
+09618 push.s 'Sqr'
+09620 conv.s 
+09624 dup.v 34818
+09628 dup.v 0
+0962c push.v [-9] exposeFunction
+09634 callv.v 2
+09638 popz.v 
+0963c pushglb.v [-5] __katspeak__
+09644 pushi.e -9
+09648 push.v [0] interface
+09650 push.i sqrt
+09658 conv.i 
+0965c push.s 'Sqrt'
+09664 conv.s 
+09668 dup.v 34818
+0966c dup.v 0
+09670 push.v [-9] exposeFunction
+09678 callv.v 2
+0967c popz.v 
+09680 pushglb.v [-5] __katspeak__
+09688 pushi.e -9
+0968c push.v [0] interface
+09694 push.i log2
+0969c conv.i 
+096a0 push.s 'Log2'
+096a8 conv.s 
+096ac dup.v 34818
+096b0 dup.v 0
+096b4 push.v [-9] exposeFunction
+096bc callv.v 2
+096c0 popz.v 
+096c4 pushglb.v [-5] __katspeak__
+096cc pushi.e -9
+096d0 push.v [0] interface
+096d8 push.i log10
+096e0 conv.i 
+096e4 push.s 'Log10'
+096ec conv.s 
+096f0 dup.v 34818
+096f4 dup.v 0
+096f8 push.v [-9] exposeFunction
+09700 callv.v 2
+09704 popz.v 
+09708 pushglb.v [-5] __katspeak__
+09710 pushi.e -9
+09714 push.v [0] interface
+0971c push.i logn
+09724 conv.i 
+09728 push.s 'Logn'
+09730 conv.s 
+09734 dup.v 34818
+09738 dup.v 0
+0973c push.v [-9] exposeFunction
+09744 callv.v 2
+09748 popz.v 
+0974c pushglb.v [-5] __katspeak__
+09754 pushi.e -9
+09758 push.v [0] interface
+09760 push.i choose
+09768 conv.i 
+0976c push.s 'Choose'
+09774 conv.s 
+09778 dup.v 34818
+0977c dup.v 0
+09780 push.v [-9] exposeFunction
+09788 callv.v 2
+0978c popz.v 
+09790 pushglb.v [-5] __katspeak__
+09798 pushi.e -9
+0979c push.v [0] interface
+097a4 push.i random
+097ac conv.i 
+097b0 push.s 'Random'
+097b8 conv.s 
+097bc dup.v 34818
+097c0 dup.v 0
+097c4 push.v [-9] exposeFunction
+097cc callv.v 2
+097d0 popz.v 
+097d4 pushglb.v [-5] __katspeak__
+097dc pushi.e -9
+097e0 push.v [0] interface
+097e8 push.i random_range
+097f0 conv.i 
+097f4 push.s 'RandomRange'
+097fc conv.s 
+09800 dup.v 34818
+09804 dup.v 0
+09808 push.v [-9] exposeFunction
+09810 callv.v 2
+09814 popz.v 
+09818 pushglb.v [-5] __katspeak__
+09820 pushi.e -9
+09824 push.v [0] interface
+0982c push.i irandom
+09834 conv.i 
+09838 push.s 'Irandom'
+09840 conv.s 
+09844 dup.v 34818
+09848 dup.v 0
+0984c push.v [-9] exposeFunction
+09854 callv.v 2
+09858 popz.v 
+0985c pushglb.v [-5] __katspeak__
+09864 pushi.e -9
+09868 push.v [0] interface
+09870 push.i irandom_range
+09878 conv.i 
+0987c push.s 'IrandomRange'
+09884 conv.s 
+09888 dup.v 34818
+0988c dup.v 0
+09890 push.v [-9] exposeFunction
+09898 callv.v 2
+0989c popz.v 
+098a0 pushglb.v [-5] __katspeak__
+098a8 pushi.e -9
+098ac push.v [0] interface
+098b4 push.i arccos
+098bc conv.i 
+098c0 push.s 'Arccos'
+098c8 conv.s 
+098cc dup.v 34818
+098d0 dup.v 0
+098d4 push.v [-9] exposeFunction
+098dc callv.v 2
+098e0 popz.v 
+098e4 pushglb.v [-5] __katspeak__
+098ec pushi.e -9
+098f0 push.v [0] interface
+098f8 push.i arcsin
+09900 conv.i 
+09904 push.s 'Arcsin'
+0990c conv.s 
+09910 dup.v 34818
+09914 dup.v 0
+09918 push.v [-9] exposeFunction
+09920 callv.v 2
+09924 popz.v 
+09928 pushglb.v [-5] __katspeak__
+09930 pushi.e -9
+09934 push.v [0] interface
+0993c push.i arctan
+09944 conv.i 
+09948 push.s 'Arctan'
+09950 conv.s 
+09954 dup.v 34818
+09958 dup.v 0
+0995c push.v [-9] exposeFunction
+09964 callv.v 2
+09968 popz.v 
+0996c pushglb.v [-5] __katspeak__
+09974 pushi.e -9
+09978 push.v [0] interface
+09980 push.i arctan2
+09988 conv.i 
+0998c push.s 'Arctan2'
+09994 conv.s 
+09998 dup.v 34818
+0999c dup.v 0
+099a0 push.v [-9] exposeFunction
+099a8 callv.v 2
+099ac popz.v 
+099b0 pushglb.v [-5] __katspeak__
+099b8 pushi.e -9
+099bc push.v [0] interface
+099c4 push.i cos
+099cc conv.i 
+099d0 push.s 'Cos'
+099d8 conv.s 
+099dc dup.v 34818
+099e0 dup.v 0
+099e4 push.v [-9] exposeFunction
+099ec callv.v 2
+099f0 popz.v 
+099f4 pushglb.v [-5] __katspeak__
+099fc pushi.e -9
+09a00 push.v [0] interface
+09a08 push.i sin
+09a10 conv.i 
+09a14 push.s 'Sin'
+09a1c conv.s 
+09a20 dup.v 34818
+09a24 dup.v 0
+09a28 push.v [-9] exposeFunction
+09a30 callv.v 2
+09a34 popz.v 
+09a38 pushglb.v [-5] __katspeak__
+09a40 pushi.e -9
+09a44 push.v [0] interface
+09a4c push.i tan
+09a54 conv.i 
+09a58 push.s 'Tan'
+09a60 conv.s 
+09a64 dup.v 34818
+09a68 dup.v 0
+09a6c push.v [-9] exposeFunction
+09a74 callv.v 2
+09a78 popz.v 
+09a7c pushglb.v [-5] __katspeak__
+09a84 pushi.e -9
+09a88 push.v [0] interface
+09a90 push.i dcos
+09a98 conv.i 
+09a9c push.s 'Dcos'
+09aa4 conv.s 
+09aa8 dup.v 34818
+09aac dup.v 0
+09ab0 push.v [-9] exposeFunction
+09ab8 callv.v 2
+09abc popz.v 
+09ac0 pushglb.v [-5] __katspeak__
+09ac8 pushi.e -9
+09acc push.v [0] interface
+09ad4 push.i dsin
+09adc conv.i 
+09ae0 push.s 'Dsin'
+09ae8 conv.s 
+09aec dup.v 34818
+09af0 dup.v 0
+09af4 push.v [-9] exposeFunction
+09afc callv.v 2
+09b00 popz.v 
+09b04 pushglb.v [-5] __katspeak__
+09b0c pushi.e -9
+09b10 push.v [0] interface
+09b18 push.i dtan
+09b20 conv.i 
+09b24 push.s 'Dtan'
+09b2c conv.s 
+09b30 dup.v 34818
+09b34 dup.v 0
+09b38 push.v [-9] exposeFunction
+09b40 callv.v 2
+09b44 popz.v 
+09b48 pushglb.v [-5] __katspeak__
+09b50 pushi.e -9
+09b54 push.v [0] interface
+09b5c push.i darccos
+09b64 conv.i 
+09b68 push.s 'Darccos'
+09b70 conv.s 
+09b74 dup.v 34818
+09b78 dup.v 0
+09b7c push.v [-9] exposeFunction
+09b84 callv.v 2
+09b88 popz.v 
+09b8c pushglb.v [-5] __katspeak__
+09b94 pushi.e -9
+09b98 push.v [0] interface
+09ba0 push.i darcsin
+09ba8 conv.i 
+09bac push.s 'Darcsin'
+09bb4 conv.s 
+09bb8 dup.v 34818
+09bbc dup.v 0
+09bc0 push.v [-9] exposeFunction
+09bc8 callv.v 2
+09bcc popz.v 
+09bd0 pushglb.v [-5] __katspeak__
+09bd8 pushi.e -9
+09bdc push.v [0] interface
+09be4 push.i darctan
+09bec conv.i 
+09bf0 push.s 'Darctan'
+09bf8 conv.s 
+09bfc dup.v 34818
+09c00 dup.v 0
+09c04 push.v [-9] exposeFunction
+09c0c callv.v 2
+09c10 popz.v 
+09c14 pushglb.v [-5] __katspeak__
+09c1c pushi.e -9
+09c20 push.v [0] interface
+09c28 push.i darctan2
+09c30 conv.i 
+09c34 push.s 'Darctan2'
+09c3c conv.s 
+09c40 dup.v 34818
+09c44 dup.v 0
+09c48 push.v [-9] exposeFunction
+09c50 callv.v 2
+09c54 popz.v 
+09c58 pushglb.v [-5] __katspeak__
+09c60 pushi.e -9
+09c64 push.v [0] interface
+09c6c push.i degtorad
+09c74 conv.i 
+09c78 push.s 'Degtorad'
+09c80 conv.s 
+09c84 dup.v 34818
+09c88 dup.v 0
+09c8c push.v [-9] exposeFunction
+09c94 callv.v 2
+09c98 popz.v 
+09c9c pushglb.v [-5] __katspeak__
+09ca4 pushi.e -9
+09ca8 push.v [0] interface
+09cb0 push.i radtodeg
+09cb8 conv.i 
+09cbc push.s 'Radtodeg'
+09cc4 conv.s 
+09cc8 dup.v 34818
+09ccc dup.v 0
+09cd0 push.v [-9] exposeFunction
+09cd8 callv.v 2
+09cdc popz.v 
+09ce0 pushglb.v [-5] __katspeak__
+09ce8 pushi.e -9
+09cec push.v [0] interface
+09cf4 push.i dot_product
+09cfc conv.i 
+09d00 push.s 'DotProduct'
+09d08 conv.s 
+09d0c dup.v 34818
+09d10 dup.v 0
+09d14 push.v [-9] exposeFunction
+09d1c callv.v 2
+09d20 popz.v 
+09d24 pushglb.v [-5] __katspeak__
+09d2c pushi.e -9
+09d30 push.v [0] interface
+09d38 push.i angle_difference
+09d40 conv.i 
+09d44 push.s 'AngleDifference'
+09d4c conv.s 
+09d50 dup.v 34818
+09d54 dup.v 0
+09d58 push.v [-9] exposeFunction
+09d60 callv.v 2
+09d64 popz.v 
+09d68 pushglb.v [-5] __katspeak__
+09d70 pushi.e -9
+09d74 push.v [0] interface
+09d7c b.d -> 09e8c
+09d80 push.v [-15] argument0
+09d88 call.i asset_get_index argc=1
+09d90 pop.v [-7] _object
+09d98 pushloc.v [-7] _object
+09da0 call.i object_exists argc=1
+09da8 conv.v 
+09dac bf.d -> 09de8
+09db0 pushloc.v [-7] _object
+09db8 pushi.e -9
+09dbc pushenv.d -> 09de0
+09dc0 push.v [-6] id
+09dc8 pop.v [-7] $$$$temp$$$$
+09dd0 popenv.d -> -3f6230
+09dd4 push.v [-7] $$$$temp$$$$
+09ddc ret.v 
+09de0 popenv.e -> 09dc0
+09de4 b.d -> 09e7c
+09de8 push.v [-15] argument0
+09df0 pushglb.v [-5] Mods_Objects
+09df8 call.i variable_struct_exists argc=2
+09e00 conv.v 
+09e04 bf.d -> 09e7c
+09e08 push.v [-15] argument0
+09e10 pushglb.v [-5] Mods_Objects
+09e18 call.i variable_struct_get argc=2
+09e20 pushi.e -9
+09e24 push.v [0] object_type
+09e2c pushi.e -9
+09e30 pushenv.d -> 09e78
+09e34 push.v [-6] object_events
+09e3c pushi.e -9
+09e40 push.v [0] object_id
+09e48 push.v [-15] argument0
+09e50 cmp.v ==
+09e54 bf.d -> 09e78
+09e58 push.v [-6] id
+09e60 pop.v [-7] $$$$temp$$$$
+09e68 popenv.d -> -3f6198
+09e6c push.v [-7] $$$$temp$$$$
+09e74 ret.v 
+09e78 popenv.e -> 09e34
+09e7c pushi.e -1
+09e80 conv.i 
+09e84 ret.v 
+09e88 exit.i 
+09e8c push.i gml_Script_anon@50919@mods_expose_functions@scr_mods
+09e94 conv.i 
+09e98 pushi.e -1
+09e9c conv.i 
+09ea0 call.i method argc=2
+09ea8 push.s 'GetInstanceOfObject'
+09eb0 conv.s 
+09eb4 dup.v 34818
+09eb8 dup.v 0
+09ebc push.v [-9] exposeFunction
+09ec4 callv.v 2
+09ec8 popz.v 
+09ecc pushglb.v [-5] __katspeak__
+09ed4 pushi.e -9
+09ed8 push.v [0] interface
+09ee0 push.i draw_self
+09ee8 conv.i 
+09eec push.s 'DrawSelf'
+09ef4 conv.s 
+09ef8 dup.v 34818
+09efc dup.v 0
+09f00 push.v [-9] exposeFunction
+09f08 callv.v 2
+09f0c popz.v 
+09f10 pushglb.v [-5] __katspeak__
+09f18 pushi.e -9
+09f1c push.v [0] interface
+09f24 push.i draw_sprite
+09f2c conv.i 
+09f30 push.s 'DrawSprite'
+09f38 conv.s 
+09f3c dup.v 34818
+09f40 dup.v 0
+09f44 push.v [-9] exposeFunction
+09f4c callv.v 2
+09f50 popz.v 
+09f54 pushglb.v [-5] __katspeak__
+09f5c pushi.e -9
+09f60 push.v [0] interface
+09f68 push.i draw_sprite_ext
+09f70 conv.i 
+09f74 push.s 'DrawSpriteExt'
+09f7c conv.s 
+09f80 dup.v 34818
+09f84 dup.v 0
+09f88 push.v [-9] exposeFunction
+09f90 callv.v 2
+09f94 popz.v 
+09f98 pushglb.v [-5] __katspeak__
+09fa0 pushi.e -9
+09fa4 push.v [0] interface
+09fac push.i draw_sprite_stretched
+09fb4 conv.i 
+09fb8 push.s 'DrawSpriteStretched'
+09fc0 conv.s 
+09fc4 dup.v 34818
+09fc8 dup.v 0
+09fcc push.v [-9] exposeFunction
+09fd4 callv.v 2
+09fd8 popz.v 
+09fdc pushglb.v [-5] __katspeak__
+09fe4 pushi.e -9
+09fe8 push.v [0] interface
+09ff0 push.i draw_sprite_stretched_ext
+09ff8 conv.i 
+09ffc push.s 'DrawSpriteStretchedExt'
+0a004 conv.s 
+0a008 dup.v 34818
+0a00c dup.v 0
+0a010 push.v [-9] exposeFunction
+0a018 callv.v 2
+0a01c popz.v 
+0a020 pushglb.v [-5] __katspeak__
+0a028 pushi.e -9
+0a02c push.v [0] interface
+0a034 push.i draw_sprite_part
+0a03c conv.i 
+0a040 push.s 'DrawSpriteSprite'
+0a048 conv.s 
+0a04c dup.v 34818
+0a050 dup.v 0
+0a054 push.v [-9] exposeFunction
+0a05c callv.v 2
+0a060 popz.v 
+0a064 pushglb.v [-5] __katspeak__
+0a06c pushi.e -9
+0a070 push.v [0] interface
+0a078 push.i draw_sprite_part_ext
+0a080 conv.i 
+0a084 push.s 'DrawSpriteSpriteExt'
+0a08c conv.s 
+0a090 dup.v 34818
+0a094 dup.v 0
+0a098 push.v [-9] exposeFunction
+0a0a0 callv.v 2
+0a0a4 popz.v 
+0a0a8 pushglb.v [-5] __katspeak__
+0a0b0 pushi.e -9
+0a0b4 push.v [0] interface
+0a0bc push.i draw_sprite_pos
+0a0c4 conv.i 
+0a0c8 push.s 'DrawSpritePos'
+0a0d0 conv.s 
+0a0d4 dup.v 34818
+0a0d8 dup.v 0
+0a0dc push.v [-9] exposeFunction
+0a0e4 callv.v 2
+0a0e8 popz.v 
+0a0ec pushglb.v [-5] __katspeak__
+0a0f4 pushi.e -9
+0a0f8 push.v [0] interface
+0a100 push.i draw_sprite_part
+0a108 conv.i 
+0a10c push.s 'DrawSpritePart'
+0a114 conv.s 
+0a118 dup.v 34818
+0a11c dup.v 0
+0a120 push.v [-9] exposeFunction
+0a128 callv.v 2
+0a12c popz.v 
+0a130 pushglb.v [-5] __katspeak__
+0a138 pushi.e -9
+0a13c push.v [0] interface
+0a144 push.i draw_sprite_part_ext
+0a14c conv.i 
+0a150 push.s 'DrawSpritePartExt'
+0a158 conv.s 
+0a15c dup.v 34818
+0a160 dup.v 0
+0a164 push.v [-9] exposeFunction
+0a16c callv.v 2
+0a170 popz.v 
+0a174 pushglb.v [-5] __katspeak__
+0a17c pushi.e -9
+0a180 push.v [0] interface
+0a188 push.i draw_sprite_general
+0a190 conv.i 
+0a194 push.s 'DrawSpriteGeneral'
+0a19c conv.s 
+0a1a0 dup.v 34818
+0a1a4 dup.v 0
+0a1a8 push.v [-9] exposeFunction
+0a1b0 callv.v 2
+0a1b4 popz.v 
+0a1b8 pushglb.v [-5] __katspeak__
+0a1c0 pushi.e -9
+0a1c4 push.v [0] interface
+0a1cc push.i draw_sprite_tiled
+0a1d4 conv.i 
+0a1d8 push.s 'DrawSpriteTiled'
+0a1e0 conv.s 
+0a1e4 dup.v 34818
+0a1e8 dup.v 0
+0a1ec push.v [-9] exposeFunction
+0a1f4 callv.v 2
+0a1f8 popz.v 
+0a1fc pushglb.v [-5] __katspeak__
+0a204 pushi.e -9
+0a208 push.v [0] interface
+0a210 push.i draw_sprite_tiled_ext
+0a218 conv.i 
+0a21c push.s 'DrawSpriteTiledExt'
+0a224 conv.s 
+0a228 dup.v 34818
+0a22c dup.v 0
+0a230 push.v [-9] exposeFunction
+0a238 callv.v 2
+0a23c popz.v 
+0a240 pushglb.v [-5] __katspeak__
+0a248 pushi.e -9
+0a24c push.v [0] interface
+0a254 push.i keyboard_check
+0a25c conv.i 
+0a260 push.s 'KeyboardCheck'
+0a268 conv.s 
+0a26c dup.v 34818
+0a270 dup.v 0
+0a274 push.v [-9] exposeFunction
+0a27c callv.v 2
+0a280 popz.v 
+0a284 pushglb.v [-5] __katspeak__
+0a28c pushi.e -9
+0a290 push.v [0] interface
+0a298 push.i keyboard_check_pressed
+0a2a0 conv.i 
+0a2a4 push.s 'KeyboardCheckPressed'
+0a2ac conv.s 
+0a2b0 dup.v 34818
+0a2b4 dup.v 0
+0a2b8 push.v [-9] exposeFunction
+0a2c0 callv.v 2
+0a2c4 popz.v 
+0a2c8 pushglb.v [-5] __katspeak__
+0a2d0 pushi.e -9
+0a2d4 push.v [0] interface
+0a2dc push.i keyboard_check_released
+0a2e4 conv.i 
+0a2e8 push.s 'KeyboardCheckReleased'
+0a2f0 conv.s 
+0a2f4 dup.v 34818
+0a2f8 dup.v 0
+0a2fc push.v [-9] exposeFunction
+0a304 callv.v 2
+0a308 popz.v 
+0a30c pushglb.v [-5] __katspeak__
+0a314 pushi.e -9
+0a318 push.v [0] interface
+0a320 push.i mouse_check_button
+0a328 conv.i 
+0a32c push.s 'MouseCheckButton'
+0a334 conv.s 
+0a338 dup.v 34818
+0a33c dup.v 0
+0a340 push.v [-9] exposeFunction
+0a348 callv.v 2
+0a34c popz.v 
+0a350 pushglb.v [-5] __katspeak__
+0a358 pushi.e -9
+0a35c push.v [0] interface
+0a364 push.i mouse_check_button_pressed
+0a36c conv.i 
+0a370 push.s 'MouseCheckButtonPressed'
+0a378 conv.s 
+0a37c dup.v 34818
+0a380 dup.v 0
+0a384 push.v [-9] exposeFunction
+0a38c callv.v 2
+0a390 popz.v 
+0a394 pushglb.v [-5] __katspeak__
+0a39c pushi.e -9
+0a3a0 push.v [0] interface
+0a3a8 push.i mouse_check_button_released
+0a3b0 conv.i 
+0a3b4 push.s 'MouseCheckButtonReleased'
+0a3bc conv.s 
+0a3c0 dup.v 34818
+0a3c4 dup.v 0
+0a3c8 push.v [-9] exposeFunction
+0a3d0 callv.v 2
+0a3d4 popz.v 
+0a3d8 pushglb.v [-5] __katspeak__
+0a3e0 pushi.e -9
+0a3e4 push.v [0] interface
+0a3ec push.i ord
+0a3f4 conv.i 
+0a3f8 push.s 'Ord'
+0a400 conv.s 
+0a404 dup.v 34818
+0a408 dup.v 0
+0a40c push.v [-9] exposeFunction
+0a414 callv.v 2
+0a418 popz.v 
+0a41c pushglb.v [-5] __katspeak__
+0a424 pushi.e -9
+0a428 push.v [0] interface
+0a430 pushi.e 0
+0a434 conv.i 
+0a438 push.s 'vk_nokey'
+0a440 conv.s 
+0a444 dup.v 34818
+0a448 dup.v 0
+0a44c push.v [-9] exposeConstant
+0a454 callv.v 2
+0a458 popz.v 
+0a45c pushglb.v [-5] __katspeak__
+0a464 pushi.e -9
+0a468 push.v [0] interface
+0a470 pushi.e 1
+0a474 conv.i 
+0a478 push.s 'vk_anykey'
+0a480 conv.s 
+0a484 dup.v 34818
+0a488 dup.v 0
+0a48c push.v [-9] exposeConstant
+0a494 callv.v 2
+0a498 popz.v 
+0a49c pushglb.v [-5] __katspeak__
+0a4a4 pushi.e -9
+0a4a8 push.v [0] interface
+0a4b0 pushi.e 13
+0a4b4 conv.i 
+0a4b8 push.s 'vk_enter'
+0a4c0 conv.s 
+0a4c4 dup.v 34818
+0a4c8 dup.v 0
+0a4cc push.v [-9] exposeConstant
+0a4d4 callv.v 2
+0a4d8 popz.v 
+0a4dc pushglb.v [-5] __katspeak__
+0a4e4 pushi.e -9
+0a4e8 push.v [0] interface
+0a4f0 pushi.e 13
+0a4f4 conv.i 
+0a4f8 push.s 'vk_return'
+0a500 conv.s 
+0a504 dup.v 34818
+0a508 dup.v 0
+0a50c push.v [-9] exposeConstant
+0a514 callv.v 2
+0a518 popz.v 
+0a51c pushglb.v [-5] __katspeak__
+0a524 pushi.e -9
+0a528 push.v [0] interface
+0a530 pushi.e 16
+0a534 conv.i 
+0a538 push.s 'vk_shift'
+0a540 conv.s 
+0a544 dup.v 34818
+0a548 dup.v 0
+0a54c push.v [-9] exposeConstant
+0a554 callv.v 2
+0a558 popz.v 
+0a55c pushglb.v [-5] __katspeak__
+0a564 pushi.e -9
+0a568 push.v [0] interface
+0a570 pushi.e 17
+0a574 conv.i 
+0a578 push.s 'vk_control'
+0a580 conv.s 
+0a584 dup.v 34818
+0a588 dup.v 0
+0a58c push.v [-9] exposeConstant
+0a594 callv.v 2
+0a598 popz.v 
+0a59c pushglb.v [-5] __katspeak__
+0a5a4 pushi.e -9
+0a5a8 push.v [0] interface
+0a5b0 pushi.e 18
+0a5b4 conv.i 
+0a5b8 push.s 'vk_alt'
+0a5c0 conv.s 
+0a5c4 dup.v 34818
+0a5c8 dup.v 0
+0a5cc push.v [-9] exposeConstant
+0a5d4 callv.v 2
+0a5d8 popz.v 
+0a5dc pushglb.v [-5] __katspeak__
+0a5e4 pushi.e -9
+0a5e8 push.v [0] interface
+0a5f0 pushi.e 27
+0a5f4 conv.i 
+0a5f8 push.s 'vk_escape'
+0a600 conv.s 
+0a604 dup.v 34818
+0a608 dup.v 0
+0a60c push.v [-9] exposeConstant
+0a614 callv.v 2
+0a618 popz.v 
+0a61c pushglb.v [-5] __katspeak__
+0a624 pushi.e -9
+0a628 push.v [0] interface
+0a630 pushi.e 32
+0a634 conv.i 
+0a638 push.s 'vk_space'
+0a640 conv.s 
+0a644 dup.v 34818
+0a648 dup.v 0
+0a64c push.v [-9] exposeConstant
+0a654 callv.v 2
+0a658 popz.v 
+0a65c pushglb.v [-5] __katspeak__
+0a664 pushi.e -9
+0a668 push.v [0] interface
+0a670 pushi.e 8
+0a674 conv.i 
+0a678 push.s 'vk_backspace'
+0a680 conv.s 
+0a684 dup.v 34818
+0a688 dup.v 0
+0a68c push.v [-9] exposeConstant
+0a694 callv.v 2
+0a698 popz.v 
+0a69c pushglb.v [-5] __katspeak__
+0a6a4 pushi.e -9
+0a6a8 push.v [0] interface
+0a6b0 pushi.e 9
+0a6b4 conv.i 
+0a6b8 push.s 'vk_tab'
+0a6c0 conv.s 
+0a6c4 dup.v 34818
+0a6c8 dup.v 0
+0a6cc push.v [-9] exposeConstant
+0a6d4 callv.v 2
+0a6d8 popz.v 
+0a6dc pushglb.v [-5] __katspeak__
+0a6e4 pushi.e -9
+0a6e8 push.v [0] interface
+0a6f0 pushi.e 19
+0a6f4 conv.i 
+0a6f8 push.s 'vk_pause'
+0a700 conv.s 
+0a704 dup.v 34818
+0a708 dup.v 0
+0a70c push.v [-9] exposeConstant
+0a714 callv.v 2
+0a718 popz.v 
+0a71c pushglb.v [-5] __katspeak__
+0a724 pushi.e -9
+0a728 push.v [0] interface
+0a730 pushi.e 44
+0a734 conv.i 
+0a738 push.s 'vk_printscreen'
+0a740 conv.s 
+0a744 dup.v 34818
+0a748 dup.v 0
+0a74c push.v [-9] exposeConstant
+0a754 callv.v 2
+0a758 popz.v 
+0a75c pushglb.v [-5] __katspeak__
+0a764 pushi.e -9
+0a768 push.v [0] interface
+0a770 pushi.e 37
+0a774 conv.i 
+0a778 push.s 'vk_left'
+0a780 conv.s 
+0a784 dup.v 34818
+0a788 dup.v 0
+0a78c push.v [-9] exposeConstant
+0a794 callv.v 2
+0a798 popz.v 
+0a79c pushglb.v [-5] __katspeak__
+0a7a4 pushi.e -9
+0a7a8 push.v [0] interface
+0a7b0 pushi.e 39
+0a7b4 conv.i 
+0a7b8 push.s 'vk_right'
+0a7c0 conv.s 
+0a7c4 dup.v 34818
+0a7c8 dup.v 0
+0a7cc push.v [-9] exposeConstant
+0a7d4 callv.v 2
+0a7d8 popz.v 
+0a7dc pushglb.v [-5] __katspeak__
+0a7e4 pushi.e -9
+0a7e8 push.v [0] interface
+0a7f0 pushi.e 38
+0a7f4 conv.i 
+0a7f8 push.s 'vk_up'
+0a800 conv.s 
+0a804 dup.v 34818
+0a808 dup.v 0
+0a80c push.v [-9] exposeConstant
+0a814 callv.v 2
+0a818 popz.v 
+0a81c pushglb.v [-5] __katspeak__
+0a824 pushi.e -9
+0a828 push.v [0] interface
+0a830 pushi.e 40
+0a834 conv.i 
+0a838 push.s 'vk_down'
+0a840 conv.s 
+0a844 dup.v 34818
+0a848 dup.v 0
+0a84c push.v [-9] exposeConstant
+0a854 callv.v 2
+0a858 popz.v 
+0a85c pushglb.v [-5] __katspeak__
+0a864 pushi.e -9
+0a868 push.v [0] interface
+0a870 pushi.e 36
+0a874 conv.i 
+0a878 push.s 'vk_home'
+0a880 conv.s 
+0a884 dup.v 34818
+0a888 dup.v 0
+0a88c push.v [-9] exposeConstant
+0a894 callv.v 2
+0a898 popz.v 
+0a89c pushglb.v [-5] __katspeak__
+0a8a4 pushi.e -9
+0a8a8 push.v [0] interface
+0a8b0 pushi.e 35
+0a8b4 conv.i 
+0a8b8 push.s 'vk_end'
+0a8c0 conv.s 
+0a8c4 dup.v 34818
+0a8c8 dup.v 0
+0a8cc push.v [-9] exposeConstant
+0a8d4 callv.v 2
+0a8d8 popz.v 
+0a8dc pushglb.v [-5] __katspeak__
+0a8e4 pushi.e -9
+0a8e8 push.v [0] interface
+0a8f0 pushi.e 46
+0a8f4 conv.i 
+0a8f8 push.s 'vk_delete'
+0a900 conv.s 
+0a904 dup.v 34818
+0a908 dup.v 0
+0a90c push.v [-9] exposeConstant
+0a914 callv.v 2
+0a918 popz.v 
+0a91c pushglb.v [-5] __katspeak__
+0a924 pushi.e -9
+0a928 push.v [0] interface
+0a930 pushi.e 45
+0a934 conv.i 
+0a938 push.s 'vk_insert'
+0a940 conv.s 
+0a944 dup.v 34818
+0a948 dup.v 0
+0a94c push.v [-9] exposeConstant
+0a954 callv.v 2
+0a958 popz.v 
+0a95c pushglb.v [-5] __katspeak__
+0a964 pushi.e -9
+0a968 push.v [0] interface
+0a970 pushi.e 33
+0a974 conv.i 
+0a978 push.s 'vk_pageup'
+0a980 conv.s 
+0a984 dup.v 34818
+0a988 dup.v 0
+0a98c push.v [-9] exposeConstant
+0a994 callv.v 2
+0a998 popz.v 
+0a99c pushglb.v [-5] __katspeak__
+0a9a4 pushi.e -9
+0a9a8 push.v [0] interface
+0a9b0 pushi.e 34
+0a9b4 conv.i 
+0a9b8 push.s 'vk_pagedown'
+0a9c0 conv.s 
+0a9c4 dup.v 34818
+0a9c8 dup.v 0
+0a9cc push.v [-9] exposeConstant
+0a9d4 callv.v 2
+0a9d8 popz.v 
+0a9dc pushglb.v [-5] __katspeak__
+0a9e4 pushi.e -9
+0a9e8 push.v [0] interface
+0a9f0 pushi.e 112
+0a9f4 conv.i 
+0a9f8 push.s 'vk_f1'
+0aa00 conv.s 
+0aa04 dup.v 34818
+0aa08 dup.v 0
+0aa0c push.v [-9] exposeConstant
+0aa14 callv.v 2
+0aa18 popz.v 
+0aa1c pushglb.v [-5] __katspeak__
+0aa24 pushi.e -9
+0aa28 push.v [0] interface
+0aa30 pushi.e 113
+0aa34 conv.i 
+0aa38 push.s 'vk_f2'
+0aa40 conv.s 
+0aa44 dup.v 34818
+0aa48 dup.v 0
+0aa4c push.v [-9] exposeConstant
+0aa54 callv.v 2
+0aa58 popz.v 
+0aa5c pushglb.v [-5] __katspeak__
+0aa64 pushi.e -9
+0aa68 push.v [0] interface
+0aa70 pushi.e 114
+0aa74 conv.i 
+0aa78 push.s 'vk_f3'
+0aa80 conv.s 
+0aa84 dup.v 34818
+0aa88 dup.v 0
+0aa8c push.v [-9] exposeConstant
+0aa94 callv.v 2
+0aa98 popz.v 
+0aa9c pushglb.v [-5] __katspeak__
+0aaa4 pushi.e -9
+0aaa8 push.v [0] interface
+0aab0 pushi.e 115
+0aab4 conv.i 
+0aab8 push.s 'vk_f4'
+0aac0 conv.s 
+0aac4 dup.v 34818
+0aac8 dup.v 0
+0aacc push.v [-9] exposeConstant
+0aad4 callv.v 2
+0aad8 popz.v 
+0aadc pushglb.v [-5] __katspeak__
+0aae4 pushi.e -9
+0aae8 push.v [0] interface
+0aaf0 pushi.e 116
+0aaf4 conv.i 
+0aaf8 push.s 'vk_f5'
+0ab00 conv.s 
+0ab04 dup.v 34818
+0ab08 dup.v 0
+0ab0c push.v [-9] exposeConstant
+0ab14 callv.v 2
+0ab18 popz.v 
+0ab1c pushglb.v [-5] __katspeak__
+0ab24 pushi.e -9
+0ab28 push.v [0] interface
+0ab30 pushi.e 117
+0ab34 conv.i 
+0ab38 push.s 'vk_f6'
+0ab40 conv.s 
+0ab44 dup.v 34818
+0ab48 dup.v 0
+0ab4c push.v [-9] exposeConstant
+0ab54 callv.v 2
+0ab58 popz.v 
+0ab5c pushglb.v [-5] __katspeak__
+0ab64 pushi.e -9
+0ab68 push.v [0] interface
+0ab70 pushi.e 118
+0ab74 conv.i 
+0ab78 push.s 'vk_f7'
+0ab80 conv.s 
+0ab84 dup.v 34818
+0ab88 dup.v 0
+0ab8c push.v [-9] exposeConstant
+0ab94 callv.v 2
+0ab98 popz.v 
+0ab9c pushglb.v [-5] __katspeak__
+0aba4 pushi.e -9
+0aba8 push.v [0] interface
+0abb0 pushi.e 119
+0abb4 conv.i 
+0abb8 push.s 'vk_f8'
+0abc0 conv.s 
+0abc4 dup.v 34818
+0abc8 dup.v 0
+0abcc push.v [-9] exposeConstant
+0abd4 callv.v 2
+0abd8 popz.v 
+0abdc pushglb.v [-5] __katspeak__
+0abe4 pushi.e -9
+0abe8 push.v [0] interface
+0abf0 pushi.e 120
+0abf4 conv.i 
+0abf8 push.s 'vk_f9'
+0ac00 conv.s 
+0ac04 dup.v 34818
+0ac08 dup.v 0
+0ac0c push.v [-9] exposeConstant
+0ac14 callv.v 2
+0ac18 popz.v 
+0ac1c pushglb.v [-5] __katspeak__
+0ac24 pushi.e -9
+0ac28 push.v [0] interface
+0ac30 pushi.e 121
+0ac34 conv.i 
+0ac38 push.s 'vk_f10'
+0ac40 conv.s 
+0ac44 dup.v 34818
+0ac48 dup.v 0
+0ac4c push.v [-9] exposeConstant
+0ac54 callv.v 2
+0ac58 popz.v 
+0ac5c pushglb.v [-5] __katspeak__
+0ac64 pushi.e -9
+0ac68 push.v [0] interface
+0ac70 pushi.e 122
+0ac74 conv.i 
+0ac78 push.s 'vk_f11'
+0ac80 conv.s 
+0ac84 dup.v 34818
+0ac88 dup.v 0
+0ac8c push.v [-9] exposeConstant
+0ac94 callv.v 2
+0ac98 popz.v 
+0ac9c pushglb.v [-5] __katspeak__
+0aca4 pushi.e -9
+0aca8 push.v [0] interface
+0acb0 pushi.e 123
+0acb4 conv.i 
+0acb8 push.s 'vk_f12'
+0acc0 conv.s 
+0acc4 dup.v 34818
+0acc8 dup.v 0
+0accc push.v [-9] exposeConstant
+0acd4 callv.v 2
+0acd8 popz.v 
+0acdc pushglb.v [-5] __katspeak__
+0ace4 pushi.e -9
+0ace8 push.v [0] interface
+0acf0 pushi.e 96
+0acf4 conv.i 
+0acf8 push.s 'vk_numpad0'
+0ad00 conv.s 
+0ad04 dup.v 34818
+0ad08 dup.v 0
+0ad0c push.v [-9] exposeConstant
+0ad14 callv.v 2
+0ad18 popz.v 
+0ad1c pushglb.v [-5] __katspeak__
+0ad24 pushi.e -9
+0ad28 push.v [0] interface
+0ad30 pushi.e 97
+0ad34 conv.i 
+0ad38 push.s 'vk_numpad1'
+0ad40 conv.s 
+0ad44 dup.v 34818
+0ad48 dup.v 0
+0ad4c push.v [-9] exposeConstant
+0ad54 callv.v 2
+0ad58 popz.v 
+0ad5c pushglb.v [-5] __katspeak__
+0ad64 pushi.e -9
+0ad68 push.v [0] interface
+0ad70 pushi.e 98
+0ad74 conv.i 
+0ad78 push.s 'vk_numpad2'
+0ad80 conv.s 
+0ad84 dup.v 34818
+0ad88 dup.v 0
+0ad8c push.v [-9] exposeConstant
+0ad94 callv.v 2
+0ad98 popz.v 
+0ad9c pushglb.v [-5] __katspeak__
+0ada4 pushi.e -9
+0ada8 push.v [0] interface
+0adb0 pushi.e 99
+0adb4 conv.i 
+0adb8 push.s 'vk_numpad3'
+0adc0 conv.s 
+0adc4 dup.v 34818
+0adc8 dup.v 0
+0adcc push.v [-9] exposeConstant
+0add4 callv.v 2
+0add8 popz.v 
+0addc pushglb.v [-5] __katspeak__
+0ade4 pushi.e -9
+0ade8 push.v [0] interface
+0adf0 pushi.e 100
+0adf4 conv.i 
+0adf8 push.s 'vk_numpad4'
+0ae00 conv.s 
+0ae04 dup.v 34818
+0ae08 dup.v 0
+0ae0c push.v [-9] exposeConstant
+0ae14 callv.v 2
+0ae18 popz.v 
+0ae1c pushglb.v [-5] __katspeak__
+0ae24 pushi.e -9
+0ae28 push.v [0] interface
+0ae30 pushi.e 101
+0ae34 conv.i 
+0ae38 push.s 'vk_numpad5'
+0ae40 conv.s 
+0ae44 dup.v 34818
+0ae48 dup.v 0
+0ae4c push.v [-9] exposeConstant
+0ae54 callv.v 2
+0ae58 popz.v 
+0ae5c pushglb.v [-5] __katspeak__
+0ae64 pushi.e -9
+0ae68 push.v [0] interface
+0ae70 pushi.e 102
+0ae74 conv.i 
+0ae78 push.s 'vk_numpad6'
+0ae80 conv.s 
+0ae84 dup.v 34818
+0ae88 dup.v 0
+0ae8c push.v [-9] exposeConstant
+0ae94 callv.v 2
+0ae98 popz.v 
+0ae9c pushglb.v [-5] __katspeak__
+0aea4 pushi.e -9
+0aea8 push.v [0] interface
+0aeb0 pushi.e 103
+0aeb4 conv.i 
+0aeb8 push.s 'vk_numpad7'
+0aec0 conv.s 
+0aec4 dup.v 34818
+0aec8 dup.v 0
+0aecc push.v [-9] exposeConstant
+0aed4 callv.v 2
+0aed8 popz.v 
+0aedc pushglb.v [-5] __katspeak__
+0aee4 pushi.e -9
+0aee8 push.v [0] interface
+0aef0 pushi.e 104
+0aef4 conv.i 
+0aef8 push.s 'vk_numpad8'
+0af00 conv.s 
+0af04 dup.v 34818
+0af08 dup.v 0
+0af0c push.v [-9] exposeConstant
+0af14 callv.v 2
+0af18 popz.v 
+0af1c pushglb.v [-5] __katspeak__
+0af24 pushi.e -9
+0af28 push.v [0] interface
+0af30 pushi.e 105
+0af34 conv.i 
+0af38 push.s 'vk_numpad9'
+0af40 conv.s 
+0af44 dup.v 34818
+0af48 dup.v 0
+0af4c push.v [-9] exposeConstant
+0af54 callv.v 2
+0af58 popz.v 
+0af5c pushglb.v [-5] __katspeak__
+0af64 pushi.e -9
+0af68 push.v [0] interface
+0af70 pushi.e 111
+0af74 conv.i 
+0af78 push.s 'vk_divide'
+0af80 conv.s 
+0af84 dup.v 34818
+0af88 dup.v 0
+0af8c push.v [-9] exposeConstant
+0af94 callv.v 2
+0af98 popz.v 
+0af9c pushglb.v [-5] __katspeak__
+0afa4 pushi.e -9
+0afa8 push.v [0] interface
+0afb0 pushi.e 106
+0afb4 conv.i 
+0afb8 push.s 'vk_multiply'
+0afc0 conv.s 
+0afc4 dup.v 34818
+0afc8 dup.v 0
+0afcc push.v [-9] exposeConstant
+0afd4 callv.v 2
+0afd8 popz.v 
+0afdc pushglb.v [-5] __katspeak__
+0afe4 pushi.e -9
+0afe8 push.v [0] interface
+0aff0 pushi.e 109
+0aff4 conv.i 
+0aff8 push.s 'vk_subtract'
+0b000 conv.s 
+0b004 dup.v 34818
+0b008 dup.v 0
+0b00c push.v [-9] exposeConstant
+0b014 callv.v 2
+0b018 popz.v 
+0b01c pushglb.v [-5] __katspeak__
+0b024 pushi.e -9
+0b028 push.v [0] interface
+0b030 pushi.e 107
+0b034 conv.i 
+0b038 push.s 'vk_add'
+0b040 conv.s 
+0b044 dup.v 34818
+0b048 dup.v 0
+0b04c push.v [-9] exposeConstant
+0b054 callv.v 2
+0b058 popz.v 
+0b05c pushglb.v [-5] __katspeak__
+0b064 pushi.e -9
+0b068 push.v [0] interface
+0b070 pushi.e 110
+0b074 conv.i 
+0b078 push.s 'vk_decimal'
+0b080 conv.s 
+0b084 dup.v 34818
+0b088 dup.v 0
+0b08c push.v [-9] exposeConstant
+0b094 callv.v 2
+0b098 popz.v 
+0b09c pushglb.v [-5] __katspeak__
+0b0a4 pushi.e -9
+0b0a8 push.v [0] interface
+0b0b0 pushi.e 160
+0b0b4 conv.i 
+0b0b8 push.s 'vk_lshift'
+0b0c0 conv.s 
+0b0c4 dup.v 34818
+0b0c8 dup.v 0
+0b0cc push.v [-9] exposeConstant
+0b0d4 callv.v 2
+0b0d8 popz.v 
+0b0dc pushglb.v [-5] __katspeak__
+0b0e4 pushi.e -9
+0b0e8 push.v [0] interface
+0b0f0 pushi.e 162
+0b0f4 conv.i 
+0b0f8 push.s 'vk_lcontrol'
+0b100 conv.s 
+0b104 dup.v 34818
+0b108 dup.v 0
+0b10c push.v [-9] exposeConstant
+0b114 callv.v 2
+0b118 popz.v 
+0b11c pushglb.v [-5] __katspeak__
+0b124 pushi.e -9
+0b128 push.v [0] interface
+0b130 pushi.e 164
+0b134 conv.i 
+0b138 push.s 'vk_lalt'
+0b140 conv.s 
+0b144 dup.v 34818
+0b148 dup.v 0
+0b14c push.v [-9] exposeConstant
+0b154 callv.v 2
+0b158 popz.v 
+0b15c pushglb.v [-5] __katspeak__
+0b164 pushi.e -9
+0b168 push.v [0] interface
+0b170 pushi.e 161
+0b174 conv.i 
+0b178 push.s 'vk_rshift'
+0b180 conv.s 
+0b184 dup.v 34818
+0b188 dup.v 0
+0b18c push.v [-9] exposeConstant
+0b194 callv.v 2
+0b198 popz.v 
+0b19c pushglb.v [-5] __katspeak__
+0b1a4 pushi.e -9
+0b1a8 push.v [0] interface
+0b1b0 pushi.e 163
+0b1b4 conv.i 
+0b1b8 push.s 'vk_rcontrol'
+0b1c0 conv.s 
+0b1c4 dup.v 34818
+0b1c8 dup.v 0
+0b1cc push.v [-9] exposeConstant
+0b1d4 callv.v 2
+0b1d8 popz.v 
+0b1dc pushglb.v [-5] __katspeak__
+0b1e4 pushi.e -9
+0b1e8 push.v [0] interface
+0b1f0 pushi.e 165
+0b1f4 conv.i 
+0b1f8 push.s 'vk_ralt'
+0b200 conv.s 
+0b204 dup.v 34818
+0b208 dup.v 0
+0b20c push.v [-9] exposeConstant
+0b214 callv.v 2
+0b218 popz.v 
+0b21c pushglb.v [-5] __katspeak__
+0b224 pushi.e -9
+0b228 push.v [0] interface
+0b230 pushi.e -1
+0b234 conv.i 
+0b238 push.s 'mb_any'
+0b240 conv.s 
+0b244 dup.v 34818
+0b248 dup.v 0
+0b24c push.v [-9] exposeConstant
+0b254 callv.v 2
+0b258 popz.v 
+0b25c pushglb.v [-5] __katspeak__
+0b264 pushi.e -9
+0b268 push.v [0] interface
+0b270 pushi.e 0
+0b274 conv.i 
+0b278 push.s 'mb_none'
+0b280 conv.s 
+0b284 dup.v 34818
+0b288 dup.v 0
+0b28c push.v [-9] exposeConstant
+0b294 callv.v 2
+0b298 popz.v 
+0b29c pushglb.v [-5] __katspeak__
+0b2a4 pushi.e -9
+0b2a8 push.v [0] interface
+0b2b0 pushi.e 1
+0b2b4 conv.i 
+0b2b8 push.s 'mb_left'
+0b2c0 conv.s 
+0b2c4 dup.v 34818
+0b2c8 dup.v 0
+0b2cc push.v [-9] exposeConstant
+0b2d4 callv.v 2
+0b2d8 popz.v 
+0b2dc pushglb.v [-5] __katspeak__
+0b2e4 pushi.e -9
+0b2e8 push.v [0] interface
+0b2f0 pushi.e 2
+0b2f4 conv.i 
+0b2f8 push.s 'mb_right'
+0b300 conv.s 
+0b304 dup.v 34818
+0b308 dup.v 0
+0b30c push.v [-9] exposeConstant
+0b314 callv.v 2
+0b318 popz.v 
+0b31c pushglb.v [-5] __katspeak__
+0b324 pushi.e -9
+0b328 push.v [0] interface
+0b330 pushi.e 3
+0b334 conv.i 
+0b338 push.s 'mb_middle'
+0b340 conv.s 
+0b344 dup.v 34818
+0b348 dup.v 0
+0b34c push.v [-9] exposeConstant
+0b354 callv.v 2
+0b358 popz.v 
+0b35c pushglb.v [-5] __katspeak__
+0b364 pushi.e -9
+0b368 push.v [0] interface
+0b370 pushi.e 4
+0b374 conv.i 
+0b378 push.s 'mb_side1'
+0b380 conv.s 
+0b384 dup.v 34818
+0b388 dup.v 0
+0b38c push.v [-9] exposeConstant
+0b394 callv.v 2
+0b398 popz.v 
+0b39c pushglb.v [-5] __katspeak__
+0b3a4 pushi.e -9
+0b3a8 push.v [0] interface
+0b3b0 pushi.e 5
+0b3b4 conv.i 
+0b3b8 push.s 'mb_side2'
+0b3c0 conv.s 
+0b3c4 dup.v 34818
+0b3c8 dup.v 0
+0b3cc push.v [-9] exposeConstant
+0b3d4 callv.v 2
+0b3d8 popz.v 
+0b3dc pushglb.v [-5] __katspeak__
+0b3e4 pushi.e -9
+0b3e8 push.v [0] interface
+0b3f0 push.i array_length
+0b3f8 conv.i 
+0b3fc push.s 'ArrayLength'
+0b404 conv.s 
+0b408 dup.v 34818
+0b40c dup.v 0
+0b410 push.v [-9] exposeFunction
+0b418 callv.v 2
+0b41c popz.v 
+0b420 pushglb.v [-5] __katspeak__
+0b428 pushi.e -9
+0b42c push.v [0] interface
+0b434 push.i gml_Script_array_contains_our
+0b43c conv.i 
+0b440 push.s 'ArrayContains'
+0b448 conv.s 
+0b44c dup.v 34818
+0b450 dup.v 0
+0b454 push.v [-9] exposeFunction
+0b45c callv.v 2
+0b460 popz.v 
+0b464 pushglb.v [-5] __katspeak__
+0b46c pushi.e -9
+0b470 push.v [0] interface
+0b478 push.i array_push
+0b480 conv.i 
+0b484 push.s 'ArrayPush'
+0b48c conv.s 
+0b490 dup.v 34818
+0b494 dup.v 0
+0b498 push.v [-9] exposeFunction
+0b4a0 callv.v 2
+0b4a4 popz.v 
+0b4a8 pushglb.v [-5] __katspeak__
+0b4b0 pushi.e -9
+0b4b4 push.v [0] interface
+0b4bc push.i array_delete
+0b4c4 conv.i 
+0b4c8 push.s 'ArrayDelete'
+0b4d0 conv.s 
+0b4d4 dup.v 34818
+0b4d8 dup.v 0
+0b4dc push.v [-9] exposeFunction
+0b4e4 callv.v 2
+0b4e8 popz.v 
+0b4ec pushglb.v [-5] __katspeak__
+0b4f4 pushi.e -9
+0b4f8 push.v [0] interface
+0b500 push.i array_first
+0b508 conv.i 
+0b50c push.s 'ArrayFirst'
+0b514 conv.s 
+0b518 dup.v 34818
+0b51c dup.v 0
+0b520 push.v [-9] exposeFunction
+0b528 callv.v 2
+0b52c popz.v 
+0b530 pushglb.v [-5] __katspeak__
+0b538 pushi.e -9
+0b53c push.v [0] interface
+0b544 push.i array_last
+0b54c conv.i 
+0b550 push.s 'ArrayLast'
+0b558 conv.s 
+0b55c dup.v 34818
+0b560 dup.v 0
+0b564 push.v [-9] exposeFunction
+0b56c callv.v 2
+0b570 popz.v 
+0b574 pushglb.v [-5] __katspeak__
+0b57c pushi.e -9
+0b580 push.v [0] interface
+0b588 push.i array_resize
+0b590 conv.i 
+0b594 push.s 'ArrayResize'
+0b59c conv.s 
+0b5a0 dup.v 34818
+0b5a4 dup.v 0
+0b5a8 push.v [-9] exposeFunction
+0b5b0 callv.v 2
+0b5b4 popz.v 
+0b5b8 pushglb.v [-5] __katspeak__
+0b5c0 pushi.e -9
+0b5c4 push.v [0] interface
+0b5cc push.i variable_struct_exists
+0b5d4 conv.i 
+0b5d8 push.s 'StructExists'
+0b5e0 conv.s 
+0b5e4 dup.v 34818
+0b5e8 dup.v 0
+0b5ec push.v [-9] exposeFunction
+0b5f4 callv.v 2
+0b5f8 popz.v 
+0b5fc pushglb.v [-5] __katspeak__
+0b604 pushi.e -9
+0b608 push.v [0] interface
+0b610 push.i variable_struct_remove
+0b618 conv.i 
+0b61c push.s 'StructRemove'
+0b624 conv.s 
+0b628 dup.v 34818
+0b62c dup.v 0
+0b630 push.v [-9] exposeFunction
+0b638 callv.v 2
+0b63c popz.v 
+0b640 pushglb.v [-5] __katspeak__
+0b648 pushi.e -9
+0b64c push.v [0] interface
+0b654 push.i variable_struct_get_names
+0b65c conv.i 
+0b660 push.s 'StructGetNames'
+0b668 conv.s 
+0b66c dup.v 34818
+0b670 dup.v 0
+0b674 push.v [-9] exposeFunction
+0b67c callv.v 2
+0b680 popz.v 
+0b684 pushglb.v [-5] __katspeak__
+0b68c pushi.e -9
+0b690 push.v [0] interface
+0b698 b.d -> 0b6d4
+0b69c push.v [-15] argument0
+0b6a4 call.i is_struct argc=1
+0b6ac conv.v 
+0b6b0 bf.d -> 0b6d0
+0b6b4 push.v [-15] argument1
+0b6bc push.v [-15] argument0
+0b6c4 call.i variable_struct_get argc=2
+0b6cc ret.v 
+0b6d0 exit.i 
+0b6d4 push.i gml_Script_anon@57447@mods_expose_functions@scr_mods
+0b6dc conv.i 
+0b6e0 pushi.e -1
+0b6e4 conv.i 
+0b6e8 call.i method argc=2
+0b6f0 push.s 'StructGet'
+0b6f8 conv.s 
+0b6fc dup.v 34818
+0b700 dup.v 0
+0b704 push.v [-9] exposeFunction
+0b70c callv.v 2
+0b710 popz.v 
+0b714 pushglb.v [-5] __katspeak__
+0b71c pushi.e -9
+0b720 push.v [0] interface
+0b728 push.i variable_struct_set
+0b730 conv.i 
+0b734 push.s 'StructSet'
+0b73c conv.s 
+0b740 dup.v 34818
+0b744 dup.v 0
+0b748 push.v [-9] exposeFunction
+0b750 callv.v 2
+0b754 popz.v 
+0b758 pushglb.v [-5] __katspeak__
+0b760 pushi.e -9
+0b764 push.v [0] interface
+0b76c push.i gml_Script___MODS_FileDataWrite
+0b774 conv.i 
+0b778 push.s 'FileDataWrite'
+0b780 conv.s 
+0b784 dup.v 34818
+0b788 dup.v 0
+0b78c push.v [-9] exposeFunction
+0b794 callv.v 2
+0b798 popz.v 
+0b79c pushglb.v [-5] __katspeak__
+0b7a4 pushi.e -9
+0b7a8 push.v [0] interface
+0b7b0 push.i gml_Script___MODS_FileDataRead
+0b7b8 conv.i 
+0b7bc push.s 'FileDataRead'
+0b7c4 conv.s 
+0b7c8 dup.v 34818
+0b7cc dup.v 0
+0b7d0 push.v [-9] exposeFunction
+0b7d8 callv.v 2
+0b7dc popz.v 
+0b7e0 pushglb.v [-5] __katspeak__
+0b7e8 pushi.e -9
+0b7ec push.v [0] interface
+0b7f4 push.i gml_Script___MODS_FileDataExists
+0b7fc conv.i 
+0b800 push.s 'FileDataExists'
+0b808 conv.s 
+0b80c dup.v 34818
+0b810 dup.v 0
+0b814 push.v [-9] exposeFunction
+0b81c callv.v 2
+0b820 popz.v 
+0b824 pushglb.v [-5] __katspeak__
+0b82c pushi.e -9
+0b830 push.v [0] interface
+0b838 push.i gml_Script___MODS_FileDataDelete
+0b840 conv.i 
+0b844 push.s 'FileDataDelete'
+0b84c conv.s 
+0b850 dup.v 34818
+0b854 dup.v 0
+0b858 push.v [-9] exposeFunction
+0b860 callv.v 2
+0b864 popz.v 
+0b868 pushi.e 0
+0b86c pop.v [-7] _index
+0b874 pushloc.v [-7] _index
+0b87c call.i sprite_exists argc=1
+0b884 conv.v 
+0b888 bf.d -> 0b8e0
+0b88c pushglb.v [-5] __katspeak__
+0b894 pushi.e -9
+0b898 push.v [0] interface
+0b8a0 push.v [-7] _index
+0b8a8 dup.v 0
+0b8ac push.e 1
+0b8b0 add.i 
+0b8b4 pop.v [-7] _index
+0b8bc call.i sprite_get_name argc=1
+0b8c4 dup.v 34817
+0b8c8 dup.v 0
+0b8cc push.v [-9] exposeAsset
+0b8d4 callv.v 1
+0b8d8 popz.v 
+0b8dc b.e -> 0b874
+0b8e0 call.i @@NewGMLArray@@ argc=0
+0b8e8 pop.v [-6] objects_to_expose
+0b8f0 break.i -11 1095
+0b8f8 push.v [-6] objects_to_expose
+0b900 call.i array_push argc=2
+0b908 popz.v 
+0b90c break.i -11 1354
+0b914 push.v [-6] objects_to_expose
+0b91c call.i array_push argc=2
+0b924 popz.v 
+0b928 break.i -11 1349
+0b930 push.v [-6] objects_to_expose
+0b938 call.i array_push argc=2
+0b940 popz.v 
+0b944 break.i -11 1053
+0b94c push.v [-6] objects_to_expose
+0b954 call.i array_push argc=2
+0b95c popz.v 
+0b960 break.i -11 1052
+0b968 push.v [-6] objects_to_expose
+0b970 call.i array_push argc=2
+0b978 popz.v 
+0b97c break.i -11 608
+0b984 push.v [-6] objects_to_expose
+0b98c call.i array_push argc=2
+0b994 popz.v 
+0b998 break.i -11 590
+0b9a0 push.v [-6] objects_to_expose
+0b9a8 call.i array_push argc=2
+0b9b0 popz.v 
+0b9b4 break.i -11 589
+0b9bc push.v [-6] objects_to_expose
+0b9c4 call.i array_push argc=2
+0b9cc popz.v 
+0b9d0 break.i -11 588
+0b9d8 push.v [-6] objects_to_expose
+0b9e0 call.i array_push argc=2
+0b9e8 popz.v 
+0b9ec break.i -11 587
+0b9f4 push.v [-6] objects_to_expose
+0b9fc call.i array_push argc=2
+0ba04 popz.v 
+0ba08 break.i -11 585
+0ba10 push.v [-6] objects_to_expose
+0ba18 call.i array_push argc=2
+0ba20 popz.v 
+0ba24 break.i -11 586
+0ba2c push.v [-6] objects_to_expose
+0ba34 call.i array_push argc=2
+0ba3c popz.v 
+0ba40 break.i -11 592
+0ba48 push.v [-6] objects_to_expose
+0ba50 call.i array_push argc=2
+0ba58 popz.v 
+0ba5c break.i -11 596
+0ba64 push.v [-6] objects_to_expose
+0ba6c call.i array_push argc=2
+0ba74 popz.v 
+0ba78 break.i -11 595
+0ba80 push.v [-6] objects_to_expose
+0ba88 call.i array_push argc=2
+0ba90 popz.v 
+0ba94 break.i -11 609
+0ba9c push.v [-6] objects_to_expose
+0baa4 call.i array_push argc=2
+0baac popz.v 
+0bab0 break.i -11 610
+0bab8 push.v [-6] objects_to_expose
+0bac0 call.i array_push argc=2
+0bac8 popz.v 
+0bacc break.i -11 642
+0bad4 push.v [-6] objects_to_expose
+0badc call.i array_push argc=2
+0bae4 popz.v 
+0bae8 break.i -11 643
+0baf0 push.v [-6] objects_to_expose
+0baf8 call.i array_push argc=2
+0bb00 popz.v 
+0bb04 break.i -11 645
+0bb0c push.v [-6] objects_to_expose
+0bb14 call.i array_push argc=2
+0bb1c popz.v 
+0bb20 break.i -11 646
+0bb28 push.v [-6] objects_to_expose
+0bb30 call.i array_push argc=2
+0bb38 popz.v 
+0bb3c break.i -11 38
+0bb44 push.v [-6] objects_to_expose
+0bb4c call.i array_push argc=2
+0bb54 popz.v 
+0bb58 break.i -11 39
+0bb60 push.v [-6] objects_to_expose
+0bb68 call.i array_push argc=2
+0bb70 popz.v 
+0bb74 break.i -11 40
+0bb7c push.v [-6] objects_to_expose
+0bb84 call.i array_push argc=2
+0bb8c popz.v 
+0bb90 break.i -11 41
+0bb98 push.v [-6] objects_to_expose
+0bba0 call.i array_push argc=2
+0bba8 popz.v 
+0bbac break.i -11 42
+0bbb4 push.v [-6] objects_to_expose
+0bbbc call.i array_push argc=2
+0bbc4 popz.v 
+0bbc8 break.i -11 43
+0bbd0 push.v [-6] objects_to_expose
+0bbd8 call.i array_push argc=2
+0bbe0 popz.v 
+0bbe4 break.i -11 106
+0bbec push.v [-6] objects_to_expose
+0bbf4 call.i array_push argc=2
+0bbfc popz.v 
+0bc00 break.i -11 107
+0bc08 push.v [-6] objects_to_expose
+0bc10 call.i array_push argc=2
+0bc18 popz.v 
+0bc1c break.i -11 108
+0bc24 push.v [-6] objects_to_expose
+0bc2c call.i array_push argc=2
+0bc34 popz.v 
+0bc38 break.i -11 368
+0bc40 push.v [-6] objects_to_expose
+0bc48 call.i array_push argc=2
+0bc50 popz.v 
+0bc54 break.i -11 370
+0bc5c push.v [-6] objects_to_expose
+0bc64 call.i array_push argc=2
+0bc6c popz.v 
+0bc70 break.i -11 371
+0bc78 push.v [-6] objects_to_expose
+0bc80 call.i array_push argc=2
+0bc88 popz.v 
+0bc8c break.i -11 372
+0bc94 push.v [-6] objects_to_expose
+0bc9c call.i array_push argc=2
+0bca4 popz.v 
+0bca8 break.i -11 373
+0bcb0 push.v [-6] objects_to_expose
+0bcb8 call.i array_push argc=2
+0bcc0 popz.v 
+0bcc4 break.i -11 374
+0bccc push.v [-6] objects_to_expose
+0bcd4 call.i array_push argc=2
+0bcdc popz.v 
+0bce0 break.i -11 375
+0bce8 push.v [-6] objects_to_expose
+0bcf0 call.i array_push argc=2
+0bcf8 popz.v 
+0bcfc break.i -11 380
+0bd04 push.v [-6] objects_to_expose
+0bd0c call.i array_push argc=2
+0bd14 popz.v 
+0bd18 break.i -11 570
+0bd20 push.v [-6] objects_to_expose
+0bd28 call.i array_push argc=2
+0bd30 popz.v 
+0bd34 break.i -11 587
+0bd3c push.v [-6] objects_to_expose
+0bd44 call.i array_push argc=2
+0bd4c popz.v 
+0bd50 break.i -11 588
+0bd58 push.v [-6] objects_to_expose
+0bd60 call.i array_push argc=2
+0bd68 popz.v 
+0bd6c break.i -11 590
+0bd74 push.v [-6] objects_to_expose
+0bd7c call.i array_push argc=2
+0bd84 popz.v 
+0bd88 break.i -11 591
+0bd90 push.v [-6] objects_to_expose
+0bd98 call.i array_push argc=2
+0bda0 popz.v 
+0bda4 break.i -11 596
+0bdac push.v [-6] objects_to_expose
+0bdb4 call.i array_push argc=2
+0bdbc popz.v 
+0bdc0 break.i -11 595
+0bdc8 push.v [-6] objects_to_expose
+0bdd0 call.i array_push argc=2
+0bdd8 popz.v 
+0bddc break.i -11 599
+0bde4 push.v [-6] objects_to_expose
+0bdec call.i array_push argc=2
+0bdf4 popz.v 
+0bdf8 break.i -11 597
+0be00 push.v [-6] objects_to_expose
+0be08 call.i array_push argc=2
+0be10 popz.v 
+0be14 break.i -11 598
+0be1c push.v [-6] objects_to_expose
+0be24 call.i array_push argc=2
+0be2c popz.v 
+0be30 break.i -11 601
+0be38 push.v [-6] objects_to_expose
+0be40 call.i array_push argc=2
+0be48 popz.v 
+0be4c break.i -11 607
+0be54 push.v [-6] objects_to_expose
+0be5c call.i array_push argc=2
+0be64 popz.v 
+0be68 break.i -11 609
+0be70 push.v [-6] objects_to_expose
+0be78 call.i array_push argc=2
+0be80 popz.v 
+0be84 break.i -11 610
+0be8c push.v [-6] objects_to_expose
+0be94 call.i array_push argc=2
+0be9c popz.v 
+0bea0 break.i -11 642
+0bea8 push.v [-6] objects_to_expose
+0beb0 call.i array_push argc=2
+0beb8 popz.v 
+0bebc break.i -11 645
+0bec4 push.v [-6] objects_to_expose
+0becc call.i array_push argc=2
+0bed4 popz.v 
+0bed8 break.i -11 693
+0bee0 push.v [-6] objects_to_expose
+0bee8 call.i array_push argc=2
+0bef0 popz.v 
+0bef4 break.i -11 695
+0befc push.v [-6] objects_to_expose
+0bf04 call.i array_push argc=2
+0bf0c popz.v 
+0bf10 break.i -11 696
+0bf18 push.v [-6] objects_to_expose
+0bf20 call.i array_push argc=2
+0bf28 popz.v 
+0bf2c break.i -11 697
+0bf34 push.v [-6] objects_to_expose
+0bf3c call.i array_push argc=2
+0bf44 popz.v 
+0bf48 break.i -11 698
+0bf50 push.v [-6] objects_to_expose
+0bf58 call.i array_push argc=2
+0bf60 popz.v 
+0bf64 break.i -11 699
+0bf6c push.v [-6] objects_to_expose
+0bf74 call.i array_push argc=2
+0bf7c popz.v 
+0bf80 break.i -11 700
+0bf88 push.v [-6] objects_to_expose
+0bf90 call.i array_push argc=2
+0bf98 popz.v 
+0bf9c break.i -11 705
+0bfa4 push.v [-6] objects_to_expose
+0bfac call.i array_push argc=2
+0bfb4 popz.v 
+0bfb8 break.i -11 808
+0bfc0 push.v [-6] objects_to_expose
+0bfc8 call.i array_push argc=2
+0bfd0 popz.v 
+0bfd4 break.i -11 809
+0bfdc push.v [-6] objects_to_expose
+0bfe4 call.i array_push argc=2
+0bfec popz.v 
+0bff0 break.i -11 810
+0bff8 push.v [-6] objects_to_expose
+0c000 call.i array_push argc=2
+0c008 popz.v 
+0c00c break.i -11 816
+0c014 push.v [-6] objects_to_expose
+0c01c call.i array_push argc=2
+0c024 popz.v 
+0c028 break.i -11 817
+0c030 push.v [-6] objects_to_expose
+0c038 call.i array_push argc=2
+0c040 popz.v 
+0c044 break.i -11 818
+0c04c push.v [-6] objects_to_expose
+0c054 call.i array_push argc=2
+0c05c popz.v 
+0c060 break.i -11 819
+0c068 push.v [-6] objects_to_expose
+0c070 call.i array_push argc=2
+0c078 popz.v 
+0c07c break.i -11 966
+0c084 push.v [-6] objects_to_expose
+0c08c call.i array_push argc=2
+0c094 popz.v 
+0c098 break.i -11 968
+0c0a0 push.v [-6] objects_to_expose
+0c0a8 call.i array_push argc=2
+0c0b0 popz.v 
+0c0b4 break.i -11 1309
+0c0bc push.v [-6] objects_to_expose
+0c0c4 call.i array_push argc=2
+0c0cc popz.v 
+0c0d0 break.i -11 1308
+0c0d8 push.v [-6] objects_to_expose
+0c0e0 call.i array_push argc=2
+0c0e8 popz.v 
+0c0ec break.i -11 1506
+0c0f4 push.v [-6] objects_to_expose
+0c0fc call.i array_push argc=2
+0c104 popz.v 
+0c108 break.i -11 1507
+0c110 push.v [-6] objects_to_expose
+0c118 call.i array_push argc=2
+0c120 popz.v 
+0c124 break.i -11 1508
+0c12c push.v [-6] objects_to_expose
+0c134 call.i array_push argc=2
+0c13c popz.v 
+0c140 break.i -11 1509
+0c148 push.v [-6] objects_to_expose
+0c150 call.i array_push argc=2
+0c158 popz.v 
+0c15c break.i -11 1510
+0c164 push.v [-6] objects_to_expose
+0c16c call.i array_push argc=2
+0c174 popz.v 
+0c178 break.i -11 1511
+0c180 push.v [-6] objects_to_expose
+0c188 call.i array_push argc=2
+0c190 popz.v 
+0c194 break.i -11 1512
+0c19c push.v [-6] objects_to_expose
+0c1a4 call.i array_push argc=2
+0c1ac popz.v 
+0c1b0 break.i -11 1513
+0c1b8 push.v [-6] objects_to_expose
+0c1c0 call.i array_push argc=2
+0c1c8 popz.v 
+0c1cc break.i -11 1514
+0c1d4 push.v [-6] objects_to_expose
+0c1dc call.i array_push argc=2
+0c1e4 popz.v 
+0c1e8 break.i -11 591
+0c1f0 push.v [-6] objects_to_expose
+0c1f8 call.i array_push argc=2
+0c200 popz.v 
+0c204 break.i -11 599
+0c20c push.v [-6] objects_to_expose
+0c214 call.i array_push argc=2
+0c21c popz.v 
+0c220 break.i -11 597
+0c228 push.v [-6] objects_to_expose
+0c230 call.i array_push argc=2
+0c238 popz.v 
+0c23c break.i -11 598
+0c244 push.v [-6] objects_to_expose
+0c24c call.i array_push argc=2
+0c254 popz.v 
+0c258 break.i -11 107
+0c260 push.v [-6] objects_to_expose
+0c268 call.i array_push argc=2
+0c270 popz.v 
+0c274 break.i -11 1507
+0c27c push.v [-6] objects_to_expose
+0c284 call.i array_push argc=2
+0c28c popz.v 
+0c290 break.i -11 380
+0c298 push.v [-6] objects_to_expose
+0c2a0 call.i array_push argc=2
+0c2a8 popz.v 
+0c2ac break.i -11 601
+0c2b4 push.v [-6] objects_to_expose
+0c2bc call.i array_push argc=2
+0c2c4 popz.v 
+0c2c8 break.i -11 705
+0c2d0 push.v [-6] objects_to_expose
+0c2d8 call.i array_push argc=2
+0c2e0 popz.v 
+0c2e4 break.i -11 966
+0c2ec push.v [-6] objects_to_expose
+0c2f4 call.i array_push argc=2
+0c2fc popz.v 
+0c300 break.i -11 1508
+0c308 push.v [-6] objects_to_expose
+0c310 call.i array_push argc=2
+0c318 popz.v 
+0c31c break.i -11 1023
+0c324 push.v [-6] objects_to_expose
+0c32c call.i array_push argc=2
+0c334 popz.v 
+0c338 break.i -11 1022
+0c340 push.v [-6] objects_to_expose
+0c348 call.i array_push argc=2
+0c350 popz.v 
+0c354 pushi.e 0
+0c358 pop.v [-7] _index
+0c360 pushi.e 0
+0c364 pop.v [-7] _index
+0c36c pushloc.v [-7] _index
+0c374 push.v [-6] objects_to_expose
+0c37c call.i array_length argc=1
+0c384 cmp.v <
+0c388 bf.d -> 0c454
+0c38c pushi.e -6
+0c390 pushloc.v [-7] _index
+0c398 conv.v 
+0c39c push.v [0] objects_to_expose
+0c3a4 call.i object_get_name argc=1
+0c3ac pop.v [-7] _object_name
+0c3b4 pushglb.v [-5] __katspeak__
+0c3bc pushi.e -9
+0c3c0 push.v [0] interface
+0c3c8 pushloc.v [-7] _object_name
+0c3d0 dup.v 34817
+0c3d4 dup.v 0
+0c3d8 push.v [-9] exposeAsset
+0c3e0 callv.v 1
+0c3e4 popz.v 
+0c3e8 pushi.e -6
+0c3ec pushloc.v [-7] _index
+0c3f4 conv.v 
+0c3f8 push.v [0] objects_to_expose
+0c400 pushloc.v [-7] _object_name
+0c408 push.i gml_Script_ObjectData
+0c410 conv.i 
+0c414 call.i @@NewGMLObject@@ argc=3
+0c41c pushloc.v [-7] _object_name
+0c424 pushglb.v [-5] Mods_Objects
+0c42c call.i variable_struct_set argc=3
+0c434 popz.v 
+0c438 push.v [-7] _index
+0c440 push.e 1
+0c444 add.i 
+0c448 pop.v [-7] _index
+0c450 b.e -> 0c36c
+0c454 exit.i 
+

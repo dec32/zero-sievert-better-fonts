@@ -1,0 +1,356 @@
+--- vanilla/ZS_vanilla/ui/tooltip_item_armor.ui	2026-12-02 09:34:11
++++ wqy/ZS_vanilla/ui/tooltip_item_armor.ui	2026-08-15 18:44:55
+@@ -1,5 +1,5 @@
+ var loot = data.tooltip_loot
+-data.tooltip_column_x = 200
++data.tooltip_column_x = 250
+ 
+ build UiBox {
+ 	ltrb = [0, 0, "100%", "100%"]
+@@ -44,4 +44,41 @@
+ 		label      = Translate("inventory.info.class")
+ 		valueLabel = LootArmorGetClass(loot)
+ 	}
++}
++
++build UiBox {
++	ltrb = [80, 0, "100%", "100%"]
++
++	layoutVerticalList = ["left", 0]
++
++	build UiText {
++		label = " "
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +3" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +4" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +5" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" -6" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +2" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++
+ }
+\ No newline at end of file
+--- vanilla/ZS_vanilla/ui/tooltip_item_backpack.ui	2026-12-02 09:34:11
++++ wqy/ZS_vanilla/ui/tooltip_item_backpack.ui	2026-08-15 18:45:55
+@@ -1,5 +1,5 @@
+ var loot = data.tooltip_loot
+-data.tooltip_column_x = 200
++data.tooltip_column_x = 250
+ 
+ build UiBox {
+ 	ltrb = [0, 0, "100%", "100%"]
+@@ -9,14 +9,14 @@
+ 	build UiTooltipText {
+ 		label      = Translate("inventory.info.weight")
+ 		value      = LootBackpackGetWeight(loot)
+-		valueLabel = String(value) + " kg"
++		valueLabel = String(value) + "KG"
+ 	}
+ 
+ 	build UiTooltipText {
+ 		label       = Translate("inventory.info.mov_speed")
+ 		value       = LootBackpackGetMovementSpeed(loot)
+-		valueLabel  = String(value) + " %"
+-		collapsible = true
++		valueLabel  = String(value) + "%"
++		collapsible = false
+ 		colorize    = true
+ 		addPlusSign = true
+ 	}
+@@ -24,9 +24,32 @@
+ 	build UiTooltipText {
+ 		label       = Translate("inventory.info.ergonomics")
+ 		value       = LootBackpackGetErgonomics(loot)
+-		valueLabel  = String(value) + " %"
+-		collapsible = true
++		valueLabel  = String(value) + "%"
++		collapsible = false
+ 		colorize    = true
+ 		addPlusSign = true
+ 	}
++}
++
++build UiBox {
++	ltrb = [80, 0, "100%", "100%"]
++	
++	layoutVerticalList = ["left", 0]
++	
++	build UiText {
++		label = LootGetName(" +2" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +3" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +4" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++
++
+ }
+\ No newline at end of file
+--- vanilla/ZS_vanilla/ui/tooltip_item_repair_weapon.ui	2026-12-02 09:33:58
++++ wqy/ZS_vanilla/ui/tooltip_item_repair_weapon.ui	2026-08-15 18:48:15
+@@ -32,12 +32,12 @@
+ 	}
+ 
+ 	build UiBox {
+-		ltrb = [0, parent.children[0].children[2].bottom - 4, "100%", "100%"]
++		ltrb = [0, parent.children[0].children[2].bottom - 4 + 39, "50%", "100%"]
+ 
+-		layoutVerticalList = ["center", -8]
++		layoutVerticalList = ["left", -8]
+ 
+ 		var i = 0
+-		while(i < LootRepairGetCaliberCount(loot)) {
++		while(i < 9) {
+ 			build UiText {
+ 				font  = "font_munro_32px"
+ 				label = Translate(CaliberGetName(LootRepairGetCaliber(loot, i)))
+@@ -46,4 +46,20 @@
+ 			i += 1
+ 		}
+ 	}
++
++	build UiBox {
++		ltrb = ["50%", parent.children[0].children[2].bottom - 4 + 39, "50%", "100%"]
++
++		layoutVerticalList = ["left", -8]
++
++		var j = 9
++		while(j < LootRepairGetCaliberCount(loot)) {
++			build UiText {
++				font  = "font_munro_32px"
++				label = Translate(CaliberGetName(LootRepairGetCaliber(loot, j)))
++			}
++
++			j += 1
++		}
++	}
+ }
+\ No newline at end of file
+--- vanilla/ZS_vanilla/ui/tooltip_item_w_mod.ui	2026-12-02 09:33:58
++++ wqy/ZS_vanilla/ui/tooltip_item_w_mod.ui	2026-08-15 18:49:12
+@@ -112,7 +112,7 @@
+ 	}
+ 
+ 	build UiBox {
+-		size = [10, 24]
++		size = [10, 39]
+ 	}
+ 
+ 	build UiText {
+--- vanilla/ZS_vanilla/ui/tooltip_item_weapon.ui	2026-12-02 09:33:58
++++ wqy/ZS_vanilla/ui/tooltip_item_weapon.ui	2026-08-15 18:49:57
+@@ -1,5 +1,5 @@
+ var loot = data.tooltip_loot
+-data.tooltip_column_x = 200
++data.tooltip_column_x = 250
+ 
+ build UiBox {
+ 	ltrb = [0, 0, "100%", "100%"]
+@@ -21,7 +21,7 @@
+ 
+ 	build UiTooltipMeter {
+ 		label      = Translate("inventory.info.accuracy")
+-		value      = LootWeaponGetAccuracy(loot)		
++		value      = LootWeaponGetAccuracy(loot)
+ 		valueMax   = 100
+ 		valueLabel = String(Round(value))
+ 		inverse    = false
+@@ -42,13 +42,18 @@
+ 	}
+ 
+ 	build UiTooltipText {
++		label      = Translate("inventory.info.reload_speed")
++		valueLabel = String(Round(LootWeaponGetReloadTime(loot, true)))
++	}
++
++	build UiTooltipText {
+ 		label      = Translate("inventory.info.fire_rate")
+ 		valueLabel = String(LootWeaponGetFireModeName(loot))
+ 	}
+ 
+ 	build UiTooltipText {
+ 		label      = Translate("trade.trader.magazine")
+-		valueLabel = String(LootWeaponGetMagazine(loot,true))
++		valueLabel = String(LootWeaponGetMagazine(loot, true))
+ 	}
+ 
+ 	build UiTooltipText {
+@@ -60,4 +65,51 @@
+ 		label      = Translate("inventory.info.type")
+ 		valueLabel = String(UiGunTypeToHumanString(LootWeaponGetType(loot)))
+ 	}
++}
++build UiBox {
++	ltrb = [80, 0, "100%", "100%"]
++	
++	layoutVerticalList = ["left", 0]
++
++	build UiText {
++		label = " "
++		color = HexToDec("50b0f0")
++	}
++
++	build UiText {
++		label = LootGetName(" +2" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +3" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" -4" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" +5" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++	
++	build UiText {
++		label = LootGetName(" -6" + loot.item)
++		color = HexToDec("50b0f0")
++	}
++}
++
++build UiBox {
++	ltrb = [0, 390, "100%", "100%"]
++	
++	layoutVerticalList = ["left", 0]
++
++	build UiTooltipText {
++		label = Translate("inventory.info.penetration")
++		valueLabel = String(LootGetName(" +7" + loot.item))
++		color = HexToDec("50b0f0")
++	}
+ }
+\ No newline at end of file
+--- vanilla/ZS_vanilla/ui/tooltip_item.ui	2026-12-02 09:33:58
++++ wqy/ZS_vanilla/ui/tooltip_item.ui	2026-08-15 18:44:00
+@@ -7,12 +7,12 @@
+ 		sprite = s_hud_modal_background_9slice
+ 		alpha = 0.95
+ 		
+-		size = [1140, 555]	
++		size = [1160, 555]
+ 		
+ 		// update the total size of the tooltip to maintain its position inside game view
+ 		if (ItemIsTracked(LootGetItem(loot))) {
+ 			var _amount = ItemTrackedGetArrayLength(LootGetItem(loot))
+-			var _plus_size = 65*_amount
++			var _plus_size = 44*_amount + 22
+ 			size = [1080, 480 + _plus_size ]
+ 		}
+ 
+@@ -35,7 +35,7 @@
+ 			build UiModalBack {
+ 				
+ 				var _amount = ItemTrackedGetArrayLength(LootGetItem(loot))
+-				var _height = 65*_amount
++				var _height = 44*_amount + 22
+ 				
+ 				sprite = s_hud_modal_background_9slice
+ 				alpha = 0.95
+@@ -105,7 +105,7 @@
+ 
+ 		build UiText {
+ 			x = 24
+-			y = 102
++			y = 103
+ 			hAlign = "left"
+ 			vAlign = "top"
+ 			font = "font_munro_32px"
+@@ -115,35 +115,33 @@
+ 				label += " / " + String(loot.quantity * LootGetWeight(loot))
+ 			}
+ 		}
+-		// Perk EYE FOR VALUE
+-		if IsInHub() || HasEyeForValueSkill() { // or skill active
+-			build UiText {
+-				x = 24
+-				y = 140
+-				hAlign = "left"
+-				vAlign = "top"
+-				font = "font_munro_32px"
+-				
+-				if (LootIsTraders(loot)) 
+-				{
+-					label = Translate("item.price") + ": " + String(Round(LootGetValuePerUnitDiffMultiplier(loot)))
+-					if (loot.quantity > 1) {
+-						label += " / " + String(Round(LootGetValueDiffMultiplier(loot)))
+-					}
++		
++		build UiText {
++			x = 24
++			y = 142
++			hAlign = "left"
++			vAlign = "top"
++			font = "font_munro_32px"
++			
++			if (LootIsTraders(loot)) 
++			{
++				label = Translate("item.price") + ": " + String(Round(LootGetValuePerUnitDiffMultiplier(loot)))
++				if (loot.quantity > 1) {
++					label += " / " + String(Round(LootGetValueDiffMultiplier(loot)))
+ 				}
+-				else 
+-				{
+-					label = Translate("ui.sell_for") + ": " + String(Round(LootGetValueSellPerUnit(loot)))
+-					if (loot.quantity > 1) {
+-						label += " / " + String(Round(LootGetValueSell(loot)))
+-					}
++			}
++			else 
++			{
++				label = Translate("ui.sell_for") + ": " + String(Round(LootGetValueSellPerUnit(loot)))
++				if (loot.quantity > 1) {
++					label += " / " + String(Round(LootGetValueSell(loot)))
+ 				}
+ 			}
+ 		}
+ 		
+ 		build UiText {
+ 			x = 24
+-			y = 190
++			y = 220
+ 			hAlign = "left"
+ 			vAlign = "top"
+ 			font = "font_munro_32px"
+@@ -151,6 +149,7 @@
+ 			wrapWidth = 0.5*parent.width - 50
+ 
+ 			label = LootGetDescription(loot)
++			color = HexToDec("DA70D6")
+ 		}
+ 
+ 		build UiBox {

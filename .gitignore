@@ -1,0 +1,6 @@
+dist/
+.cache/
+*.win
+*.ttf
+!mod/font/*.ttf
+!assets/fonts/*.ttf

@@ -1,0 +1,40 @@
+FUNCTION gml_Script____struct___1117 base=0x962f08 offset=0xdc end=0x100
+000dc call.i @@SetStatic@@ argc=0
+000e4 pushi.e 0
+000e8 pop.v [-1] x
+000f0 pushi.e 0
+000f4 pop.v [-1] y
+000fc exit.i 
+
+FUNCTION gml_Script____struct___1118 base=0x962f08 offset=0x1ac end=0x298
+001ac call.i @@SetStatic@@ argc=0
+001b4 break.i -11 100663297
+001bc pop.v [-1] font_credits_32px
+001c4 break.i -11 100663298
+001cc pop.v [-1] font_credits_64px
+001d4 break.i -11 100663299
+001dc pop.v [-1] font_credits_big
+001e4 break.i -11 100663300
+001ec pop.v [-1] font_credits_small
+001f4 break.i -11 100663302
+001fc pop.v [-1] font_main_menu
+00204 break.i -11 100663303
+0020c pop.v [-1] font_minuscolo_16px
+00214 break.i -11 100663304
+0021c pop.v [-1] font_munro_12px
+00224 break.i -11 100663305
+0022c pop.v [-1] font_munro_24
+00234 break.i -11 100663306
+0023c pop.v [-1] font_munro_32px
+00244 break.i -11 100663307
+0024c pop.v [-1] font_munro_64px
+00254 break.i -11 100663308
+0025c pop.v [-1] font_munro_8px
+00264 break.i -11 100663309
+0026c pop.v [-1] font_name_speaker
+00274 break.i -11 100663311
+0027c pop.v [-1] font_quest
+00284 break.i -11 100663310
+0028c pop.v [-1] font_quest_32px
+00294 exit.i 
+

@@ -1,0 +1,6407 @@
+# Generated from local data.win with research/tools/disassemble.py
+# game_version=1.4.6 mod_api=3
+# data_win_sha256=169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092
+# ZS_GAME_DIR is read at generation time. No game files are stored in this repository.
+# Queries include language builders, language font helpers, UI text classes, text helpers,
+# loading map, NPC, logo, controller, UGC installer, and string clipping.
+
+FUNCTION gml_Script_gamedata_build_languages base=0x7da988 offset=0x14 end=0x434
+00014 call.i gml_Script_language_apply_epic_initial_locale argc=0
+0001c popz.v
+00020 push.s 'language'
+00028 conv.s
+0002c call.i gml_Script_settings_get argc=1
+00034 call.i string_lower argc=1
+0003c pop.v [-5] language_current
+00044 pushglb.v [-5] languages_last_compiled
+0004c pushglb.v [-5] language_current
+00054 cmp.v ==
+00058 bf.d -> 00078
+0005c pushglb.v [-5] language_data_current
+00064 call.i variable_struct_names_count argc=1
+0006c pushi.e 0
+00070 cmp.i >
+00074 b.d -> 0007c
+00078 push.e 0
+0007c bf.d -> 00084
+00080 exit.i
+00084 pushglb.v [-5] language_current
+0008c push.i languages
+00094 conv.i
+00098 pushglb.v [-5] language_data
+000a0 call.i struct_get_from_hash argc=2
+000a8 call.i variable_struct_exists argc=2
+000b0 conv.v
+000b4 not.b
+000b8 bf.d -> 000cc
+000bc push.s 'english'
+000c4 pop.v [-5] language_current
+000cc push.i csv
+000d4 conv.i
+000d8 pushglb.v [-5] language_current
+000e0 push.i languages
+000e8 conv.i
+000ec pushglb.v [-5] language_data
+000f4 call.i struct_get_from_hash argc=2
+000fc call.i variable_struct_get argc=2
+00104 call.i struct_get_from_hash argc=2
+0010c pop.v [-7] _file
+00114 pushloc.v [-7] _file
+0011c call.i file_exists argc=1
+00124 conv.v
+00128 bf.d -> 00170
+0012c call.i @@NewGMLObject@@ argc=0
+00134 pop.v [-5] language_data_current
+0013c pushglb.v [-5] language_data_current
+00144 pushloc.v [-7] _file
+0014c call.i gml_Script___language_load_csv_into argc=2
+00154 popz.v
+00158 call.i gml_Script_language_load_alias argc=0
+00160 popz.v
+00164 call.i gml_Script_language_load_english_master argc=0
+0016c popz.v
+00170 pushi.e 0
+00174 conv.b
+00178 call.i font_add_enable_aa argc=1
+00180 popz.v
+00184 push.i font
+0018c conv.i
+00190 pushglb.v [-5] language_current
+00198 push.i languages
+001a0 conv.i
+001a4 pushglb.v [-5] language_data
+001ac call.i struct_get_from_hash argc=2
+001b4 call.i variable_struct_get argc=2
+001bc call.i struct_get_from_hash argc=2
+001c4 pop.v [-7] _file
+001cc push.i font_sizes
+001d4 conv.i
+001d8 pushglb.v [-5] language_current
+001e0 push.i languages
+001e8 conv.i
+001ec pushglb.v [-5] language_data
+001f4 call.i struct_get_from_hash argc=2
+001fc call.i variable_struct_get argc=2
+00204 call.i struct_get_from_hash argc=2
+0020c pop.v [-7] _font_sizes
+00214 pushloc.v [-7] _file
+0021c call.i file_exists argc=1
+00224 conv.v
+00228 bf.d -> 003f8
+0022c pushi.e 0
+00230 pop.v [-7] i
+00238 pushloc.v [-7] i
+00240 pushglb.v [-5] language_font_scale
+00248 call.i array_length argc=1
+00250 cmp.v <
+00254 bf.d -> 003ac
+00258 call.i @@Global@@ argc=0
+00260 pushi.e -9
+00264 pushloc.v [-7] i
+0026c conv.v
+00270 push.v [0] language_fonts
+00278 call.i is_undefined argc=1
+00280 conv.v
+00284 not.b
+00288 bf.d -> 002bc
+0028c call.i @@Global@@ argc=0
+00294 pushi.e -9
+00298 pushloc.v [-7] i
+002a0 conv.v
+002a4 push.v [0] language_fonts
+002ac call.i font_exists argc=1
+002b4 conv.v
+002b8 b.d -> 002c0
+002bc push.e 0
+002c0 bf.d -> 002f0
+002c4 call.i @@Global@@ argc=0
+002cc pushi.e -9
+002d0 pushloc.v [-7] i
+002d8 conv.v
+002dc push.v [0] language_fonts
+002e4 call.i font_delete argc=1
+002ec popz.v
+002f0 pushi.e 255
+002f4 conv.i
+002f8 pushi.e 32
+002fc conv.i
+00300 pushi.e 0
+00304 conv.b
+00308 pushi.e 0
+0030c conv.b
+00310 pushi.e -7
+00314 pushloc.v [-7] i
+0031c conv.v
+00320 push.v [0] _font_sizes
+00328 push.i font
+00330 conv.i
+00334 pushglb.v [-5] language_current
+0033c push.i languages
+00344 conv.i
+00348 pushglb.v [-5] language_data
+00350 call.i struct_get_from_hash argc=2
+00358 call.i variable_struct_get argc=2
+00360 call.i struct_get_from_hash argc=2
+00368 call.i font_add argc=6
+00370 call.i @@Global@@ argc=0
+00378 pushi.e -9
+0037c pushloc.v [-7] i
+00384 conv.v
+00388 pop.v [0] language_fonts
+00390 push.v [-7] i
+00398 push.e 1
+0039c add.i
+003a0 pop.v [-7] i
+003a8 b.e -> 00238
+003ac push.i font_offset
+003b4 conv.i
+003b8 pushglb.v [-5] language_current
+003c0 push.i languages
+003c8 conv.i
+003cc pushglb.v [-5] language_data
+003d4 call.i struct_get_from_hash argc=2
+003dc call.i variable_struct_get argc=2
+003e4 call.i struct_get_from_hash argc=2
+003ec pop.v [-5] language_font_offset_array
+003f4 b.d -> 00420
+003f8 pushi.e 1
+003fc conv.b
+00400 push.s 'Missing font: '
+00408 pushloc.v [-7] _file
+00410 add.v
+00414 call.i show_error argc=2
+0041c popz.v
+00420 pushglb.v [-5] language_current
+00428 pop.v [-5] languages_last_compiled
+00430 exit.i
+
+FUNCTION gml_Script_language_set_new_language base=0x962f08 offset=0x2d4 end=0x6bc
+002d4 pushglb.v [-5] language_current
+002dc pop.v [-7] _language_previous
+002e4 push.v [-15] argument0
+002ec pop.v [-5] language_current
+002f4 push.v [-15] argument0
+002fc push.s 'language'
+00304 conv.s
+00308 call.i gml_Script_settings_set argc=2
+00310 popz.v
+00314 pushi.e 1
+00318 conv.b
+0031c call.i gml_Script_settings_set_write_to_disk argc=1
+00324 popz.v
+00328 push.i csv
+00330 conv.i
+00334 pushglb.v [-5] language_current
+0033c push.i languages
+00344 conv.i
+00348 pushglb.v [-5] language_data
+00350 call.i struct_get_from_hash argc=2
+00358 call.i variable_struct_get argc=2
+00360 call.i struct_get_from_hash argc=2
+00368 pop.v [-7] _file
+00370 pushloc.v [-7] _file
+00378 call.i file_exists argc=1
+00380 conv.v
+00384 bf.d -> 003d0
+00388 call.i @@NewGMLObject@@ argc=0
+00390 pop.v [-5] language_data_current
+00398 pushglb.v [-5] language_data_current
+003a0 pushloc.v [-7] _file
+003a8 call.i gml_Script___language_load_csv_into argc=2
+003b0 popz.v
+003b4 call.i gml_Script_language_load_alias argc=0
+003bc popz.v
+003c0 call.i gml_Script_language_load_english_master argc=0
+003c8 popz.v
+003cc b.d -> 00408
+003d0 pushi.e 0
+003d4 conv.b
+003d8 push.s 'Missing translation: '
+003e0 pushloc.v [-7] _file
+003e8 add.v
+003ec call.i show_error argc=2
+003f4 popz.v
+003f8 pushloc.v [-7] _language_previous
+00400 pop.v [-5] language_current
+00408 pushi.e 0
+0040c conv.b
+00410 call.i font_add_enable_aa argc=1
+00418 popz.v
+0041c push.i font
+00424 conv.i
+00428 pushglb.v [-5] language_current
+00430 push.i languages
+00438 conv.i
+0043c pushglb.v [-5] language_data
+00444 call.i struct_get_from_hash argc=2
+0044c call.i variable_struct_get argc=2
+00454 call.i struct_get_from_hash argc=2
+0045c pop.v [-7] _file
+00464 push.i font_sizes
+0046c conv.i
+00470 pushglb.v [-5] language_current
+00478 push.i languages
+00480 conv.i
+00484 pushglb.v [-5] language_data
+0048c call.i struct_get_from_hash argc=2
+00494 call.i variable_struct_get argc=2
+0049c call.i struct_get_from_hash argc=2
+004a4 pop.v [-7] _font_sizes
+004ac pushloc.v [-7] _file
+004b4 call.i file_exists argc=1
+004bc conv.v
+004c0 bf.d -> 00690
+004c4 pushi.e 0
+004c8 pop.v [-7] i
+004d0 pushloc.v [-7] i
+004d8 pushglb.v [-5] language_font_scale
+004e0 call.i array_length argc=1
+004e8 cmp.v <
+004ec bf.d -> 00644
+004f0 call.i @@Global@@ argc=0
+004f8 pushi.e -9
+004fc pushloc.v [-7] i
+00504 conv.v
+00508 push.v [0] language_fonts
+00510 call.i is_undefined argc=1
+00518 conv.v
+0051c not.b
+00520 bf.d -> 00554
+00524 call.i @@Global@@ argc=0
+0052c pushi.e -9
+00530 pushloc.v [-7] i
+00538 conv.v
+0053c push.v [0] language_fonts
+00544 call.i font_exists argc=1
+0054c conv.v
+00550 b.d -> 00558
+00554 push.e 0
+00558 bf.d -> 00588
+0055c call.i @@Global@@ argc=0
+00564 pushi.e -9
+00568 pushloc.v [-7] i
+00570 conv.v
+00574 push.v [0] language_fonts
+0057c call.i font_delete argc=1
+00584 popz.v
+00588 pushi.e 9467
+0058c conv.i
+00590 pushi.e 32
+00594 conv.i
+00598 pushi.e 0
+0059c conv.b
+005a0 pushi.e 0
+005a4 conv.b
+005a8 pushi.e -7
+005ac pushloc.v [-7] i
+005b4 conv.v
+005b8 push.v [0] _font_sizes
+005c0 push.i font
+005c8 conv.i
+005cc pushglb.v [-5] language_current
+005d4 push.i languages
+005dc conv.i
+005e0 pushglb.v [-5] language_data
+005e8 call.i struct_get_from_hash argc=2
+005f0 call.i variable_struct_get argc=2
+005f8 call.i struct_get_from_hash argc=2
+00600 call.i font_add argc=6
+00608 call.i @@Global@@ argc=0
+00610 pushi.e -9
+00614 pushloc.v [-7] i
+0061c conv.v
+00620 pop.v [0] language_fonts
+00628 push.v [-7] i
+00630 push.e 1
+00634 add.i
+00638 pop.v [-7] i
+00640 b.e -> 004d0
+00644 push.i font_offset
+0064c conv.i
+00650 pushglb.v [-5] language_current
+00658 push.i languages
+00660 conv.i
+00664 pushglb.v [-5] language_data
+0066c call.i struct_get_from_hash argc=2
+00674 call.i variable_struct_get argc=2
+0067c call.i struct_get_from_hash argc=2
+00684 pop.v [-5] language_font_offset_array
+0068c b.d -> 006b8
+00690 pushi.e 0
+00694 conv.b
+00698 push.s 'Missing font: '
+006a0 pushloc.v [-7] _file
+006a8 add.v
+006ac call.i show_error argc=2
+006b4 popz.v
+006b8 exit.i
+
+FUNCTION gml_Script_draw_set_font_language base=0x962f08 offset=0x6ec end=0x7a8
+006ec push.v [-15] argument0
+006f4 call.i draw_set_font argc=1
+006fc popz.v
+00700 pushi.e 0
+00704 pop.v [-7] i
+0070c pushloc.v [-7] i
+00714 pushglb.v [-5] language_font_offset_array
+0071c call.i array_length argc=1
+00724 cmp.v <
+00728 bf.d -> 007a4
+0072c push.v [-15] argument0
+00734 call.i @@Global@@ argc=0
+0073c pushi.e -9
+00740 pushloc.v [-7] i
+00748 conv.v
+0074c push.v [0] language_fonts
+00754 cmp.v ==
+00758 bf.d -> 00788
+0075c call.i @@Global@@ argc=0
+00764 pushi.e -9
+00768 pushloc.v [-7] i
+00770 conv.v
+00774 push.v [0] language_font_offset_array
+0077c pop.v [-5] language_font_offset
+00784 exit.i
+00788 push.v [-7] i
+00790 push.e 1
+00794 add.i
+00798 pop.v [-7] i
+007a0 b.e -> 0070c
+007a4 exit.i
+
+FUNCTION gml_Script_language_resolve_font base=0x962f08 offset=0x7d8 end=0xb20
+007d8 push.v [-15] argument0
+007e0 pop.v [-7] _font_value
+007e8 pushloc.v [-7] _font_value
+007f0 call.i is_string argc=1
+007f8 conv.v
+007fc bf.d -> 00860
+00800 pushloc.v [-7] _font_value
+00808 pushglb.v [-5] language_fonts_references
+00810 call.i variable_struct_get argc=2
+00818 pop.v [-7] _font_value
+00820 pushloc.v [-7] _font_value
+00828 call.i is_undefined argc=1
+00830 conv.v
+00834 bf.d -> 00860
+00838 pushi.e 0
+0083c conv.b
+00840 push.s 'Missing font! '
+00848 push.v [-15] argument0
+00850 add.v
+00854 call.i show_error argc=2
+0085c popz.v
+00860 pushloc.v [-7] _font_value
+00868 dup.v 0
+0086c break.i -11 100663311
+00874 cmp.v ==
+00878 bt.d -> 00998
+0087c dup.v 0
+00880 break.i -11 100663308
+00888 cmp.v ==
+0088c bt.d -> 00998
+00890 dup.v 0
+00894 break.i -11 100663300
+0089c cmp.v ==
+008a0 bt.d -> 00998
+008a4 dup.v 0
+008a8 break.i -11 100663304
+008b0 cmp.v ==
+008b4 bt.d -> 009d8
+008b8 dup.v 0
+008bc break.i -11 100663302
+008c4 cmp.v ==
+008c8 bt.d -> 009d8
+008cc dup.v 0
+008d0 break.i -11 100663303
+008d8 cmp.v ==
+008dc bt.d -> 00a18
+008e0 dup.v 0
+008e4 break.i -11 100663309
+008ec cmp.v ==
+008f0 bt.d -> 00a18
+008f4 dup.v 0
+008f8 break.i -11 100663299
+00900 cmp.v ==
+00904 bt.d -> 00a18
+00908 dup.v 0
+0090c break.i -11 100663305
+00914 cmp.v ==
+00918 bt.d -> 00a58
+0091c dup.v 0
+00920 break.i -11 100663301
+00928 cmp.v ==
+0092c bt.d -> 00a58
+00930 dup.v 0
+00934 break.i -11 100663297
+0093c cmp.v ==
+00940 bt.d -> 00a98
+00944 dup.v 0
+00948 break.i -11 100663306
+00950 cmp.v ==
+00954 bt.d -> 00a98
+00958 dup.v 0
+0095c break.i -11 100663310
+00964 cmp.v ==
+00968 bt.d -> 00a98
+0096c dup.v 0
+00970 break.i -11 100663298
+00978 cmp.v ==
+0097c bt.d -> 00ad8
+00980 dup.v 0
+00984 break.i -11 100663307
+0098c cmp.v ==
+00990 bt.d -> 00ad8
+00994 b.d -> 00b18
+00998 call.i @@Global@@ argc=0
+009a0 pushi.e -9
+009a4 push.l 0
+009b0 conv.l
+009b4 push.v [0] language_fonts
+009bc pop.v [-7] $$$$temp$$$$
+009c4 popz.v
+009c8 push.v [-7] $$$$temp$$$$
+009d0 ret.v
+009d4 b.d -> 00b18
+009d8 call.i @@Global@@ argc=0
+009e0 pushi.e -9
+009e4 push.l 2
+009f0 conv.l
+009f4 push.v [0] language_fonts
+009fc pop.v [-7] $$$$temp$$$$
+00a04 popz.v
+00a08 push.v [-7] $$$$temp$$$$
+00a10 ret.v
+00a14 b.d -> 00b18
+00a18 call.i @@Global@@ argc=0
+00a20 pushi.e -9
+00a24 push.l 1
+00a30 conv.l
+00a34 push.v [0] language_fonts
+00a3c pop.v [-7] $$$$temp$$$$
+00a44 popz.v
+00a48 push.v [-7] $$$$temp$$$$
+00a50 ret.v
+00a54 b.d -> 00b18
+00a58 call.i @@Global@@ argc=0
+00a60 pushi.e -9
+00a64 push.l 3
+00a70 conv.l
+00a74 push.v [0] language_fonts
+00a7c pop.v [-7] $$$$temp$$$$
+00a84 popz.v
+00a88 push.v [-7] $$$$temp$$$$
+00a90 ret.v
+00a94 b.d -> 00b18
+00a98 call.i @@Global@@ argc=0
+00aa0 pushi.e -9
+00aa4 push.l 4
+00ab0 conv.l
+00ab4 push.v [0] language_fonts
+00abc pop.v [-7] $$$$temp$$$$
+00ac4 popz.v
+00ac8 push.v [-7] $$$$temp$$$$
+00ad0 ret.v
+00ad4 b.d -> 00b18
+00ad8 call.i @@Global@@ argc=0
+00ae0 pushi.e -9
+00ae4 push.l 5
+00af0 conv.l
+00af4 push.v [0] language_fonts
+00afc pop.v [-7] $$$$temp$$$$
+00b04 popz.v
+00b08 push.v [-7] $$$$temp$$$$
+00b10 ret.v
+00b14 b.d -> 00b18
+00b18 popz.v
+00b1c exit.i
+
+FUNCTION gml_Script_language_string_width base=0x962f08 offset=0x20fc end=0x21b0
+020fc pushbltn.v [-6] argument0
+02104 pushbltn.v [-6] undefined
+0210c cmp.v ==
+02110 bf.d -> 02124
+02114 push.s ''
+0211c pop.v [-6] argument0
+02124 pushbltn.v [-6] argument1
+0212c pushbltn.v [-6] undefined
+02134 cmp.v ==
+02138 bf.d -> 02148
+0213c pushi.e 1
+02140 pop.v [-6] argument1
+02148 call.i draw_get_font argc=0
+02150 pop.v [-7] _font
+02158 push.v [-15] argument1
+02160 call.i gml_Script_language_get_font argc=1
+02168 call.i gml_Script_draw_set_font_language argc=1
+02170 popz.v
+02174 push.v [-15] argument0
+0217c call.i string_width argc=1
+02184 pop.v [-7] _width
+0218c pushloc.v [-7] _font
+02194 call.i gml_Script_draw_set_font_language argc=1
+0219c popz.v
+021a0 pushloc.v [-7] _width
+021a8 ret.v
+021ac exit.i
+
+FUNCTION gml_Script_language_string_height base=0x962f08 offset=0x21e0 end=0x2294
+021e0 pushbltn.v [-6] argument0
+021e8 pushbltn.v [-6] undefined
+021f0 cmp.v ==
+021f4 bf.d -> 02208
+021f8 push.s ''
+02200 pop.v [-6] argument0
+02208 pushbltn.v [-6] argument1
+02210 pushbltn.v [-6] undefined
+02218 cmp.v ==
+0221c bf.d -> 0222c
+02220 pushi.e 1
+02224 pop.v [-6] argument1
+0222c call.i draw_get_font argc=0
+02234 pop.v [-7] _font
+0223c push.v [-15] argument1
+02244 call.i gml_Script_language_get_font argc=1
+0224c call.i gml_Script_draw_set_font_language argc=1
+02254 popz.v
+02258 push.v [-15] argument0
+02260 call.i string_height argc=1
+02268 pop.v [-7] _width
+02270 pushloc.v [-7] _font
+02278 call.i gml_Script_draw_set_font_language argc=1
+02280 popz.v
+02284 pushloc.v [-7] _width
+0228c ret.v
+02290 exit.i
+
+FUNCTION gml_Script_language_get_font base=0x962f08 offset=0x1ffc end=0x2048
+01ffc pushbltn.v [-6] argument0
+02004 pushbltn.v [-6] undefined
+0200c cmp.v ==
+02010 bf.d -> 02020
+02014 pushi.e 1
+02018 pop.v [-6] argument0
+02020 call.i @@Global@@ argc=0
+02028 pushi.e -9
+0202c push.v [-15] argument0
+02034 conv.v
+02038 push.v [0] language_fonts
+02040 ret.v
+02044 exit.i
+
+FUNCTION gml_Script_language_set_font base=0x962f08 offset=0x2078 end=0x20cc
+02078 pushbltn.v [-6] argument0
+02080 pushbltn.v [-6] undefined
+02088 cmp.v ==
+0208c bf.d -> 0209c
+02090 pushi.e 1
+02094 pop.v [-6] argument0
+0209c call.i @@Global@@ argc=0
+020a4 pushi.e -9
+020a8 push.v [-15] argument0
+020b0 conv.v
+020b4 push.v [0] language_fonts
+020bc call.i gml_Script_draw_set_font_language argc=1
+020c4 ret.v
+020c8 exit.i
+
+FUNCTION gml_Script_uiClassText base=0x9ef5dc offset=0x2c end=0xb48
+0002c call.i gml_Script___uiClassCommon argc=0
+00034 push.i gml_Script___uiClassCommon
+0003c conv.i
+00040 call.i @@CopyStatic@@ argc=1
+00048 call.i @@SetStatic@@ argc=0
+00050 break.e -6
+00054 bt.d -> 00234
+00058 break.e -7
+0005c b.d -> 00210
+00060 call.i draw_get_font argc=0
+00068 pop.v [-7] _oldFont
+00070 push.v [-6] __font
+00078 call.i gml_Script_language_resolve_font argc=1
+00080 call.i gml_Script_draw_set_font_language argc=1
+00088 popz.v
+0008c push.v [-6] __wrap
+00094 conv.v
+00098 bf.d -> 000b0
+0009c push.v [-6] __wrapWidth
+000a4 pushi.e 0
+000a8 cmp.i >
+000ac b.d -> 000b4
+000b0 push.e 0
+000b4 bf.d -> 00184
+000b8 pushi.e 1
+000bc conv.b
+000c0 push.v [-6] __wrapWidth
+000c8 push.v [-6] __label
+000d0 call.i gml_Script_text_split argc=3
+000d8 pop.v [-7] _use_lable
+000e0 push.v [-6] __wrapWidth
+000e8 pushglb.v [-5] language_font_offset
+000f0 pushi.e -9
+000f4 push.v [0] linebreak_height
+000fc pushloc.v [-7] _use_lable
+00104 call.i string_height_ext argc=3
+0010c pushi.e 2
+00110 push.v [-6] __margin
+00118 mul.v
+0011c add.v
+00120 push.v [-6] __wrapWidth
+00128 pushi.e -1
+0012c conv.i
+00130 pushloc.v [-7] _use_lable
+00138 call.i string_width_ext argc=3
+00140 pushi.e 2
+00144 push.v [-6] __margin
+0014c mul.v
+00150 add.v
+00154 call.i @@NewGMLArray@@ argc=2
+0015c push.s 'size'
+00164 conv.s
+00168 call.i @@This@@ argc=0
+00170 push.v [-6] Set
+00178 callv.v 2
+0017c popz.v
+00180 b.d -> 001f8
+00184 push.v [-6] __label
+0018c call.i string_height argc=1
+00194 pushi.e 2
+00198 push.v [-6] __margin
+001a0 mul.v
+001a4 add.v
+001a8 push.v [-6] __label
+001b0 call.i string_width argc=1
+001b8 pushi.e 2
+001bc push.v [-6] __margin
+001c4 mul.v
+001c8 add.v
+001cc call.i @@NewGMLArray@@ argc=2
+001d4 push.s 'size'
+001dc conv.s
+001e0 call.i @@This@@ argc=0
+001e8 push.v [-6] Set
+001f0 callv.v 2
+001f4 popz.v
+001f8 pushloc.v [-7] _oldFont
+00200 call.i gml_Script_draw_set_font_language argc=1
+00208 popz.v
+0020c exit.i
+00210 push.i gml_Script___UpdateSize@anon@3229@uiClassText@uiClassText
+00218 conv.i
+0021c pushi.e -16
+00220 conv.i
+00224 call.i method argc=2
+0022c pop.v [-16] __UpdateSize
+00234 push.i 16777215
+0023c pop.v [-6] color
+00244 pushi.e 1
+00248 pop.v [-6] scale
+00250 pushi.e 1
+00254 pop.v [-6] alpha
+0025c push.s 'center'
+00264 pop.v [-6] hAlign
+0026c push.s 'middle'
+00274 pop.v [-6] vAlign
+0027c push.s '???'
+00284 pop.v [-6] __label
+0028c pushi.e 1
+00290 pop.v [-6] __translateLabel
+00298 pushi.e 0
+0029c pop.v [-6] __margin
+002a4 push.s 'default'
+002ac pop.v [-6] __font
+002b4 pushi.e 0
+002b8 pop.v [-6] __wrap
+002c0 push.i 999999
+002c8 pop.v [-6] __wrapWidth
+002d0 b.d -> 00324
+002d4 push.v [-6] __translateLabel
+002dc conv.v
+002e0 bf.d -> 002f8
+002e4 push.v [-15] argument0
+002ec call.i gml_Script_language_get_string argc=1
+002f4 b.d -> 00300
+002f8 push.v [-15] argument0
+00300 pop.v [-6] __label
+00308 call.i @@This@@ argc=0
+00310 push.v [-6] __UpdateSize
+00318 callv.v 0
+0031c popz.v
+00320 exit.i
+00324 push.i gml_Script_anon@2246@uiClassText@uiClassText
+0032c conv.i
+00330 pushi.e -1
+00334 conv.i
+00338 call.i method argc=2
+00340 b.d -> 00354
+00344 push.v [-6] __label
+0034c ret.v
+00350 exit.i
+00354 push.i gml_Script_anon@2194@uiClassText@uiClassText
+0035c conv.i
+00360 pushi.e -1
+00364 conv.i
+00368 call.i method argc=2
+00370 push.s 'label'
+00378 conv.s
+0037c call.i @@This@@ argc=0
+00384 push.v [-6] VariableBind
+0038c callv.v 3
+00390 popz.v
+00394 b.d -> 003ac
+00398 push.v [-15] argument0
+003a0 pop.v [-6] __translateLabel
+003a8 exit.i
+003ac push.i gml_Script_anon@2463@uiClassText@uiClassText
+003b4 conv.i
+003b8 pushi.e -1
+003bc conv.i
+003c0 call.i method argc=2
+003c8 b.d -> 003dc
+003cc push.v [-6] __translateLabel
+003d4 ret.v
+003d8 exit.i
+003dc push.i gml_Script_anon@2414@uiClassText@uiClassText
+003e4 conv.i
+003e8 pushi.e -1
+003ec conv.i
+003f0 call.i method argc=2
+003f8 push.s 'translateLabel'
+00400 conv.s
+00404 call.i @@This@@ argc=0
+0040c push.v [-6] VariableBind
+00414 callv.v 3
+00418 popz.v
+0041c b.d -> 0044c
+00420 push.v [-15] argument0
+00428 pop.v [-6] __margin
+00430 call.i @@This@@ argc=0
+00438 push.v [-6] __UpdateSize
+00440 callv.v 0
+00444 popz.v
+00448 exit.i
+0044c push.i gml_Script_anon@2598@uiClassText@uiClassText
+00454 conv.i
+00458 pushi.e -1
+0045c conv.i
+00460 call.i method argc=2
+00468 b.d -> 0047c
+0046c push.v [-6] __margin
+00474 ret.v
+00478 exit.i
+0047c push.i gml_Script_anon@2545@uiClassText@uiClassText
+00484 conv.i
+00488 pushi.e -1
+0048c conv.i
+00490 call.i method argc=2
+00498 push.s 'margin'
+004a0 conv.s
+004a4 call.i @@This@@ argc=0
+004ac push.v [-6] VariableBind
+004b4 callv.v 3
+004b8 popz.v
+004bc b.d -> 004ec
+004c0 push.v [-15] argument0
+004c8 pop.v [-6] __font
+004d0 call.i @@This@@ argc=0
+004d8 push.v [-6] __UpdateSize
+004e0 callv.v 0
+004e4 popz.v
+004e8 exit.i
+004ec push.i gml_Script_anon@2761@uiClassText@uiClassText
+004f4 conv.i
+004f8 pushi.e -1
+004fc conv.i
+00500 call.i method argc=2
+00508 b.d -> 0051c
+0050c push.v [-6] __font
+00514 ret.v
+00518 exit.i
+0051c push.i gml_Script_anon@2710@uiClassText@uiClassText
+00524 conv.i
+00528 pushi.e -1
+0052c conv.i
+00530 call.i method argc=2
+00538 push.s 'font'
+00540 conv.s
+00544 call.i @@This@@ argc=0
+0054c push.v [-6] VariableBind
+00554 callv.v 3
+00558 popz.v
+0055c b.d -> 0058c
+00560 push.v [-15] argument0
+00568 pop.v [-6] __wrap
+00570 call.i @@This@@ argc=0
+00578 push.v [-6] __UpdateSize
+00580 callv.v 0
+00584 popz.v
+00588 exit.i
+0058c push.i gml_Script_anon@2922@uiClassText@uiClassText
+00594 conv.i
+00598 pushi.e -1
+0059c conv.i
+005a0 call.i method argc=2
+005a8 b.d -> 005bc
+005ac push.v [-6] __wrap
+005b4 ret.v
+005b8 exit.i
+005bc push.i gml_Script_anon@2871@uiClassText@uiClassText
+005c4 conv.i
+005c8 pushi.e -1
+005cc conv.i
+005d0 call.i method argc=2
+005d8 push.s 'wrap'
+005e0 conv.s
+005e4 call.i @@This@@ argc=0
+005ec push.v [-6] VariableBind
+005f4 callv.v 3
+005f8 popz.v
+005fc b.d -> 0062c
+00600 push.v [-15] argument0
+00608 pop.v [-6] __wrapWidth
+00610 call.i @@This@@ argc=0
+00618 push.v [-6] __UpdateSize
+00620 callv.v 0
+00624 popz.v
+00628 exit.i
+0062c push.i gml_Script_anon@3093@uiClassText@uiClassText
+00634 conv.i
+00638 pushi.e -1
+0063c conv.i
+00640 call.i method argc=2
+00648 b.d -> 0065c
+0064c push.v [-6] __wrapWidth
+00654 ret.v
+00658 exit.i
+0065c push.i gml_Script_anon@3037@uiClassText@uiClassText
+00664 conv.i
+00668 pushi.e -1
+0066c conv.i
+00670 call.i method argc=2
+00678 push.s 'wrapWidth'
+00680 conv.s
+00684 call.i @@This@@ argc=0
+0068c push.v [-6] VariableBind
+00694 callv.v 3
+00698 popz.v
+0069c b.d -> 00b10
+006a0 call.i gml_Script_uiCallInherited argc=0
+006a8 popz.v
+006ac push.v [-6] animBlendAmount
+006b4 push.v [-6] animBlend
+006bc push.v [-6] color
+006c4 call.i merge_color argc=3
+006cc pop.v [-7] _color
+006d4 push.v [-6] alpha
+006dc push.v [-6] animAlpha
+006e4 mul.v
+006e8 pop.v [-7] _alpha
+006f0 push.v [-6] scale
+006f8 push.v [-6] animScale
+00700 mul.v
+00704 pop.v [-7] _scale
+0070c call.i draw_get_color argc=0
+00714 pop.v [-7] _oldColor
+0071c call.i draw_get_alpha argc=0
+00724 pop.v [-7] _oldAlpha
+0072c call.i draw_get_font argc=0
+00734 pop.v [-7] _oldFont
+0073c pushloc.v [-7] _color
+00744 call.i draw_set_color argc=1
+0074c popz.v
+00750 pushloc.v [-7] _alpha
+00758 call.i draw_set_alpha argc=1
+00760 popz.v
+00764 push.v [-6] __font
+0076c call.i gml_Script_language_resolve_font argc=1
+00774 call.i gml_Script_draw_set_font_language argc=1
+0077c popz.v
+00780 push.v [-6] hAlign
+00788 dup.v 0
+0078c push.s 'left'
+00794 cmp.s ==
+00798 bt.d -> 007e0
+0079c dup.v 0
+007a0 push.s 'center'
+007a8 cmp.s ==
+007ac bt.d -> 007f8
+007b0 dup.v 0
+007b4 push.s 'centre'
+007bc cmp.s ==
+007c0 bt.d -> 007f8
+007c4 dup.v 0
+007c8 push.s 'right'
+007d0 cmp.s ==
+007d4 bt.d -> 00810
+007d8 b.d -> 00828
+007dc b.d -> 00858
+007e0 pushi.e 0
+007e4 conv.i
+007e8 call.i draw_set_halign argc=1
+007f0 popz.v
+007f4 b.d -> 00858
+007f8 pushi.e 1
+007fc conv.i
+00800 call.i draw_set_halign argc=1
+00808 popz.v
+0080c b.d -> 00858
+00810 pushi.e 2
+00814 conv.i
+00818 call.i draw_set_halign argc=1
+00820 popz.v
+00824 b.d -> 00858
+00828 push.s '"'
+00830 conv.s
+00834 push.v [-6] hAlign
+0083c push.s 'Unhandled value for .hAlign "'
+00844 conv.s
+00848 call.i gml_Script___uiError argc=3
+00850 popz.v
+00854 b.d -> 00858
+00858 popz.v
+0085c push.v [-6] vAlign
+00864 dup.v 0
+00868 push.s 'top'
+00870 cmp.s ==
+00874 bt.d -> 008a8
+00878 dup.v 0
+0087c push.s 'middle'
+00884 cmp.s ==
+00888 bt.d -> 008c0
+0088c dup.v 0
+00890 push.s 'bottom'
+00898 cmp.s ==
+0089c bt.d -> 008d8
+008a0 b.d -> 008f0
+008a4 b.d -> 00920
+008a8 pushi.e 0
+008ac conv.i
+008b0 call.i draw_set_valign argc=1
+008b8 popz.v
+008bc b.d -> 00920
+008c0 pushi.e 1
+008c4 conv.i
+008c8 call.i draw_set_valign argc=1
+008d0 popz.v
+008d4 b.d -> 00920
+008d8 pushi.e 2
+008dc conv.i
+008e0 call.i draw_set_valign argc=1
+008e8 popz.v
+008ec b.d -> 00920
+008f0 push.s '"'
+008f8 conv.s
+008fc push.v [-6] vAlign
+00904 push.s 'Unhandled value for .vAlign "'
+0090c conv.s
+00910 call.i gml_Script___uiError argc=3
+00918 popz.v
+0091c b.d -> 00920
+00920 popz.v
+00924 push.v [-6] __wrap
+0092c conv.v
+00930 bf.d -> 00948
+00934 push.v [-6] __wrapWidth
+0093c pushi.e 0
+00940 cmp.i >
+00944 b.d -> 0094c
+00948 push.e 0
+0094c bf.d -> 009fc
+00950 push.v [-6] __wrapWidth
+00958 pushglb.v [-5] language_font_offset
+00960 pushi.e -9
+00964 push.v [0] linebreak_height
+0096c push.v [-6] __label
+00974 push.d 0.5
+00980 push.v [-6] __drawTop
+00988 push.v [-6] __drawBottom
+00990 add.v
+00994 mul.v
+00998 pushglb.v [-5] language_font_offset
+009a0 pushi.e -9
+009a4 push.v [0] y
+009ac add.v
+009b0 push.d 0.5
+009bc push.v [-6] __drawLeft
+009c4 push.v [-6] __drawRight
+009cc add.v
+009d0 mul.v
+009d4 pushglb.v [-5] language_font_offset
+009dc pushi.e -9
+009e0 push.v [0] x
+009e8 add.v
+009ec call.i draw_text_ext argc=5
+009f4 popz.v
+009f8 b.d -> 00aa8
+009fc push.i 9999999
+00a04 conv.i
+00a08 pushglb.v [-5] language_font_offset
+00a10 pushi.e -9
+00a14 push.v [0] linebreak_height
+00a1c push.v [-6] __label
+00a24 push.d 0.5
+00a30 push.v [-6] __drawTop
+00a38 push.v [-6] __drawBottom
+00a40 add.v
+00a44 mul.v
+00a48 pushglb.v [-5] language_font_offset
+00a50 pushi.e -9
+00a54 push.v [0] y
+00a5c add.v
+00a60 push.d 0.5
+00a6c push.v [-6] __drawLeft
+00a74 push.v [-6] __drawRight
+00a7c add.v
+00a80 mul.v
+00a84 pushglb.v [-5] language_font_offset
+00a8c pushi.e -9
+00a90 push.v [0] x
+00a98 add.v
+00a9c call.i draw_text_ext argc=5
+00aa4 popz.v
+00aa8 pushloc.v [-7] _oldColor
+00ab0 call.i draw_set_color argc=1
+00ab8 popz.v
+00abc pushloc.v [-7] _oldAlpha
+00ac4 call.i draw_set_alpha argc=1
+00acc popz.v
+00ad0 pushloc.v [-7] _oldFont
+00ad8 call.i gml_Script_draw_set_font_language argc=1
+00ae0 popz.v
+00ae4 pushi.e 0
+00ae8 conv.i
+00aec call.i draw_set_halign argc=1
+00af4 popz.v
+00af8 pushi.e 0
+00afc conv.i
+00b00 call.i draw_set_valign argc=1
+00b08 popz.v
+00b0c exit.i
+00b10 push.i gml_Script_anon@3883@uiClassText@uiClassText
+00b18 conv.i
+00b1c pushi.e -1
+00b20 conv.i
+00b24 call.i method argc=2
+00b2c call.i @@This@@ argc=0
+00b34 push.v [-6] CallbackSetDraw
+00b3c callv.v 1
+00b40 popz.v
+00b44 exit.i
+
+FUNCTION gml_Script_uiClassTextBoxed base=0x9f0150 offset=0x2c end=0xd70
+0002c call.i gml_Script___uiClassCommon argc=0
+00034 push.i gml_Script___uiClassCommon
+0003c conv.i
+00040 call.i @@CopyStatic@@ argc=1
+00048 call.i @@SetStatic@@ argc=0
+00050 break.e -6
+00054 bt.d -> 00168
+00058 break.e -7
+0005c b.d -> 00144
+00060 call.i draw_get_font argc=0
+00068 pop.v [-7] _oldFont
+00070 push.v [-6] __font
+00078 call.i gml_Script_language_resolve_font argc=1
+00080 call.i gml_Script_draw_set_font_language argc=1
+00088 popz.v
+0008c push.s '\n'
+00094 conv.s
+00098 push.v [-6] __wrapWidth
+000a0 push.v [-6] __label
+000a8 call.i gml_Script_text_split argc=3
+000b0 pop.v [-6] __label
+000b8 push.v [-6] __label
+000c0 call.i string_height argc=1
+000c8 pushi.e 2
+000cc push.v [-6] __margin
+000d4 mul.v
+000d8 add.v
+000dc push.v [-6] __label
+000e4 call.i string_width argc=1
+000ec pushi.e 2
+000f0 push.v [-6] __margin
+000f8 mul.v
+000fc add.v
+00100 call.i @@NewGMLArray@@ argc=2
+00108 push.s 'size'
+00110 conv.s
+00114 call.i @@This@@ argc=0
+0011c push.v [-6] Set
+00124 callv.v 2
+00128 popz.v
+0012c pushloc.v [-7] _oldFont
+00134 call.i gml_Script_draw_set_font_language argc=1
+0013c popz.v
+00140 exit.i
+00144 push.i gml_Script___UpdateSize@anon@3155@uiClassTextBoxed@uiClassTextBoxed
+0014c conv.i
+00150 pushi.e -16
+00154 conv.i
+00158 call.i method argc=2
+00160 pop.v [-16] __UpdateSize
+00168 push.i 16777215
+00170 pop.v [-6] color
+00178 pushi.e 1
+0017c pop.v [-6] scale
+00184 pushi.e 1
+00188 pop.v [-6] alpha
+00190 push.s 'center'
+00198 pop.v [-6] hAlign
+001a0 push.s 'middle'
+001a8 pop.v [-6] vAlign
+001b0 push.s '???'
+001b8 pop.v [-6] __label
+001c0 pushi.e 0
+001c4 pop.v [-6] __margin
+001cc push.s 'font_munro_32px'
+001d4 pop.v [-6] __font
+001dc pushi.e 0
+001e0 pop.v [-6] __wrap
+001e8 push.i 999999
+001f0 pop.v [-6] __wrapWidth
+001f8 pushbltn.v [-6] undefined
+00200 pop.v [-6] __linePoint
+00208 b.d -> 00240
+0020c push.v [-15] argument0
+00214 call.i gml_Script_language_get_string argc=1
+0021c pop.v [-6] __label
+00224 call.i @@This@@ argc=0
+0022c push.v [-6] __UpdateSize
+00234 callv.v 0
+00238 popz.v
+0023c exit.i
+00240 push.i gml_Script_anon@2195@uiClassTextBoxed@uiClassTextBoxed
+00248 conv.i
+0024c pushi.e -1
+00250 conv.i
+00254 call.i method argc=2
+0025c b.d -> 00270
+00260 push.v [-6] __label
+00268 ret.v
+0026c exit.i
+00270 push.i gml_Script_anon@2143@uiClassTextBoxed@uiClassTextBoxed
+00278 conv.i
+0027c pushi.e -1
+00280 conv.i
+00284 call.i method argc=2
+0028c push.s 'label'
+00294 conv.s
+00298 call.i @@This@@ argc=0
+002a0 push.v [-6] VariableBind
+002a8 callv.v 3
+002ac popz.v
+002b0 b.d -> 002e0
+002b4 push.v [-15] argument0
+002bc pop.v [-6] __margin
+002c4 call.i @@This@@ argc=0
+002cc push.v [-6] __UpdateSize
+002d4 callv.v 0
+002d8 popz.v
+002dc exit.i
+002e0 push.i gml_Script_anon@2372@uiClassTextBoxed@uiClassTextBoxed
+002e8 conv.i
+002ec pushi.e -1
+002f0 conv.i
+002f4 call.i method argc=2
+002fc b.d -> 00310
+00300 push.v [-6] __margin
+00308 ret.v
+0030c exit.i
+00310 push.i gml_Script_anon@2319@uiClassTextBoxed@uiClassTextBoxed
+00318 conv.i
+0031c pushi.e -1
+00320 conv.i
+00324 call.i method argc=2
+0032c push.s 'margin'
+00334 conv.s
+00338 call.i @@This@@ argc=0
+00340 push.v [-6] VariableBind
+00348 callv.v 3
+0034c popz.v
+00350 b.d -> 00380
+00354 push.v [-15] argument0
+0035c pop.v [-6] __font
+00364 call.i @@This@@ argc=0
+0036c push.v [-6] __UpdateSize
+00374 callv.v 0
+00378 popz.v
+0037c exit.i
+00380 push.i gml_Script_anon@2535@uiClassTextBoxed@uiClassTextBoxed
+00388 conv.i
+0038c pushi.e -1
+00390 conv.i
+00394 call.i method argc=2
+0039c b.d -> 003b0
+003a0 push.v [-6] __font
+003a8 ret.v
+003ac exit.i
+003b0 push.i gml_Script_anon@2484@uiClassTextBoxed@uiClassTextBoxed
+003b8 conv.i
+003bc pushi.e -1
+003c0 conv.i
+003c4 call.i method argc=2
+003cc push.s 'font'
+003d4 conv.s
+003d8 call.i @@This@@ argc=0
+003e0 push.v [-6] VariableBind
+003e8 callv.v 3
+003ec popz.v
+003f0 b.d -> 00420
+003f4 push.v [-15] argument0
+003fc pop.v [-6] __wrap
+00404 call.i @@This@@ argc=0
+0040c push.v [-6] __UpdateSize
+00414 callv.v 0
+00418 popz.v
+0041c exit.i
+00420 push.i gml_Script_anon@2696@uiClassTextBoxed@uiClassTextBoxed
+00428 conv.i
+0042c pushi.e -1
+00430 conv.i
+00434 call.i method argc=2
+0043c b.d -> 00450
+00440 push.v [-6] __wrap
+00448 ret.v
+0044c exit.i
+00450 push.i gml_Script_anon@2645@uiClassTextBoxed@uiClassTextBoxed
+00458 conv.i
+0045c pushi.e -1
+00460 conv.i
+00464 call.i method argc=2
+0046c push.s 'wrap'
+00474 conv.s
+00478 call.i @@This@@ argc=0
+00480 push.v [-6] VariableBind
+00488 callv.v 3
+0048c popz.v
+00490 b.d -> 004c0
+00494 push.v [-15] argument0
+0049c pop.v [-6] __wrapWidth
+004a4 call.i @@This@@ argc=0
+004ac push.v [-6] __UpdateSize
+004b4 callv.v 0
+004b8 popz.v
+004bc exit.i
+004c0 push.i gml_Script_anon@2867@uiClassTextBoxed@uiClassTextBoxed
+004c8 conv.i
+004cc pushi.e -1
+004d0 conv.i
+004d4 call.i method argc=2
+004dc b.d -> 004f0
+004e0 push.v [-6] __wrapWidth
+004e8 ret.v
+004ec exit.i
+004f0 push.i gml_Script_anon@2811@uiClassTextBoxed@uiClassTextBoxed
+004f8 conv.i
+004fc pushi.e -1
+00500 conv.i
+00504 call.i method argc=2
+0050c push.s 'wrapWidth'
+00514 conv.s
+00518 call.i @@This@@ argc=0
+00520 push.v [-6] VariableBind
+00528 callv.v 3
+0052c popz.v
+00530 b.d -> 00548
+00534 push.v [-15] argument0
+0053c pop.v [-6] __linePoint
+00544 exit.i
+00548 push.i gml_Script_anon@3043@uiClassTextBoxed@uiClassTextBoxed
+00550 conv.i
+00554 pushi.e -1
+00558 conv.i
+0055c call.i method argc=2
+00564 b.d -> 00578
+00568 push.v [-6] __linePoint
+00570 ret.v
+00574 exit.i
+00578 push.i gml_Script_anon@2987@uiClassTextBoxed@uiClassTextBoxed
+00580 conv.i
+00584 pushi.e -1
+00588 conv.i
+0058c call.i method argc=2
+00594 push.s 'linePoint'
+0059c conv.s
+005a0 call.i @@This@@ argc=0
+005a8 push.v [-6] VariableBind
+005b0 callv.v 3
+005b4 popz.v
+005b8 b.d -> 00d38
+005bc call.i gml_Script_uiCallInherited argc=0
+005c4 popz.v
+005c8 push.v [-6] animBlendAmount
+005d0 push.v [-6] animBlend
+005d8 push.v [-6] color
+005e0 call.i merge_color argc=3
+005e8 pop.v [-7] _color
+005f0 push.v [-6] alpha
+005f8 push.v [-6] animAlpha
+00600 mul.v
+00604 pop.v [-7] _alpha
+0060c push.v [-6] scale
+00614 push.v [-6] animScale
+0061c mul.v
+00620 pop.v [-7] _scale
+00628 call.i draw_get_color argc=0
+00630 pop.v [-7] _oldColor
+00638 call.i draw_get_alpha argc=0
+00640 pop.v [-7] _oldAlpha
+00648 call.i draw_get_font argc=0
+00650 pop.v [-7] _oldFont
+00658 pushloc.v [-7] _color
+00660 call.i draw_set_color argc=1
+00668 popz.v
+0066c pushloc.v [-7] _alpha
+00674 call.i draw_set_alpha argc=1
+0067c popz.v
+00680 push.v [-6] __font
+00688 call.i gml_Script_language_resolve_font argc=1
+00690 call.i gml_Script_draw_set_font_language argc=1
+00698 popz.v
+0069c pushi.e 0
+006a0 conv.i
+006a4 pushi.e 0
+006a8 conv.i
+006ac call.i @@NewGMLArray@@ argc=2
+006b4 pop.v [-7] _box_offset
+006bc push.v [-6] hAlign
+006c4 dup.v 0
+006c8 push.s 'left'
+006d0 cmp.s ==
+006d4 bt.d -> 0071c
+006d8 dup.v 0
+006dc push.s 'center'
+006e4 cmp.s ==
+006e8 bt.d -> 00768
+006ec dup.v 0
+006f0 push.s 'centre'
+006f8 cmp.s ==
+006fc bt.d -> 00768
+00700 dup.v 0
+00704 push.s 'right'
+0070c cmp.s ==
+00710 bt.d -> 00780
+00714 b.d -> 007d0
+00718 b.d -> 00800
+0071c pushi.e 0
+00720 conv.i
+00724 call.i draw_set_halign argc=1
+0072c popz.v
+00730 push.v [-6] __drawRight
+00738 push.v [-6] __drawLeft
+00740 sub.v
+00744 push.d 0.5
+00750 mul.d
+00754 pushi.e -7
+00758 pushi.e 0
+0075c pop.v [0] _box_offset
+00764 b.d -> 00800
+00768 pushi.e 1
+0076c conv.i
+00770 call.i draw_set_halign argc=1
+00778 popz.v
+0077c b.d -> 00800
+00780 pushi.e 2
+00784 conv.i
+00788 call.i draw_set_halign argc=1
+00790 popz.v
+00794 push.v [-6] __drawRight
+0079c push.v [-6] __drawLeft
+007a4 sub.v
+007a8 neg.v
+007ac push.d 0.5
+007b8 mul.d
+007bc pushi.e -7
+007c0 pushi.e 0
+007c4 pop.v [0] _box_offset
+007cc b.d -> 00800
+007d0 push.s '"'
+007d8 conv.s
+007dc push.v [-6] hAlign
+007e4 push.s 'Unhandled value for .hAlign "'
+007ec conv.s
+007f0 call.i gml_Script___uiError argc=3
+007f8 popz.v
+007fc b.d -> 00800
+00800 popz.v
+00804 push.v [-6] vAlign
+0080c dup.v 0
+00810 push.s 'top'
+00818 cmp.s ==
+0081c bt.d -> 00850
+00820 dup.v 0
+00824 push.s 'middle'
+0082c cmp.s ==
+00830 bt.d -> 0089c
+00834 dup.v 0
+00838 push.s 'bottom'
+00840 cmp.s ==
+00844 bt.d -> 008b4
+00848 b.d -> 00904
+0084c b.d -> 00934
+00850 pushi.e 0
+00854 conv.i
+00858 call.i draw_set_valign argc=1
+00860 popz.v
+00864 push.v [-6] __drawBottom
+0086c push.v [-6] __drawTop
+00874 sub.v
+00878 push.d 0.5
+00884 mul.d
+00888 pushi.e -7
+0088c pushi.e 1
+00890 pop.v [0] _box_offset
+00898 b.d -> 00934
+0089c pushi.e 1
+008a0 conv.i
+008a4 call.i draw_set_valign argc=1
+008ac popz.v
+008b0 b.d -> 00934
+008b4 pushi.e 2
+008b8 conv.i
+008bc call.i draw_set_valign argc=1
+008c4 popz.v
+008c8 push.v [-6] __drawBottom
+008d0 push.v [-6] __drawTop
+008d8 sub.v
+008dc neg.v
+008e0 push.d 0.5
+008ec mul.d
+008f0 pushi.e -7
+008f4 pushi.e 1
+008f8 pop.v [0] _box_offset
+00900 b.d -> 00934
+00904 push.s '"'
+0090c conv.s
+00910 push.v [-6] vAlign
+00918 push.s 'Unhandled value for .vAlign "'
+00920 conv.s
+00924 call.i gml_Script___uiError argc=3
+0092c popz.v
+00930 b.d -> 00934
+00934 popz.v
+00938 pushi.e 8
+0093c pop.v [-7] _margins
+00944 push.v [-6] __drawLeft
+0094c pushi.e -7
+00950 pushi.e 0
+00954 push.v [0] _box_offset
+0095c add.v
+00960 pushloc.v [-7] _margins
+00968 sub.v
+0096c pop.v [-7] _x1
+00974 push.v [-6] __drawTop
+0097c pushi.e -7
+00980 pushi.e 1
+00984 push.v [0] _box_offset
+0098c add.v
+00990 pushloc.v [-7] _margins
+00998 sub.v
+0099c pop.v [-7] _y1
+009a4 push.v [-6] __drawRight
+009ac push.v [-6] __drawLeft
+009b4 sub.v
+009b8 pushloc.v [-7] _margins
+009c0 add.v
+009c4 pop.v [-7] _x2
+009cc push.v [-6] __drawBottom
+009d4 push.v [-6] __drawTop
+009dc sub.v
+009e0 pop.v [-7] _y2
+009e8 push.v [-6] __linePoint
+009f0 call.i is_array argc=1
+009f8 conv.v
+009fc bf.d -> 00bd4
+00a00 pushloc.v [-7] _x1
+00a08 pushloc.v [-7] _x2
+00a10 push.d 0.5
+00a1c mul.d
+00a20 add.v
+00a24 pop.v [-7] _center_x
+00a2c pushloc.v [-7] _y1
+00a34 pushloc.v [-7] _y2
+00a3c push.d 0.5
+00a48 mul.d
+00a4c add.v
+00a50 pop.v [-7] _center_y
+00a58 pushi.e -6
+00a5c pushi.e 0
+00a60 push.v [0] __linePoint
+00a68 pop.v [-7] _line_x2
+00a70 pushi.e -6
+00a74 pushi.e 1
+00a78 push.v [0] __linePoint
+00a80 pop.v [-7] _line_y2
+00a88 pushloc.v [-7] _line_y2
+00a90 pushloc.v [-7] _line_x2
+00a98 pushloc.v [-7] _center_y
+00aa0 pushloc.v [-7] _center_x
+00aa8 call.i point_direction argc=4
+00ab0 pop.v [-7] _direction
+00ab8 pushloc.v [-7] _line_y2
+00ac0 pushloc.v [-7] _line_x2
+00ac8 pushloc.v [-7] _center_y
+00ad0 pushloc.v [-7] _center_x
+00ad8 call.i point_distance argc=4
+00ae0 pop.v [-7] _distance
+00ae8 pushloc.v [-7] _x1
+00af0 pushloc.v [-7] _x2
+00af8 add.v
+00afc pushloc.v [-7] _x1
+00b04 pushloc.v [-7] _center_x
+00b0c pushloc.v [-7] _direction
+00b14 pushloc.v [-7] _distance
+00b1c call.i lengthdir_x argc=2
+00b24 add.v
+00b28 call.i clamp argc=3
+00b30 pop.v [-7] _line_x1
+00b38 pushloc.v [-7] _y1
+00b40 pushloc.v [-7] _y2
+00b48 add.v
+00b4c pushloc.v [-7] _y1
+00b54 pushloc.v [-7] _center_y
+00b5c pushloc.v [-7] _direction
+00b64 pushloc.v [-7] _distance
+00b6c call.i lengthdir_y argc=2
+00b74 add.v
+00b78 call.i clamp argc=3
+00b80 pop.v [-7] _line_y1
+00b88 push.i 16777215
+00b90 conv.i
+00b94 call.i draw_set_color argc=1
+00b9c popz.v
+00ba0 pushi.e 8
+00ba4 conv.i
+00ba8 pushloc.v [-7] _line_y2
+00bb0 pushloc.v [-7] _line_x2
+00bb8 pushloc.v [-7] _line_y1
+00bc0 pushloc.v [-7] _line_x1
+00bc8 call.i draw_line_width argc=5
+00bd0 popz.v
+00bd4 pushloc.v [-7] _color
+00bdc call.i draw_set_color argc=1
+00be4 popz.v
+00be8 pushi.e 1
+00bec conv.i
+00bf0 pushloc.v [-7] _y2
+00bf8 pushloc.v [-7] _x2
+00c00 pushloc.v [-7] _y1
+00c08 pushloc.v [-7] _x1
+00c10 break.i -11 16777451
+00c18 call.i gml_Script_scr_draw_box argc=6
+00c20 popz.v
+00c24 push.i 9999999
+00c2c conv.i
+00c30 pushglb.v [-5] language_font_offset
+00c38 pushi.e -9
+00c3c push.v [0] linebreak_height
+00c44 push.v [-6] __label
+00c4c push.d 0.5
+00c58 push.v [-6] __drawTop
+00c60 push.v [-6] __drawBottom
+00c68 add.v
+00c6c mul.v
+00c70 pushglb.v [-5] language_font_offset
+00c78 pushi.e -9
+00c7c push.v [0] y
+00c84 add.v
+00c88 push.d 0.5
+00c94 push.v [-6] __drawLeft
+00c9c push.v [-6] __drawRight
+00ca4 add.v
+00ca8 mul.v
+00cac pushglb.v [-5] language_font_offset
+00cb4 pushi.e -9
+00cb8 push.v [0] x
+00cc0 add.v
+00cc4 call.i draw_text_ext argc=5
+00ccc popz.v
+00cd0 pushloc.v [-7] _oldColor
+00cd8 call.i draw_set_color argc=1
+00ce0 popz.v
+00ce4 pushloc.v [-7] _oldAlpha
+00cec call.i draw_set_alpha argc=1
+00cf4 popz.v
+00cf8 pushloc.v [-7] _oldFont
+00d00 call.i gml_Script_draw_set_font_language argc=1
+00d08 popz.v
+00d0c pushi.e 0
+00d10 conv.i
+00d14 call.i draw_set_halign argc=1
+00d1c popz.v
+00d20 pushi.e 0
+00d24 conv.i
+00d28 call.i draw_set_valign argc=1
+00d30 popz.v
+00d34 exit.i
+00d38 push.i gml_Script_anon@3508@uiClassTextBoxed@uiClassTextBoxed
+00d40 conv.i
+00d44 pushi.e -1
+00d48 conv.i
+00d4c call.i method argc=2
+00d54 call.i @@This@@ argc=0
+00d5c push.v [-6] CallbackSetDraw
+00d64 callv.v 1
+00d68 popz.v
+00d6c exit.i
+
+FUNCTION gml_Script_uiClassTextButton base=0x9f0eec offset=0x2c end=0x5b8
+0002c call.i gml_Script_uiClassButton argc=0
+00034 push.i gml_Script_uiClassButton
+0003c conv.i
+00040 call.i @@CopyStatic@@ argc=1
+00048 call.i @@SetStatic@@ argc=0
+00050 break.e -6
+00054 bt.d -> 0013c
+00058 break.e -7
+0005c b.d -> 00118
+00060 call.i draw_get_font argc=0
+00068 pop.v [-7] _oldFont
+00070 push.v [-6] __font
+00078 call.i gml_Script_language_resolve_font argc=1
+00080 call.i gml_Script_draw_set_font_language argc=1
+00088 popz.v
+0008c push.v [-6] __label
+00094 call.i string_height argc=1
+0009c pushi.e 2
+000a0 push.v [-6] __margin
+000a8 mul.v
+000ac add.v
+000b0 push.v [-6] __label
+000b8 call.i string_width argc=1
+000c0 pushi.e 2
+000c4 push.v [-6] __margin
+000cc mul.v
+000d0 add.v
+000d4 call.i @@NewGMLArray@@ argc=2
+000dc push.s 'size'
+000e4 conv.s
+000e8 call.i @@This@@ argc=0
+000f0 push.v [-6] Set
+000f8 callv.v 2
+000fc popz.v
+00100 pushloc.v [-7] _oldFont
+00108 call.i gml_Script_draw_set_font_language argc=1
+00110 popz.v
+00114 exit.i
+00118 push.i gml_Script___UpdateSize@anon@2301@uiClassTextButton@uiClassTextButton
+00120 conv.i
+00124 pushi.e -16
+00128 conv.i
+0012c call.i method argc=2
+00134 pop.v [-16] __UpdateSize
+0013c push.i 16777215
+00144 pop.v [-6] color
+0014c pushi.e 1
+00150 pop.v [-6] scale
+00158 pushi.e 1
+0015c pop.v [-6] alpha
+00164 pushi.e 1
+00168 pop.v [-6] enabled
+00170 push.s '???'
+00178 pop.v [-6] __label
+00180 pushi.e 0
+00184 pop.v [-6] __margin
+0018c push.s 'default'
+00194 pop.v [-6] __font
+0019c b.d -> 001d4
+001a0 push.v [-15] argument0
+001a8 call.i gml_Script_language_get_string argc=1
+001b0 pop.v [-6] __label
+001b8 call.i @@This@@ argc=0
+001c0 push.v [-6] __UpdateSize
+001c8 callv.v 0
+001cc popz.v
+001d0 exit.i
+001d4 push.i gml_Script_anon@1830@uiClassTextButton@uiClassTextButton
+001dc conv.i
+001e0 pushi.e -1
+001e4 conv.i
+001e8 call.i method argc=2
+001f0 b.d -> 00204
+001f4 push.v [-6] __label
+001fc ret.v
+00200 exit.i
+00204 push.i gml_Script_anon@1778@uiClassTextButton@uiClassTextButton
+0020c conv.i
+00210 pushi.e -1
+00214 conv.i
+00218 call.i method argc=2
+00220 push.s 'label'
+00228 conv.s
+0022c call.i @@This@@ argc=0
+00234 push.v [-6] VariableBind
+0023c callv.v 3
+00240 popz.v
+00244 b.d -> 00274
+00248 push.v [-15] argument0
+00250 pop.v [-6] __margin
+00258 call.i @@This@@ argc=0
+00260 push.v [-6] __UpdateSize
+00268 callv.v 0
+0026c popz.v
+00270 exit.i
+00274 push.i gml_Script_anon@2007@uiClassTextButton@uiClassTextButton
+0027c conv.i
+00280 pushi.e -1
+00284 conv.i
+00288 call.i method argc=2
+00290 b.d -> 002a4
+00294 push.v [-6] __margin
+0029c ret.v
+002a0 exit.i
+002a4 push.i gml_Script_anon@1954@uiClassTextButton@uiClassTextButton
+002ac conv.i
+002b0 pushi.e -1
+002b4 conv.i
+002b8 call.i method argc=2
+002c0 push.s 'margin'
+002c8 conv.s
+002cc call.i @@This@@ argc=0
+002d4 push.v [-6] VariableBind
+002dc callv.v 3
+002e0 popz.v
+002e4 b.d -> 00314
+002e8 push.v [-15] argument0
+002f0 pop.v [-6] __font
+002f8 call.i @@This@@ argc=0
+00300 push.v [-6] __UpdateSize
+00308 callv.v 0
+0030c popz.v
+00310 exit.i
+00314 push.i gml_Script_anon@2170@uiClassTextButton@uiClassTextButton
+0031c conv.i
+00320 pushi.e -1
+00324 conv.i
+00328 call.i method argc=2
+00330 b.d -> 00344
+00334 push.v [-6] __font
+0033c ret.v
+00340 exit.i
+00344 push.i gml_Script_anon@2119@uiClassTextButton@uiClassTextButton
+0034c conv.i
+00350 pushi.e -1
+00354 conv.i
+00358 call.i method argc=2
+00360 push.s 'font'
+00368 conv.s
+0036c call.i @@This@@ argc=0
+00374 push.v [-6] VariableBind
+0037c callv.v 3
+00380 popz.v
+00384 b.d -> 00580
+00388 call.i gml_Script_uiCallInherited argc=0
+00390 popz.v
+00394 push.v [-6] animBlendAmount
+0039c push.v [-6] animBlend
+003a4 push.v [-6] color
+003ac call.i merge_color argc=3
+003b4 pop.v [-7] _color
+003bc push.v [-6] scale
+003c4 push.v [-6] animScale
+003cc mul.v
+003d0 pop.v [-7] _scale
+003d8 push.v [-6] alpha
+003e0 push.v [-6] animAlpha
+003e8 mul.v
+003ec pop.v [-7] _alpha
+003f4 call.i draw_get_color argc=0
+003fc pop.v [-7] _oldColor
+00404 call.i draw_get_alpha argc=0
+0040c pop.v [-7] _oldAlpha
+00414 call.i draw_get_font argc=0
+0041c pop.v [-7] _oldFont
+00424 push.v [-6] enabled
+0042c conv.v
+00430 bf.d -> 0044c
+00434 pushloc.v [-7] _color
+0043c call.i draw_set_color argc=1
+00444 popz.v
+00448 b.d -> 00464
+0044c push.i 4210752
+00454 conv.i
+00458 call.i draw_set_color argc=1
+00460 popz.v
+00464 pushloc.v [-7] _alpha
+0046c call.i draw_set_alpha argc=1
+00474 popz.v
+00478 push.v [-6] __font
+00480 call.i gml_Script_language_resolve_font argc=1
+00488 call.i gml_Script_draw_set_font_language argc=1
+00490 popz.v
+00494 pushi.e 1
+00498 conv.i
+0049c call.i draw_set_halign argc=1
+004a4 popz.v
+004a8 pushi.e 1
+004ac conv.i
+004b0 call.i draw_set_valign argc=1
+004b8 popz.v
+004bc push.v [-6] __label
+004c4 push.d 0.5
+004d0 push.v [-6] __drawTop
+004d8 push.v [-6] __drawBottom
+004e0 add.v
+004e4 mul.v
+004e8 push.d 0.5
+004f4 push.v [-6] __drawLeft
+004fc push.v [-6] __drawRight
+00504 add.v
+00508 mul.v
+0050c call.i draw_text argc=3
+00514 popz.v
+00518 pushloc.v [-7] _oldColor
+00520 call.i draw_set_color argc=1
+00528 popz.v
+0052c pushloc.v [-7] _oldAlpha
+00534 call.i draw_set_alpha argc=1
+0053c popz.v
+00540 pushloc.v [-7] _oldFont
+00548 call.i gml_Script_draw_set_font_language argc=1
+00550 popz.v
+00554 pushi.e 0
+00558 conv.i
+0055c call.i draw_set_halign argc=1
+00564 popz.v
+00568 pushi.e 0
+0056c conv.i
+00570 call.i draw_set_valign argc=1
+00578 popz.v
+0057c exit.i
+00580 push.i gml_Script_anon@2590@uiClassTextButton@uiClassTextButton
+00588 conv.i
+0058c pushi.e -1
+00590 conv.i
+00594 call.i method argc=2
+0059c call.i @@This@@ argc=0
+005a4 push.v [-6] CallbackSetDraw
+005ac callv.v 1
+005b0 popz.v
+005b4 exit.i
+
+FUNCTION gml_Script_scr_draw_text base=0x9336c4 offset=0x4 end=0xf0
+00004 push.v [-15] argument0
+0000c pop.v [-7] text_
+00014 push.v [-6] text_counter
+0001c pushloc.v [-7] text_
+00024 call.i string_length argc=1
+0002c cmp.v <
+00030 bf.d -> 00090
+00034 push.v [-6] text_counter
+0003c push.d 0.5
+00048 add.d
+0004c pop.v [-6] text_counter
+00054 pushi.e 10
+00058 conv.i
+0005c call.i gml_Script_scr_chance argc=1
+00064 conv.v
+00068 bf.d -> 00090
+0006c pushi.e 0
+00070 conv.b
+00074 pushi.e 10
+00078 conv.i
+0007c break.i -11 33554836
+00084 call.i audio_play_sound argc=3
+0008c popz.v
+00090 push.v [-6] text_counter
+00098 pushi.e 1
+0009c conv.i
+000a0 pushloc.v [-7] text_
+000a8 call.i string_copy argc=3
+000b0 pop.v [-7] substring
+000b8 push.v [-15] argument3
+000c0 pushi.e 11
+000c4 conv.i
+000c8 pushloc.v [-7] substring
+000d0 push.v [-15] argument2
+000d8 push.v [-15] argument1
+000e0 call.i draw_text_ext argc=5
+000e8 popz.v
+000ec exit.i
+
+FUNCTION gml_Script_scr_draw_text_with_box base=0x933578 offset=0x4 end=0x120
+00004 pushbltn.v [-6] argument1
+0000c pushbltn.v [-6] undefined
+00014 cmp.v ==
+00018 bf.d -> 00028
+0001c pushi.e 1
+00020 pop.v [-6] argument1
+00028 pushbltn.v [-6] argument2
+00030 pushbltn.v [-6] undefined
+00038 cmp.v ==
+0003c bf.d -> 0004c
+00040 pushi.e 190
+00044 pop.v [-6] argument2
+0004c break.i -11 568
+00054 pushi.e -9
+00058 pushenv.d -> 00068
+0005c call.i instance_destroy argc=0
+00064 popz.v
+00068 popenv.e -> 0005c
+0006c break.i -11 568
+00074 pushi.e 0
+00078 conv.i
+0007c pushi.e -6
+00080 pushi.e 0
+00084 push.v [0] view_camera
+0008c call.i camera_get_view_y argc=1
+00094 pushi.e -6
+00098 pushi.e 0
+0009c push.v [0] view_camera
+000a4 call.i camera_get_view_x argc=1
+000ac call.i instance_create_depth argc=4
+000b4 pop.v [-7] _instance
+000bc push.v [-15] argument1
+000c4 conv.v
+000c8 bf.d -> 000e0
+000cc push.v [-15] argument0
+000d4 call.i gml_Script_language_get_string argc=1
+000dc b.d -> 000e8
+000e0 push.v [-15] argument0
+000e8 pushloc.v [-7] _instance
+000f0 pushi.e -9
+000f4 pop.v [0] t
+000fc push.v [-15] argument2
+00104 pushloc.v [-7] _instance
+0010c pushi.e -9
+00110 pushi.e 0
+00114 pop.v [0] alarm
+0011c exit.i
+
+FUNCTION gml_Script_scr_draw_text_outlined base=0x932ea0 offset=0x4 end=0x4bc
+00004 push.v [-15] argument0
+0000c pushglb.v [-5] language_font_offset
+00014 pushi.e -9
+00018 push.v [0] x
+00020 add.v
+00024 pop.v [-7] xx
+0002c push.v [-15] argument1
+00034 pushglb.v [-5] language_font_offset
+0003c pushi.e -9
+00040 push.v [0] y
+00048 add.v
+0004c pop.v [-7] yy
+00054 push.v [-15] argument2
+0005c pop.v [-7] t
+00064 push.v [-15] argument3
+0006c pop.v [-7] c1
+00074 push.v [-15] argument4
+0007c pop.v [-7] c2
+00084 push.v [-15] argument5
+0008c pop.v [-7] s
+00094 push.v [-15] argument6
+0009c pop.v [-7] o
+000a4 pushi.e 1
+000a8 conv.i
+000ac pushloc.v [-7] c2
+000b4 pushloc.v [-7] c2
+000bc pushloc.v [-7] c2
+000c4 pushloc.v [-7] c2
+000cc pushi.e 0
+000d0 conv.i
+000d4 pushloc.v [-7] s
+000dc pushloc.v [-7] s
+000e4 pushloc.v [-7] t
+000ec pushloc.v [-7] yy
+000f4 pushloc.v [-7] xx
+000fc pushloc.v [-7] o
+00104 add.v
+00108 call.i draw_text_transformed_color argc=11
+00110 popz.v
+00114 pushi.e 1
+00118 conv.i
+0011c pushloc.v [-7] c2
+00124 pushloc.v [-7] c2
+0012c pushloc.v [-7] c2
+00134 pushloc.v [-7] c2
+0013c pushi.e 0
+00140 conv.i
+00144 pushloc.v [-7] s
+0014c pushloc.v [-7] s
+00154 pushloc.v [-7] t
+0015c pushloc.v [-7] yy
+00164 pushloc.v [-7] xx
+0016c pushloc.v [-7] o
+00174 sub.v
+00178 call.i draw_text_transformed_color argc=11
+00180 popz.v
+00184 pushi.e 1
+00188 conv.i
+0018c pushloc.v [-7] c2
+00194 pushloc.v [-7] c2
+0019c pushloc.v [-7] c2
+001a4 pushloc.v [-7] c2
+001ac pushi.e 0
+001b0 conv.i
+001b4 pushloc.v [-7] s
+001bc pushloc.v [-7] s
+001c4 pushloc.v [-7] t
+001cc pushloc.v [-7] yy
+001d4 pushloc.v [-7] o
+001dc sub.v
+001e0 pushloc.v [-7] xx
+001e8 pushloc.v [-7] o
+001f0 sub.v
+001f4 call.i draw_text_transformed_color argc=11
+001fc popz.v
+00200 pushi.e 1
+00204 conv.i
+00208 pushloc.v [-7] c2
+00210 pushloc.v [-7] c2
+00218 pushloc.v [-7] c2
+00220 pushloc.v [-7] c2
+00228 pushi.e 0
+0022c conv.i
+00230 pushloc.v [-7] s
+00238 pushloc.v [-7] s
+00240 pushloc.v [-7] t
+00248 pushloc.v [-7] yy
+00250 pushloc.v [-7] o
+00258 sub.v
+0025c pushloc.v [-7] xx
+00264 pushloc.v [-7] o
+0026c add.v
+00270 call.i draw_text_transformed_color argc=11
+00278 popz.v
+0027c pushi.e 1
+00280 conv.i
+00284 pushloc.v [-7] c2
+0028c pushloc.v [-7] c2
+00294 pushloc.v [-7] c2
+0029c pushloc.v [-7] c2
+002a4 pushi.e 0
+002a8 conv.i
+002ac pushloc.v [-7] s
+002b4 pushloc.v [-7] s
+002bc pushloc.v [-7] t
+002c4 pushloc.v [-7] yy
+002cc pushloc.v [-7] o
+002d4 add.v
+002d8 pushloc.v [-7] xx
+002e0 pushloc.v [-7] o
+002e8 sub.v
+002ec call.i draw_text_transformed_color argc=11
+002f4 popz.v
+002f8 pushi.e 1
+002fc conv.i
+00300 pushloc.v [-7] c2
+00308 pushloc.v [-7] c2
+00310 pushloc.v [-7] c2
+00318 pushloc.v [-7] c2
+00320 pushi.e 0
+00324 conv.i
+00328 pushloc.v [-7] s
+00330 pushloc.v [-7] s
+00338 pushloc.v [-7] t
+00340 pushloc.v [-7] yy
+00348 pushloc.v [-7] o
+00350 add.v
+00354 pushloc.v [-7] xx
+0035c pushloc.v [-7] o
+00364 add.v
+00368 call.i draw_text_transformed_color argc=11
+00370 popz.v
+00374 pushi.e 1
+00378 conv.i
+0037c pushloc.v [-7] c2
+00384 pushloc.v [-7] c2
+0038c pushloc.v [-7] c2
+00394 pushloc.v [-7] c2
+0039c pushi.e 0
+003a0 conv.i
+003a4 pushloc.v [-7] s
+003ac pushloc.v [-7] s
+003b4 pushloc.v [-7] t
+003bc pushloc.v [-7] yy
+003c4 pushloc.v [-7] o
+003cc add.v
+003d0 pushloc.v [-7] xx
+003d8 call.i draw_text_transformed_color argc=11
+003e0 popz.v
+003e4 pushi.e 1
+003e8 conv.i
+003ec pushloc.v [-7] c2
+003f4 pushloc.v [-7] c2
+003fc pushloc.v [-7] c2
+00404 pushloc.v [-7] c2
+0040c pushi.e 0
+00410 conv.i
+00414 pushloc.v [-7] s
+0041c pushloc.v [-7] s
+00424 pushloc.v [-7] t
+0042c pushloc.v [-7] yy
+00434 pushloc.v [-7] o
+0043c sub.v
+00440 pushloc.v [-7] xx
+00448 call.i draw_text_transformed_color argc=11
+00450 popz.v
+00454 pushi.e 1
+00458 conv.i
+0045c pushloc.v [-7] c1
+00464 pushloc.v [-7] c1
+0046c pushloc.v [-7] c1
+00474 pushloc.v [-7] c1
+0047c pushi.e 0
+00480 conv.i
+00484 pushloc.v [-7] s
+0048c pushloc.v [-7] s
+00494 pushloc.v [-7] t
+0049c pushloc.v [-7] yy
+004a4 pushloc.v [-7] xx
+004ac call.i draw_text_transformed_color argc=11
+004b4 popz.v
+004b8 exit.i
+
+FUNCTION gml_Script_scr_draw_text_outlined_ext base=0x9329a8 offset=0x4 end=0x4cc
+00004 push.v [-15] argument0
+0000c pushglb.v [-5] language_font_offset
+00014 pushi.e -9
+00018 push.v [0] x
+00020 add.v
+00024 pop.v [-7] xx
+0002c push.v [-15] argument1
+00034 pushglb.v [-5] language_font_offset
+0003c pushi.e -9
+00040 push.v [0] y
+00048 add.v
+0004c pop.v [-7] yy
+00054 push.v [-15] argument2
+0005c pop.v [-7] t
+00064 push.v [-15] argument3
+0006c pop.v [-7] c1
+00074 push.v [-15] argument4
+0007c pop.v [-7] c2
+00084 push.v [-15] argument5
+0008c pop.v [-7] s
+00094 push.v [-15] argument6
+0009c pop.v [-7] o
+000a4 push.v [-15] argument7
+000ac pop.v [-7] _a
+000b4 pushloc.v [-7] _a
+000bc pushloc.v [-7] c2
+000c4 pushloc.v [-7] c2
+000cc pushloc.v [-7] c2
+000d4 pushloc.v [-7] c2
+000dc pushi.e 0
+000e0 conv.i
+000e4 pushloc.v [-7] s
+000ec pushloc.v [-7] s
+000f4 pushloc.v [-7] t
+000fc pushloc.v [-7] yy
+00104 pushloc.v [-7] xx
+0010c pushloc.v [-7] o
+00114 add.v
+00118 call.i draw_text_transformed_color argc=11
+00120 popz.v
+00124 pushloc.v [-7] _a
+0012c pushloc.v [-7] c2
+00134 pushloc.v [-7] c2
+0013c pushloc.v [-7] c2
+00144 pushloc.v [-7] c2
+0014c pushi.e 0
+00150 conv.i
+00154 pushloc.v [-7] s
+0015c pushloc.v [-7] s
+00164 pushloc.v [-7] t
+0016c pushloc.v [-7] yy
+00174 pushloc.v [-7] xx
+0017c pushloc.v [-7] o
+00184 sub.v
+00188 call.i draw_text_transformed_color argc=11
+00190 popz.v
+00194 pushloc.v [-7] _a
+0019c pushloc.v [-7] c2
+001a4 pushloc.v [-7] c2
+001ac pushloc.v [-7] c2
+001b4 pushloc.v [-7] c2
+001bc pushi.e 0
+001c0 conv.i
+001c4 pushloc.v [-7] s
+001cc pushloc.v [-7] s
+001d4 pushloc.v [-7] t
+001dc pushloc.v [-7] yy
+001e4 pushloc.v [-7] o
+001ec sub.v
+001f0 pushloc.v [-7] xx
+001f8 pushloc.v [-7] o
+00200 sub.v
+00204 call.i draw_text_transformed_color argc=11
+0020c popz.v
+00210 pushloc.v [-7] _a
+00218 pushloc.v [-7] c2
+00220 pushloc.v [-7] c2
+00228 pushloc.v [-7] c2
+00230 pushloc.v [-7] c2
+00238 pushi.e 0
+0023c conv.i
+00240 pushloc.v [-7] s
+00248 pushloc.v [-7] s
+00250 pushloc.v [-7] t
+00258 pushloc.v [-7] yy
+00260 pushloc.v [-7] o
+00268 sub.v
+0026c pushloc.v [-7] xx
+00274 pushloc.v [-7] o
+0027c add.v
+00280 call.i draw_text_transformed_color argc=11
+00288 popz.v
+0028c pushloc.v [-7] _a
+00294 pushloc.v [-7] c2
+0029c pushloc.v [-7] c2
+002a4 pushloc.v [-7] c2
+002ac pushloc.v [-7] c2
+002b4 pushi.e 0
+002b8 conv.i
+002bc pushloc.v [-7] s
+002c4 pushloc.v [-7] s
+002cc pushloc.v [-7] t
+002d4 pushloc.v [-7] yy
+002dc pushloc.v [-7] o
+002e4 add.v
+002e8 pushloc.v [-7] xx
+002f0 pushloc.v [-7] o
+002f8 sub.v
+002fc call.i draw_text_transformed_color argc=11
+00304 popz.v
+00308 pushloc.v [-7] _a
+00310 pushloc.v [-7] c2
+00318 pushloc.v [-7] c2
+00320 pushloc.v [-7] c2
+00328 pushloc.v [-7] c2
+00330 pushi.e 0
+00334 conv.i
+00338 pushloc.v [-7] s
+00340 pushloc.v [-7] s
+00348 pushloc.v [-7] t
+00350 pushloc.v [-7] yy
+00358 pushloc.v [-7] o
+00360 add.v
+00364 pushloc.v [-7] xx
+0036c pushloc.v [-7] o
+00374 add.v
+00378 call.i draw_text_transformed_color argc=11
+00380 popz.v
+00384 pushloc.v [-7] _a
+0038c pushloc.v [-7] c2
+00394 pushloc.v [-7] c2
+0039c pushloc.v [-7] c2
+003a4 pushloc.v [-7] c2
+003ac pushi.e 0
+003b0 conv.i
+003b4 pushloc.v [-7] s
+003bc pushloc.v [-7] s
+003c4 pushloc.v [-7] t
+003cc pushloc.v [-7] yy
+003d4 pushloc.v [-7] o
+003dc add.v
+003e0 pushloc.v [-7] xx
+003e8 call.i draw_text_transformed_color argc=11
+003f0 popz.v
+003f4 pushloc.v [-7] _a
+003fc pushloc.v [-7] c2
+00404 pushloc.v [-7] c2
+0040c pushloc.v [-7] c2
+00414 pushloc.v [-7] c2
+0041c pushi.e 0
+00420 conv.i
+00424 pushloc.v [-7] s
+0042c pushloc.v [-7] s
+00434 pushloc.v [-7] t
+0043c pushloc.v [-7] yy
+00444 pushloc.v [-7] o
+0044c sub.v
+00450 pushloc.v [-7] xx
+00458 call.i draw_text_transformed_color argc=11
+00460 popz.v
+00464 pushloc.v [-7] _a
+0046c pushloc.v [-7] c1
+00474 pushloc.v [-7] c1
+0047c pushloc.v [-7] c1
+00484 pushloc.v [-7] c1
+0048c pushi.e 0
+00490 conv.i
+00494 pushloc.v [-7] s
+0049c pushloc.v [-7] s
+004a4 pushloc.v [-7] t
+004ac pushloc.v [-7] yy
+004b4 pushloc.v [-7] xx
+004bc call.i draw_text_transformed_color argc=11
+004c4 popz.v
+004c8 exit.i
+
+FUNCTION gml_Script_draw_text_outlined_with_control base=0x7d5580 offset=0x4 end=0x46c
+00004 pushbltn.v [-6] argument4
+0000c pushbltn.v [-6] undefined
+00014 cmp.v ==
+00018 bf.d -> 0002c
+0001c push.i 16777215
+00024 pop.v [-6] argument4
+0002c pushbltn.v [-6] argument5
+00034 pushbltn.v [-6] undefined
+0003c cmp.v ==
+00040 bf.d -> 00050
+00044 pushi.e 1
+00048 pop.v [-6] argument5
+00050 push.v [-15] argument0
+00058 pop.v [-7] _use_x
+00060 push.v [-15] argument1
+00068 pop.v [-7] _use_y
+00070 push.v [-15] argument2
+00078 call.i string argc=1
+00080 pop.v [-15] argument2
+00088 break.i -11 679
+00090 pushi.e -9
+00094 push.v [0] last_input_keyboard
+0009c conv.v
+000a0 not.b
+000a4 bf.d -> 00364
+000a8 break.i -11 679
+000b0 pushi.e -9
+000b4 push.v [-15] argument3
+000bc conv.v
+000c0 push.v [0] lookup_action_to_input
+000c8 pop.v [-7] _lookup_index
+000d0 push.v [-15] argument3
+000d8 push.l 12
+000e4 cmp.l ==
+000e8 bf.d -> 00100
+000ec push.l 5
+000f8 pop.v [-7] _lookup_index
+00100 push.v [-15] argument5
+00108 pushi.e 0
+0010c cmp.i <=
+00110 bf.d -> 0014c
+00114 break.i -11 679
+0011c pushi.e -9
+00120 pushloc.v [-7] _lookup_index
+00128 conv.v
+0012c push.v [0] gamepad_glyphs
+00134 pushi.e -9
+00138 push.v [0] standard
+00140 pop.v [-7] _use_sprite
+00148 b.d -> 001e8
+0014c pushbltn.v [-6] current_time
+00154 pushi.e 1000
+00158 conv.i
+0015c div.d
+00160 push.v [-15] argument5
+00168 mul.v
+0016c pushi.e 1
+00170 mod.i
+00174 conv.v
+00178 bf.d -> 001b4
+0017c break.i -11 679
+00184 pushi.e -9
+00188 pushloc.v [-7] _lookup_index
+00190 conv.v
+00194 push.v [0] gamepad_glyphs
+0019c pushi.e -9
+001a0 push.v [0] standard
+001a8 pop.v [-7] _use_sprite
+001b0 b.d -> 001e8
+001b4 break.i -11 679
+001bc pushi.e -9
+001c0 pushloc.v [-7] _lookup_index
+001c8 conv.v
+001cc push.v [0] gamepad_glyphs
+001d4 pushi.e -9
+001d8 push.v [0] pressed
+001e0 pop.v [-7] _use_sprite
+001e8 pushi.e 15
+001ec pop.v [-7] _sprite_width
+001f4 pushloc.v [-7] _sprite_width
+001fc pushi.e 2
+00200 conv.i
+00204 div.d
+00208 pop.v [-7] _sprite_width_half
+00210 push.v [-7] _use_x
+00218 pushloc.v [-7] _sprite_width_half
+00220 pushi.e 2
+00224 sub.i
+00228 add.v
+0022c pop.v [-7] _use_x
+00234 push.v [-15] argument2
+0023c pushloc.v [-7] _use_y
+00244 pushloc.v [-7] _use_x
+0024c call.i gml_Script_text_find_draw_area argc=3
+00254 pop.v [-7] _string_area
+0025c pushi.e -7
+00260 pushi.e 3
+00264 push.v [0] _string_area
+0026c pushi.e -7
+00270 pushi.e 1
+00274 push.v [0] _string_area
+0027c sub.v
+00280 pushi.e 2
+00284 conv.i
+00288 div.d
+0028c pushi.e -7
+00290 pushi.e 1
+00294 push.v [0] _string_area
+0029c add.v
+002a0 pushi.e 1
+002a4 sub.i
+002a8 pushi.e -7
+002ac pushi.e 0
+002b0 push.v [0] _string_area
+002b8 pushloc.v [-7] _sprite_width_half
+002c0 sub.v
+002c4 break.i -11 679
+002cc pushi.e -9
+002d0 push.v [0] gamepad_manufacturer
+002d8 pushloc.v [-7] _use_sprite
+002e0 call.i draw_sprite argc=4
+002e8 popz.v
+002ec pushi.e -7
+002f0 pushi.e 2
+002f4 push.v [0] _string_area
+002fc pushi.e -7
+00300 pushi.e 0
+00304 push.v [0] _string_area
+0030c sub.v
+00310 pushloc.v [-7] _use_sprite
+00318 call.i sprite_get_width argc=1
+00320 add.v
+00324 pushi.e 6
+00328 add.i
+0032c pop.v [-7] _width_total
+00334 pushi.e -7
+00338 pushi.e 3
+0033c push.v [0] _string_area
+00344 pushi.e -7
+00348 pushi.e 1
+0034c push.v [0] _string_area
+00354 sub.v
+00358 pop.v [-7] _height_total
+00360 b.d -> 003f8
+00364 push.v [-15] argument3
+0036c call.i string argc=1
+00374 pop.v [-15] argument3
+0037c push.s '['
+00384 pushi.e -5
+00388 push.v [-15] argument3
+00390 conv.v
+00394 push.v [0] kb_now
+0039c call.i gml_Script_scr_key_map argc=1
+003a4 add.v
+003a8 push.s '] '
+003b0 add.s
+003b4 push.v [-15] argument2
+003bc add.v
+003c0 pop.v [-15] argument2
+003c8 push.v [-15] argument2
+003d0 call.i string_width argc=1
+003d8 pop.v [-7] _width_total
+003e0 push.v [-15] argument2
+003e8 call.i string_height argc=1
+003f0 pop.v [-7] _height_total
+003f8 pushi.e 1
+003fc conv.i
+00400 pushi.e 1
+00404 conv.i
+00408 pushi.e 0
+0040c conv.i
+00410 push.v [-15] argument4
+00418 push.v [-15] argument2
+00420 pushloc.v [-7] _use_y
+00428 pushloc.v [-7] _use_x
+00430 call.i gml_Script_scr_draw_text_outlined argc=7
+00438 popz.v
+0043c pushloc.v [-7] _height_total
+00444 pushloc.v [-7] _width_total
+0044c pushloc.v [-7] _use_y
+00454 pushloc.v [-7] _use_x
+0045c call.i @@NewGMLArray@@ argc=4
+00464 ret.v
+00468 exit.i
+
+FUNCTION gml_Script_scr_draw_text_sopra_character base=0x933388 offset=0x4 end=0x1c4
+00004 push.v [-15] argument0
+0000c pop.v [-7] id_
+00014 push.v [-15] argument1
+0001c pop.v [-7] t
+00024 push.l 0
+00030 conv.l
+00034 call.i gml_Script_language_set_font argc=1
+0003c popz.v
+00040 pushi.e 1
+00044 conv.i
+00048 call.i draw_set_halign argc=1
+00050 popz.v
+00054 pushi.e 0
+00058 conv.i
+0005c call.i draw_set_valign argc=1
+00064 popz.v
+00068 push.i 15063770
+00070 pop.v [-7] cc
+00078 push.i 1710618
+00080 pop.v [-7] cc2
+00088 pushi.e 1
+0008c conv.i
+00090 pushloc.v [-7] cc2
+00098 pushloc.v [-7] cc2
+000a0 pushloc.v [-7] cc2
+000a8 pushloc.v [-7] cc2
+000b0 pushloc.v [-7] t
+000b8 pushloc.v [-7] id_
+000c0 pushi.e -9
+000c4 push.v [0] y
+000cc pushglb.v [-5] language_font_offset
+000d4 pushi.e -9
+000d8 push.v [0] y
+000e0 add.v
+000e4 pushi.e 18
+000e8 sub.i
+000ec pushloc.v [-7] id_
+000f4 pushi.e -9
+000f8 push.v [0] x
+00100 pushglb.v [-5] language_font_offset
+00108 pushi.e -9
+0010c push.v [0] x
+00114 add.v
+00118 call.i draw_text_color argc=8
+00120 popz.v
+00124 pushi.e 1
+00128 conv.i
+0012c pushloc.v [-7] cc
+00134 pushloc.v [-7] cc
+0013c pushloc.v [-7] cc
+00144 pushloc.v [-7] cc
+0014c pushloc.v [-7] t
+00154 pushloc.v [-7] id_
+0015c pushi.e -9
+00160 push.v [0] y
+00168 pushglb.v [-5] language_font_offset
+00170 pushi.e -9
+00174 push.v [0] y
+0017c add.v
+00180 pushi.e 19
+00184 sub.i
+00188 pushloc.v [-7] id_
+00190 pushi.e -9
+00194 push.v [0] x
+0019c pushglb.v [-5] language_font_offset
+001a4 pushi.e -9
+001a8 push.v [0] x
+001b0 add.v
+001b4 call.i draw_text_color argc=8
+001bc popz.v
+001c0 exit.i
+
+FUNCTION gml_Script_scr_testo_con_box base=0x9a6910 offset=0x4 end=0x3f8
+00004 pushi.e 1
+00008 conv.i
+0000c call.i draw_set_halign argc=1
+00014 popz.v
+00018 pushi.e 1
+0001c conv.i
+00020 call.i draw_set_valign argc=1
+00028 popz.v
+0002c push.v [-15] argument0
+00034 pop.v [-7] cosa_scrivere
+0003c push.v [-15] argument1
+00044 pop.v [-7] offsety
+0004c push.v [-15] argument2
+00054 pop.v [-7] offset
+0005c push.v [-15] argument4
+00064 pop.v [-7] colore_box
+0006c push.v [-15] argument5
+00074 pop.v [-7] colore_bordo
+0007c push.v [-15] argument6
+00084 pop.v [-7] alpha_box
+0008c pushloc.v [-7] cosa_scrivere
+00094 call.i string_width argc=1
+0009c pushloc.v [-7] offset
+000a4 pushi.e 2
+000a8 mul.i
+000ac add.v
+000b0 pop.v [-7] text_w
+000b8 push.v [-15] argument3
+000c0 pushloc.v [-7] offset
+000c8 pushi.e 2
+000cc mul.i
+000d0 add.v
+000d4 pop.v [-7] text_h
+000dc push.v [-6] x
+000e4 pushloc.v [-7] text_w
+000ec pushi.e 2
+000f0 conv.i
+000f4 div.d
+000f8 sub.v
+000fc pop.v [-7] startx
+00104 push.v [-6] y
+0010c pushloc.v [-7] text_h
+00114 pushi.e 2
+00118 conv.i
+0011c div.d
+00120 sub.v
+00124 pushloc.v [-7] offsety
+0012c add.v
+00130 pop.v [-7] starty
+00138 pushloc.v [-7] alpha_box
+00140 pushloc.v [-7] colore_box
+00148 pushi.e 0
+0014c conv.i
+00150 pushloc.v [-7] text_h
+00158 pushloc.v [-7] text_w
+00160 pushloc.v [-7] starty
+00168 pushloc.v [-7] startx
+00170 pushi.e 0
+00174 conv.i
+00178 break.i -11 16779971
+00180 call.i draw_sprite_ext argc=9
+00188 popz.v
+0018c pushi.e 1
+00190 conv.i
+00194 pushloc.v [-7] colore_bordo
+0019c pushi.e 0
+001a0 conv.i
+001a4 pushi.e 1
+001a8 conv.i
+001ac pushloc.v [-7] text_w
+001b4 pushi.e 2
+001b8 add.i
+001bc pushloc.v [-7] starty
+001c4 pushi.e 1
+001c8 sub.i
+001cc pushloc.v [-7] startx
+001d4 pushi.e 1
+001d8 sub.i
+001dc pushi.e 0
+001e0 conv.i
+001e4 break.i -11 16779971
+001ec call.i draw_sprite_ext argc=9
+001f4 popz.v
+001f8 pushi.e 1
+001fc conv.i
+00200 pushloc.v [-7] colore_bordo
+00208 pushi.e 0
+0020c conv.i
+00210 pushi.e 1
+00214 conv.i
+00218 pushloc.v [-7] text_w
+00220 pushi.e 2
+00224 add.i
+00228 pushloc.v [-7] starty
+00230 pushi.e 1
+00234 sub.i
+00238 pushloc.v [-7] text_h
+00240 add.v
+00244 pushi.e 1
+00248 add.i
+0024c pushloc.v [-7] startx
+00254 pushi.e 1
+00258 sub.i
+0025c pushi.e 0
+00260 conv.i
+00264 break.i -11 16779971
+0026c call.i draw_sprite_ext argc=9
+00274 popz.v
+00278 pushi.e 1
+0027c conv.i
+00280 pushloc.v [-7] colore_bordo
+00288 pushi.e 0
+0028c conv.i
+00290 pushloc.v [-7] text_h
+00298 pushi.e 2
+0029c add.i
+002a0 pushi.e 1
+002a4 conv.i
+002a8 pushloc.v [-7] starty
+002b0 pushi.e 1
+002b4 sub.i
+002b8 pushloc.v [-7] startx
+002c0 pushi.e 1
+002c4 sub.i
+002c8 pushi.e 0
+002cc conv.i
+002d0 break.i -11 16779971
+002d8 call.i draw_sprite_ext argc=9
+002e0 popz.v
+002e4 pushi.e 1
+002e8 conv.i
+002ec pushloc.v [-7] colore_bordo
+002f4 pushi.e 0
+002f8 conv.i
+002fc pushloc.v [-7] text_h
+00304 pushi.e 2
+00308 add.i
+0030c pushi.e 1
+00310 conv.i
+00314 pushloc.v [-7] starty
+0031c pushi.e 1
+00320 sub.i
+00324 pushloc.v [-7] startx
+0032c pushi.e 1
+00330 sub.i
+00334 pushloc.v [-7] text_w
+0033c add.v
+00340 pushi.e 1
+00344 add.i
+00348 pushi.e 0
+0034c conv.i
+00350 break.i -11 16779971
+00358 call.i draw_sprite_ext argc=9
+00360 popz.v
+00364 pushi.e 1
+00368 conv.i
+0036c pushi.e 0
+00370 conv.i
+00374 pushi.e 0
+00378 conv.i
+0037c pushi.e 0
+00380 conv.i
+00384 pushi.e 0
+00388 conv.i
+0038c pushloc.v [-7] cosa_scrivere
+00394 push.v [-6] y
+0039c pushloc.v [-7] offsety
+003a4 add.v
+003a8 pushi.e 1
+003ac add.i
+003b0 push.v [-6] x
+003b8 call.i draw_text_color argc=8
+003c0 popz.v
+003c4 pushloc.v [-7] cosa_scrivere
+003cc push.v [-6] y
+003d4 pushloc.v [-7] offsety
+003dc add.v
+003e0 push.v [-6] x
+003e8 call.i draw_text argc=3
+003f0 popz.v
+003f4 exit.i
+
+FUNCTION gml_Object_obj_loading_map_Draw_64 base=0xa4de38 offset=0x0 end=0x11e4
+00000 pushi.e 270
+00004 conv.i
+00008 pushi.e 480
+0000c conv.i
+00010 call.i display_set_gui_size argc=2
+00018 popz.v
+0001c break.i -11 993
+00024 pushi.e -9
+00028 push.v [0] state
+00030 push.l 21
+0003c cmp.l !=
+00040 bf.d -> 00b4c
+00044 pushi.e 0
+00048 pop.v [-7] c1
+00050 pushi.e 0
+00054 conv.b
+00058 pushloc.v [-7] c1
+00060 pushloc.v [-7] c1
+00068 pushloc.v [-7] c1
+00070 pushloc.v [-7] c1
+00078 pushi.e 271
+0007c conv.i
+00080 pushi.e 481
+00084 conv.i
+00088 pushi.e -1
+0008c conv.i
+00090 pushi.e -1
+00094 conv.i
+00098 call.i draw_rectangle_color argc=9
+000a0 popz.v
+000a4 break.i -11 16780096
+000ac pop.v [-7] _image
+000b4 break.i -11 993
+000bc pushi.e -9
+000c0 push.v [0] area
+000c8 dup.v 0
+000cc push.l 1
+000d8 cmp.l ==
+000dc bt.d -> 00174
+000e0 dup.v 0
+000e4 push.l 2
+000f0 cmp.l ==
+000f4 bt.d -> 00188
+000f8 dup.v 0
+000fc push.l 3
+00108 cmp.l ==
+0010c bt.d -> 0019c
+00110 dup.v 0
+00114 push.l 4
+00120 cmp.l ==
+00124 bt.d -> 001b0
+00128 dup.v 0
+0012c push.l 6
+00138 cmp.l ==
+0013c bt.d -> 001c4
+00140 dup.v 0
+00144 push.l 8
+00150 cmp.l ==
+00154 bt.d -> 001d8
+00158 dup.v 0
+0015c push.l 9
+00168 cmp.l ==
+0016c bt.d -> 001ec
+00170 b.d -> 00200
+00174 break.i -11 16778778
+0017c pop.v [-7] _image
+00184 b.d -> 00200
+00188 break.i -11 16778780
+00190 pop.v [-7] _image
+00198 b.d -> 00200
+0019c break.i -11 16778779
+001a4 pop.v [-7] _image
+001ac b.d -> 00200
+001b0 break.i -11 16778783
+001b8 pop.v [-7] _image
+001c0 b.d -> 00200
+001c4 break.i -11 16778781
+001cc pop.v [-7] _image
+001d4 b.d -> 00200
+001d8 break.i -11 16778784
+001e0 pop.v [-7] _image
+001e8 b.d -> 00200
+001ec break.i -11 16778782
+001f4 pop.v [-7] _image
+001fc b.d -> 00200
+00200 popz.v
+00204 pushi.e 1080
+00208 conv.i
+0020c pushi.e 1920
+00210 conv.i
+00214 call.i display_set_gui_size argc=2
+0021c popz.v
+00220 pushi.e 0
+00224 conv.i
+00228 pushi.e 0
+0022c conv.i
+00230 pushi.e 0
+00234 conv.i
+00238 pushloc.v [-7] _image
+00240 call.i draw_sprite argc=4
+00248 popz.v
+0024c pushi.e 270
+00250 conv.i
+00254 pushi.e 480
+00258 conv.i
+0025c call.i display_set_gui_size argc=2
+00264 popz.v
+00268 break.i -11 16778032
+00270 pop.v [-7] bar_sprite
+00278 push.l 20
+00284 pop.v [-7] step_max
+0028c break.i -11 993
+00294 pushi.e -9
+00298 push.v [0] state
+002a0 pop.v [-7] step
+002a8 pushloc.v [-7] bar_sprite
+002b0 call.i sprite_get_width argc=1
+002b8 pop.v [-7] barw
+002c0 pushloc.v [-7] bar_sprite
+002c8 call.i sprite_get_height argc=1
+002d0 pop.v [-7] barh
+002d8 pushi.e 240
+002dc pushloc.v [-7] barw
+002e4 pushi.e 2
+002e8 conv.i
+002ec div.d
+002f0 sub.v
+002f4 pop.v [-7] barx
+002fc pushi.e 240
+00300 pop.v [-7] bary
+00308 push.i 16777215
+00310 pop.v [-7] c2
+00318 pushi.e 7
+0031c pop.v [-7] _off
+00324 pushi.e 0
+00328 pop.v [-7] c1
+00330 push.d 0.5
+0033c conv.d
+00340 call.i draw_set_alpha argc=1
+00348 popz.v
+0034c pushi.e 0
+00350 conv.b
+00354 pushloc.v [-7] c1
+0035c pushloc.v [-7] c1
+00364 pushloc.v [-7] c1
+0036c pushloc.v [-7] c1
+00374 pushloc.v [-7] bary
+0037c pushloc.v [-7] barh
+00384 add.v
+00388 pushloc.v [-7] _off
+00390 add.v
+00394 pushi.e 480
+00398 conv.i
+0039c pushloc.v [-7] bary
+003a4 pushloc.v [-7] _off
+003ac push.d 1.5
+003b8 mul.d
+003bc sub.v
+003c0 pushi.e 0
+003c4 conv.i
+003c8 call.i draw_rectangle_color argc=9
+003d0 popz.v
+003d4 pushi.e 1
+003d8 conv.i
+003dc call.i draw_set_alpha argc=1
+003e4 popz.v
+003e8 pushi.e 1
+003ec conv.i
+003f0 push.i 16777215
+003f8 conv.i
+003fc pushi.e 0
+00400 conv.i
+00404 pushi.e 1
+00408 conv.i
+0040c pushi.e 1
+00410 conv.i
+00414 pushloc.v [-7] bary
+0041c pushloc.v [-7] barx
+00424 pushi.e 0
+00428 conv.i
+0042c pushloc.v [-7] bar_sprite
+00434 call.i draw_sprite_ext argc=9
+0043c popz.v
+00440 pushloc.v [-7] barw
+00448 pushloc.v [-7] step
+00450 mul.v
+00454 pushloc.v [-7] step_max
+0045c div.v
+00460 pop.v [-7] step_now
+00468 pushloc.v [-7] bary
+00470 pushloc.v [-7] barx
+00478 pushloc.v [-7] barh
+00480 pushloc.v [-7] step_now
+00488 pushi.e 0
+0048c conv.i
+00490 pushi.e 0
+00494 conv.i
+00498 pushi.e 1
+0049c conv.i
+004a0 pushloc.v [-7] bar_sprite
+004a8 call.i draw_sprite_part argc=8
+004b0 popz.v
+004b4 push.s ''
+004bc pop.v [-7] t_
+004c4 break.i -11 993
+004cc pushi.e -9
+004d0 push.v [0] state
+004d8 dup.v 0
+004dc push.l 0
+004e8 cmp.l ==
+004ec bt.d -> 006d4
+004f0 dup.v 0
+004f4 push.l 1
+00500 cmp.l ==
+00504 bt.d -> 006e8
+00508 dup.v 0
+0050c push.l 2
+00518 cmp.l ==
+0051c bt.d -> 006fc
+00520 dup.v 0
+00524 push.l 3
+00530 cmp.l ==
+00534 bt.d -> 00710
+00538 dup.v 0
+0053c push.l 4
+00548 cmp.l ==
+0054c bt.d -> 00724
+00550 dup.v 0
+00554 push.l 5
+00560 cmp.l ==
+00564 bt.d -> 00738
+00568 dup.v 0
+0056c push.l 6
+00578 cmp.l ==
+0057c bt.d -> 0074c
+00580 dup.v 0
+00584 push.l 7
+00590 cmp.l ==
+00594 bt.d -> 00760
+00598 dup.v 0
+0059c push.l 8
+005a8 cmp.l ==
+005ac bt.d -> 00774
+005b0 dup.v 0
+005b4 push.l 9
+005c0 cmp.l ==
+005c4 bt.d -> 00788
+005c8 dup.v 0
+005cc push.l 10
+005d8 cmp.l ==
+005dc bt.d -> 0079c
+005e0 dup.v 0
+005e4 push.l 11
+005f0 cmp.l ==
+005f4 bt.d -> 007b0
+005f8 dup.v 0
+005fc push.l 12
+00608 cmp.l ==
+0060c bt.d -> 007c4
+00610 dup.v 0
+00614 push.l 13
+00620 cmp.l ==
+00624 bt.d -> 007d8
+00628 dup.v 0
+0062c push.l 14
+00638 cmp.l ==
+0063c bt.d -> 007ec
+00640 dup.v 0
+00644 push.l 15
+00650 cmp.l ==
+00654 bt.d -> 00800
+00658 dup.v 0
+0065c push.l 16
+00668 cmp.l ==
+0066c bt.d -> 00814
+00670 dup.v 0
+00674 push.l 17
+00680 cmp.l ==
+00684 bt.d -> 00828
+00688 dup.v 0
+0068c push.l 18
+00698 cmp.l ==
+0069c bt.d -> 0083c
+006a0 dup.v 0
+006a4 push.l 19
+006b0 cmp.l ==
+006b4 bt.d -> 00850
+006b8 dup.v 0
+006bc push.l 20
+006c8 cmp.l ==
+006cc bt.d -> 00864
+006d0 b.d -> 00868
+006d4 push.s 'map.generation.preparing'
+006dc pop.v [-7] t_
+006e4 b.d -> 00868
+006e8 push.s 'map.generation.generating_tearrain'
+006f0 pop.v [-7] t_
+006f8 b.d -> 00868
+006fc push.s 'map.generation.generating_railroad_and_road'
+00704 pop.v [-7] t_
+0070c b.d -> 00868
+00710 push.s 'map.generation.generating_terrain_variants'
+00718 pop.v [-7] t_
+00720 b.d -> 00868
+00724 push.s 'map.generation.autotiling_of_the_road_and_railroad'
+0072c pop.v [-7] t_
+00734 b.d -> 00868
+00738 push.s 'map.generation.choosing_train_s_stop_position'
+00740 pop.v [-7] t_
+00748 b.d -> 00868
+0074c push.s 'map.generation.general_grid_adjustment'
+00754 pop.v [-7] t_
+0075c b.d -> 00868
+00760 push.s 'map.generation.generating_water'
+00768 pop.v [-7] t_
+00770 b.d -> 00868
+00774 push.s 'map.generation.autotiling_of_the_terrain'
+0077c pop.v [-7] t_
+00784 b.d -> 00868
+00788 push.s 'map.generation.generating_solid_object'
+00790 pop.v [-7] t_
+00798 b.d -> 00868
+0079c push.s 'map.generation.placing_building_may_take_a_while'
+007a4 pop.v [-7] t_
+007ac b.d -> 00868
+007b0 push.s 'map.generation.placing_building_may_take_a_while'
+007b8 pop.v [-7] t_
+007c0 b.d -> 00868
+007c4 push.s 'map.generation.generating_environment'
+007cc pop.v [-7] t_
+007d4 b.d -> 00868
+007d8 push.s 'map.generation.general_adjustment'
+007e0 pop.v [-7] t_
+007e8 b.d -> 00868
+007ec push.s 'misc.insert.quest_generation'
+007f4 pop.v [-7] t_
+007fc b.d -> 00868
+00800 push.s 'map.generation.generating_dynamic_grass'
+00808 pop.v [-7] t_
+00810 b.d -> 00868
+00814 push.s 'map.generation.generating_shadows_and_minimap'
+0081c pop.v [-7] t_
+00824 b.d -> 00868
+00828 push.s 'map.generation.generate_dynamic_npc'
+00830 pop.v [-7] t_
+00838 b.d -> 00868
+0083c push.s 'map.generation.calculating_dynamic_npc_path'
+00844 pop.v [-7] t_
+0084c b.d -> 00868
+00850 push.s 'map.generation.almost_ready'
+00858 pop.v [-7] t_
+00860 b.d -> 00868
+00864 b.d -> 00868
+00868 popz.v
+0086c push.l 0
+00878 conv.l
+0087c call.i gml_Script_language_set_font argc=1
+00884 popz.v
+00888 pushi.e 0
+0088c conv.i
+00890 call.i draw_set_halign argc=1
+00898 popz.v
+0089c pushi.e 1
+008a0 conv.i
+008a4 call.i draw_set_valign argc=1
+008ac popz.v
+008b0 push.i 16777215
+008b8 pop.v [-7] c2
+008c0 pushi.e 1
+008c4 conv.i
+008c8 pushloc.v [-7] c2
+008d0 pushloc.v [-7] c2
+008d8 pushloc.v [-7] c2
+008e0 pushloc.v [-7] c2
+008e8 pushloc.v [-7] t_
+008f0 call.i gml_Script_language_get_string argc=1
+008f8 push.s '...'
+00900 add.s
+00904 pushloc.v [-7] bary
+0090c pushglb.v [-5] language_font_offset
+00914 pushi.e -9
+00918 push.v [0] y
+00920 add.v
+00924 pushi.e 8
+00928 sub.i
+0092c pushloc.v [-7] barx
+00934 pushglb.v [-5] language_font_offset
+0093c pushi.e -9
+00940 push.v [0] x
+00948 add.v
+0094c call.i draw_text_color argc=8
+00954 popz.v
+00958 push.l 0
+00964 conv.l
+00968 call.i gml_Script_language_set_font argc=1
+00970 popz.v
+00974 pushi.e 1
+00978 conv.i
+0097c call.i draw_set_halign argc=1
+00984 popz.v
+00988 pushi.e 1
+0098c conv.i
+00990 call.i draw_set_valign argc=1
+00998 popz.v
+0099c push.d 0.5
+009a8 conv.d
+009ac call.i draw_set_alpha argc=1
+009b4 popz.v
+009b8 push.i 16777215
+009c0 pop.v [-7] c2
+009c8 pushi.e 1
+009cc conv.b
+009d0 pushi.e 400
+009d4 conv.i
+009d8 pushi.e -5
+009dc push.v [-6] tip
+009e4 conv.v
+009e8 push.v [0] suggerimento_text
+009f0 call.i gml_Script_language_get_string argc=1
+009f8 call.i gml_Script_text_split argc=3
+00a00 pop.v [-7] _text
+00a08 pushi.e 0
+00a0c conv.b
+00a10 pushloc.v [-7] c1
+00a18 pushloc.v [-7] c1
+00a20 pushloc.v [-7] c1
+00a28 pushloc.v [-7] c1
+00a30 pushi.e 215
+00a34 pushglb.v [-5] language_font_offset
+00a3c pushi.e -9
+00a40 push.v [0] y
+00a48 add.v
+00a4c pushi.e 480
+00a50 conv.i
+00a54 pushi.e 215
+00a58 pushglb.v [-5] language_font_offset
+00a60 pushi.e -9
+00a64 push.v [0] y
+00a6c add.v
+00a70 pushloc.v [-7] _text
+00a78 call.i string_height argc=1
+00a80 sub.v
+00a84 pushi.e 4
+00a88 sub.i
+00a8c pushi.e 0
+00a90 conv.i
+00a94 call.i draw_rectangle_color argc=9
+00a9c popz.v
+00aa0 pushi.e 1
+00aa4 conv.i
+00aa8 call.i draw_set_alpha argc=1
+00ab0 popz.v
+00ab4 pushi.e 1
+00ab8 conv.i
+00abc pushloc.v [-7] c2
+00ac4 pushloc.v [-7] c2
+00acc pushloc.v [-7] c2
+00ad4 pushloc.v [-7] c2
+00adc pushloc.v [-7] _text
+00ae4 pushi.e 215
+00ae8 pushglb.v [-5] language_font_offset
+00af0 pushi.e -9
+00af4 push.v [0] y
+00afc add.v
+00b00 pushloc.v [-7] _text
+00b08 call.i string_height argc=1
+00b10 push.d 0.5
+00b1c mul.d
+00b20 sub.v
+00b24 pushi.e 240
+00b28 pushglb.v [-5] language_font_offset
+00b30 pushi.e -9
+00b34 push.v [0] x
+00b3c add.v
+00b40 call.i draw_text_color argc=8
+00b48 popz.v
+00b4c break.i -11 993
+00b54 pushi.e -9
+00b58 push.v [0] state
+00b60 push.l 20
+00b6c cmp.l ==
+00b70 bf.d -> 0103c
+00b74 push.l 0
+00b80 conv.l
+00b84 call.i gml_Script_language_set_font argc=1
+00b8c popz.v
+00b90 pushi.e 1
+00b94 conv.i
+00b98 call.i draw_set_halign argc=1
+00ba0 popz.v
+00ba4 pushi.e 1
+00ba8 conv.i
+00bac call.i draw_set_valign argc=1
+00bb4 popz.v
+00bb8 push.i 16777215
+00bc0 pop.v [-7] c2
+00bc8 push.s 'ui.continue'
+00bd0 conv.s
+00bd4 call.i gml_Script_language_get_string argc=1
+00bdc pop.v [-7] _text
+00be4 break.i -11 679
+00bec pushi.e -9
+00bf0 push.v [0] last_input_keyboard
+00bf8 conv.v
+00bfc not.b
+00c00 bf.d -> 00df4
+00c04 pushloc.v [-7] _text
+00c0c call.i string_width argc=1
+00c14 pop.v [-7] _str_w
+00c1c pushloc.v [-7] _text
+00c24 call.i string_height argc=1
+00c2c pop.v [-7] _str_h
+00c34 pushi.e 0
+00c38 conv.i
+00c3c call.i draw_set_color argc=1
+00c44 popz.v
+00c48 push.d 0.5
+00c54 conv.d
+00c58 call.i draw_set_alpha argc=1
+00c60 popz.v
+00c64 pushi.e 0
+00c68 conv.b
+00c6c push.d 67.5
+00c78 pushglb.v [-5] language_font_offset
+00c80 pushi.e -9
+00c84 push.v [0] y
+00c8c add.v
+00c90 pushloc.v [-7] _str_h
+00c98 push.d 0.5
+00ca4 mul.d
+00ca8 add.v
+00cac pushi.e 2
+00cb0 add.i
+00cb4 pushi.e 240
+00cb8 pushglb.v [-5] language_font_offset
+00cc0 pushi.e -9
+00cc4 push.v [0] x
+00ccc add.v
+00cd0 pushloc.v [-7] _str_w
+00cd8 push.d 0.5
+00ce4 mul.d
+00ce8 add.v
+00cec pushi.e 4
+00cf0 add.i
+00cf4 push.d 67.5
+00d00 pushglb.v [-5] language_font_offset
+00d08 pushi.e -9
+00d0c push.v [0] y
+00d14 add.v
+00d18 pushloc.v [-7] _str_h
+00d20 push.d 0.5
+00d2c mul.d
+00d30 sub.v
+00d34 pushi.e 4
+00d38 sub.i
+00d3c pushi.e 232
+00d40 pushloc.v [-7] _str_w
+00d48 pushi.e 2
+00d4c conv.i
+00d50 div.d
+00d54 sub.v
+00d58 pushi.e 12
+00d5c sub.i
+00d60 call.i draw_rectangle argc=5
+00d68 popz.v
+00d6c push.i 16777215
+00d74 conv.i
+00d78 call.i draw_set_color argc=1
+00d80 popz.v
+00d84 pushi.e 1
+00d88 conv.i
+00d8c call.i draw_set_alpha argc=1
+00d94 popz.v
+00d98 pushi.e 0
+00d9c conv.b
+00da0 pushi.e 1
+00da4 conv.i
+00da8 push.d 66.5
+00db4 conv.d
+00db8 pushi.e 232
+00dbc pushloc.v [-7] _str_w
+00dc4 pushi.e 2
+00dc8 conv.i
+00dcc div.d
+00dd0 sub.v
+00dd4 push.l 6
+00de0 conv.l
+00de4 call.i gml_Script_draw_gamepad_action_button argc=5
+00dec popz.v
+00df0 b.d -> 00fc0
+00df4 push.s '[Space] '
+00dfc pushloc.v [-7] _text
+00e04 add.v
+00e08 pop.v [-7] _text
+00e10 pushloc.v [-7] _text
+00e18 call.i string_width argc=1
+00e20 pop.v [-7] _str_w
+00e28 pushloc.v [-7] _text
+00e30 call.i string_height argc=1
+00e38 pop.v [-7] _str_h
+00e40 pushi.e 0
+00e44 conv.i
+00e48 call.i draw_set_color argc=1
+00e50 popz.v
+00e54 push.d 0.5
+00e60 conv.d
+00e64 call.i draw_set_alpha argc=1
+00e6c popz.v
+00e70 pushi.e 0
+00e74 conv.b
+00e78 push.d 67.5
+00e84 pushglb.v [-5] language_font_offset
+00e8c pushi.e -9
+00e90 push.v [0] y
+00e98 add.v
+00e9c pushloc.v [-7] _str_h
+00ea4 push.d 0.5
+00eb0 mul.d
+00eb4 add.v
+00eb8 pushi.e 2
+00ebc add.i
+00ec0 pushi.e 240
+00ec4 pushglb.v [-5] language_font_offset
+00ecc pushi.e -9
+00ed0 push.v [0] x
+00ed8 add.v
+00edc pushloc.v [-7] _str_w
+00ee4 push.d 0.5
+00ef0 mul.d
+00ef4 add.v
+00ef8 pushi.e 4
+00efc add.i
+00f00 push.d 67.5
+00f0c pushglb.v [-5] language_font_offset
+00f14 pushi.e -9
+00f18 push.v [0] y
+00f20 add.v
+00f24 pushloc.v [-7] _str_h
+00f2c push.d 0.5
+00f38 mul.d
+00f3c sub.v
+00f40 pushi.e 4
+00f44 sub.i
+00f48 pushi.e 240
+00f4c pushglb.v [-5] language_font_offset
+00f54 pushi.e -9
+00f58 push.v [0] x
+00f60 add.v
+00f64 pushloc.v [-7] _str_w
+00f6c push.d 0.5
+00f78 mul.d
+00f7c sub.v
+00f80 pushi.e 4
+00f84 sub.i
+00f88 call.i draw_rectangle argc=5
+00f90 popz.v
+00f94 push.i 16777215
+00f9c conv.i
+00fa0 call.i draw_set_color argc=1
+00fa8 popz.v
+00fac pushi.e 1
+00fb0 conv.i
+00fb4 call.i draw_set_alpha argc=1
+00fbc popz.v
+00fc0 pushi.e 1
+00fc4 conv.i
+00fc8 pushloc.v [-7] c2
+00fd0 pushloc.v [-7] c2
+00fd8 pushloc.v [-7] c2
+00fe0 pushloc.v [-7] c2
+00fe8 pushloc.v [-7] _text
+00ff0 push.d 67.5
+00ffc pushglb.v [-5] language_font_offset
+01004 pushi.e -9
+01008 push.v [0] y
+01010 add.v
+01014 pushi.e 240
+01018 pushglb.v [-5] language_font_offset
+01020 pushi.e -9
+01024 push.v [0] x
+0102c add.v
+01030 call.i draw_text_color argc=8
+01038 popz.v
+0103c break.i -11 993
+01044 pushi.e -9
+01048 push.v [0] state
+01050 push.l 21
+0105c cmp.l ==
+01060 bf.d -> 010ec
+01064 pushi.e 0
+01068 pop.v [-7] c1
+01070 push.v [-6] alpha_screen
+01078 call.i draw_set_alpha argc=1
+01080 popz.v
+01084 pushi.e 0
+01088 conv.b
+0108c pushloc.v [-7] c1
+01094 pushloc.v [-7] c1
+0109c pushloc.v [-7] c1
+010a4 pushloc.v [-7] c1
+010ac pushi.e 270
+010b0 conv.i
+010b4 pushi.e 480
+010b8 conv.i
+010bc pushi.e 0
+010c0 conv.i
+010c4 pushi.e 0
+010c8 conv.i
+010cc call.i draw_rectangle_color argc=9
+010d4 popz.v
+010d8 pushi.e 1
+010dc conv.i
+010e0 call.i draw_set_alpha argc=1
+010e8 popz.v
+010ec pushglb.v [-5] general_debug
+010f4 conv.v
+010f8 bf.d -> 011c8
+010fc push.l 0
+01108 conv.l
+0110c call.i gml_Script_language_set_font argc=1
+01114 popz.v
+01118 pushi.e 2
+0111c conv.i
+01120 call.i draw_set_halign argc=1
+01128 popz.v
+0112c pushi.e 0
+01130 conv.i
+01134 call.i draw_set_valign argc=1
+0113c popz.v
+01140 push.s 'seed: '
+01148 pushglb.v [-5] map_seed
+01150 call.i string argc=1
+01158 add.v
+0115c pushi.e 1
+01160 pushglb.v [-5] language_font_offset
+01168 pushi.e -9
+0116c push.v [0] y
+01174 add.v
+01178 pushi.e 400
+0117c pushglb.v [-5] language_font_offset
+01184 pushi.e -9
+01188 push.v [0] x
+01190 add.v
+01194 call.i draw_text argc=3
+0119c popz.v
+011a0 pushi.e 0
+011a4 conv.i
+011a8 call.i draw_set_halign argc=1
+011b0 popz.v
+011b4 pushi.e 0
+011b8 conv.i
+011bc call.i draw_set_valign argc=1
+011c4 popz.v
+011c8 pushi.e 1080
+011cc conv.i
+011d0 pushi.e 1920
+011d4 conv.i
+011d8 call.i display_set_gui_size argc=2
+011e0 popz.v
+
+FUNCTION gml_Object_obj_npc_human_parent_Draw_0 base=0xa69e60 offset=0x0 end=0x1ff4
+00000 call.i event_inherited argc=0
+00008 popz.v
+0000c push.v [-6] on_screen
+00014 conv.v
+00018 not.b
+0001c bf.d -> 00024
+00020 exit.i
+00024 push.v [-6] weapon_pointing_direction
+0002c pop.v [-7] rot
+00034 pushi.e 0
+00038 pop.v [-7] offsetx_arma
+00040 pushi.e 0
+00044 pop.v [-7] offsety_arma
+0004c pushi.e 2
+00050 pop.v [-7] offset_arma
+00058 pushi.e -6
+0005c pushi.e 1
+00060 push.v [0] alarm
+00068 push.v [-6] arma_now
+00070 call.i gml_Script_item_weapon_get_rate_of_fire argc=1
+00078 pushi.e 2
+0007c sub.i
+00080 cmp.v >=
+00084 bf.d -> 000d0
+00088 pushloc.v [-7] rot
+00090 pushloc.v [-7] offset_arma
+00098 call.i lengthdir_x argc=2
+000a0 neg.v
+000a4 pop.v [-7] offsetx_arma
+000ac pushloc.v [-7] rot
+000b4 pushloc.v [-7] offset_arma
+000bc call.i lengthdir_y argc=2
+000c4 neg.v
+000c8 pop.v [-7] offsety_arma
+000d0 push.v [-6] image_alpha
+000d8 pushi.e 0
+000dc cmp.i >
+000e0 bf.d -> 00150
+000e4 push.d 0.5
+000f0 push.v [-6] image_alpha
+000f8 mul.v
+000fc pushi.e 0
+00100 conv.i
+00104 pushi.e 0
+00108 conv.i
+0010c pushi.e 1
+00110 conv.i
+00114 pushi.e 1
+00118 conv.i
+0011c push.v [-6] y
+00124 pushi.e 8
+00128 add.i
+0012c push.v [-6] x
+00134 pushi.e 0
+00138 conv.i
+0013c break.i -11 16779868
+00144 call.i draw_sprite_ext argc=9
+0014c popz.v
+00150 push.v [-6] shader_hit
+00158 push.s 'BULLET_HIT_SHADER_NORMAL'
+00160 cmp.s ==
+00164 bf.d -> 0017c
+00168 break.i -11 134217739
+00170 call.i shader_set argc=1
+00178 popz.v
+0017c push.v [-6] shader_hit
+00184 push.s 'BULLET_HIT_SHADER_GLANCE'
+0018c cmp.s ==
+00190 bf.d -> 001a8
+00194 break.i -11 134217738
+0019c call.i shader_set argc=1
+001a4 popz.v
+001a8 push.v [-6] shader_hit
+001b0 push.s 'BULLET_HIT_SHADER_NORMAL_BLOCKED'
+001b8 cmp.s ==
+001bc bt.d -> 001d8
+001c0 push.v [-6] shader_hit
+001c8 push.s 'BULLET_HIT_SHADER_GLANCE_BLOCKED'
+001d0 cmp.s ==
+001d4 b.d -> 001dc
+001d8 push.e 1
+001dc bf.d -> 00384
+001e0 break.i -11 134217737
+001e8 call.i shader_set argc=1
+001f0 popz.v
+001f4 push.v [-6] image_index
+001fc push.v [-6] sprite_index
+00204 call.i sprite_get_texture argc=2
+0020c pop.v [-7] _texture
+00214 pushloc.v [-7] _texture
+0021c call.i texture_get_texel_width argc=1
+00224 pop.v [-7] _texture_w
+0022c pushloc.v [-7] _texture
+00234 call.i texture_get_texel_height argc=1
+0023c pop.v [-7] _texture_h
+00244 pushloc.v [-7] _texture_h
+0024c pushloc.v [-7] _texture_w
+00254 push.v [-6] shader_hit_size
+0025c call.i shader_set_uniform_f argc=3
+00264 popz.v
+00268 push.v [-6] shader_hit
+00270 push.s 'BULLET_HIT_SHADER_NORMAL_BLOCKED'
+00278 cmp.s ==
+0027c bf.d -> 002f8
+00280 push.i 16777215
+00288 pop.v [-7] _col
+00290 pushloc.v [-7] _col
+00298 call.i color_get_blue argc=1
+002a0 pushi.e 255
+002a4 conv.i
+002a8 div.d
+002ac pushloc.v [-7] _col
+002b4 call.i color_get_green argc=1
+002bc pushi.e 255
+002c0 conv.i
+002c4 div.d
+002c8 pushloc.v [-7] _col
+002d0 call.i color_get_red argc=1
+002d8 pushi.e 255
+002dc conv.i
+002e0 div.d
+002e4 push.v [-6] shader_outline_color
+002ec call.i shader_set_uniform_f argc=4
+002f4 popz.v
+002f8 push.v [-6] shader_hit
+00300 push.s 'BULLET_HIT_SHADER_GLANCE_BLOCKED'
+00308 cmp.s ==
+0030c bf.d -> 00384
+00310 pushi.e 255
+00314 pop.v [-7] _col
+0031c pushloc.v [-7] _col
+00324 call.i color_get_blue argc=1
+0032c pushi.e 255
+00330 conv.i
+00334 div.d
+00338 pushloc.v [-7] _col
+00340 call.i color_get_green argc=1
+00348 pushi.e 255
+0034c conv.i
+00350 div.d
+00354 pushloc.v [-7] _col
+0035c call.i color_get_red argc=1
+00364 pushi.e 255
+00368 conv.i
+0036c div.d
+00370 push.v [-6] shader_outline_color
+00378 call.i shader_set_uniform_f argc=4
+00380 popz.v
+00384 push.v [-6] target_for_image_scale
+0038c push.v [-6] x
+00394 cmp.v <
+00398 bf.d -> 003ac
+0039c pushi.e -1
+003a0 pop.v [-6] image_xscale
+003a8 b.d -> 003b8
+003ac pushi.e 1
+003b0 pop.v [-6] image_xscale
+003b8 push.v [-6] backpack_now
+003c0 call.i gml_Script_item_backpack_get_sprite argc=1
+003c8 pop.v [-7] _backpack_sprite
+003d0 push.v [-6] id
+003d8 call.i gml_Script_ai_loot_backpack_is_fat argc=1
+003e0 pop.v [-7] _backpack_fat
+003e8 pushloc.v [-7] _backpack_fat
+003f0 conv.v
+003f4 bf.d -> 00434
+003f8 pushloc.v [-7] _backpack_sprite
+00400 call.i sprite_exists argc=1
+00408 conv.v
+0040c not.b
+00410 bt.d -> 0042c
+00414 pushloc.v [-7] _backpack_sprite
+0041c break.i -11 16780096
+00424 cmp.v ==
+00428 b.d -> 00430
+0042c push.e 1
+00430 b.d -> 00438
+00434 push.e 0
+00438 bf.d -> 0044c
+0043c break.i -11 16778378
+00444 pop.v [-7] _backpack_sprite
+0044c pushloc.v [-7] _backpack_sprite
+00454 call.i sprite_exists argc=1
+0045c conv.v
+00460 bf.d -> 005e0
+00464 push.v [-6] sprite_index
+0046c push.v [-6] sprite_idle
+00474 cmp.v ==
+00478 bf.d -> 004b0
+0047c push.v [-6] image_index
+00484 pushi.e 1
+00488 cmp.i >
+0048c bf.d -> 0049c
+00490 pushi.e 1
+00494 conv.i
+00498 b.d -> 004a4
+0049c pushi.e 0
+004a0 conv.i
+004a4 pop.v [-7] offset_backpack
+004ac b.d -> 004e0
+004b0 push.v [-6] image_index
+004b8 pushi.e 2
+004bc cmp.i >
+004c0 bf.d -> 004d0
+004c4 pushi.e 1
+004c8 conv.i
+004cc b.d -> 004d8
+004d0 pushi.e 0
+004d4 conv.i
+004d8 pop.v [-7] offset_backpack
+004e0 pushloc.v [-7] _backpack_fat
+004e8 conv.v
+004ec bf.d -> 0050c
+004f0 pushloc.v [-7] _backpack_sprite
+004f8 call.i sprite_get_number argc=1
+00500 pushi.e 1
+00504 cmp.i >
+00508 b.d -> 00510
+0050c push.e 0
+00510 pop.v [-7] _backpack_fat
+00518 pushloc.v [-7] _backpack_fat
+00520 conv.v
+00524 bf.d -> 00544
+00528 pushi.e -2
+0052c push.v [-6] image_xscale
+00534 call.i sign argc=1
+0053c mul.v
+00540 b.d -> 0054c
+00544 pushi.e 0
+00548 conv.i
+0054c pop.v [-7] _backpack_push
+00554 push.v [-6] image_alpha
+0055c push.i 16777215
+00564 conv.i
+00568 pushi.e 0
+0056c conv.b
+00570 pushi.e 1
+00574 conv.i
+00578 push.v [-6] image_xscale
+00580 push.v [-6] y
+00588 pushloc.v [-7] offset_backpack
+00590 add.v
+00594 push.v [-6] x
+0059c pushloc.v [-7] _backpack_push
+005a4 add.v
+005a8 pushloc.v [-7] _backpack_fat
+005b0 conv.v
+005b4 bf.d -> 005c4
+005b8 pushi.e 1
+005bc conv.i
+005c0 b.d -> 005cc
+005c4 pushi.e 0
+005c8 conv.i
+005cc pushloc.v [-7] _backpack_sprite
+005d4 call.i draw_sprite_ext argc=9
+005dc popz.v
+005e0 push.v [-6] target_for_image_scale
+005e8 push.v [-6] x
+005f0 cmp.v <
+005f4 bf.d -> 0062c
+005f8 pushi.e -1
+005fc pop.v [-6] image_xscale
+00604 push.v [-6] weapon_pointing_direction
+0060c pushi.e 180
+00610 add.i
+00614 pop.v [-7] rot
+0061c call.i draw_self argc=0
+00624 popz.v
+00628 b.d -> 00654
+0062c pushi.e 1
+00630 pop.v [-6] image_xscale
+00638 push.v [-6] weapon_pointing_direction
+00640 pop.v [-7] rot
+00648 call.i draw_self argc=0
+00650 popz.v
+00654 call.i shader_reset argc=0
+0065c popz.v
+00660 call.i gml_Script_draw_skill_npc_above argc=0
+00668 popz.v
+0066c pushglb.v [-5] hud_glance_sysytem
+00674 conv.v
+00678 bt.d -> 0068c
+0067c call.i gml_Script_is_in_shooting_range argc=0
+00684 conv.v
+00688 b.d -> 00690
+0068c push.e 1
+00690 bf.d -> 00870
+00694 call.i gml_Script_player_get_local argc=0
+0069c pushi.e -9
+006a0 push.v [0] y
+006a8 call.i gml_Script_player_get_local argc=0
+006b0 pushi.e -9
+006b4 push.v [0] x
+006bc push.v [-6] y
+006c4 push.v [-6] x
+006cc call.i point_distance argc=4
+006d4 pop.v [-7] _dis
+006dc break.i -11 389
+006e4 pushi.e -9
+006e8 push.v [0] aa_y
+006f0 break.i -11 389
+006f8 pushi.e -9
+006fc push.v [0] aa_x
+00704 push.v [-6] y
+0070c push.v [-6] x
+00714 call.i point_distance argc=4
+0071c pop.v [-7] _dis2
+00724 call.i gml_Script_player_get_local argc=0
+0072c pop.v [-7] _player
+00734 pushloc.v [-7] _dis2
+0073c pushloc.v [-7] _dis
+00744 push.v [-6] npc_id
+0074c call.i gml_Script_npc_get_sweet_angle argc=1
+00754 pushloc.v [-7] _player
+0075c pushi.e -9
+00760 push.v [0] arma_now
+00768 pushloc.v [-7] _player
+00770 pushi.e -9
+00774 push.v [0] weapon_slot_now
+0077c pushloc.v [-7] _player
+00784 call.i gml_Script_player_loadout_get_ammo_item argc=2
+0078c call.i gml_Script_glance_angle argc=5
+00794 pop.v [-7] _glance_angle
+0079c pushi.e 1
+007a0 conv.i
+007a4 call.i draw_set_halign argc=1
+007ac popz.v
+007b0 pushi.e 0
+007b4 conv.i
+007b8 call.i draw_set_valign argc=1
+007c0 popz.v
+007c4 push.s 'ui.shootingrange.hit'
+007cc conv.s
+007d0 call.i gml_Script_language_get_string argc=1
+007d8 push.s ' '
+007e0 add.s
+007e4 pushloc.v [-7] _glance_angle
+007ec push.v [-6] npc_id
+007f4 call.i gml_Script_npc_get_sweet_angle argc=1
+007fc div.v
+00800 pushi.e 100
+00804 mul.i
+00808 call.i round argc=1
+00810 call.i string argc=1
+00818 add.v
+0081c push.v [-6] y
+00824 pushi.e 20
+00828 sub.i
+0082c pushglb.v [-5] language_font_offset
+00834 pushi.e -9
+00838 push.v [0] y
+00840 add.v
+00844 push.v [-6] x
+0084c pushglb.v [-5] language_font_offset
+00854 pushi.e -9
+00858 push.v [0] x
+00860 add.v
+00864 call.i draw_text argc=3
+0086c popz.v
+00870 pushglb.v [-5] show_npc_recoil
+00878 conv.v
+0087c bf.d -> 009f4
+00880 push.v [-6] target
+00888 call.i instance_exists argc=1
+00890 conv.v
+00894 bf.d -> 009f4
+00898 push.v [-6] NPCrecoil
+008a0 pushi.e -9
+008a4 push.v [0] cross_center_x
+008ac pop.v [-7] _xx
+008b4 push.v [-6] NPCrecoil
+008bc pushi.e -9
+008c0 push.v [0] cross_center_y
+008c8 pop.v [-7] _yy
+008d0 pushi.e 1
+008d4 conv.b
+008d8 push.v [-6] NPCrecoil
+008e0 pushi.e -9
+008e4 push.v [0] radius_now
+008ec pushloc.v [-7] _yy
+008f4 pushloc.v [-7] _xx
+008fc call.i draw_circle argc=4
+00904 popz.v
+00908 pushi.e 1
+0090c conv.b
+00910 pushi.e 255
+00914 conv.i
+00918 pushi.e 255
+0091c conv.i
+00920 push.v [-6] NPCrecoil
+00928 pushi.e -9
+0092c push.v [0] radius_min
+00934 pushloc.v [-7] _yy
+0093c pushloc.v [-7] _xx
+00944 call.i draw_circle_color argc=6
+0094c popz.v
+00950 pushi.e 1
+00954 conv.b
+00958 pushi.e 255
+0095c conv.i
+00960 pushi.e 255
+00964 conv.i
+00968 push.v [-6] NPCrecoil
+00970 pushi.e -9
+00974 push.v [0] radius_max
+0097c pushloc.v [-7] _yy
+00984 pushloc.v [-7] _xx
+0098c call.i draw_circle_color argc=6
+00994 popz.v
+00998 pushloc.v [-7] _yy
+009a0 push.v [-6] NPCrecoil
+009a8 pushi.e -9
+009ac push.v [0] cross_y
+009b4 add.v
+009b8 pushloc.v [-7] _xx
+009c0 push.v [-6] NPCrecoil
+009c8 pushi.e -9
+009cc push.v [0] cross_x
+009d4 add.v
+009d8 pushi.e 0
+009dc conv.i
+009e0 break.i -11 16777473
+009e8 call.i draw_sprite argc=4
+009f0 popz.v
+009f4 pushglb.v [-5] show_npc_state
+009fc conv.v
+00a00 bf.d -> 018c0
+00a04 call.i draw_get_color argc=0
+00a0c pop.v [-7] _debug_colour
+00a14 call.i draw_get_alpha argc=0
+00a1c pop.v [-7] _debug_alpha
+00a24 call.i draw_get_font argc=0
+00a2c pop.v [-7] _debug_font
+00a34 call.i draw_get_halign argc=0
+00a3c pop.v [-7] _debug_halign
+00a44 call.i draw_get_valign argc=0
+00a4c pop.v [-7] _debug_valign
+00a54 push.l 0
+00a60 conv.l
+00a64 call.i gml_Script_language_set_font argc=1
+00a6c popz.v
+00a70 pushi.e 1
+00a74 conv.i
+00a78 call.i draw_set_halign argc=1
+00a80 popz.v
+00a84 pushi.e 0
+00a88 conv.i
+00a8c call.i draw_set_valign argc=1
+00a94 popz.v
+00a98 push.s 'Idle'
+00aa0 pop.v [-7] _t
+00aa8 push.i 8421504
+00ab0 pop.v [-7] _awareness_colour
+00ab8 push.v [-6] human_state_now
+00ac0 dup.v 0
+00ac4 push.l 0
+00ad0 cmp.l ==
+00ad4 bt.d -> 00e0c
+00ad8 dup.v 0
+00adc push.l 1
+00ae8 cmp.l ==
+00aec bt.d -> 00e20
+00af0 dup.v 0
+00af4 push.l 11
+00b00 cmp.l ==
+00b04 bt.d -> 00e34
+00b08 dup.v 0
+00b0c push.l 20
+00b18 cmp.l ==
+00b1c bt.d -> 00e48
+00b20 dup.v 0
+00b24 push.l 23
+00b30 cmp.l ==
+00b34 bt.d -> 00e5c
+00b38 dup.v 0
+00b3c push.l 16
+00b48 cmp.l ==
+00b4c bt.d -> 00e70
+00b50 dup.v 0
+00b54 push.l 17
+00b60 cmp.l ==
+00b64 bt.d -> 00e84
+00b68 dup.v 0
+00b6c push.l 26
+00b78 cmp.l ==
+00b7c bt.d -> 00e98
+00b80 dup.v 0
+00b84 push.l 18
+00b90 cmp.l ==
+00b94 bt.d -> 00eac
+00b98 dup.v 0
+00b9c push.l 12
+00ba8 cmp.l ==
+00bac bt.d -> 00ec0
+00bb0 dup.v 0
+00bb4 push.l 13
+00bc0 cmp.l ==
+00bc4 bt.d -> 00ed4
+00bc8 dup.v 0
+00bcc push.l 14
+00bd8 cmp.l ==
+00bdc bt.d -> 00ee8
+00be0 dup.v 0
+00be4 push.l 30
+00bf0 cmp.l ==
+00bf4 bt.d -> 00efc
+00bf8 dup.v 0
+00bfc push.l 31
+00c08 cmp.l ==
+00c0c bt.d -> 00f10
+00c10 dup.v 0
+00c14 push.l 32
+00c20 cmp.l ==
+00c24 bt.d -> 00f24
+00c28 dup.v 0
+00c2c push.l 15
+00c38 cmp.l ==
+00c3c bt.d -> 00f38
+00c40 dup.v 0
+00c44 push.l 25
+00c50 cmp.l ==
+00c54 bt.d -> 00f4c
+00c58 dup.v 0
+00c5c push.l 24
+00c68 cmp.l ==
+00c6c bt.d -> 00f60
+00c70 dup.v 0
+00c74 push.l 19
+00c80 cmp.l ==
+00c84 bt.d -> 00f74
+00c88 dup.v 0
+00c8c push.l 27
+00c98 cmp.l ==
+00c9c bt.d -> 00f88
+00ca0 dup.v 0
+00ca4 push.l 21
+00cb0 cmp.l ==
+00cb4 bt.d -> 00f9c
+00cb8 dup.v 0
+00cbc push.l 36
+00cc8 cmp.l ==
+00ccc bt.d -> 00fb0
+00cd0 dup.v 0
+00cd4 push.l 37
+00ce0 cmp.l ==
+00ce4 bt.d -> 00fc4
+00ce8 dup.v 0
+00cec push.l 9
+00cf8 cmp.l ==
+00cfc bt.d -> 00fd8
+00d00 dup.v 0
+00d04 push.l 28
+00d10 cmp.l ==
+00d14 bt.d -> 00fec
+00d18 dup.v 0
+00d1c push.l 33
+00d28 cmp.l ==
+00d2c bt.d -> 01000
+00d30 dup.v 0
+00d34 push.l 3
+00d40 cmp.l ==
+00d44 bt.d -> 01014
+00d48 dup.v 0
+00d4c push.l 4
+00d58 cmp.l ==
+00d5c bt.d -> 01028
+00d60 dup.v 0
+00d64 push.l 2
+00d70 cmp.l ==
+00d74 bt.d -> 0103c
+00d78 dup.v 0
+00d7c push.l 5
+00d88 cmp.l ==
+00d8c bt.d -> 01050
+00d90 dup.v 0
+00d94 push.l 8
+00da0 cmp.l ==
+00da4 bt.d -> 01064
+00da8 dup.v 0
+00dac push.l 7
+00db8 cmp.l ==
+00dbc bt.d -> 01078
+00dc0 dup.v 0
+00dc4 push.l 6
+00dd0 cmp.l ==
+00dd4 bt.d -> 0108c
+00dd8 dup.v 0
+00ddc push.l 10
+00de8 cmp.l ==
+00dec bt.d -> 010a0
+00df0 dup.v 0
+00df4 push.l 29
+00e00 cmp.l ==
+00e04 bt.d -> 010b4
+00e08 b.d -> 010c8
+00e0c push.s 'Patrol'
+00e14 pop.v [-7] _t
+00e1c b.d -> 010c8
+00e20 push.s 'Idle'
+00e28 pop.v [-7] _t
+00e30 b.d -> 010c8
+00e34 push.s 'Shoot'
+00e3c pop.v [-7] _t
+00e44 b.d -> 010c8
+00e48 push.s 'Reload'
+00e50 pop.v [-7] _t
+00e58 b.d -> 010c8
+00e5c push.s 'Listen'
+00e64 pop.v [-7] _t
+00e6c b.d -> 010c8
+00e70 push.s 'Chase'
+00e78 pop.v [-7] _t
+00e80 b.d -> 010c8
+00e84 push.s 'Close in'
+00e8c pop.v [-7] _t
+00e94 b.d -> 010c8
+00e98 push.s 'Spread out'
+00ea0 pop.v [-7] _t
+00ea8 b.d -> 010c8
+00eac push.s 'Assist'
+00eb4 pop.v [-7] _t
+00ebc b.d -> 010c8
+00ec0 push.s 'Cover'
+00ec8 pop.v [-7] _t
+00ed0 b.d -> 010c8
+00ed4 push.s 'Hit cover'
+00edc pop.v [-7] _t
+00ee4 b.d -> 010c8
+00ee8 push.s 'Relocate'
+00ef0 pop.v [-7] _t
+00ef8 b.d -> 010c8
+00efc push.s 'Evade'
+00f04 pop.v [-7] _t
+00f0c b.d -> 010c8
+00f10 push.s 'Flashed'
+00f18 pop.v [-7] _t
+00f20 b.d -> 010c8
+00f24 push.s 'Grenade'
+00f2c pop.v [-7] _t
+00f34 b.d -> 010c8
+00f38 push.s 'Reposition'
+00f40 pop.v [-7] _t
+00f48 b.d -> 010c8
+00f4c push.s 'Aim / move'
+00f54 pop.v [-7] _t
+00f5c b.d -> 010c8
+00f60 push.s 'Aim'
+00f68 pop.v [-7] _t
+00f70 b.d -> 010c8
+00f74 push.s 'Search'
+00f7c pop.v [-7] _t
+00f84 b.d -> 010c8
+00f88 push.s 'Hit cover'
+00f90 pop.v [-7] _t
+00f98 b.d -> 010c8
+00f9c push.s 'Look'
+00fa4 pop.v [-7] _t
+00fac b.d -> 010c8
+00fb0 push.s 'Watch'
+00fb8 pop.v [-7] _t
+00fc0 b.d -> 010c8
+00fc4 push.s 'Warn'
+00fcc pop.v [-7] _t
+00fd4 b.d -> 010c8
+00fd8 push.s 'Return'
+00fe0 pop.v [-7] _t
+00fe8 b.d -> 010c8
+00fec push.s 'Check body'
+00ff4 pop.v [-7] _t
+00ffc b.d -> 010c8
+01000 push.s 'Shelter'
+01008 pop.v [-7] _t
+01010 b.d -> 010c8
+01014 push.s 'Drink'
+0101c pop.v [-7] _t
+01024 b.d -> 010c8
+01028 push.s 'Smoke'
+01030 pop.v [-7] _t
+01038 b.d -> 010c8
+0103c push.s 'Eat'
+01044 pop.v [-7] _t
+0104c b.d -> 010c8
+01050 push.s 'Work'
+01058 pop.v [-7] _t
+01060 b.d -> 010c8
+01064 push.s 'Guitar'
+0106c pop.v [-7] _t
+01074 b.d -> 010c8
+01078 push.s 'Campfire'
+01080 pop.v [-7] _t
+01088 b.d -> 010c8
+0108c push.s 'Guard'
+01094 pop.v [-7] _t
+0109c b.d -> 010c8
+010a0 push.s 'Patrol'
+010a8 pop.v [-7] _t
+010b0 b.d -> 010c8
+010b4 push.s 'Space out'
+010bc pop.v [-7] _t
+010c4 b.d -> 010c8
+010c8 popz.v
+010cc push.v [-6] ai_execution
+010d4 call.i is_struct argc=1
+010dc conv.v
+010e0 bf.d -> 0170c
+010e4 push.v [-6] ai_execution
+010ec pop.v [-7] _e
+010f4 pushloc.v [-7] _e
+010fc pushi.e -9
+01100 push.v [0] tree_context
+01108 pop.v [-7] _ctx
+01110 pushloc.v [-7] _ctx
+01118 pushi.e -9
+0111c push.v [0] _active_action
+01124 pop.v [-7] _index
+0112c pushloc.v [-7] _index
+01134 pushi.e 0
+01138 cmp.i <
+0113c bf.d -> 01150
+01140 push.s ''
+01148 conv.s
+0114c b.d -> 01188
+01150 pushloc.v [-7] _ctx
+01158 pushi.e -9
+0115c push.v [0] tree
+01164 pushi.e -9
+01168 pushloc.v [-7] _index
+01170 conv.v
+01174 push.v [0] nodes
+0117c pushi.e -9
+01180 push.v [0] name
+01188 pop.v [-7] _active
+01190 pushloc.v [-7] _index
+01198 pushi.e 0
+0119c cmp.i <
+011a0 bf.d -> 011b0
+011a4 call.i @@NewGMLObject@@ argc=0
+011ac b.d -> 011dc
+011b0 pushloc.v [-7] _ctx
+011b8 pushi.e -9
+011bc pushloc.v [-7] _index
+011c4 conv.v
+011c8 push.v [0] _slots
+011d0 pushi.e -9
+011d4 push.v [0] data
+011dc pop.v [-7] _data
+011e4 push.v [-6] id
+011ec call.i gml_Script_ai_human_migrated argc=1
+011f4 pop.v [-7] _migrated
+011fc pushloc.v [-7] _migrated
+01204 conv.v
+01208 bf.d -> 01230
+0120c pushloc.v [-7] _data
+01214 pushloc.v [-7] _active
+0121c pushloc.v [-7] _e
+01224 call.i gml_Script_ai_human_debug_label argc=3
+0122c b.d -> 0123c
+01230 push.s 'Test AI'
+01238 conv.s
+0123c pop.v [-7] _t
+01244 push.v [-6] state
+0124c push.s 'human_general'
+01254 cmp.s !=
+01258 bf.d -> 0126c
+0125c push.s 'Scripted'
+01264 pop.v [-7] _t
+0126c push.v [-6] hp
+01274 pushi.e 0
+01278 cmp.i <=
+0127c bf.d -> 01290
+01280 push.s 'Dead'
+01288 pop.v [-7] _t
+01290 pushloc.v [-7] _migrated
+01298 conv.v
+0129c bf.d -> 012cc
+012a0 push.v [-6] hp
+012a8 pushi.e 0
+012ac cmp.i >
+012b0 bf.d -> 012cc
+012b4 push.v [-6] state
+012bc push.s 'human_general'
+012c4 cmp.s ==
+012c8 b.d -> 012d0
+012cc push.e 0
+012d0 bf.d -> 0170c
+012d4 pushloc.v [-7] _e
+012dc pushi.e -9
+012e0 push.v [0] knowledge
+012e8 pushi.e -9
+012ec push.v [0] valid
+012f4 conv.v
+012f8 not.b
+012fc bf.d -> 01310
+01300 push.i 8421504
+01308 conv.i
+0130c b.d -> 01354
+01310 pushloc.v [-7] _e
+01318 pushi.e -9
+0131c push.v [0] knowledge
+01324 pushi.e -9
+01328 push.v [0] visible
+01330 conv.v
+01334 bf.d -> 01348
+01338 push.i 65280
+01340 conv.i
+01344 b.d -> 01354
+01348 push.i 4235519
+01350 conv.i
+01354 pop.v [-7] _awareness_colour
+0135c push.s 'route_mode'
+01364 conv.s
+01368 pushloc.v [-7] _data
+01370 call.i variable_struct_exists argc=2
+01378 conv.v
+0137c bf.d -> 01414
+01380 pushloc.v [-7] _data
+01388 pushi.e -9
+0138c push.v [0] route_mode
+01394 conv.v
+01398 bf.d -> 01414
+0139c pushloc.v [-7] _data
+013a4 pushi.e -9
+013a8 push.v [0] route_phase
+013b0 push.s 'fight'
+013b8 cmp.s !=
+013bc bf.d -> 01414
+013c0 pushloc.v [-7] _data
+013c8 pushi.e -9
+013cc push.v [0] route_plan
+013d4 call.i is_struct argc=1
+013dc conv.v
+013e0 bf.d -> 01414
+013e4 push.s 'points'
+013ec conv.s
+013f0 pushloc.v [-7] _data
+013f8 pushi.e -9
+013fc push.v [0] route_plan
+01404 call.i variable_struct_exists argc=2
+0140c conv.v
+01410 b.d -> 01418
+01414 push.e 0
+01418 bf.d -> 01430
+0141c pushloc.v [-7] _data
+01424 call.i gml_Script___ai_human_route_draw argc=1
+0142c popz.v
+01430 pushloc.v [-7] _e
+01438 pushi.e -9
+0143c push.v [0] commands
+01444 pop.v [-7] _commands
+0144c pushloc.v [-7] _commands
+01454 pushi.e -9
+01458 push.v [0] token
+01460 pushloc.v [-7] _e
+01468 call.i gml_Script___ai_commands_owned argc=2
+01470 conv.v
+01474 bf.d -> 014e4
+01478 pushloc.v [-7] _commands
+01480 pushi.e -9
+01484 push.v [0] moving
+0148c conv.v
+01490 bt.d -> 014dc
+01494 pushloc.v [-7] _commands
+0149c pushi.e -9
+014a0 push.v [0] path_status
+014a8 push.s 'yielding'
+014b0 cmp.s ==
+014b4 bt.d -> 014dc
+014b8 pushloc.v [-7] _commands
+014c0 pushi.e -9
+014c4 push.v [0] path_status
+014cc push.s 'deferred'
+014d4 cmp.s ==
+014d8 b.d -> 014e0
+014dc push.e 1
+014e0 b.d -> 014e8
+014e4 push.e 0
+014e8 bf.d -> 01634
+014ec push.i 16776960
+014f4 conv.i
+014f8 call.i draw_set_color argc=1
+01500 popz.v
+01504 push.d 0.35
+01510 conv.d
+01514 call.i draw_set_alpha argc=1
+0151c popz.v
+01520 pushloc.v [-7] _commands
+01528 pushi.e -9
+0152c push.v [0] goal_y
+01534 pushloc.v [-7] _commands
+0153c pushi.e -9
+01540 push.v [0] goal_x
+01548 push.v [-6] y
+01550 push.v [-6] x
+01558 call.i draw_line argc=4
+01560 popz.v
+01564 pushi.e 1
+01568 conv.i
+0156c call.i draw_set_alpha argc=1
+01574 popz.v
+01578 pushi.e 0
+0157c conv.i
+01580 call.i draw_set_color argc=1
+01588 popz.v
+0158c pushi.e 0
+01590 conv.b
+01594 pushi.e 4
+01598 conv.i
+0159c pushloc.v [-7] _commands
+015a4 pushi.e -9
+015a8 push.v [0] goal_y
+015b0 pushloc.v [-7] _commands
+015b8 pushi.e -9
+015bc push.v [0] goal_x
+015c4 call.i draw_circle argc=4
+015cc popz.v
+015d0 push.i 16776960
+015d8 conv.i
+015dc call.i draw_set_color argc=1
+015e4 popz.v
+015e8 pushi.e 0
+015ec conv.b
+015f0 push.d 2.5
+015fc conv.d
+01600 pushloc.v [-7] _commands
+01608 pushi.e -9
+0160c push.v [0] goal_y
+01614 pushloc.v [-7] _commands
+0161c pushi.e -9
+01620 push.v [0] goal_x
+01628 call.i draw_circle argc=4
+01630 popz.v
+01634 pushi.e 18
+01638 conv.i
+0163c call.i keyboard_check argc=1
+01644 conv.v
+01648 bf.d -> 016e0
+0164c break.i -11 389
+01654 pushi.e -9
+01658 push.v [0] aa_y
+01660 break.i -11 389
+01668 pushi.e -9
+0166c push.v [0] aa_x
+01674 push.v [-6] y
+0167c push.v [-6] x
+01684 call.i point_distance argc=4
+0168c pushi.e 24
+01690 cmp.i <=
+01694 bf.d -> 016e0
+01698 break.i -11 1052
+016a0 break.i -11 389
+016a8 pushi.e -9
+016ac push.v [0] aa_y
+016b4 break.i -11 389
+016bc pushi.e -9
+016c0 push.v [0] aa_x
+016c8 call.i instance_nearest argc=3
+016d0 push.v [-6] id
+016d8 cmp.v ==
+016dc b.d -> 016e4
+016e0 push.e 0
+016e4 bf.d -> 0170c
+016e8 pushloc.v [-7] _data
+016f0 pushloc.v [-7] _active
+016f8 pushloc.v [-7] _e
+01700 call.i gml_Script_ai_human_debug_details argc=3
+01708 popz.v
+0170c push.v [-6] x
+01714 pushglb.v [-5] language_font_offset
+0171c pushi.e -9
+01720 push.v [0] x
+01728 add.v
+0172c pop.v [-7] _label_x
+01734 push.v [-6] y
+0173c pushi.e 20
+01740 sub.i
+01744 pushglb.v [-5] language_font_offset
+0174c pushi.e -9
+01750 push.v [0] y
+01758 add.v
+0175c pop.v [-7] _label_y
+01764 pushloc.v [-7] _t
+0176c call.i string_width argc=1
+01774 pushi.e 2
+01778 conv.i
+0177c div.d
+01780 pop.v [-7] _half_width
+01788 pushi.e 1
+0178c conv.i
+01790 call.i draw_set_alpha argc=1
+01798 popz.v
+0179c pushloc.v [-7] _awareness_colour
+017a4 call.i draw_set_color argc=1
+017ac popz.v
+017b0 pushi.e 0
+017b4 conv.b
+017b8 pushi.e 2
+017bc conv.i
+017c0 pushloc.v [-7] _label_y
+017c8 pushi.e 4
+017cc add.i
+017d0 pushloc.v [-7] _label_x
+017d8 pushloc.v [-7] _half_width
+017e0 sub.v
+017e4 pushi.e 5
+017e8 sub.i
+017ec call.i draw_circle argc=4
+017f4 popz.v
+017f8 push.i 16777215
+01800 conv.i
+01804 call.i draw_set_color argc=1
+0180c popz.v
+01810 pushi.e 1
+01814 conv.i
+01818 call.i draw_set_halign argc=1
+01820 popz.v
+01824 pushi.e 0
+01828 conv.i
+0182c call.i draw_set_valign argc=1
+01834 popz.v
+01838 pushloc.v [-7] _t
+01840 pushloc.v [-7] _label_y
+01848 pushloc.v [-7] _label_x
+01850 call.i draw_text argc=3
+01858 popz.v
+0185c pushloc.v [-7] _debug_font
+01864 call.i draw_set_font argc=1
+0186c popz.v
+01870 pushloc.v [-7] _debug_halign
+01878 call.i draw_set_halign argc=1
+01880 popz.v
+01884 pushloc.v [-7] _debug_valign
+0188c call.i draw_set_valign argc=1
+01894 popz.v
+01898 pushloc.v [-7] _debug_colour
+018a0 call.i draw_set_color argc=1
+018a8 popz.v
+018ac pushloc.v [-7] _debug_alpha
+018b4 call.i draw_set_alpha argc=1
+018bc popz.v
+018c0 pushglb.v [-5] show_reflexes_npc
+018c8 conv.v
+018cc bf.d -> 01ff4
+018d0 push.s 'now: '
+018d8 push.v [-6] riflessi
+018e0 call.i round argc=1
+018e8 call.i string argc=1
+018f0 add.v
+018f4 push.v [-6] y
+018fc pushi.e 28
+01900 sub.i
+01904 pushglb.v [-5] language_font_offset
+0190c pushi.e -9
+01910 push.v [0] y
+01918 add.v
+0191c push.v [-6] x
+01924 pushglb.v [-5] language_font_offset
+0192c pushi.e -9
+01930 push.v [0] x
+01938 add.v
+0193c call.i draw_text argc=3
+01944 popz.v
+01948 push.s 'max: '
+01950 push.v [-6] riflessi_max
+01958 call.i round argc=1
+01960 call.i string argc=1
+01968 add.v
+0196c push.v [-6] y
+01974 pushi.e 38
+01978 sub.i
+0197c pushglb.v [-5] language_font_offset
+01984 pushi.e -9
+01988 push.v [0] y
+01990 add.v
+01994 push.v [-6] x
+0199c pushglb.v [-5] language_font_offset
+019a4 pushi.e -9
+019a8 push.v [0] x
+019b0 add.v
+019b4 call.i draw_text argc=3
+019bc popz.v
+019c0 push.s 'dis: '
+019c8 push.v [-6] reflexes_distance
+019d0 call.i round argc=1
+019d8 call.i string argc=1
+019e0 add.v
+019e4 push.v [-6] y
+019ec pushi.e 48
+019f0 sub.i
+019f4 pushglb.v [-5] language_font_offset
+019fc pushi.e -9
+01a00 push.v [0] y
+01a08 add.v
+01a0c push.v [-6] x
+01a14 pushglb.v [-5] language_font_offset
+01a1c pushi.e -9
+01a20 push.v [0] x
+01a28 add.v
+01a2c call.i draw_text argc=3
+01a34 popz.v
+01a38 push.s 'angle: '
+01a40 push.v [-6] reflexes_angle
+01a48 call.i round argc=1
+01a50 call.i string argc=1
+01a58 add.v
+01a5c push.v [-6] y
+01a64 pushi.e 58
+01a68 sub.i
+01a6c pushglb.v [-5] language_font_offset
+01a74 pushi.e -9
+01a78 push.v [0] y
+01a80 add.v
+01a84 push.v [-6] x
+01a8c pushglb.v [-5] language_font_offset
+01a94 pushi.e -9
+01a98 push.v [0] x
+01aa0 add.v
+01aa4 call.i draw_text argc=3
+01aac popz.v
+01ab0 pushi.e 1
+01ab4 conv.b
+01ab8 push.v [-6] reflex_min_distance_last_known
+01ac0 push.v [-6] last_seen_y
+01ac8 push.v [-6] last_seen_x
+01ad0 call.i draw_circle argc=4
+01ad8 popz.v
+01adc push.v [-6] id
+01ae4 call.i gml_Script_ai_human_migrated argc=1
+01aec conv.v
+01af0 bf.d -> 01b0c
+01af4 push.v [-6] id
+01afc call.i gml_Script_ai_human_debug_vision argc=1
+01b04 popz.v
+01b08 b.d -> 01ff4
+01b0c break.i -11 944
+01b14 call.i instance_exists argc=1
+01b1c conv.v
+01b20 bf.d -> 01ff4
+01b24 push.v [-6] npc_id
+01b2c call.i gml_Script_npc_get_alert_visual_distance argc=1
+01b34 pop.v [-7] alert_distance
+01b3c push.v [-6] npc_id
+01b44 call.i gml_Script_npc_get_alert_radius argc=1
+01b4c pop.v [-7] alert_angle
+01b54 break.i -11 944
+01b5c pop.v [-7] lc
+01b64 call.i gml_Script_time_get_hours_fraction argc=0
+01b6c pop.v [-7] t_hm
+01b74 pushi.e 1
+01b78 pop.v [-7] k
+01b80 pushloc.v [-7] lc
+01b88 pushi.e -9
+01b8c push.v [0] ciclo_now
+01b94 push.l 3
+01ba0 cmp.l ==
+01ba4 bf.d -> 01bf0
+01ba8 push.v [-6] npc_id
+01bb0 call.i gml_Script_npc_get_alert_visual_distance argc=1
+01bb8 pushloc.v [-7] k
+01bc0 div.v
+01bc4 pop.v [-7] alert_distance
+01bcc push.v [-6] npc_id
+01bd4 call.i gml_Script_npc_get_alert_radius argc=1
+01bdc pushloc.v [-7] k
+01be4 div.v
+01be8 pop.v [-7] alert_angle
+01bf0 pushloc.v [-7] lc
+01bf8 pushi.e -9
+01bfc push.v [0] ciclo_now
+01c04 push.l 0
+01c10 cmp.l ==
+01c14 bf.d -> 01d38
+01c18 pushloc.v [-7] lc
+01c20 pushi.e -9
+01c24 push.l 1
+01c30 conv.l
+01c34 push.v [0] ciclo_time
+01c3c pushloc.v [-7] lc
+01c44 pushi.e -9
+01c48 push.l 0
+01c54 conv.l
+01c58 push.v [0] ciclo_time
+01c60 sub.v
+01c64 pop.v [-7] hours_sunrise
+01c6c pushloc.v [-7] t_hm
+01c74 pushloc.v [-7] lc
+01c7c pushi.e -9
+01c80 push.l 0
+01c8c conv.l
+01c90 push.v [0] ciclo_time
+01c98 sub.v
+01c9c pushloc.v [-7] hours_sunrise
+01ca4 div.v
+01ca8 pop.v [-7] amount
+01cb0 pushloc.v [-7] amount
+01cb8 push.v [-6] npc_id
+01cc0 call.i gml_Script_npc_get_alert_radius argc=1
+01cc8 push.v [-6] npc_id
+01cd0 call.i gml_Script_npc_get_alert_radius argc=1
+01cd8 pushloc.v [-7] k
+01ce0 div.v
+01ce4 call.i lerp argc=3
+01cec pop.v [-7] alert_angle
+01cf4 pushloc.v [-7] amount
+01cfc push.v [-6] npc_id
+01d04 call.i gml_Script_npc_get_alert_visual_distance argc=1
+01d0c push.v [-6] npc_id
+01d14 call.i gml_Script_npc_get_alert_visual_distance argc=1
+01d1c pushloc.v [-7] k
+01d24 div.v
+01d28 call.i lerp argc=3
+01d30 pop.v [-7] alert_distance
+01d38 pushloc.v [-7] lc
+01d40 pushi.e -9
+01d44 push.v [0] ciclo_now
+01d4c push.l 2
+01d58 cmp.l ==
+01d5c bf.d -> 01e80
+01d60 pushloc.v [-7] lc
+01d68 pushi.e -9
+01d6c push.l 3
+01d78 conv.l
+01d7c push.v [0] ciclo_time
+01d84 pushloc.v [-7] lc
+01d8c pushi.e -9
+01d90 push.l 2
+01d9c conv.l
+01da0 push.v [0] ciclo_time
+01da8 sub.v
+01dac pop.v [-7] hours_sunrise
+01db4 pushloc.v [-7] t_hm
+01dbc pushloc.v [-7] lc
+01dc4 pushi.e -9
+01dc8 push.l 2
+01dd4 conv.l
+01dd8 push.v [0] ciclo_time
+01de0 sub.v
+01de4 pushloc.v [-7] hours_sunrise
+01dec div.v
+01df0 pop.v [-7] amount
+01df8 pushloc.v [-7] amount
+01e00 push.v [-6] npc_id
+01e08 call.i gml_Script_npc_get_alert_radius argc=1
+01e10 pushloc.v [-7] k
+01e18 div.v
+01e1c push.v [-6] npc_id
+01e24 call.i gml_Script_npc_get_alert_radius argc=1
+01e2c call.i lerp argc=3
+01e34 pop.v [-7] alert_angle
+01e3c pushloc.v [-7] amount
+01e44 push.v [-6] npc_id
+01e4c call.i gml_Script_npc_get_alert_visual_distance argc=1
+01e54 pushloc.v [-7] k
+01e5c div.v
+01e60 push.v [-6] npc_id
+01e68 call.i gml_Script_npc_get_alert_visual_distance argc=1
+01e70 call.i lerp argc=3
+01e78 pop.v [-7] alert_distance
+01e80 push.v [-6] weapon_pointing_direction
+01e88 pushloc.v [-7] alert_distance
+01e90 call.i gml_Script_scr_npc_oval_view argc=2
+01e98 pop.v [-7] alert_distance
+01ea0 push.v [-6] x
+01ea8 push.v [-6] weapon_pointing_direction
+01eb0 pushloc.v [-7] alert_angle
+01eb8 pushi.e 2
+01ebc conv.i
+01ec0 div.d
+01ec4 add.v
+01ec8 pushloc.v [-7] alert_distance
+01ed0 call.i lengthdir_x argc=2
+01ed8 add.v
+01edc pop.v [-7] x2
+01ee4 push.v [-6] y
+01eec push.v [-6] weapon_pointing_direction
+01ef4 pushloc.v [-7] alert_angle
+01efc pushi.e 2
+01f00 conv.i
+01f04 div.d
+01f08 add.v
+01f0c pushloc.v [-7] alert_distance
+01f14 call.i lengthdir_y argc=2
+01f1c add.v
+01f20 pop.v [-7] y2
+01f28 push.v [-6] x
+01f30 push.v [-6] weapon_pointing_direction
+01f38 pushloc.v [-7] alert_angle
+01f40 pushi.e 2
+01f44 conv.i
+01f48 div.d
+01f4c sub.v
+01f50 pushloc.v [-7] alert_distance
+01f58 call.i lengthdir_x argc=2
+01f60 add.v
+01f64 pop.v [-7] x3
+01f6c push.v [-6] y
+01f74 push.v [-6] weapon_pointing_direction
+01f7c pushloc.v [-7] alert_angle
+01f84 pushi.e 2
+01f88 conv.i
+01f8c div.d
+01f90 sub.v
+01f94 pushloc.v [-7] alert_distance
+01f9c call.i lengthdir_y argc=2
+01fa4 add.v
+01fa8 pop.v [-7] y3
+01fb0 pushi.e 1
+01fb4 conv.b
+01fb8 pushloc.v [-7] y3
+01fc0 pushloc.v [-7] x3
+01fc8 pushloc.v [-7] y2
+01fd0 pushloc.v [-7] x2
+01fd8 push.v [-6] y
+01fe0 push.v [-6] x
+01fe8 call.i draw_triangle argc=7
+01ff0 popz.v
+
+FUNCTION gml_Object_obj_logo_screen_Draw_64 base=0xa5015c offset=0x0 end=0x7ec
+00000 pushi.e 0
+00004 conv.i
+00008 call.i draw_clear argc=1
+00010 popz.v
+00014 call.i video_draw argc=0
+0001c pop.v [-7] _video_state
+00024 pushi.e -7
+00028 pushi.e 0
+0002c push.v [0] _video_state
+00034 pop.v [-7] _video_status
+0003c pushloc.v [-7] _video_status
+00044 pushi.e 0
+00048 cmp.i ==
+0004c bf.d -> 00070
+00050 pushi.e -7
+00054 pushi.e 1
+00058 push.v [0] _video_state
+00060 call.i surface_exists argc=1
+00068 conv.v
+0006c b.d -> 00074
+00070 push.e 0
+00074 bf.d -> 000a4
+00078 pushi.e 0
+0007c conv.i
+00080 pushi.e 0
+00084 conv.i
+00088 pushi.e -7
+0008c pushi.e 1
+00090 push.v [0] _video_state
+00098 call.i draw_surface argc=3
+000a0 popz.v
+000a4 push.v [-6] show_prompt
+000ac conv.v
+000b0 bf.d -> 000f0
+000b4 pushi.e 1
+000b8 conv.i
+000bc pushi.e 0
+000c0 conv.i
+000c4 push.v [-6] prompt_alpha
+000cc push.d 0.1
+000d8 add.d
+000dc call.i clamp argc=3
+000e4 pop.v [-6] prompt_alpha
+000ec b.d -> 00128
+000f0 pushi.e 1
+000f4 conv.i
+000f8 pushi.e 0
+000fc conv.i
+00100 push.v [-6] prompt_alpha
+00108 push.d 0.05
+00114 sub.d
+00118 call.i clamp argc=3
+00120 pop.v [-6] prompt_alpha
+00128 pushglb.v [-5] is_steamdeck
+00130 conv.v
+00134 bf.d -> 00194
+00138 push.v [-6] prompt_alpha
+00140 pushi.e 0
+00144 cmp.i ==
+00148 bf.d -> 00160
+0014c push.v [-6] prompt_seen
+00154 pushi.e 0
+00158 cmp.b ==
+0015c b.d -> 00164
+00160 push.e 0
+00164 bf.d -> 00194
+00168 pushi.e 0
+0016c conv.i
+00170 pushi.e 0
+00174 conv.i
+00178 pushi.e 0
+0017c conv.i
+00180 break.i -11 16780192
+00188 call.i draw_sprite argc=4
+00190 popz.v
+00194 push.v [-6] prompt_alpha
+0019c pushi.e 0
+001a0 cmp.i >
+001a4 bf.d -> 001b4
+001a8 pushi.e 1
+001ac pop.v [-6] prompt_seen
+001b4 call.i display_get_gui_width argc=0
+001bc pushi.e 2
+001c0 conv.i
+001c4 div.d
+001c8 push.v [-6] bar_width
+001d0 pushi.e 2
+001d4 conv.i
+001d8 div.d
+001dc sub.v
+001e0 pop.v [-6] bar_x
+001e8 call.i display_get_gui_height argc=0
+001f0 pushi.e 180
+001f4 sub.i
+001f8 pop.v [-6] bar_y
+00200 pushi.e 1080
+00204 conv.i
+00208 pushi.e 1920
+0020c conv.i
+00210 call.i display_set_gui_size argc=2
+00218 popz.v
+0021c push.v [-6] fade_out
+00224 conv.v
+00228 bf.d -> 00240
+0022c push.v [-6] prompt_alpha
+00234 call.i draw_set_alpha argc=1
+0023c popz.v
+00240 push.i 16777215
+00248 conv.i
+0024c call.i draw_set_colour argc=1
+00254 popz.v
+00258 pushi.e 0
+0025c conv.b
+00260 push.v [-6] bar_y
+00268 push.v [-6] bar_height
+00270 add.v
+00274 pushi.e 4
+00278 add.i
+0027c push.v [-6] bar_x
+00284 push.v [-6] bar_width
+0028c add.v
+00290 pushi.e 4
+00294 add.i
+00298 push.v [-6] bar_y
+002a0 pushi.e 4
+002a4 sub.i
+002a8 push.v [-6] bar_x
+002b0 pushi.e 4
+002b4 sub.i
+002b8 call.i draw_rectangle argc=5
+002c0 popz.v
+002c4 pushi.e 0
+002c8 conv.b
+002cc pushi.e 1
+002d0 conv.b
+002d4 pushi.e 0
+002d8 conv.i
+002dc push.i 16777215
+002e4 conv.i
+002e8 push.i 16777215
+002f0 conv.i
+002f4 pushi.e 0
+002f8 conv.i
+002fc push.v [-6] phase
+00304 push.v [-6] final_phase
+0030c div.v
+00310 pushi.e 100
+00314 mul.i
+00318 push.v [-6] bar_y
+00320 push.v [-6] bar_height
+00328 add.v
+0032c push.v [-6] bar_x
+00334 push.v [-6] bar_width
+0033c add.v
+00340 push.v [-6] bar_y
+00348 push.v [-6] bar_x
+00350 call.i draw_healthbar argc=11
+00358 popz.v
+0035c push.v [-6] prompt_alpha
+00364 call.i draw_set_alpha argc=1
+0036c popz.v
+00370 push.v [-6] phase
+00378 push.v [-6] final_phase
+00380 cmp.v >=
+00384 bf.d -> 005cc
+00388 push.v [-6] bar_y
+00390 push.v [-6] bar_height
+00398 pushi.e 2
+0039c conv.i
+003a0 div.d
+003a4 add.v
+003a8 call.i floor argc=1
+003b0 pushi.e 8
+003b4 add.i
+003b8 pop.v [-7] _text_y
+003c0 pushi.e 1
+003c4 conv.i
+003c8 call.i draw_set_halign argc=1
+003d0 popz.v
+003d4 pushi.e 1
+003d8 conv.i
+003dc call.i draw_set_valign argc=1
+003e4 popz.v
+003e8 push.l 0
+003f4 conv.l
+003f8 call.i gml_Script_language_set_font argc=1
+00400 popz.v
+00404 pushi.e 0
+00408 conv.i
+0040c call.i draw_set_colour argc=1
+00414 popz.v
+00418 push.s 'ui.continue'
+00420 conv.s
+00424 call.i gml_Script_language_get_string argc=1
+0042c pop.v [-7] _text
+00434 break.i -11 679
+0043c pushi.e -9
+00440 push.v [0] last_input_keyboard
+00448 conv.v
+0044c not.b
+00450 bt.d -> 00464
+00454 pushglb.v [-5] is_steamdeck
+0045c conv.v
+00460 b.d -> 00468
+00464 push.e 1
+00468 bf.d -> 00508
+0046c pushloc.v [-7] _text
+00474 call.i string_width argc=1
+0047c pushi.e 4
+00480 mul.i
+00484 pop.v [-7] _str_w
+0048c pushi.e 0
+00490 conv.b
+00494 pushi.e 4
+00498 conv.i
+0049c pushloc.v [-7] _text_y
+004a4 pushi.e 6
+004a8 sub.i
+004ac call.i display_get_gui_width argc=0
+004b4 pushi.e 2
+004b8 conv.i
+004bc div.d
+004c0 call.i floor argc=1
+004c8 pushi.e 30
+004cc sub.i
+004d0 pushloc.v [-7] _str_w
+004d8 pushi.e 2
+004dc conv.i
+004e0 div.d
+004e4 sub.v
+004e8 push.l 6
+004f4 conv.l
+004f8 call.i gml_Script_draw_gamepad_action_button argc=5
+00500 popz.v
+00504 b.d -> 00524
+00508 push.s '[Space] '
+00510 pushloc.v [-7] _text
+00518 add.v
+0051c pop.v [-7] _text
+00524 pushi.e 0
+00528 conv.i
+0052c pushi.e 4
+00530 conv.i
+00534 pushi.e 4
+00538 conv.i
+0053c pushloc.v [-7] _text
+00544 pushloc.v [-7] _text_y
+0054c pushglb.v [-5] language_font_offset
+00554 pushi.e -9
+00558 push.v [0] y
+00560 add.v
+00564 call.i display_get_gui_width argc=0
+0056c pushi.e 2
+00570 conv.i
+00574 div.d
+00578 call.i floor argc=1
+00580 pushglb.v [-5] language_font_offset
+00588 pushi.e -9
+0058c push.v [0] x
+00594 add.v
+00598 call.i draw_text_transformed argc=6
+005a0 popz.v
+005a4 pushi.e 0
+005a8 conv.i
+005ac call.i draw_set_halign argc=1
+005b4 popz.v
+005b8 pushi.e 0
+005bc conv.i
+005c0 call.i draw_set_valign argc=1
+005c8 popz.v
+005cc pushi.e 1
+005d0 conv.i
+005d4 call.i draw_set_alpha argc=1
+005dc popz.v
+005e0 push.v [-6] logo_fade_in
+005e8 conv.v
+005ec bf.d -> 006ac
+005f0 push.v [-6] logo_fade_in_dec
+005f8 push.d 0.05
+00604 add.d
+00608 pop.v [-6] logo_fade_in_dec
+00610 pushi.e 1
+00614 conv.i
+00618 pushi.e 0
+0061c conv.i
+00620 push.v [-6] logo_fade_in_dec
+00628 call.i clamp argc=3
+00630 pop.v [-6] logo_fade_in_dec
+00638 push.v [-6] prompt_alpha
+00640 push.v [-6] logo_fade_in_dec
+00648 call.i min argc=2
+00650 push.i 16777215
+00658 conv.i
+0065c pushi.e 0
+00660 conv.i
+00664 pushi.e 1
+00668 conv.i
+0066c pushi.e 1
+00670 conv.i
+00674 pushi.e 400
+00678 conv.i
+0067c call.i display_get_gui_width argc=0
+00684 pushi.e 2
+00688 conv.i
+0068c div.d
+00690 pushi.e 0
+00694 conv.i
+00698 break.i -11 16780171
+006a0 call.i draw_sprite_ext argc=9
+006a8 popz.v
+006ac push.i 16777215
+006b4 conv.i
+006b8 call.i draw_set_colour argc=1
+006c0 popz.v
+006c4 pushi.e 0
+006c8 conv.i
+006cc call.i draw_set_halign argc=1
+006d4 popz.v
+006d8 pushi.e 2
+006dc conv.i
+006e0 call.i draw_set_valign argc=1
+006e8 popz.v
+006ec break.i -11 100663302
+006f4 call.i draw_set_font argc=1
+006fc popz.v
+00700 pushi.e 0
+00704 conv.i
+00708 pushi.e 2
+0070c conv.i
+00710 pushi.e 2
+00714 conv.i
+00718 push.v [-6] phase
+00720 call.i string argc=1
+00728 pushi.e 1075
+0072c conv.i
+00730 pushi.e 5
+00734 conv.i
+00738 call.i draw_text_transformed argc=6
+00740 popz.v
+00744 push.v [-6] draw_loading_work_tips
+0074c conv.v
+00750 bf.d -> 007ec
+00754 pushi.e 1
+00758 conv.i
+0075c call.i draw_set_halign argc=1
+00764 popz.v
+00768 pushi.e 1
+0076c conv.i
+00770 call.i draw_set_valign argc=1
+00778 popz.v
+0077c break.i -11 100663302
+00784 call.i draw_set_font argc=1
+0078c popz.v
+00790 push.s 'It seems the game failed to load correctly the last time it started.\nYou can try again by pressing [Space] or related Gamepad/Steamdeck button,\nif the issue persists then you have to delete the folder named ZERO_Sievert\nusually located in C:  Users  username  AppData  Local  ZERO_Sievert \nPlease make a backup of the folder before deleting it'
+00798 pop.v [-7] _text
+007a0 pushi.e 0
+007a4 conv.i
+007a8 pushi.e 2
+007ac conv.i
+007b0 pushi.e 2
+007b4 conv.i
+007b8 pushi.e 1400
+007bc conv.i
+007c0 pushi.e 35
+007c4 conv.i
+007c8 pushloc.v [-7] _text
+007d0 pushi.e 340
+007d4 conv.i
+007d8 pushi.e 960
+007dc conv.i
+007e0 call.i draw_text_ext_transformed argc=8
+007e8 popz.v
+
+FUNCTION gml_Object_obj_controller_Draw_64 base=0xa26534 offset=0x0 end=0x1194
+00000 pushi.e 270
+00004 conv.i
+00008 pushi.e 480
+0000c conv.i
+00010 call.i display_set_gui_size argc=2
+00018 popz.v
+0001c push.l 0
+00028 conv.l
+0002c call.i gml_Script_language_set_font argc=1
+00034 popz.v
+00038 call.i gml_Script_player_exists_local argc=0
+00040 conv.v
+00044 not.b
+00048 bf.d -> 00050
+0004c exit.i
+00050 pushi.e -6
+00054 pushi.e 0
+00058 push.v [0] view_camera
+00060 call.i camera_get_view_x argc=1
+00068 pop.v [-7] camx
+00070 pushi.e -6
+00074 pushi.e 0
+00078 push.v [0] view_camera
+00080 call.i camera_get_view_y argc=1
+00088 pop.v [-7] camy
+00090 call.i gml_Script_player_get_local argc=0
+00098 pop.v [-7] _player
+000a0 pushi.e 160
+000a4 pop.v [-7] _stim_x
+000ac pushglb.v [-5] show_fps
+000b4 pushi.e 1
+000b8 cmp.b ==
+000bc bf.d -> 000d8
+000c0 pushi.e 1
+000c4 conv.b
+000c8 call.i show_debug_overlay argc=1
+000d0 popz.v
+000d4 b.d -> 000ec
+000d8 pushi.e 0
+000dc conv.b
+000e0 call.i show_debug_overlay argc=1
+000e8 popz.v
+000ec break.i -11 gml_Script_scr_player_state_move
+000f4 call.i gml_Script_player_local_state_is argc=1
+000fc conv.v
+00100 bf.d -> 00388
+00104 pushglb.v [-5] change_ammo_now
+0010c pushi.e 1
+00110 cmp.b ==
+00114 bf.d -> 00388
+00118 pushglb.v [-5] list_ammo_id
+00120 call.i ds_list_size argc=1
+00128 pop.v [-7] _tipi_ammo
+00130 pushloc.v [-7] _tipi_ammo
+00138 pushi.e 0
+0013c cmp.i >
+00140 bf.d -> 00388
+00144 push.l 0
+00150 conv.l
+00154 call.i gml_Script_language_set_font argc=1
+0015c popz.v
+00160 pushi.e 1
+00164 conv.i
+00168 call.i draw_set_halign argc=1
+00170 popz.v
+00174 pushi.e 1
+00178 conv.i
+0017c call.i draw_set_valign argc=1
+00184 popz.v
+00188 pushloc.v [-7] _player
+00190 pushi.e -9
+00194 push.v [0] x
+0019c pushloc.v [-7] camx
+001a4 sub.v
+001a8 pop.v [-7] xx
+001b0 pushloc.v [-7] _player
+001b8 pushi.e -9
+001bc push.v [0] y
+001c4 pushloc.v [-7] camy
+001cc sub.v
+001d0 pushi.e 16
+001d4 sub.i
+001d8 pop.v [-7] yy
+001e0 pushi.e 0
+001e4 pop.v [-7] i
+001ec pushloc.v [-7] i
+001f4 pushloc.v [-7] _tipi_ammo
+001fc cmp.v <
+00200 bf.d -> 00388
+00204 pushi.e 0
+00208 pop.v [-7] subi
+00210 push.i 16777215
+00218 pop.v [-7] cc
+00220 pushglb.v [-5] change_ammo_scelta
+00228 pushloc.v [-7] i
+00230 cmp.v ==
+00234 bf.d -> 00254
+00238 pushi.e 1
+0023c pop.v [-7] subi
+00244 push.i 9564927
+0024c pop.v [-7] cc
+00254 pushloc.v [-7] i
+0025c pushglb.v [-5] list_ammo_id
+00264 call.i ds_list_find_value argc=2
+0026c call.i gml_Script_item_get_name argc=1
+00274 pop.v [-7] _ammo_name
+0027c pushloc.v [-7] i
+00284 pushglb.v [-5] list_ammo_qnt
+0028c call.i ds_list_find_value argc=2
+00294 pop.v [-7] _ammo_qnt
+0029c pushloc.v [-7] _ammo_name
+002a4 push.s ' ('
+002ac add.s
+002b0 pushloc.v [-7] _ammo_qnt
+002b8 call.i string argc=1
+002c0 add.v
+002c4 push.s ')'
+002cc add.s
+002d0 pop.v [-7] _t
+002d8 pushi.e 1
+002dc conv.i
+002e0 pushi.e 1
+002e4 conv.i
+002e8 pushi.e 0
+002ec conv.i
+002f0 pushloc.v [-7] cc
+002f8 pushloc.v [-7] _t
+00300 pushloc.v [-7] yy
+00308 pushglb.v [-5] language_font_offset
+00310 pushi.e -9
+00314 push.v [0] y
+0031c add.v
+00320 pushi.e 16
+00324 pushloc.v [-7] i
+0032c mul.v
+00330 sub.v
+00334 pushi.e 5
+00338 add.i
+0033c pushloc.v [-7] xx
+00344 pushglb.v [-5] language_font_offset
+0034c pushi.e -9
+00350 push.v [0] x
+00358 add.v
+0035c call.i gml_Script_scr_draw_text_outlined argc=7
+00364 pop.v [-7] _drawn_at
+0036c push.v [-7] i
+00374 push.e 1
+00378 add.i
+0037c pop.v [-7] i
+00384 b.e -> 001ec
+00388 pushi.e 0
+0038c pop.v [-7] _offset_jam
+00394 break.i -11 gml_Script_scr_player_state_move
+0039c call.i gml_Script_player_local_state_is argc=1
+003a4 conv.v
+003a8 bf.d -> 00514
+003ac pushloc.v [-7] _player
+003b4 pushi.e -9
+003b8 push.v [0] weapon_slot_now
+003c0 pushloc.v [-7] _player
+003c8 call.i gml_Script_player_loadout_get_jammed argc=2
+003d0 conv.v
+003d4 bf.d -> 00514
+003d8 pushloc.v [-7] _player
+003e0 pushi.e -9
+003e4 push.v [0] arma_now
+003ec call.i gml_Script_item_exists argc=1
+003f4 conv.v
+003f8 bf.d -> 00514
+003fc push.l 0
+00408 conv.l
+0040c call.i gml_Script_language_set_font argc=1
+00414 popz.v
+00418 pushi.e 1
+0041c conv.i
+00420 call.i draw_set_halign argc=1
+00428 popz.v
+0042c pushi.e 0
+00430 conv.i
+00434 call.i draw_set_valign argc=1
+0043c popz.v
+00440 pushloc.v [-7] _player
+00448 pushi.e -9
+0044c push.v [0] x
+00454 pushloc.v [-7] camx
+0045c sub.v
+00460 pop.v [-7] xx
+00468 pushloc.v [-7] _player
+00470 pushi.e -9
+00474 push.v [0] y
+0047c pushloc.v [-7] camy
+00484 sub.v
+00488 pushi.e 16
+0048c sub.i
+00490 pop.v [-7] yy
+00498 pushi.e 8
+0049c pop.v [-7] _offset_jam
+004a4 push.l 26
+004b0 conv.l
+004b4 push.s 'faction.inter.jam'
+004bc conv.s
+004c0 call.i gml_Script_language_get_string argc=1
+004c8 pushloc.v [-7] yy
+004d0 pushglb.v [-5] language_font_offset
+004d8 pushi.e -9
+004dc push.v [0] y
+004e4 add.v
+004e8 pushloc.v [-7] xx
+004f0 pushglb.v [-5] language_font_offset
+004f8 pushi.e -9
+004fc push.v [0] x
+00504 add.v
+00508 call.i gml_Script_draw_text_outlined_with_control argc=4
+00510 popz.v
+00514 break.i -11 gml_Script_scr_player_state_consumable_animation
+0051c break.i -11 gml_Script_scr_player_state_move
+00524 call.i gml_Script_player_local_state_is argc=2
+0052c conv.v
+00530 bf.d -> 006a0
+00534 pushglb.v [-5] debug_hide_hud
+0053c conv.v
+00540 not.b
+00544 bf.d -> 00558
+00548 call.i gml_Script_player_exists_local argc=0
+00550 conv.v
+00554 b.d -> 0055c
+00558 push.e 0
+0055c bf.d -> 006a0
+00560 pushloc.v [-7] _player
+00568 pushi.e -9
+0056c push.v [0] bleed
+00574 pop.v [-7] _bleed
+0057c pushi.e 0
+00580 pop.v [-7] _alpha
+00588 pushloc.v [-7] _bleed
+00590 pushi.e 0
+00594 cmp.i >=
+00598 bf.d -> 005b0
+0059c push.d 0.3
+005a8 pop.v [-7] _alpha
+005b0 pushloc.v [-7] _bleed
+005b8 pushi.e 1
+005bc cmp.i >=
+005c0 bf.d -> 005d8
+005c4 push.d 0.6
+005d0 pop.v [-7] _alpha
+005d8 pushloc.v [-7] _bleed
+005e0 pushi.e 2
+005e4 cmp.i >=
+005e8 bf.d -> 00600
+005ec push.d 0.85
+005f8 pop.v [-7] _alpha
+00600 pushloc.v [-7] _bleed
+00608 push.d 0.2
+00614 cmp.d >=
+00618 bf.d -> 006a0
+0061c pushi.e -6
+00620 pushi.e 0
+00624 push.v [0] view_camera
+0062c call.i camera_get_view_width argc=1
+00634 pushi.e 480
+00638 conv.i
+0063c div.d
+00640 pop.v [-7] _scale
+00648 pushloc.v [-7] _alpha
+00650 push.i 16777215
+00658 conv.i
+0065c pushi.e 0
+00660 conv.i
+00664 pushloc.v [-7] _scale
+0066c pushloc.v [-7] _scale
+00674 pushi.e 0
+00678 conv.i
+0067c pushi.e 0
+00680 conv.i
+00684 pushi.e 0
+00688 conv.i
+0068c break.i -11 16778001
+00694 call.i draw_sprite_ext argc=9
+0069c popz.v
+006a0 break.i -11 gml_Script_scr_player_state_consumable_animation
+006a8 break.i -11 gml_Script_scr_player_state_inventory
+006b0 break.i -11 gml_Script_scr_player_state_move
+006b8 call.i gml_Script_player_local_state_is argc=3
+006c0 conv.v
+006c4 bf.d -> 02b20
+006c8 pushi.e 0
+006cc conv.b
+006d0 push.s 'aiming'
+006d8 conv.s
+006dc call.i gml_Script_player_get_local_var argc=2
+006e4 conv.v
+006e8 not.b
+006ec bf.d -> 00714
+006f0 pushglb.v [-5] debug_hide_hud
+006f8 conv.v
+006fc not.b
+00700 bf.d -> 00714
+00704 call.i gml_Script_player_exists_local argc=0
+0070c conv.v
+00710 b.d -> 00718
+00714 push.e 0
+00718 bf.d -> 02b20
+0071c pushloc.v [-7] _player
+00724 pushi.e -9
+00728 push.v [0] hp
+00730 pushi.e 0
+00734 conv.i
+00738 call.i max argc=2
+00740 pop.v [-7] hp
+00748 pushloc.v [-7] _player
+00750 pushi.e -9
+00754 push.v [0] hp_max_total
+0075c pop.v [-7] hp_max
+00764 pushi.e 5
+00768 pop.v [-7] startx
+00770 pushi.e 5
+00774 pop.v [-7] starty
+0077c pushi.e 37
+00780 pop.v [-7] bar_w_max
+00788 pushloc.v [-7] bar_w_max
+00790 pushloc.v [-7] hp_max
+00798 div.v
+0079c pushloc.v [-7] hp
+007a4 mul.v
+007a8 pop.v [-7] bar_w
+007b0 push.i 8421504
+007b8 pop.v [-7] c1
+007c0 pushi.e 0
+007c4 conv.b
+007c8 pushloc.v [-7] c1
+007d0 pushloc.v [-7] c1
+007d8 pushloc.v [-7] c1
+007e0 pushloc.v [-7] c1
+007e8 pushloc.v [-7] starty
+007f0 pushi.e 13
+007f4 add.i
+007f8 pushloc.v [-7] startx
+00800 pushi.e 61
+00804 add.i
+00808 pushloc.v [-7] starty
+00810 pushi.e 2
+00814 add.i
+00818 pushloc.v [-7] startx
+00820 pushi.e 23
+00824 add.i
+00828 call.i draw_rectangle_color argc=9
+00830 popz.v
+00834 pushi.e 0
+00838 conv.b
+0083c pushloc.v [-7] c1
+00844 pushloc.v [-7] c1
+0084c pushloc.v [-7] c1
+00854 pushloc.v [-7] c1
+0085c pushloc.v [-7] starty
+00864 pushi.e 22
+00868 add.i
+0086c pushloc.v [-7] startx
+00874 pushi.e 61
+00878 add.i
+0087c pushloc.v [-7] starty
+00884 pushi.e 18
+00888 add.i
+0088c pushloc.v [-7] startx
+00894 pushi.e 23
+00898 add.i
+0089c call.i draw_rectangle_color argc=9
+008a4 popz.v
+008a8 pushloc.v [-7] _player
+008b0 pushi.e -9
+008b4 push.v [0] wound
+008bc pop.v [-7] _wound
+008c4 pushloc.v [-7] _wound
+008cc pushi.e 1
+008d0 cmp.i >=
+008d4 bf.d -> 00990
+008d8 push.i 4210752
+008e0 pop.v [-7] c1
+008e8 pushloc.v [-7] bar_w_max
+008f0 pushloc.v [-7] hp_max
+008f8 div.v
+008fc pushloc.v [-7] _wound
+00904 mul.v
+00908 pop.v [-7] bar_wound_w
+00910 pushi.e 0
+00914 conv.b
+00918 pushloc.v [-7] c1
+00920 pushloc.v [-7] c1
+00928 pushloc.v [-7] c1
+00930 pushloc.v [-7] c1
+00938 pushloc.v [-7] starty
+00940 pushi.e 13
+00944 add.i
+00948 pushloc.v [-7] startx
+00950 pushi.e 61
+00954 add.i
+00958 pushloc.v [-7] starty
+00960 pushi.e 2
+00964 add.i
+00968 pushloc.v [-7] startx
+00970 pushi.e 61
+00974 add.i
+00978 pushloc.v [-7] bar_wound_w
+00980 sub.v
+00984 call.i draw_rectangle_color argc=9
+0098c popz.v
+00990 pushloc.v [-7] starty
+00998 pushloc.v [-7] startx
+009a0 pushi.e 0
+009a4 conv.i
+009a8 break.i -11 16777993
+009b0 call.i draw_sprite argc=4
+009b8 popz.v
+009bc pushi.e 1
+009c0 conv.i
+009c4 push.i 16777215
+009cc conv.i
+009d0 pushi.e 1
+009d4 conv.i
+009d8 pushloc.v [-7] bar_w
+009e0 call.i ceil argc=1
+009e8 pushloc.v [-7] starty
+009f0 pushi.e 2
+009f4 add.i
+009f8 pushloc.v [-7] startx
+00a00 pushi.e 24
+00a04 add.i
+00a08 pushi.e 12
+00a0c conv.i
+00a10 pushi.e 1
+00a14 conv.i
+00a18 pushi.e 2
+00a1c conv.i
+00a20 pushi.e 24
+00a24 conv.i
+00a28 pushi.e 1
+00a2c conv.i
+00a30 break.i -11 16777993
+00a38 call.i draw_sprite_part_ext argc=12
+00a40 popz.v
+00a44 pushloc.v [-7] hp
+00a4c pushloc.v [-7] hp_max
+00a54 cmp.v ==
+00a58 bf.d -> 00ab8
+00a5c pushloc.v [-7] starty
+00a64 pushi.e 2
+00a68 add.i
+00a6c pushloc.v [-7] startx
+00a74 pushi.e 61
+00a78 add.i
+00a7c pushi.e 12
+00a80 conv.i
+00a84 pushi.e 1
+00a88 conv.i
+00a8c pushi.e 2
+00a90 conv.i
+00a94 pushi.e 61
+00a98 conv.i
+00a9c pushi.e 1
+00aa0 conv.i
+00aa4 break.i -11 16777993
+00aac call.i draw_sprite_part argc=8
+00ab4 popz.v
+00ab8 pushloc.v [-7] _player
+00ac0 pushi.e -9
+00ac4 push.v [0] stamina
+00acc pushi.e 0
+00ad0 conv.i
+00ad4 call.i max argc=2
+00adc pop.v [-7] stamina
+00ae4 pushloc.v [-7] _player
+00aec pushi.e -9
+00af0 push.v [0] stamina_max_total
+00af8 pop.v [-7] stamina_max
+00b00 pushi.e 5
+00b04 pop.v [-7] startx
+00b0c pushi.e 5
+00b10 pop.v [-7] starty
+00b18 pushi.e 37
+00b1c pop.v [-7] bar_w_max
+00b24 pushloc.v [-7] stamina_max
+00b2c pushi.e 0
+00b30 cmp.i >=
+00b34 bf.d -> 00c5c
+00b38 pushloc.v [-7] bar_w_max
+00b40 pushloc.v [-7] stamina_max
+00b48 div.v
+00b4c pushloc.v [-7] stamina
+00b54 mul.v
+00b58 pop.v [-7] bar_w
+00b60 pushi.e 1
+00b64 conv.i
+00b68 push.i 16777215
+00b70 conv.i
+00b74 pushi.e 1
+00b78 conv.i
+00b7c pushloc.v [-7] bar_w
+00b84 call.i ceil argc=1
+00b8c pushloc.v [-7] starty
+00b94 pushi.e 18
+00b98 add.i
+00b9c pushloc.v [-7] startx
+00ba4 pushi.e 24
+00ba8 add.i
+00bac pushi.e 5
+00bb0 conv.i
+00bb4 pushi.e 1
+00bb8 conv.i
+00bbc pushi.e 18
+00bc0 conv.i
+00bc4 pushi.e 24
+00bc8 conv.i
+00bcc pushi.e 1
+00bd0 conv.i
+00bd4 break.i -11 16777993
+00bdc call.i draw_sprite_part_ext argc=12
+00be4 popz.v
+00be8 pushloc.v [-7] stamina
+00bf0 pushloc.v [-7] stamina_max
+00bf8 cmp.v ==
+00bfc bf.d -> 00c5c
+00c00 pushloc.v [-7] starty
+00c08 pushi.e 18
+00c0c add.i
+00c10 pushloc.v [-7] startx
+00c18 pushi.e 61
+00c1c add.i
+00c20 pushi.e 5
+00c24 conv.i
+00c28 pushi.e 1
+00c2c conv.i
+00c30 pushi.e 18
+00c34 conv.i
+00c38 pushi.e 61
+00c3c conv.i
+00c40 pushi.e 1
+00c44 conv.i
+00c48 break.i -11 16777993
+00c50 call.i draw_sprite_part argc=8
+00c58 popz.v
+00c5c pushloc.v [-7] _player
+00c64 pushi.e -9
+00c68 push.v [0] bleed
+00c70 pushi.e 0
+00c74 cmp.i >
+00c78 bf.d -> 00f58
+00c7c pushi.e 70
+00c80 pop.v [-7] _xx
+00c88 pushi.e 6
+00c8c pop.v [-7] _yy
+00c94 pushloc.v [-7] _yy
+00c9c pushloc.v [-7] _xx
+00ca4 pushi.e 0
+00ca8 conv.i
+00cac break.i -11 16777423
+00cb4 call.i draw_sprite argc=4
+00cbc popz.v
+00cc0 push.l 0
+00ccc conv.l
+00cd0 call.i gml_Script_language_set_font argc=1
+00cd8 popz.v
+00cdc pushi.e 1
+00ce0 conv.i
+00ce4 call.i draw_set_halign argc=1
+00cec popz.v
+00cf0 pushi.e 1
+00cf4 conv.i
+00cf8 call.i draw_set_valign argc=1
+00d00 popz.v
+00d04 pushloc.v [-7] _player
+00d0c pushi.e -9
+00d10 push.v [0] bleed
+00d18 call.i ceil argc=1
+00d20 pushi.e 1
+00d24 rem.i
+00d28 call.i string argc=1
+00d30 pushloc.v [-7] _yy
+00d38 pushglb.v [-5] language_font_offset
+00d40 pushi.e -9
+00d44 push.v [0] y
+00d4c add.v
+00d50 pushi.e 10
+00d54 add.i
+00d58 pushloc.v [-7] _xx
+00d60 pushglb.v [-5] language_font_offset
+00d68 pushi.e -9
+00d6c push.v [0] x
+00d74 add.v
+00d78 pushi.e 8
+00d7c add.i
+00d80 call.i draw_text argc=3
+00d88 popz.v
+00d8c pushi.e 16
+00d90 conv.i
+00d94 pushi.e 16
+00d98 conv.i
+00d9c pushloc.v [-7] camy
+00da4 pushloc.v [-7] _yy
+00dac add.v
+00db0 pushloc.v [-7] camx
+00db8 pushloc.v [-7] _xx
+00dc0 add.v
+00dc4 call.i gml_Script_scr_mouse_over_hud argc=4
+00dcc conv.v
+00dd0 bf.d -> 00f58
+00dd4 push.s 'ui.bleeding'
+00ddc conv.s
+00de0 call.i gml_Script_language_get_string argc=1
+00de8 push.s ' ['
+00df0 add.s
+00df4 pushloc.v [-7] _player
+00dfc pushi.e -9
+00e00 push.v [0] bleed
+00e08 pushi.e 1
+00e0c rem.i
+00e10 call.i string argc=1
+00e18 add.v
+00e1c push.s ']'
+00e24 add.s
+00e28 pop.v [-7] _t
+00e30 pushloc.v [-7] _t
+00e38 call.i string_width argc=1
+00e40 pushi.e 4
+00e44 add.i
+00e48 pop.v [-7] _w
+00e50 pushi.e 12
+00e54 pop.v [-7] _h
+00e5c push.l 0
+00e68 conv.l
+00e6c call.i gml_Script_language_set_font argc=1
+00e74 popz.v
+00e78 pushi.e 1
+00e7c conv.i
+00e80 pushloc.v [-7] _h
+00e88 pushloc.v [-7] _w
+00e90 pushloc.v [-7] _yy
+00e98 pushi.e 24
+00e9c add.i
+00ea0 pushloc.v [-7] _xx
+00ea8 pushloc.v [-7] _w
+00eb0 pushi.e 2
+00eb4 conv.i
+00eb8 div.d
+00ebc sub.v
+00ec0 pushi.e 8
+00ec4 add.i
+00ec8 break.i -11 16777451
+00ed0 call.i gml_Script_scr_draw_box argc=6
+00ed8 popz.v
+00edc pushloc.v [-7] _t
+00ee4 pushloc.v [-7] _yy
+00eec pushglb.v [-5] language_font_offset
+00ef4 pushi.e -9
+00ef8 push.v [0] y
+00f00 add.v
+00f04 pushi.e 24
+00f08 add.i
+00f0c pushloc.v [-7] _h
+00f14 pushi.e 2
+00f18 conv.i
+00f1c div.d
+00f20 add.v
+00f24 pushloc.v [-7] _xx
+00f2c pushglb.v [-5] language_font_offset
+00f34 pushi.e -9
+00f38 push.v [0] x
+00f40 add.v
+00f44 pushi.e 8
+00f48 add.i
+00f4c call.i draw_text argc=3
+00f54 popz.v
+00f58 push.l 0
+00f64 conv.l
+00f68 call.i gml_Script_language_set_font argc=1
+00f70 popz.v
+00f74 pushi.e 1
+00f78 conv.i
+00f7c call.i draw_set_halign argc=1
+00f84 popz.v
+00f88 pushi.e 0
+00f8c conv.i
+00f90 call.i draw_set_valign argc=1
+00f98 popz.v
+00f9c pushi.e 0
+00fa0 conv.b
+00fa4 push.s 'aiming'
+00fac conv.s
+00fb0 call.i gml_Script_player_get_local_var argc=2
+00fb8 conv.v
+00fbc not.b
+00fc0 bf.d -> 024a0
+00fc4 pushi.e 0
+00fc8 pop.v [-7] i
+00fd0 pushloc.v [-7] i
+00fd8 pushglb.v [-5] list_status_id
+00fe0 call.i ds_list_size argc=1
+00fe8 cmp.v <
+00fec bf.d -> 010e0
+00ff0 pushloc.v [-7] i
+00ff8 pushglb.v [-5] list_status_id
+01000 call.i ds_list_find_value argc=2
+01008 pop.v [-7] oo
+01010 pushi.e 1
+01014 conv.i
+01018 pushi.e -5
+0101c pushi.e -5
+01020 pushloc.v [-7] oo
+01028 conv.v
+0102c push.v [0] status_state_now
+01034 conv.v
+01038 push.v [0] status_color
+01040 pushi.e 0
+01044 conv.i
+01048 pushi.e 1
+0104c conv.i
+01050 pushi.e 1
+01054 conv.i
+01058 pushglb.v [-5] status_y
+01060 pushglb.v [-5] status_x
+01068 pushglb.v [-5] status_w
+01070 pushloc.v [-7] i
+01078 mul.v
+0107c add.v
+01080 pushglb.v [-5] status_off
+01088 pushloc.v [-7] i
+01090 mul.v
+01094 add.v
+01098 pushi.e 0
+0109c conv.i
+010a0 pushi.e -5
+010a4 pushloc.v [-7] oo
+010ac conv.v
+010b0 push.v [0] status_sprite
+010b8 call.i draw_sprite_ext argc=9
+010c0 popz.v
+010c4 push.v [-7] i
+010cc push.e 1
+010d0 add.i
+010d4 pop.v [-7] i
+010dc b.e -> 00fd0
+010e0 pushglb.v [-5] status_x
+010e8 pushglb.v [-5] status_w
+010f0 pushglb.v [-5] status_off
+010f8 add.v
+010fc pushglb.v [-5] list_status_id
+01104 call.i ds_list_size argc=1
+0110c mul.v
+01110 add.v
+01114 pop.v [-7] _ax
+0111c pushi.e 0
+01120 pop.v [-7] _dur_gap_added
+01128 pushloc.v [-7] _ax
+01130 pushi.e 160
+01134 conv.i
+01138 call.i max argc=2
+01140 pop.v [-7] _stim_x
+01148 pushloc.v [-7] _stim_x
+01150 pushglb.v [-5] injector_active
+01158 call.i array_length argc=1
+01160 pushi.e 20
+01164 mul.i
+01168 add.v
+0116c pop.v [-7] _ax
+01174 push.s 'show_durability'
+0117c conv.s
+01180 call.i gml_Script_settings_get argc=1
+01188 conv.v
+0118c bf.d -> 01ad8
+01190 b.d -> 01348
+
+FUNCTION gml_Object_ugc_steamworks_installer_Draw_75 base=0xaa0524 offset=0x0 end=0x9b8
+00000 push.v [-6] use_left
+00008 pop.v [-7] _left
+00010 push.v [-6] use_top
+00018 pop.v [-7] _top
+00020 push.v [-6] gui_hover
+00028 conv.v
+0002c bf.d -> 0003c
+00030 push.v [-6] display_background_colour_hover
+00038 b.d -> 00044
+0003c push.v [-6] display_background_colour
+00044 pop.v [-7] _bg_colour_to_use
+0004c pushloc.v [-7] _bg_colour_to_use
+00054 call.i draw_set_colour argc=1
+0005c popz.v
+00060 push.d 0.5
+0006c conv.d
+00070 call.i draw_set_alpha argc=1
+00078 popz.v
+0007c pushi.e 0
+00080 conv.b
+00084 pushloc.v [-7] _top
+0008c push.v [-6] display_height
+00094 add.v
+00098 pushloc.v [-7] _left
+000a0 push.v [-6] display_width
+000a8 add.v
+000ac pushloc.v [-7] _top
+000b4 pushloc.v [-7] _left
+000bc call.i draw_rectangle argc=5
+000c4 popz.v
+000c8 pushi.e 1
+000cc conv.i
+000d0 call.i draw_set_alpha argc=1
+000d8 popz.v
+000dc pushloc.v [-7] _left
+000e4 push.v [-6] display_margin_left
+000ec add.v
+000f0 pop.v [-7] _text_running_x
+000f8 pushloc.v [-7] _top
+00100 push.v [-6] display_margin_top
+00108 add.v
+0010c pop.v [-7] _text_running_y
+00114 push.s 'New Mod Found:'
+0011c pop.v [-7] _text_new_mod
+00124 break.i -11 100663301
+0012c call.i draw_set_font argc=1
+00134 popz.v
+00138 push.i 65535
+00140 conv.i
+00144 call.i draw_set_colour argc=1
+0014c popz.v
+00150 pushi.e 0
+00154 conv.i
+00158 call.i draw_set_halign argc=1
+00160 popz.v
+00164 pushi.e 0
+00168 conv.i
+0016c call.i draw_set_valign argc=1
+00174 popz.v
+00178 pushloc.v [-7] _text_new_mod
+00180 pushloc.v [-7] _text_running_y
+00188 pushloc.v [-7] _text_running_x
+00190 call.i draw_text argc=3
+00198 popz.v
+0019c push.i 16777215
+001a4 conv.i
+001a8 call.i draw_set_colour argc=1
+001b0 popz.v
+001b4 push.v [-6] mod_name
+001bc push.s ''
+001c4 cmp.s !=
+001c8 bf.d -> 0020c
+001cc push.v [-6] mod_name
+001d4 pushloc.v [-7] _text_running_y
+001dc pushloc.v [-7] _text_running_x
+001e4 pushloc.v [-7] _text_new_mod
+001ec call.i string_width argc=1
+001f4 add.v
+001f8 pushi.e 5
+001fc add.i
+00200 call.i draw_text argc=3
+00208 popz.v
+0020c push.v [-7] _text_running_y
+00214 pushi.e 32
+00218 add.i
+0021c pop.v [-7] _text_running_y
+00224 push.v [-6] error
+0022c conv.v
+00230 bf.d -> 00274
+00234 push.s 'Contents of mod was not as expected.'
+0023c conv.s
+00240 pushloc.v [-7] _text_running_y
+00248 pushloc.v [-7] _text_running_x
+00250 call.i draw_text argc=3
+00258 popz.v
+0025c push.v [-7] _text_running_y
+00264 pushi.e 27
+00268 add.i
+0026c pop.v [-7] _text_running_y
+00274 push.v [-6] error_string
+0027c push.s ''
+00284 cmp.s !=
+00288 bf.d -> 002c8
+0028c push.v [-6] error_string
+00294 pushloc.v [-7] _text_running_y
+0029c pushloc.v [-7] _text_running_x
+002a4 call.i draw_text argc=3
+002ac popz.v
+002b0 push.v [-7] _text_running_y
+002b8 pushi.e 27
+002bc add.i
+002c0 pop.v [-7] _text_running_y
+002c8 push.v [-6] note_string
+002d0 push.s ''
+002d8 cmp.s !=
+002dc bf.d -> 002e0
+002e0 push.v [-6] download_status
+002e8 pushi.e 1
+002ec cmp.i ==
+002f0 bf.d -> 00330
+002f4 push.v [-6] download_string
+002fc pushloc.v [-7] _text_running_y
+00304 pushloc.v [-7] _text_running_x
+0030c call.i draw_text argc=3
+00314 popz.v
+00318 push.v [-7] _text_running_y
+00320 pushi.e 27
+00324 add.i
+00328 pop.v [-7] _text_running_y
+00330 push.i 65535
+00338 pop.v [-7] _bar_colour
+00340 push.v [-6] mod_status
+00348 pushi.e 2
+0034c cmp.i ==
+00350 bf.d -> 00364
+00354 push.i 16777215
+0035c pop.v [-7] _bar_colour
+00364 push.v [-6] mod_status
+0036c pushi.e 2
+00370 cmp.i !=
+00374 bf.d -> 0042c
+00378 push.s 'Unknown Status'
+00380 pop.v [-7] _text
+00388 push.v [-6] install_status
+00390 dup.v 0
+00394 pushi.e 0
+00398 cmp.i ==
+0039c bt.d -> 003d4
+003a0 dup.v 0
+003a4 pushi.e 1
+003a8 cmp.i ==
+003ac bt.d -> 003e8
+003b0 dup.v 0
+003b4 pushi.e 2
+003b8 cmp.i ==
+003bc bt.d -> 003fc
+003c0 dup.v 0
+003c4 pushi.e 3
+003c8 cmp.i ==
+003cc bt.d -> 00410
+003d0 b.d -> 00424
+003d4 push.s 'Downloading...'
+003dc pop.v [-7] _text
+003e4 b.d -> 00424
+003e8 push.s 'Processing...'
+003f0 pop.v [-7] _text
+003f8 b.d -> 00424
+003fc push.s 'Extracting...'
+00404 pop.v [-7] _text
+0040c b.d -> 00424
+00410 push.s 'Installing...'
+00418 pop.v [-7] _text
+00420 b.d -> 00424
+00424 popz.v
+00428 b.d -> 0046c
+0042c push.s 'Successfully installed!'
+00434 conv.s
+00438 pushloc.v [-7] _text_running_y
+00440 pushloc.v [-7] _text_running_x
+00448 call.i draw_text argc=3
+00450 popz.v
+00454 push.v [-7] _text_running_y
+0045c pushi.e 27
+00460 add.i
+00464 pop.v [-7] _text_running_y
+0046c pushloc.v [-7] _top
+00474 push.v [-6] display_height
+0047c add.v
+00480 pushi.e 20
+00484 sub.i
+00488 pop.v [-7] _bar_y
+00490 pushi.e 1
+00494 conv.b
+00498 pushi.e 1
+0049c conv.b
+004a0 pushi.e 0
+004a4 conv.i
+004a8 pushloc.v [-7] _bar_colour
+004b0 pushloc.v [-7] _bar_colour
+004b8 pushi.e 0
+004bc conv.i
+004c0 push.v [-6] download_decimal
+004c8 pushi.e 100
+004cc mul.i
+004d0 pushloc.v [-7] _bar_y
+004d8 pushi.e 8
+004dc add.i
+004e0 pushloc.v [-7] _text_running_x
+004e8 pushi.e 375
+004ec add.i
+004f0 pushloc.v [-7] _bar_y
+004f8 pushloc.v [-7] _text_running_x
+00500 call.i draw_healthbar argc=11
+00508 popz.v
+0050c push.v [-6] mod_status
+00514 pushi.e 2
+00518 cmp.i !=
+0051c bf.d -> 0094c
+00520 pushloc.v [-7] _left
+00528 pushi.e 38
+0052c add.i
+00530 pop.v [-7] _cycle_x
+00538 pushloc.v [-7] _top
+00540 push.v [-6] display_height
+00548 pushi.e 2
+0054c conv.i
+00550 div.d
+00554 add.v
+00558 pop.v [-7] _cycle_y
+00560 pushi.e 18
+00564 pop.v [-7] _dist
+0056c pushi.e 4
+00570 pop.v [-7] _square_size
+00578 pushloc.v [-7] _square_size
+00580 pushi.e 2
+00584 conv.i
+00588 div.d
+0058c pop.v [-7] _square_size_half
+00594 pushbltn.v [-6] current_time
+0059c pushi.e 8
+005a0 conv.i
+005a4 div.d
+005a8 pop.v [-7] _angle
+005b0 push.i 16777215
+005b8 conv.i
+005bc call.i draw_set_colour argc=1
+005c4 popz.v
+005c8 pushloc.v [-7] _angle
+005d0 pushloc.v [-7] _dist
+005d8 call.i lengthdir_x argc=2
+005e0 pop.v [-7] _square_x
+005e8 pushloc.v [-7] _angle
+005f0 pushloc.v [-7] _dist
+005f8 call.i lengthdir_y argc=2
+00600 pop.v [-7] _square_y
+00608 pushi.e 0
+0060c conv.b
+00610 pushloc.v [-7] _cycle_y
+00618 pushloc.v [-7] _square_y
+00620 add.v
+00624 pushloc.v [-7] _square_size
+0062c add.v
+00630 pushloc.v [-7] _cycle_x
+00638 pushloc.v [-7] _square_x
+00640 add.v
+00644 pushloc.v [-7] _square_size
+0064c add.v
+00650 pushloc.v [-7] _cycle_y
+00658 pushloc.v [-7] _square_y
+00660 add.v
+00664 pushloc.v [-7] _square_size
+0066c sub.v
+00670 pushloc.v [-7] _cycle_x
+00678 pushloc.v [-7] _square_x
+00680 add.v
+00684 pushloc.v [-7] _square_size
+0068c sub.v
+00690 call.i draw_rectangle argc=5
+00698 popz.v
+0069c pushloc.v [-7] _angle
+006a4 pushi.e 90
+006a8 add.i
+006ac pushloc.v [-7] _dist
+006b4 call.i lengthdir_x argc=2
+006bc pop.v [-7] _square_x
+006c4 pushloc.v [-7] _angle
+006cc pushi.e 90
+006d0 add.i
+006d4 pushloc.v [-7] _dist
+006dc call.i lengthdir_y argc=2
+006e4 pop.v [-7] _square_y
+006ec pushi.e 0
+006f0 conv.b
+006f4 pushloc.v [-7] _cycle_y
+006fc pushloc.v [-7] _square_y
+00704 add.v
+00708 pushloc.v [-7] _square_size
+00710 add.v
+00714 pushloc.v [-7] _cycle_x
+0071c pushloc.v [-7] _square_x
+00724 add.v
+00728 pushloc.v [-7] _square_size
+00730 add.v
+00734 pushloc.v [-7] _cycle_y
+0073c pushloc.v [-7] _square_y
+00744 add.v
+00748 pushloc.v [-7] _square_size
+00750 sub.v
+00754 pushloc.v [-7] _cycle_x
+0075c pushloc.v [-7] _square_x
+00764 add.v
+00768 pushloc.v [-7] _square_size
+00770 sub.v
+00774 call.i draw_rectangle argc=5
+0077c popz.v
+00780 pushloc.v [-7] _angle
+00788 pushi.e 180
+0078c add.i
+00790 pushloc.v [-7] _dist
+00798 call.i lengthdir_x argc=2
+007a0 pop.v [-7] _square_x
+007a8 pushloc.v [-7] _angle
+007b0 pushi.e 180
+007b4 add.i
+007b8 pushloc.v [-7] _dist
+007c0 call.i lengthdir_y argc=2
+007c8 pop.v [-7] _square_y
+007d0 pushi.e 0
+007d4 conv.b
+007d8 pushloc.v [-7] _cycle_y
+007e0 pushloc.v [-7] _square_y
+007e8 add.v
+007ec pushloc.v [-7] _square_size
+007f4 add.v
+007f8 pushloc.v [-7] _cycle_x
+00800 pushloc.v [-7] _square_x
+00808 add.v
+0080c pushloc.v [-7] _square_size
+00814 add.v
+00818 pushloc.v [-7] _cycle_y
+00820 pushloc.v [-7] _square_y
+00828 add.v
+0082c pushloc.v [-7] _square_size
+00834 sub.v
+00838 pushloc.v [-7] _cycle_x
+00840 pushloc.v [-7] _square_x
+00848 add.v
+0084c pushloc.v [-7] _square_size
+00854 sub.v
+00858 call.i draw_rectangle argc=5
+00860 popz.v
+00864 pushloc.v [-7] _angle
+0086c pushi.e 270
+00870 add.i
+00874 pushloc.v [-7] _dist
+0087c call.i lengthdir_x argc=2
+00884 pop.v [-7] _square_x
+0088c pushloc.v [-7] _angle
+00894 pushi.e 270
+00898 add.i
+0089c pushloc.v [-7] _dist
+008a4 call.i lengthdir_y argc=2
+008ac pop.v [-7] _square_y
+008b4 pushi.e 0
+008b8 conv.b
+008bc pushloc.v [-7] _cycle_y
+008c4 pushloc.v [-7] _square_y
+008cc add.v
+008d0 pushloc.v [-7] _square_size
+008d8 add.v
+008dc pushloc.v [-7] _cycle_x
+008e4 pushloc.v [-7] _square_x
+008ec add.v
+008f0 pushloc.v [-7] _square_size
+008f8 add.v
+008fc pushloc.v [-7] _cycle_y
+00904 pushloc.v [-7] _square_y
+0090c add.v
+00910 pushloc.v [-7] _square_size
+00918 sub.v
+0091c pushloc.v [-7] _cycle_x
+00924 pushloc.v [-7] _square_x
+0092c add.v
+00930 pushloc.v [-7] _square_size
+00938 sub.v
+0093c call.i draw_rectangle argc=5
+00944 popz.v
+00948 b.d -> 009b8
+0094c pushloc.v [-7] _left
+00954 pushi.e 38
+00958 add.i
+0095c pop.v [-7] _tick_x
+00964 pushloc.v [-7] _top
+0096c push.v [-6] display_height
+00974 pushi.e 2
+00978 conv.i
+0097c div.d
+00980 add.v
+00984 pop.v [-7] _tick_y
+0098c pushloc.v [-7] _tick_y
+00994 pushloc.v [-7] _tick_x
+0099c pushi.e 0
+009a0 conv.i
+009a4 break.i -11 16778834
+009ac call.i draw_sprite argc=4
+009b4 popz.v
+
+FUNCTION gml_GlobalScript_string_clip base=0x9d0a70 offset=0x0 end=0x4
+00000 b.d -> 0026c
+

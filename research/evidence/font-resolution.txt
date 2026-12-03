@@ -1,0 +1,377 @@
+FUNCTION gml_Script_language_set_new_language base=0x962f08 offset=0x2d4 end=0x6bc
+002d4 pushglb.v [-5] language_current
+002dc pop.v [-7] _language_previous
+002e4 push.v [-15] argument0
+002ec pop.v [-5] language_current
+002f4 push.v [-15] argument0
+002fc push.s 'language'
+00304 conv.s 
+00308 call.i gml_Script_settings_set argc=2
+00310 popz.v 
+00314 pushi.e 1
+00318 conv.b 
+0031c call.i gml_Script_settings_set_write_to_disk argc=1
+00324 popz.v 
+00328 push.i csv
+00330 conv.i 
+00334 pushglb.v [-5] language_current
+0033c push.i languages
+00344 conv.i 
+00348 pushglb.v [-5] language_data
+00350 call.i struct_get_from_hash argc=2
+00358 call.i variable_struct_get argc=2
+00360 call.i struct_get_from_hash argc=2
+00368 pop.v [-7] _file
+00370 pushloc.v [-7] _file
+00378 call.i file_exists argc=1
+00380 conv.v 
+00384 bf.d -> 003d0
+00388 call.i @@NewGMLObject@@ argc=0
+00390 pop.v [-5] language_data_current
+00398 pushglb.v [-5] language_data_current
+003a0 pushloc.v [-7] _file
+003a8 call.i gml_Script___language_load_csv_into argc=2
+003b0 popz.v 
+003b4 call.i gml_Script_language_load_alias argc=0
+003bc popz.v 
+003c0 call.i gml_Script_language_load_english_master argc=0
+003c8 popz.v 
+003cc b.d -> 00408
+003d0 pushi.e 0
+003d4 conv.b 
+003d8 push.s 'Missing translation: '
+003e0 pushloc.v [-7] _file
+003e8 add.v 
+003ec call.i show_error argc=2
+003f4 popz.v 
+003f8 pushloc.v [-7] _language_previous
+00400 pop.v [-5] language_current
+00408 pushi.e 0
+0040c conv.b 
+00410 call.i font_add_enable_aa argc=1
+00418 popz.v 
+0041c push.i font
+00424 conv.i 
+00428 pushglb.v [-5] language_current
+00430 push.i languages
+00438 conv.i 
+0043c pushglb.v [-5] language_data
+00444 call.i struct_get_from_hash argc=2
+0044c call.i variable_struct_get argc=2
+00454 call.i struct_get_from_hash argc=2
+0045c pop.v [-7] _file
+00464 push.i font_sizes
+0046c conv.i 
+00470 pushglb.v [-5] language_current
+00478 push.i languages
+00480 conv.i 
+00484 pushglb.v [-5] language_data
+0048c call.i struct_get_from_hash argc=2
+00494 call.i variable_struct_get argc=2
+0049c call.i struct_get_from_hash argc=2
+004a4 pop.v [-7] _font_sizes
+004ac pushloc.v [-7] _file
+004b4 call.i file_exists argc=1
+004bc conv.v 
+004c0 bf.d -> 00690
+004c4 pushi.e 0
+004c8 pop.v [-7] i
+004d0 pushloc.v [-7] i
+004d8 pushglb.v [-5] language_font_scale
+004e0 call.i array_length argc=1
+004e8 cmp.v <
+004ec bf.d -> 00644
+004f0 call.i @@Global@@ argc=0
+004f8 pushi.e -9
+004fc pushloc.v [-7] i
+00504 conv.v 
+00508 push.v [0] language_fonts
+00510 call.i is_undefined argc=1
+00518 conv.v 
+0051c not.b 
+00520 bf.d -> 00554
+00524 call.i @@Global@@ argc=0
+0052c pushi.e -9
+00530 pushloc.v [-7] i
+00538 conv.v 
+0053c push.v [0] language_fonts
+00544 call.i font_exists argc=1
+0054c conv.v 
+00550 b.d -> 00558
+00554 push.e 0
+00558 bf.d -> 00588
+0055c call.i @@Global@@ argc=0
+00564 pushi.e -9
+00568 pushloc.v [-7] i
+00570 conv.v 
+00574 push.v [0] language_fonts
+0057c call.i font_delete argc=1
+00584 popz.v 
+00588 pushi.e 9467
+0058c conv.i 
+00590 pushi.e 32
+00594 conv.i 
+00598 pushi.e 0
+0059c conv.b 
+005a0 pushi.e 0
+005a4 conv.b 
+005a8 pushi.e -7
+005ac pushloc.v [-7] i
+005b4 conv.v 
+005b8 push.v [0] _font_sizes
+005c0 push.i font
+005c8 conv.i 
+005cc pushglb.v [-5] language_current
+005d4 push.i languages
+005dc conv.i 
+005e0 pushglb.v [-5] language_data
+005e8 call.i struct_get_from_hash argc=2
+005f0 call.i variable_struct_get argc=2
+005f8 call.i struct_get_from_hash argc=2
+00600 call.i font_add argc=6
+00608 call.i @@Global@@ argc=0
+00610 pushi.e -9
+00614 pushloc.v [-7] i
+0061c conv.v 
+00620 pop.v [0] language_fonts
+00628 push.v [-7] i
+00630 push.e 1
+00634 add.i 
+00638 pop.v [-7] i
+00640 b.e -> 004d0
+00644 push.i font_offset
+0064c conv.i 
+00650 pushglb.v [-5] language_current
+00658 push.i languages
+00660 conv.i 
+00664 pushglb.v [-5] language_data
+0066c call.i struct_get_from_hash argc=2
+00674 call.i variable_struct_get argc=2
+0067c call.i struct_get_from_hash argc=2
+00684 pop.v [-5] language_font_offset_array
+0068c b.d -> 006b8
+00690 pushi.e 0
+00694 conv.b 
+00698 push.s 'Missing font: '
+006a0 pushloc.v [-7] _file
+006a8 add.v 
+006ac call.i show_error argc=2
+006b4 popz.v 
+006b8 exit.i 
+
+FUNCTION gml_Script_language_resolve_font base=0x962f08 offset=0x7d8 end=0xb20
+007d8 push.v [-15] argument0
+007e0 pop.v [-7] _font_value
+007e8 pushloc.v [-7] _font_value
+007f0 call.i is_string argc=1
+007f8 conv.v 
+007fc bf.d -> 00860
+00800 pushloc.v [-7] _font_value
+00808 pushglb.v [-5] language_fonts_references
+00810 call.i variable_struct_get argc=2
+00818 pop.v [-7] _font_value
+00820 pushloc.v [-7] _font_value
+00828 call.i is_undefined argc=1
+00830 conv.v 
+00834 bf.d -> 00860
+00838 pushi.e 0
+0083c conv.b 
+00840 push.s 'Missing font! '
+00848 push.v [-15] argument0
+00850 add.v 
+00854 call.i show_error argc=2
+0085c popz.v 
+00860 pushloc.v [-7] _font_value
+00868 dup.v 0
+0086c break.i -11 100663311
+00874 cmp.v ==
+00878 bt.d -> 00998
+0087c dup.v 0
+00880 break.i -11 100663308
+00888 cmp.v ==
+0088c bt.d -> 00998
+00890 dup.v 0
+00894 break.i -11 100663300
+0089c cmp.v ==
+008a0 bt.d -> 00998
+008a4 dup.v 0
+008a8 break.i -11 100663304
+008b0 cmp.v ==
+008b4 bt.d -> 009d8
+008b8 dup.v 0
+008bc break.i -11 100663302
+008c4 cmp.v ==
+008c8 bt.d -> 009d8
+008cc dup.v 0
+008d0 break.i -11 100663303
+008d8 cmp.v ==
+008dc bt.d -> 00a18
+008e0 dup.v 0
+008e4 break.i -11 100663309
+008ec cmp.v ==
+008f0 bt.d -> 00a18
+008f4 dup.v 0
+008f8 break.i -11 100663299
+00900 cmp.v ==
+00904 bt.d -> 00a18
+00908 dup.v 0
+0090c break.i -11 100663305
+00914 cmp.v ==
+00918 bt.d -> 00a58
+0091c dup.v 0
+00920 break.i -11 100663301
+00928 cmp.v ==
+0092c bt.d -> 00a58
+00930 dup.v 0
+00934 break.i -11 100663297
+0093c cmp.v ==
+00940 bt.d -> 00a98
+00944 dup.v 0
+00948 break.i -11 100663306
+00950 cmp.v ==
+00954 bt.d -> 00a98
+00958 dup.v 0
+0095c break.i -11 100663310
+00964 cmp.v ==
+00968 bt.d -> 00a98
+0096c dup.v 0
+00970 break.i -11 100663298
+00978 cmp.v ==
+0097c bt.d -> 00ad8
+00980 dup.v 0
+00984 break.i -11 100663307
+0098c cmp.v ==
+00990 bt.d -> 00ad8
+00994 b.d -> 00b18
+00998 call.i @@Global@@ argc=0
+009a0 pushi.e -9
+009a4 push.l 0
+009b0 conv.l 
+009b4 push.v [0] language_fonts
+009bc pop.v [-7] $$$$temp$$$$
+009c4 popz.v 
+009c8 push.v [-7] $$$$temp$$$$
+009d0 ret.v 
+009d4 b.d -> 00b18
+009d8 call.i @@Global@@ argc=0
+009e0 pushi.e -9
+009e4 push.l 2
+009f0 conv.l 
+009f4 push.v [0] language_fonts
+009fc pop.v [-7] $$$$temp$$$$
+00a04 popz.v 
+00a08 push.v [-7] $$$$temp$$$$
+00a10 ret.v 
+00a14 b.d -> 00b18
+00a18 call.i @@Global@@ argc=0
+00a20 pushi.e -9
+00a24 push.l 1
+00a30 conv.l 
+00a34 push.v [0] language_fonts
+00a3c pop.v [-7] $$$$temp$$$$
+00a44 popz.v 
+00a48 push.v [-7] $$$$temp$$$$
+00a50 ret.v 
+00a54 b.d -> 00b18
+00a58 call.i @@Global@@ argc=0
+00a60 pushi.e -9
+00a64 push.l 3
+00a70 conv.l 
+00a74 push.v [0] language_fonts
+00a7c pop.v [-7] $$$$temp$$$$
+00a84 popz.v 
+00a88 push.v [-7] $$$$temp$$$$
+00a90 ret.v 
+00a94 b.d -> 00b18
+00a98 call.i @@Global@@ argc=0
+00aa0 pushi.e -9
+00aa4 push.l 4
+00ab0 conv.l 
+00ab4 push.v [0] language_fonts
+00abc pop.v [-7] $$$$temp$$$$
+00ac4 popz.v 
+00ac8 push.v [-7] $$$$temp$$$$
+00ad0 ret.v 
+00ad4 b.d -> 00b18
+00ad8 call.i @@Global@@ argc=0
+00ae0 pushi.e -9
+00ae4 push.l 5
+00af0 conv.l 
+00af4 push.v [0] language_fonts
+00afc pop.v [-7] $$$$temp$$$$
+00b04 popz.v 
+00b08 push.v [-7] $$$$temp$$$$
+00b10 ret.v 
+00b14 b.d -> 00b18
+00b18 popz.v 
+00b1c exit.i 
+
+FUNCTION gml_Script_language_get_font base=0x962f08 offset=0x1ffc end=0x2048
+01ffc pushbltn.v [-6] argument0
+02004 pushbltn.v [-6] undefined
+0200c cmp.v ==
+02010 bf.d -> 02020
+02014 pushi.e 1
+02018 pop.v [-6] argument0
+02020 call.i @@Global@@ argc=0
+02028 pushi.e -9
+0202c push.v [-15] argument0
+02034 conv.v 
+02038 push.v [0] language_fonts
+02040 ret.v 
+02044 exit.i 
+
+FUNCTION gml_Script_draw_set_font_language base=0x962f08 offset=0x6ec end=0x7a8
+006ec push.v [-15] argument0
+006f4 call.i draw_set_font argc=1
+006fc popz.v 
+00700 pushi.e 0
+00704 pop.v [-7] i
+0070c pushloc.v [-7] i
+00714 pushglb.v [-5] language_font_offset_array
+0071c call.i array_length argc=1
+00724 cmp.v <
+00728 bf.d -> 007a4
+0072c push.v [-15] argument0
+00734 call.i @@Global@@ argc=0
+0073c pushi.e -9
+00740 pushloc.v [-7] i
+00748 conv.v 
+0074c push.v [0] language_fonts
+00754 cmp.v ==
+00758 bf.d -> 00788
+0075c call.i @@Global@@ argc=0
+00764 pushi.e -9
+00768 pushloc.v [-7] i
+00770 conv.v 
+00774 push.v [0] language_font_offset_array
+0077c pop.v [-5] language_font_offset
+00784 exit.i 
+00788 push.v [-7] i
+00790 push.e 1
+00794 add.i 
+00798 pop.v [-7] i
+007a0 b.e -> 0070c
+007a4 exit.i 
+
+FUNCTION gml_Script_uiResolveFont base=0x9f99f0 offset=0x4 end=0x78
+00004 push.v [-15] argument0
+0000c push.s 'default'
+00014 cmp.s ==
+00018 bf.d -> 00028
+0001c break.i -11 100663296
+00024 ret.v 
+00028 push.v [-15] argument0
+00030 call.i asset_get_index argc=1
+00038 pop.v [-7] _result
+00040 pushloc.v [-7] _result
+00048 call.i font_exists argc=1
+00050 conv.v 
+00054 not.b 
+00058 bf.d -> 00068
+0005c break.i -11 100663296
+00064 b.d -> 00070
+00068 pushloc.v [-7] _result
+00070 ret.v 
+00074 exit.i 
+

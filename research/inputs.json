@@ -1,0 +1,14 @@
+{
+  "game_version": "1.4.6",
+  "mod_api": 3,
+  "data_win": {
+    "bytes": 375857176,
+    "sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092"
+  },
+  "storage": "Input identifiers only. Read the game from the current computer through ZS_GAME_DIR; no game or mod resource copies are stored here.",
+  "wqy_archive": {
+    "bytes": 1544226,
+    "sha256": "18128e9a258ebcf60fb246dff163d3719bbff8674e5e21461d29f29e829cc868"
+  },
+  "source_layout": "Steam app_1782120/depot_1782121"
+}

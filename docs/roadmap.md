@@ -24,7 +24,7 @@ GMLoader 默认建立 `backup.win`，再重编译写回 `data.win`。它解决�
 用户已验证 silver.ttf 覆盖不完整，直接从 NPC 名称和过场 tips 的具体绘制代码开始。
 
 - 按指令边界扫描 FONT pushref，结合 draw_set_font/draw_text*、文本来源和对象事件，建立引用表。
-- 先从 `font_name_speaker` 追踪 NPC；tips 的候选按引用结果筛选。
+- 地堡 NPC 标记已静态定位到 controller Draw GUI 的档位 0、480×270 坐标和八方向描边，不能由 `font_name_speaker` 名称推断来源；见 [模糊研究](npc-text-blur.md)。tips 的候选按引用结果筛选。
 - 每次只给一个资源加明显图形标记，或修改一个字体引用。
 - 记录目标变化及恢复后的对照结果。
 

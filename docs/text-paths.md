@@ -288,7 +288,7 @@ CSX 还把启动时 `font_add` 的字符范围从 `32..255` 改为 `32..9467`，
 - 绘制路径使用了 `__uiDefaultFont`、第三方字体或未知句柄，无法通过当前映射转换。
 - 文本由包装函数延迟创建，真正的绘制事件尚未进入外部字体路径。
 
-当前静态证据已经确认 loading tips、角色上方文字 helper 和主要 UI 文本类进入外部字体路径。NPC 世界对象名称、延迟创建文本对象以及未重新设置字体的普通 `draw_text*` 仍需要运行时字体标记或句柄记录确认。
+当前静态证据已经确认 loading tips、角色上方文字 helper 和主要 UI 文本类进入外部字体路径。后续反编译又确认地堡 NPC/地点标记在 `gml_Object_obj_controller_Draw_64` 的 `display_npc_marker` 分支中调用 `language_set_font(0)`，使用 480×270 GUI 和八方向描边；它不是普通世界 Draw。详见 [名称模糊研究](npc-text-blur.md) 和 [反编译摘录](../research/evidence/world-text-rendering.txt)。运行时独立标记对照、其他延迟文本和未设置字体的普通 `draw_text*` 仍待验证。
 
 ## 复现
 
@@ -311,4 +311,4 @@ ZS_GAME_DIR=/path/to/depot_1782121 \
   gml_Object_obj_npc_human_parent_Draw_0
 ```
 
-下一步应在 Windows 测试副本中先完成 GMLoader 空修改基线，再对 `font_name_speaker`、loading tips 和 NPC 世界对象分别做字体标记实验。每次实验只改变一个资源或一个 CODE 路径，并同时检查测量、换行、坐标偏移和绘制后的字体恢复。
+下一步应在 Windows 测试副本中先完成 GMLoader 空修改基线，再对 loading tips、NPC 标记和世界 bark 分别做对照实验。地堡标记已定位到档位 0，不应根据 `font_name_speaker` 的名字推断其来源。每次实验只改变一个资源或一个 CODE 路径，并同时检查测量、换行、坐标偏移和绘制后的字体恢复。

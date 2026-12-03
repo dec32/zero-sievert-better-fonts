@@ -51,6 +51,7 @@
 | [ui-font-drawing.txt](../research/evidence/ui-font-drawing.txt) | class_ui_text、tooltip meter/text的测量和绘制 |
 | [mod-api.txt](../research/evidence/mod-api.txt) | mod函数暴露表 |
 | [windows-font-runtime-2026-12-03.txt](../research/evidence/windows-font-runtime-2026-12-03.txt) | 本机启动及语言往返切换的实际字体路径、字号和有效句柄 |
+| [world-text-rendering.txt](../research/evidence/world-text-rendering.txt) | 原版反编译摘录：地堡 NPC 标记的 Draw GUI 分支、480/1920 GUI 切换、八方向描边和世界文本路径 |
 
 静态反汇编输出与上面的固定输入 hash 对应，只读 Python 工具不恢复原始 GML 源码；不据函数名称或某条调用单独宣称运行时已经命中。Windows 运行日志是独立的实测证据，完整过程及边界见 [验证记录](windows-injection-test.md)。
 

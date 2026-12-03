@@ -8,6 +8,7 @@
 - [生态工具](../docs/ecosystem.md)
 - [来源与复现](../docs/sources.md)
 - [Windows 注入验证](../docs/windows-injection-test.md)
+- [NPC 名称模糊研究](../docs/npc-text-blur.md)：480×270 GUI、档位 0 和八方向描边；工具为 `tools/export_world_text.csx`，摘录为 `evidence/world-text-rendering.txt`。
 
 历史输入曾标注为 1.4.6；本次核对确认同 hash 的本机数据在菜单显示为 1.4.13，版本依据见 `inputs.json`。静态路径证据和运行时字体诊断应分别解读，不能把菜单验证推广为所有文本已完成验收。
 

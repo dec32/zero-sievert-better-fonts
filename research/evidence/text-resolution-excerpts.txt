@@ -1,0 +1,2347 @@
+Text resolution evidence: vanilla 1.4.13, GMLoader 1.1.0.0
+backup.win SHA-256: 169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092
+Numbers are decompiler source lines, not patch offsets.
+Native draw sites include shadows/debug/legacy code; not counts of visible strings.
+GUI sizes are coordinates. Actual surface pixel sizes and local text scales are separate.
+
+CODE gml_GlobalScript_UiSkillsAssign
+...
+0015:             {
+0016:                 scr_draw_text_with_box("Gun skills can only be freely changed in the Bunker.");
+0017:                 return false;
+
+CODE gml_GlobalScript___class_ui_loot_button_shared
+...
+0111:             draw_set_color(0);
+0112:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16 + 4, __lootStruct.quantity);
+0113:             draw_set_color(16777215);
+0114:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16, __lootStruct.quantity);
+0115:             draw_set_halign(0);
+
+CODE gml_GlobalScript___uiClassCommon
+...
+0680:             {
+0681:                 _child.__Draw(__drawLeft, __drawTop, arg2);
+0682:                 _i++;
+
+CODE gml_GlobalScript___uiSurfaceCreate
+...
+0004:
+0005:     var _surface = surface_create(arg1, arg2);
+0006:     array_push(_surfaceArray,
+
+CODE gml_GlobalScript_ai_human_combat
+...
+4133:         draw_circle(_point[0], _point[1], 5, true);
+4134:         draw_text(_point[0] + 6, _point[1], string(_i + 1));
+4135:         _px = _point[0];
+
+CODE gml_GlobalScript_ai_human_runtime
+...
+0729:     draw_set_valign(0);
+0730:     draw_text_ext(_left, _top, _text, _line, _width);
+0731:     draw_set_halign(1);
+
+CODE gml_GlobalScript_ai_investigation
+...
+0877:     draw_set_alpha(1);
+0878:     draw_text(_r.x + 6, _r.y + 6, "cover: " + _r.kind + (_r.pocket ? " ?" : "") + " [" + string(_r.near_components) + " nearby]");
+0879:     draw_set_color(_colour);
+
+CODE gml_GlobalScript_ai_perception
+...
+1074:     draw_circle(_c.x, _c.y, max(4, _c.uncertainty), true);
+1075:     draw_text(_c.x + 5, _c.y, (_c.from_ally ? "ally " : "") + (_t.active ? ("tracking " + string_format(max(0, _t.until - arg0.now), 1, 1)) : "movement clue (frozen)"));
+1076:     draw_set_color(_colour);
+...
+1565:     draw_set_alpha(1);
+1566:     draw_text(_clue.x + 5, _clue.y, (_clue.shared ? "heard (ally)" : "heard") + ((_clue.source == "heard_action") ? (" " + _clue.action) : ""));
+1567:     draw_set_color(_colour);
+
+CODE gml_GlobalScript_base_install
+...
+0004:     {
+0005:         scr_draw_text_with_box("You can only install modules in the bunker");
+0006:         return false;
+...
+0013:         if (arg2)
+0014:             scr_draw_text_with_box("Already installed!");
+0015:
+
+CODE gml_GlobalScript_base_uninstall
+...
+0007:     {
+0008:         scr_draw_text_with_box("You can only uninstall modules in the bunker");
+0009:         return false;
+...
+0015:     {
+0016:         scr_draw_text_with_box("Storage module cannot be uninstalled");
+0017:         return false;
+
+CODE gml_GlobalScript_bullet_hit_npc
+...
+0094:                     {
+0095:                         scr_draw_text_with_box(_text + "  /  Angle: " + string(_angle_diff) + _sign + string(_npc_actual_angle));
+0096:                         trace(_text + "  /  Angle: " + string(_angle_diff) + _sign + string(_npc_actual_angle));
+
+CODE gml_GlobalScript_can_go_to_map
+...
+0004:     {
+0005:         scr_draw_text_with_box("You cant leave with a container in the inventory.");
+0006:         return false;
+
+CODE gml_GlobalScript_class_ui_context_menu_button
+...
+0046:         draw_set_alpha(_alpha);
+0047:         draw_text((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, __label);
+0048:         draw_set_color(_oldColor);
+
+CODE gml_GlobalScript_class_ui_icon_toggle_button
+...
+0268:             draw_set_font_language(language_resolve_font(__font));
+0269:             draw_text_ext(_text_x + global.language_font_offset.x, _text_y + global.language_font_offset.y, _label, -1, __wrapWidth);
+0270:
+
+CODE gml_GlobalScript_class_ui_inventory
+...
+0338:                 {
+0339:                     scr_draw_text_with_box("Position already occupied!");
+0340:                     exit;
+...
+0347:                 {
+0348:                     scr_draw_text_with_box("You can't split containers.");
+0349:                     exit;
+...
+0393:             {
+0394:                 scr_draw_text_with_box("You can't merge containers.");
+0395:                 exit;
+
+CODE gml_GlobalScript_class_ui_item
+...
+0324:                 draw_set_color(0);
+0325:                 draw_text(_x, _y + 8 + 4, _search_per_str);
+0326:                 draw_set_color(16777215);
+0327:                 draw_text(_x, _y + 8, _search_per_str);
+0328:                 draw_set_color(16777215);
+...
+0405:                 draw_set_color(0);
+0406:                 draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16 + 4, _amount);
+0407:                 draw_set_color(16777215);
+0408:                 draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16, _amount);
+0409:                 draw_set_color(16777215);
+
+CODE gml_GlobalScript_class_ui_loot_crafting
+...
+0050:             draw_set_color(0);
+0051:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16 + 4, __lootStruct.quantity);
+0052:             draw_set_color(__fulfilled ? 16777215 : 8421504);
+0053:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16, __lootStruct.quantity);
+0054:             draw_set_halign(0);
+
+CODE gml_GlobalScript_class_ui_loot_crafting_requirement
+...
+0033:             draw_set_color(0);
+0034:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16 + 4, _total_amount);
+0035:             draw_set_color(_color);
+0036:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16, _total_amount);
+0037:             var _font_height = string_height("M") * 0.6;
+...
+0041:             draw_set_color(0);
+0042:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + _font_height + 16 + 4, __lootStruct.quantity);
+0043:             draw_set_color(16777215);
+0044:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + _font_height + 16, __lootStruct.quantity);
+0045:             draw_set_halign(0);
+
+CODE gml_GlobalScript_class_ui_loot_debug_spawner
+...
+0025:             _text = string_replace(_text, "[ITEM_QUANTITY]", string(_quantity));
+0026:             scr_draw_text_with_box(_text, false);
+0027:         }
+...
+0029:         {
+0030:             scr_draw_text_with_box("Not enough inventory space!");
+0031:         }
+
+CODE gml_GlobalScript_class_ui_loot_installed_mod
+...
+0034:             draw_set_color(0);
+0035:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16 + 4, __lootStruct.quantity);
+0036:             draw_set_color(16777215);
+0037:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16, __lootStruct.quantity);
+0038:             draw_set_halign(0);
+
+CODE gml_GlobalScript_class_ui_loot_modding
+...
+0039:             draw_set_color(0);
+0040:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16 + 4, __lootStruct.quantity);
+0041:             draw_set_color(16777215);
+0042:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16, __lootStruct.quantity);
+0043:             draw_set_halign(0);
+
+CODE gml_GlobalScript_class_ui_loot_trader
+...
+0024:                     var _text = language_get_string("trade.unlocked_at_reputation_level");
+0025:                     scr_draw_text_with_box(string_replace(_text, "[LOOT_LEVEL]", string(__lootStruct.min_level)), false);
+0026:                 }
+...
+0117:             draw_set_color(0);
+0118:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16 + 4, __lootStruct.quantity);
+0119:             draw_set_color(_hoverColour);
+0120:             draw_text(__drawRight + global.language_font_offset.x, __drawBottom + global.language_font_offset.y + 16, __lootStruct.quantity);
+0121:             draw_set_color(16777215);
+
+CODE gml_GlobalScript_class_ui_minimap_extraction_marker
+...
+0018:             draw_set_valign(1);
+0019:             scr_draw_text_outlined(0.5 * (__drawLeft + __drawRight), 0.5 * (__drawTop + __drawBottom), language_get_string(__tooltip_popup_text), 16777215, 0, 1, 1);
+0020:         }
+
+CODE gml_GlobalScript_class_ui_minimap_interesting_marker
+...
+0020:             draw_set_valign(1);
+0021:             scr_draw_text_outlined(0.5 * (__drawLeft + __drawRight), 0.5 * (__drawTop + __drawBottom), language_get_string(__tooltip_popup_text), 16777215, 0, 1, 1);
+0022:         }
+
+CODE gml_GlobalScript_class_ui_minimap_quest_marker
+...
+0032:                             draw_set_valign(1);
+0033:                             scr_draw_text_outlined(0.5 * (__drawLeft + __drawRight), 0.5 * (__drawTop + __drawBottom), language_get_string(__tooltip_popup_text), 16777215, 0, 1, 1);
+0034:                         }
+
+CODE gml_GlobalScript_class_ui_pda_hp_bar
+...
+0055:         language_set_font(UnknownEnum.Value_4);
+0056:         draw_text(_right_x + 8 + global.language_font_offset.x, __drawTop + global.language_font_offset.y, concat(_value, "/", string(_max)));
+0057:
+...
+0059:         {
+0060:             draw_text(_right_x + 8 + global.language_font_offset.x, __drawTop + global.language_font_offset.y + 40, concat(_wound_value, " ", _wound_name));
+0061:             draw_set_color(_wound_color);
+
+CODE gml_GlobalScript_class_ui_pda_skill_bar
+...
+0025:             draw_set_valign(1);
+0026:             draw_text((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, "Specialize");
+0027:             draw_set_halign(0);
+...
+0034:             var _statIndex = skill_get_specialization(__skill);
+0035:             draw_text(__drawLeft + global.language_font_offset.x, (__drawTop - 10) + global.language_font_offset.y, skill_get_name(_statIndex));
+0036:             var _level = skill_get_level(_statIndex);
+
+CODE gml_GlobalScript_class_ui_pda_skill_specialize
+...
+0024:         language_set_font(UnknownEnum.Value_4);
+0025:         draw_text((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, __drawTop + global.language_font_offset.y, skill_get_name(__skill));
+0026:         draw_set_color(16777215);
+...
+0028:         language_set_font(UnknownEnum.Value_4);
+0029:         draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y + 20, skill_get_description_a(__skill), -3, __drawRight - __drawLeft - 10);
+0030:
+
+CODE gml_GlobalScript_class_ui_text
+...
+0066:             draw_set_color(0);
+0067:             draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y + 4, _label, global.language_font_offset.linebreak_height, 999999);
+0068:             draw_set_color(_color);
+...
+0075:             var _d = 4 * outlineThickness;
+0076:             draw_text_ext(_x - _d, _y, _label, global.language_font_offset.linebreak_height, 999999);
+0077:             draw_text_ext(_x, _y - _d, _label, global.language_font_offset.linebreak_height, 999999);
+0078:             draw_text_ext(_x + _d, _y, _label, global.language_font_offset.linebreak_height, 999999);
+0079:             draw_text_ext(_x, _y + _d, _label, global.language_font_offset.linebreak_height, 999999);
+0080:             draw_set_color(_color);
+...
+0082:
+0083:         draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, _label, global.language_font_offset.linebreak_height, 999999);
+0084:         draw_set_color(_oldColor);
+
+CODE gml_GlobalScript_class_ui_text_action
+...
+0075:                 if (__wrap && __wrapWidth > 0)
+0076:                     draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y + 4, _label, -1, __wrapWidth);
+0077:                 else
+0078:                     draw_text((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y + 4, _label);
+0079:
+...
+0090:                 {
+0091:                     draw_text_ext(_x - _d, _y, _label, -1, __wrapWidth);
+0092:                     draw_text_ext(_x, _y - _d, _label, -1, __wrapWidth);
+0093:                     draw_text_ext(_x + _d, _y, _label, -1, __wrapWidth);
+0094:                     draw_text_ext(_x, _y + _d, _label, -1, __wrapWidth);
+0095:                 }
+...
+0097:                 {
+0098:                     draw_text(_x - _d, _y, _label);
+0099:                     draw_text(_x, _y - _d, _label);
+0100:                     draw_text(_x + _d, _y, _label);
+0101:                     draw_text(_x, _y + _d, _label);
+0102:                 }
+...
+0107:             if (__wrap && __wrapWidth > 0)
+0108:                 draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, _label, -1, __wrapWidth);
+0109:             else
+0110:                 draw_text((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, _label);
+0111:         }
+
+CODE gml_GlobalScript_class_ui_text_button
+...
+0099:         draw_set_alpha(_alpha);
+0100:         draw_text((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, _label);
+0101:
+
+CODE gml_GlobalScript_class_ui_toggle_button
+...
+0185:         draw_set_font_language(language_resolve_font(__font));
+0186:         draw_text_ext(_text_x + global.language_font_offset.x, _text_y + global.language_font_offset.y, _label, -1, __wrapWidth);
+0187:
+
+CODE gml_GlobalScript_class_ui_tooltip_meter
+...
+0049:         draw_set_valign(1);
+0050:         draw_text(__drawLeft + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, __label);
+0051:         var _barLeft = floor(__drawLeft + 250);
+...
+0064:         draw_sprite_ext(s_hud_inv_stat, 1, _barLeft, _barTop, 4, 4, 0, 16777215, 1);
+0065:         draw_text(_barRight + global.language_font_offset.x + 20, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, valueLabel);
+0066:         draw_set_color(_oldColor);
+
+CODE gml_GlobalScript_class_ui_tooltip_text
+...
+0076:         draw_set_valign(1);
+0077:         draw_text(__drawLeft + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, language_get_string(__label));
+0078:
+...
+0108:
+0109:         draw_text(__drawLeft + global.language_font_offset.x + uiGetData().tooltip_column_x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, _valueLabel);
+0110:         draw_set_color(_oldColor);
+
+CODE gml_GlobalScript_crafting_craft
+...
+0010:     {
+0011:         scr_draw_text_with_box("You already have this module installed");
+0012:         exit;
+...
+0016:     {
+0017:         scr_draw_text_with_box("You have to install previous levels first");
+0018:         exit;
+...
+0022:     {
+0023:         scr_draw_text_with_box("Not enough inventory space!");
+0024:         exit;
+...
+0033:     _text = string_replace(_text, "[ITEM_AMOUNT]", string(arg0.quantity));
+0034:     scr_draw_text_with_box(_text, false);
+0035:     blacksmith_achievement();
+
+CODE gml_GlobalScript_crafting_meet_requirements
+...
+0038:             if (arg2)
+0039:                 scr_draw_text_with_box("You don't have the required base module");
+0040:
+...
+0056:                 if (arg2)
+0057:                     scr_draw_text_with_box("You don't have enough raw materials");
+0058:
+
+CODE gml_GlobalScript_crafting_repair
+...
+0019:     _text = string_replace(_text, "[ITEM_DURABILITY]", loot_get_durability(arg0));
+0020:     scr_draw_text_with_box(_text);
+0021:     stat_increment("tot_items_repaired");
+
+CODE gml_GlobalScript_debug_menu
+...
+0079:         faction_add_rep("Player", "Green Army", 50);
+0080:         scr_draw_text_with_box("Reputation with Green Army increased by 50", false);
+0081:     }), __debug_menu_action("+50 rep Crimson Corp.", function()
+...
+0083:         faction_add_rep("Player", "Crimson Corporation", 50);
+0084:         scr_draw_text_with_box("Reputation with Crimson Corporation increased by 50", false);
+0085:     }), __debug_menu_action("+1000 XP", function()
+...
+0127:             obj_meteo_controller.alarm[1] = 1;
+0128:             scr_draw_text_with_box("Emission started");
+0129:         }
+...
+0162:         {
+0163:             scr_draw_text_with_box("Cannot use free camera when the player is busy");
+0164:         }
+...
+0173:
+0174:     scr_draw_text_with_box("DEBUG: only works in a raid", false);
+0175:     return false;
+...
+0212:     buffer_delete(_buffer);
+0213:     scr_draw_text_with_box("DEBUG: saved Missing_Translations.txt", false);
+0214: }
+...
+0295:         if (_entry.kind == "toggle")
+0296:             scr_draw_text_with_box("DEBUG " + _entry.label + ": " + (debug_menu_entry_is_on(_entry) ? "ON" : "OFF"), false);
+0297:     }
+...
+0324:     {
+0325:         scr_draw_text_with_box("Cannot open the debug menu when the player is busy", false);
+0326:         exit;
+
+CODE gml_GlobalScript_dialogue_logic_give_prologue_letter_to_barman
+...
+0005:     global.player_money += _amount;
+0006:     scr_draw_text_with_box("You have received 10000 Roubles");
+0007:
+
+CODE gml_GlobalScript_draw_text_outlined_with_control
+...
+0039:
+0040:     scr_draw_text_outlined(_use_x, _use_y, arg2, arg4, 0, 1, 1);
+0041:     return [_use_x, _use_y, _width_total, _height_total];
+
+CODE gml_GlobalScript_end_game_create_white_hud
+...
+0068:             follow = UnknownEnum.Value_1;
+0069:             camera_set_view_size(view_camera[0], 480, 270);
+0070:         }
+
+CODE gml_GlobalScript_faction_join
+...
+0016:                     player_set_local_state(scr_player_state_move);
+0017:                     scr_draw_text_with_box("You've enlisted with the Green Army");
+0018:                     faction_add_rep("Player", "Crimson Corporation", 0);
+...
+0022:                     if (global.faction_joined == "Green Army")
+0023:                         scr_draw_text_with_box("You have already enlisted with the Green Army");
+0024:
+0025:                     if (global.faction_joined == "Crimson Corporation")
+0026:                         scr_draw_text_with_box("You have already joined the Crimson Corporation");
+0027:                 }
+...
+0030:             {
+0031:                 scr_draw_text_with_box("You have already joined the Crimson Corporation");
+0032:             }
+...
+0034:             {
+0035:                 scr_draw_text_with_box(language_get_string("ui.popup.minimum_required_reputation") + ": " + "450");
+0036:             }
+...
+0051:                     player_set_local_state(scr_player_state_move);
+0052:                     scr_draw_text_with_box("You've joined the Crimson Corporation");
+0053:                     faction_add_rep("Player", "Green Army", 0);
+...
+0057:                     if (global.faction_joined == "Green Army")
+0058:                         scr_draw_text_with_box("You have already enlisted with the Green Army");
+0059:
+0060:                     if (global.faction_joined == "Crimson Corporation")
+0061:                         scr_draw_text_with_box("You have already joined the Crimson Corporation");
+0062:                 }
+...
+0065:             {
+0066:                 scr_draw_text_with_box("You have already joined the Green Army");
+0067:             }
+...
+0069:             {
+0070:                 scr_draw_text_with_box(language_get_string("ui.popup.minimum_required_reputation") + ": " + "450");
+0071:             }
+
+CODE gml_GlobalScript_inventory_use_quick_slot
+...
+0037:                     _player.radiation_accumulata += _factor * item_consumable_get_radiation(_item);
+0038:                     scr_draw_text_with_box(item_get_name(_item) + " consumed");
+0039:                 }
+
+CODE gml_GlobalScript_keybind_reset_to_defaults
+...
+0011:     db_close();
+0012:     scr_draw_text_with_box("All controls have been reset");
+0013: }
+
+CODE gml_GlobalScript_keybind_start
+...
+0002: {
+0003:     scr_draw_text_with_box("Waiting for input...");
+0004:
+
+CODE gml_GlobalScript_keybind_update
+...
+0049:                 global.kb_now[keybind_target] = _key_pressed;
+0050:                 scr_draw_text_with_box("Key set");
+0051:                 db_open("local settings");
+...
+0059:             {
+0060:                 scr_draw_text_with_box("Invalid key");
+0061:                 keybind_active = false;
+...
+0066:             {
+0067:                 scr_draw_text_with_box("Key already used");
+0068:                 keybind_active = false;
+...
+0073:             {
+0074:                 scr_draw_text_with_box("This key doesn't accept a mouse button");
+0075:                 keybind_active = false;
+
+CODE gml_GlobalScript_loot_action_consume_now
+...
+0017:         var _translation = language_get_string("player.action.item_consumed");
+0018:         scr_draw_text_with_box(string_replace(_translation, "[ITEM_NAME]", _item_name), false);
+0019:     }
+
+CODE gml_GlobalScript_loot_action_container_collect
+...
+0004:     {
+0005:         scr_draw_text_with_box("You can Auto Collect only in the bunker");
+0006:         exit;
+
+CODE gml_GlobalScript_loot_action_execute
+...
+0023:             {
+0024:                 scr_draw_text_with_box("You can't scrap items here");
+0025:             }
+...
+0043:         case "Detach att 4":
+0044:             scr_draw_text_with_box(arg1);
+0045:
+
+CODE gml_GlobalScript_loot_action_scrap_now
+...
+0017:     {
+0018:         scr_draw_text_with_box("Not enough inventory space to scrap this item");
+0019:         exit;
+
+CODE gml_GlobalScript_loot_action_unload_now
+...
+0015:         if (!arg1)
+0016:             scr_draw_text_with_box("This weapon has no ammo");
+0017:
+...
+0022:     {
+0023:         scr_draw_text_with_box("Not enough inventory space to unload this weapon");
+0024:         return false;
+
+CODE gml_GlobalScript_loot_action_use_now
+...
+0028:             {
+0029:                 scr_draw_text_with_box("This container is empty");
+0030:                 exit;
+...
+0065:                             var _durability_new = durability;
+0066:                             scr_draw_text_with_box("Weapon repaired");
+0067:                             loot_decrement(arg0);
+...
+0075:                         {
+0076:                             scr_draw_text_with_box("The weapon's condition is too low for this repair kit");
+0077:                         }
+...
+0079:                         {
+0080:                             scr_draw_text_with_box("The weapon's condition is too high for this repair kit");
+0081:                         }
+...
+0084:                     {
+0085:                         scr_draw_text_with_box("This repair kit doesn't match the weapon's caliber");
+0086:                     }
+...
+0111:                             var _durability_new = durability;
+0112:                             scr_draw_text_with_box("Armor repaired");
+0113:                             loot_decrement(arg0);
+...
+0121:                         {
+0122:                             scr_draw_text_with_box("The armor's condition is too low for this repair kit");
+0123:                         }
+...
+0125:                         {
+0126:                             scr_draw_text_with_box("The armor's condition is too high for this repair kit");
+0127:                         }
+...
+0130:                     {
+0131:                         scr_draw_text_with_box("Armor class doesn't match with the repair kit");
+0132:                     }
+...
+0221:             else
+0222:                 scr_draw_text_with_box("You can't use this book: max level reached");
+0223:
+...
+0268:             {
+0269:                 scr_draw_text_with_box("You can only use this item in the bunker");
+0270:             }
+...
+0285:             {
+0286:                 scr_draw_text_with_box("You can not use this item in the bunker!");
+0287:             }
+...
+0300:                 {
+0301:                     scr_draw_text_with_box("Cannot upgrade storage while stash is open!");
+0302:                     exit;
+...
+0335:
+0336:                         scr_draw_text_with_box("The module has been installed");
+0337:                         loot_decrement(arg0);
+...
+0342:                     {
+0343:                         scr_draw_text_with_box("Module and building kit levels do not match");
+0344:                     }
+...
+0347:                 {
+0348:                     scr_draw_text_with_box("You don't have this module installed");
+0349:                 }
+...
+0352:             {
+0353:                 scr_draw_text_with_box("You can install modules only in the bunker");
+0354:             }
+...
+0367:                 {
+0368:                     scr_draw_text_with_box("Cannot upgrade storage while stash is open!");
+0369:                     exit;
+...
+0372:                 scr_increase_storage_slot(1);
+0373:                 scr_draw_text_with_box("Stash upgraded");
+0374:                 loot_decrement(arg0);
+...
+0377:             {
+0378:                 scr_draw_text_with_box("You can only use this item in the bunker");
+0379:             }
+...
+0397:         {
+0398:             scr_draw_text_with_box("You can only use this item in the bunker");
+0399:         }
+...
+0410:                 loot_decrement(arg0);
+0411:                 scr_draw_text_with_box("The module has been installed");
+0412:             }
+...
+0414:             {
+0415:                 scr_draw_text_with_box("You can only use this item in the bunker");
+0416:             }
+...
+0427:             {
+0428:                 scr_draw_text_with_box("Failed to get a free spot. Please try again.");
+0429:             }
+...
+0438:                 ds_list_add(global.list_intresting_y, _struct.gy + lengthdir_y(_off, _dir));
+0439:                 scr_draw_text_with_box("Stash location added to the minimap.");
+0440:             }
+...
+0443:         {
+0444:             scr_draw_text_with_box("You can only use this item in the swamp");
+0445:         }
+
+CODE gml_GlobalScript_loot_weapon_mod_add
+...
+0015:         {
+0016:             scr_draw_text_with_box("You have to uninstall the attachments on the handguard");
+0017:             return false;
+...
+0036:         {
+0037:             scr_draw_text_with_box("Not enough inventory space!");
+0038:             return false;
+
+CODE gml_GlobalScript_loot_weapon_mod_remove
+...
+0028:         {
+0029:             scr_draw_text_with_box("You have to uninstall the muzzle flash");
+0030:             return false;
+...
+0034:         {
+0035:             scr_draw_text_with_box("You have to uninstall the handguard");
+0036:             return false;
+...
+0043:         {
+0044:             scr_draw_text_with_box("You have to uninstall the attachments on the handguard");
+0045:             return false;
+...
+0052:         {
+0053:             scr_draw_text_with_box("Not enough inventory space!");
+0054:         }
+
+CODE gml_GlobalScript_npc_dialogue_drink
+...
+0010:     {
+0011:         scr_draw_text_with_box("Not enough roubles");
+0012:         exit;
+...
+0016:     _player.thirst = 100;
+0017:     scr_draw_text_with_box("You are no longer thirsty");
+0018:     audio_play_sound(snd_ui_click_text_npc, 9, false);
+
+CODE gml_GlobalScript_npc_dialogue_feed
+...
+0010:     {
+0011:         scr_draw_text_with_box("Not enough roubles");
+0012:         exit;
+...
+0016:     _player.energy = 100;
+0017:     scr_draw_text_with_box("You are no longer hungry");
+0018:     audio_play_sound(snd_ui_click_text_npc, 9, false);
+
+CODE gml_GlobalScript_npc_dialogue_free_equipment
+...
+0119:     if (_hardcore == false)
+0120:         scr_draw_text_with_box("You can only receive equipment by activating hardcore difficulty options");
+0121: }
+
+CODE gml_GlobalScript_npc_dialogue_heal_hp
+...
+0010:     {
+0011:         scr_draw_text_with_box("Not enough roubles");
+0012:         exit;
+...
+0017:     _player.bleed = 0;
+0018:     scr_draw_text_with_box("You have been healed");
+0019:     audio_play_sound(snd_ui_click_text_npc, 9, false);
+
+CODE gml_GlobalScript_npc_dialogue_heal_rad
+...
+0010:     {
+0011:         scr_draw_text_with_box("Not enough roubles");
+0012:         exit;
+...
+0016:     _player.radiation_accumulata = 0;
+0017:     scr_draw_text_with_box("You have been healed");
+0018:     audio_play_sound(snd_ui_click_text_npc, 9, false);
+
+CODE gml_GlobalScript_npc_dialogue_heal_wound
+...
+0010:     {
+0011:         scr_draw_text_with_box("Not enough roubles");
+0012:         exit;
+...
+0016:     _player.wound = 0;
+0017:     scr_draw_text_with_box("You have been healed");
+0018:     audio_play_sound(snd_ui_click_text_npc, 9, false);
+
+CODE gml_GlobalScript_npc_dialogue_map_go
+...
+0046:                 {
+0047:                     scr_draw_text_with_box("Not yet unlocked");
+0048:                     exit;
+...
+0055:                 {
+0056:                     scr_draw_text_with_box("Not yet unlocked");
+0057:                     exit;
+...
+0064:                 {
+0065:                     scr_draw_text_with_box("Not yet unlocked");
+0066:                     exit;
+...
+0073:                 {
+0074:                     scr_draw_text_with_box("Not yet unlocked");
+0075:                     exit;
+...
+0082:                 {
+0083:                     scr_draw_text_with_box("Not yet unlocked");
+0084:                     exit;
+
+CODE gml_GlobalScript_npc_dialogue_quest_accept
+...
+0008:     {
+0009:         scr_draw_text_with_box("You already have this quest!");
+0010:         exit;
+...
+0019:         _text = string_replace(_text, "[REPUTATION_MINIMUM]", string(_quest_data.rep_min));
+0020:         scr_draw_text_with_box(_text, false);
+0021:         exit;
+...
+0039:     {
+0040:         scr_draw_text_with_box("You have reached the max task limit!");
+0041:         exit;
+...
+0047:     {
+0048:         scr_draw_text_with_box("Not enough inventory space!");
+0049:         exit;
+...
+0066:     _text = string_replace(_text, "[QUEST_NAME]", language_get_string(variable_struct_get(global.quest_database, _quest_id).name));
+0067:     scr_draw_text_with_box(_text);
+0068:     _i = 0;
+...
+0078:         _text = string_replace(_text, "[ITEM_QUANTITY]", string(_amount));
+0079:         scr_draw_text_with_box(_text, false);
+0080:         _i++;
+
+CODE gml_GlobalScript_npc_dialogue_quest_turn_in
+...
+0024:     {
+0025:         scr_draw_text_with_box("You have not accepted this task yet!");
+0026:         exit;
+...
+0034:         {
+0035:             scr_draw_text_with_box("You have not completed this task yet!");
+0036:             exit;
+...
+0044:     {
+0045:         scr_draw_text_with_box("You have to choose an item as your reward!");
+0046:         exit;
+...
+0054:     {
+0055:         scr_draw_text_with_box("Not enough inventory space!");
+0056:         exit;
+
+CODE gml_GlobalScript_npc_dialogue_repair
+...
+0009:     {
+0010:         scr_draw_text_with_box("No armor in the slot");
+0011:         exit;
+...
+0017:     {
+0018:         scr_draw_text_with_box("Not enough Roubles");
+0019:         exit;
+...
+0023:     {
+0024:         scr_draw_text_with_box("Armor class is too high");
+0025:         exit;
+...
+0037:     audio_play_sound(snd_ui_click_text_npc, 9, false);
+0038:     scr_draw_text_with_box("Armor repaired");
+0039:
+
+CODE gml_GlobalScript_player_action_change_ammo
+...
+0051:         var _t = language_get_string("ammo.type.currently_using") + " " + _t_ammo;
+0052:         scr_draw_text_with_box(_t);
+0053:         ds_list_clear(global.list_ammo_id);
+
+CODE gml_GlobalScript_player_action_change_fire_mode
+...
+0010:             player_loadout_set_fire_mode(weapon_slot_now, "semi_automatic");
+0011:             scr_draw_text_with_box(_t, false);
+0012:         }
+...
+0016:             player_loadout_set_fire_mode(weapon_slot_now, "automatic");
+0017:             scr_draw_text_with_box(_t, false);
+0018:         }
+...
+0021:     {
+0022:         scr_draw_text_with_box(_t_ammo, false);
+0023:     }
+
+CODE gml_GlobalScript_player_action_interact
+...
+0199:                 {
+0200:                     scr_draw_text_with_box("ui.not_enough_inventory_space");
+0201:                     break;
+...
+0207:                 var _pickup_text = string_replace(language_get_string("ui.popup.item_added_to_inventory"), "[ITEM]", item_get_name("letter_zs2"));
+0208:                 scr_draw_text_with_box(_pickup_text, false);
+0209:             }
+...
+0315:                 inventory_remove_item("repair_radio_tower", 1);
+0316:                 scr_draw_text_with_box("Quest completed!");
+0317:             }
+...
+0352:                 inventory_remove_item("scientific_analyzer", 1);
+0353:                 scr_draw_text_with_box("Quest completed!");
+0354:             }
+...
+0369:                 inventory_remove_item("repair_radio_tower", 1);
+0370:                 scr_draw_text_with_box("Quest completed!");
+0371:             }
+...
+0382:             obj_controller.alarm[1] = 1;
+0383:             scr_draw_text_with_box("Quest completed!");
+0384:             break;
+...
+0399:                 inventory_remove_item("camera_crimson_quest", 1);
+0400:                 scr_draw_text_with_box("Quest completed!");
+0401:             }
+...
+0443:                 global.luci_natale_on = false;
+0444:                 scr_draw_text_with_box("Lights OFF");
+0445:             }
+...
+0448:                 global.luci_natale_on = true;
+0449:                 scr_draw_text_with_box("Lights ON");
+0450:             }
+...
+0477:
+0478:             scr_draw_text_with_box(language_get_string("ui.lights_1_color") + " " + string(_colore_now), false);
+0479:             break;
+...
+0497:
+0498:             scr_draw_text_with_box(language_get_string("ui.lights_2_color") + " " + string(_colore_now), false);
+0499:             break;
+...
+0522:
+0523:             scr_draw_text_with_box(language_get_string("ui.lights_mode") + " - " + string(global.luci_natale_mode), false);
+0524:             break;
+...
+0537:             db_close();
+0538:             scr_draw_text_with_box(language_get_string("ui.lights_timer") + " - " + string(global.luci_natale_timer), false);
+0539:             break;
+...
+0660:
+0661:             scr_draw_text_with_box("All dummies resetted");
+0662:             break;
+...
+0665:             global.sr_class_now = 0;
+0666:             scr_draw_text_with_box("No armor selected");
+0667:             break;
+...
+0670:             global.sr_class_now = 1;
+0671:             scr_draw_text_with_box("Class 1 armor selected");
+0672:             break;
+...
+0675:             global.sr_class_now = 2;
+0676:             scr_draw_text_with_box("Class 2 armor selected");
+0677:             break;
+...
+0680:             global.sr_class_now = 3;
+0681:             scr_draw_text_with_box("Class 3 armor selected");
+0682:             break;
+...
+0685:             global.sr_class_now = 4;
+0686:             scr_draw_text_with_box("Class 4 armor selected");
+0687:             break;
+...
+0690:             global.sr_class_now = 5;
+0691:             scr_draw_text_with_box("Class 5 armor selected");
+0692:             break;
+...
+0695:             global.sr_class_now = 6;
+0696:             scr_draw_text_with_box("Class 6 armor selected");
+0697:             break;
+
+CODE gml_GlobalScript_player_action_reload
+...
+0081:                         _text = string_replace(_text, "[ITEM_NAME]", item_get_name(_alternative_ammo_item));
+0082:                         scr_draw_text_with_box(_text, false);
+0083:                     }
+...
+0112:             var _text = language_get_string("ui.no_ammo_reload");
+0113:             scr_draw_text_with_box(string_replace(_text, "[ITEM_NAME]", item_get_name(_current_ammo_item)));
+0114:         }
+
+CODE gml_GlobalScript_player_action_shoot
+...
+0218:         if (!instance_exists(obj_draw_something))
+0219:             scr_draw_text_with_box("Essential parts of the weapon are missing");
+0220:     }
+...
+0240:         if (mouse_check_button_pressed(1) || obj_gamepad.action[UnknownEnum.Value_27].pressed)
+0241:             scr_draw_text_with_box("This is a safe zone!");
+0242:     }
+
+CODE gml_GlobalScript_player_step_personal_stats
+...
+0289:             draw_set_alpha(_a);
+0290:             draw_text(87 + global.language_font_offset.x, 50 + global.language_font_offset.y + (_row * 11), _m.text);
+0291:             _row += 1;
+
+CODE gml_GlobalScript_player_step_shooting_range
+...
+0079:         {
+0080:             scr_draw_text_with_box("Invalid location");
+0081:         }
+
+CODE gml_GlobalScript_quest_check_state
+...
+0022:                         var _t = language_get_string("quest.sub.sub_task") + ": - " + language_get_string(variable_struct_get(global.quest_database, _quest_id).name) + " - " + language_get_string("quest.completed");
+0023:                         scr_draw_text_with_box(_t, false);
+0024:                     }
+...
+0043:                     var _t = language_get_string("quest.quest") + ": - " + language_get_string(variable_struct_get(global.quest_database, _quest_id).name) + " - " + language_get_string("quest.completed_lower_exclaim");
+0044:                     scr_draw_text_with_box(_t, false);
+0045:                 }
+
+CODE gml_GlobalScript_quest_log_remove
+...
+0009:     {
+0010:         scr_draw_text_with_box("You cannot remove this quest");
+0011:         exit;
+...
+0015:     {
+0016:         scr_draw_text_with_box("You can only remove quests in the bunker");
+0017:         exit;
+
+CODE gml_GlobalScript_radio_add_cassette
+...
+0006:     {
+0007:         scr_draw_text_with_box("No Casssette found");
+0008:         return -4;
+...
+0013:     radio_unlock_track(_track_id);
+0014:     scr_draw_text_with_box("Track Unlocked");
+0015:     return _track_id;
+
+CODE gml_GlobalScript_radio_track_name_pop_up
+...
+0005:     var _text = _name + " - " + _artist;
+0006:     scr_draw_text_with_box(_text);
+0007: }
+
+CODE gml_GlobalScript_saveslot_load
+...
+0012:             db_unload("shared");
+0013:             scr_draw_text_with_box("Savedata is from a newer version of the game");
+0014:         }
+...
+0017:             db_unload("shared");
+0018:             scr_draw_text_with_box("Savedata is from a legacy version of the game");
+0019:         }
+...
+0029:     {
+0030:         scr_draw_text_with_box("No file found");
+0031:     }
+
+CODE gml_GlobalScript_saveslot_resume
+...
+0008:     {
+0009:         scr_draw_text_with_box("No file found");
+0010:         return false;
+
+CODE gml_GlobalScript_scr_achievements
+...
+0018:             variable_struct_set(global.achievement_qa_tracking, arg0, true);
+0019:             scr_draw_text_with_box("Achievement: " + arg0);
+0020:         }
+
+CODE gml_GlobalScript_scr_barra_testo_draw
+...
+0014:     {
+0015:         surface_testo = surface_create(testo_surface_w[i], text_h);
+0016:         surface_set_target(surface_testo);
+0017:         draw_clear_alpha(0, 0);
+0018:         draw_text_ext(global.language_font_offset.x, global.language_font_offset.y, text_, 12, testo_surface_w[i]);
+0019:         surface_reset_target();
+0020:     }
+
+CODE gml_GlobalScript_scr_draw_geiger_counter
+...
+0038:         var rad_t = string(c) + " mSv";
+0039:         draw_text(amount_x + global.language_font_offset.x, amount_y + global.language_font_offset.y, rad_t);
+0040:     }
+
+CODE gml_GlobalScript_scr_draw_skill
+...
+0014:             draw_set_halign(1);
+0015:             draw_text(xx + global.language_font_offset.x + 40, yy + global.language_font_offset.y + 5, "specialize");
+0016:         }
+...
+0025:             draw_set_halign(1);
+0026:             draw_text(xx + global.language_font_offset.x + 40, yy + global.language_font_offset.y + 5, "specialize");
+0027:         }
+...
+0044:         var name_ = global.sk_name[id_skill];
+0045:         draw_text(xx + global.language_font_offset.x, yy + global.language_font_offset.y, name_);
+0046:         var w = sprite_get_width(s_pda_skill_level) + 2;
+
+CODE gml_GlobalScript_scr_draw_skill_trait
+...
+0011:     var name_ = arg3;
+0012:     draw_text(xx, yy, name_);
+0013:     var w = sprite_get_width(s_pda_skill_level) + 2;
+
+CODE gml_GlobalScript_scr_draw_surface_cover
+...
+0013:         if (!surface_exists(obj_minimap.surface_cover))
+0014:             obj_minimap.surface_cover = surface_create(surf_w, surf_h);
+0015:
+0016:         surface_set_target(obj_minimap.surface_cover);
+0017:         draw_clear_alpha(0, 0);
+...
+0028:
+0029:         surface_reset_target();
+0030:     }
+
+CODE gml_GlobalScript_scr_draw_text
+...
+0013:     var substring = string_copy(text_, 1, text_counter);
+0014:     draw_text_ext(arg1, arg2, substring, 11, arg3);
+0015: }
+
+CODE gml_GlobalScript_scr_draw_text_outlined
+...
+0009:     var o = arg6;
+0010:     draw_text_transformed_color(xx + o, yy, t, s, s, 0, c2, c2, c2, c2, 1);
+0011:     draw_text_transformed_color(xx - o, yy, t, s, s, 0, c2, c2, c2, c2, 1);
+0012:     draw_text_transformed_color(xx - o, yy - o, t, s, s, 0, c2, c2, c2, c2, 1);
+0013:     draw_text_transformed_color(xx + o, yy - o, t, s, s, 0, c2, c2, c2, c2, 1);
+0014:     draw_text_transformed_color(xx - o, yy + o, t, s, s, 0, c2, c2, c2, c2, 1);
+0015:     draw_text_transformed_color(xx + o, yy + o, t, s, s, 0, c2, c2, c2, c2, 1);
+0016:     draw_text_transformed_color(xx, yy + o, t, s, s, 0, c2, c2, c2, c2, 1);
+0017:     draw_text_transformed_color(xx, yy - o, t, s, s, 0, c2, c2, c2, c2, 1);
+0018:     draw_text_transformed_color(xx, yy, t, s, s, 0, c1, c1, c1, c1, 1);
+0019: }
+
+CODE gml_GlobalScript_scr_draw_text_outlined_ext
+...
+0010:     var _a = arg7;
+0011:     draw_text_transformed_color(xx + o, yy, t, s, s, 0, c2, c2, c2, c2, _a);
+0012:     draw_text_transformed_color(xx - o, yy, t, s, s, 0, c2, c2, c2, c2, _a);
+0013:     draw_text_transformed_color(xx - o, yy - o, t, s, s, 0, c2, c2, c2, c2, _a);
+0014:     draw_text_transformed_color(xx + o, yy - o, t, s, s, 0, c2, c2, c2, c2, _a);
+0015:     draw_text_transformed_color(xx - o, yy + o, t, s, s, 0, c2, c2, c2, c2, _a);
+0016:     draw_text_transformed_color(xx + o, yy + o, t, s, s, 0, c2, c2, c2, c2, _a);
+0017:     draw_text_transformed_color(xx, yy + o, t, s, s, 0, c2, c2, c2, c2, _a);
+0018:     draw_text_transformed_color(xx, yy - o, t, s, s, 0, c2, c2, c2, c2, _a);
+0019:     draw_text_transformed_color(xx, yy, t, s, s, 0, c1, c1, c1, c1, _a);
+0020: }
+
+CODE gml_GlobalScript_scr_draw_text_sopra_character
+...
+0009:     var cc2 = 1710618;
+0010:     draw_text_color(id_.x + global.language_font_offset.x, (id_.y + global.language_font_offset.y) - 18, t, cc2, cc2, cc2, cc2, 1);
+0011:     draw_text_color(id_.x + global.language_font_offset.x, (id_.y + global.language_font_offset.y) - 19, t, cc, cc, cc, cc, 1);
+0012: }
+
+CODE gml_GlobalScript_scr_level_up_skill
+...
+0038:                     _text = string_replace(_text, "[SKILL_LEVEL]", get_skill_lvl);
+0039:                     scr_draw_text_with_box(_text, false);
+0040:                 }
+...
+0061:                     _text = string_replace(_text, "[SKILL_LEVEL]", get_skill_lvl);
+0062:                     scr_draw_text_with_box(_text, false);
+0063:                 }
+
+CODE gml_GlobalScript_scr_player_join_faction
+...
+0055:                 if (_joined == false)
+0056:                     scr_draw_text_with_box("You need 100 reputation with this faction");
+0057:
+...
+0063:                     _text = string_replace(_text, "[FACTION_NAME]", global.faction_name[faction_joined]);
+0064:                     scr_draw_text_with_box(_text, false);
+0065:                 }
+...
+0068:             {
+0069:                 scr_draw_text_with_box("You have already joined this faction");
+0070:             }
+...
+0072:             {
+0073:                 scr_draw_text_with_box("You can not join another faction");
+0074:             }
+
+CODE gml_GlobalScript_scr_player_state_move
+...
+0048:             {
+0049:                 scr_draw_text_with_box("Speed Reload not allowed with this magazine type.");
+0050:             }
+
+CODE gml_GlobalScript_scr_player_talk_document
+...
+0037:                         var _text = language_get_string("item.document.your_reputation_with_this_faction_has");
+0038:                         scr_draw_text_with_box(string_replace(_text, "[AMOUNT]", string(reputation_gain)), false);
+0039:                         player_set_local_state(scr_player_state_talk);
+
+CODE gml_GlobalScript_scr_respec_skill
+...
+0019:                 global.sk_lvl[_skill_id] = global.sk_lvl_max[_skill_id];
+0020:                 scr_draw_text_with_box("Skill successfully reset");
+0021:             }
+...
+0025:         {
+0026:             scr_draw_text_with_box("You can't use this book yet: no specialisation found");
+0027:             _destroy = false;
+
+CODE gml_GlobalScript_scr_scala_item_stat
+...
+0009:     var cosa_scalare = arg4;
+0010:     draw_text(xx + global.language_font_offset.x, yy + global.language_font_offset.y, arg2);
+0011:     draw_sprite(s_hud_inv_stat, 0, stat_valuex, stat_valuey);
+
+CODE gml_GlobalScript_scr_testo_con_box
+...
+0019:     draw_sprite_ext(s_testo_box, 0, (startx - 1) + text_w + 1, starty - 1, 1, text_h + 2, 0, colore_bordo, 1);
+0020:     draw_text_color(x, y + offsety + 1, cosa_scrivere, 0, 0, 0, 0, 1);
+0021:     draw_text(x, y + offsety, cosa_scrivere);
+0022: }
+
+CODE gml_GlobalScript_skills_update_masteries
+...
+0034:                 str = string_replace(str, "[TYPE]", UiGunTypeToHumanString(string(_type_str)));
+0035:                 scr_draw_text_with_box(str);
+0036:             }
+...
+0040:                 str = string_replace(str, "[TYPE]", UiGunTypeToHumanString(string(_type_str)));
+0041:                 scr_draw_text_with_box(str);
+0042:             }
+
+CODE gml_GlobalScript_surface_cache_fetch_weapon
+...
+0008:     {
+0009:         _surface = surface_create(96, 32);
+0010:         _surface_data.__surface = _surface;
+0011:         surface_set_target(_surface);
+0012:         draw_clear_alpha(0, 0);
+...
+0032:
+0033:         surface_reset_target();
+0034:     }
+
+CODE gml_GlobalScript_surface_ensure
+...
+0009:     if (!surface_exists(arg0))
+0010:         arg0 = surface_create(arg1, arg2);
+0011:
+
+CODE gml_GlobalScript_train_skin_sync
+...
+0023:     if (_new_skin_unlocked)
+0024:         scr_draw_text_with_box("You have unlocked a new train type.");
+0025:
+
+CODE gml_GlobalScript_ugc_upload
+...
+0009:         var _reason = (_detail == "") ? "" : (" (" + _detail + ")");
+0010:         scr_draw_text_with_box("Cannot upload: " + string(language_get_string(_check.error)) + _reason);
+0011:         return -1;
+...
+0017:     {
+0018:         scr_draw_text_with_box("Cannot upload: " + string(language_get_string(_check.error)));
+0019:         return -2;
+
+CODE gml_GlobalScript_uiClassScrollBox
+...
+0097:
+0098:     static __EnsureSurface = function()
+0099:     {
+...
+0112:         if (_new)
+0113:             __surface = __uiSurfaceCreate(self, __localRight - __localLeft, __localBottom - __localTop);
+0114:     };
+...
+0218:         __EnsureSurface();
+0219:         surface_set_target(__surface);
+0220:         draw_clear_alpha(0, 0);
+...
+0232:             {
+0233:                 _child.__Draw(-scrollX, -scrollY, arg2);
+0234:                 _i++;
+...
+0281:
+0282:         surface_reset_target();
+0283:         draw_surface(__surface, __drawLeft, __drawTop);
+0284:         __uiContextStackPop();
+
+CODE gml_GlobalScript_uiClassScrollBoxCredits
+...
+0077:
+0078:     static __EnsureSurface = function()
+0079:     {
+...
+0092:         if (_new)
+0093:             __surface = __uiSurfaceCreate(self, __localRight - __localLeft, __localBottom - __localTop);
+0094:     };
+...
+0177:         __EnsureSurface();
+0178:         surface_set_target(__surface);
+0179:         draw_clear_alpha(0, 0);
+...
+0191:             {
+0192:                 _child.__Draw(-scrollX, -scrollY, arg2);
+0193:                 _i++;
+...
+0240:
+0241:         surface_reset_target();
+0242:         draw_surface(__surface, __drawLeft, __drawTop);
+0243:         __uiContextStackPop();
+
+CODE gml_GlobalScript_uiClassScrollBoxMap
+...
+0080:
+0081:     static __EnsureSurface = function()
+0082:     {
+...
+0095:         if (_new)
+0096:             __surface = __uiSurfaceCreate(self, __localRight - __localLeft, __localBottom - __localTop);
+0097:     };
+...
+0201:         __EnsureSurface();
+0202:         surface_set_target(__surface);
+0203:         draw_clear_alpha(0, 0);
+...
+0215:             {
+0216:                 _child.__Draw(-scrollX, -scrollY, arg2);
+0217:                 _i++;
+...
+0264:
+0265:         surface_reset_target();
+0266:         draw_surface(__surface, __drawLeft, __drawTop);
+0267:         __uiContextStackPop();
+
+CODE gml_GlobalScript_uiClassText
+...
+0133:         if (__wrap && __wrapWidth > 0)
+0134:             draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, __label, global.language_font_offset.linebreak_height, __wrapWidth);
+0135:         else
+0136:             draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, __label, global.language_font_offset.linebreak_height, 9999999);
+0137:
+
+CODE gml_GlobalScript_uiClassTextBoxed
+...
+0150:         scr_draw_box(s_box_testo_pop_up, _x1, _y1, _x2, _y2, 1);
+0151:         draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, __label, global.language_font_offset.linebreak_height, 9999999);
+0152:         draw_set_color(_oldColor);
+
+CODE gml_GlobalScript_uiClassTextButton
+...
+0062:         draw_set_valign(1);
+0063:         draw_text(0.5 * (__drawLeft + __drawRight), 0.5 * (__drawTop + __drawBottom), __label);
+0064:         draw_set_color(_oldColor);
+
+CODE gml_GlobalScript_ui_draw_input_button
+...
+0009:         var _text = UiActionToKeyboardString(arg2);
+0010:         draw_text_transformed(arg0 + global.language_font_offset.x, arg1 + global.language_font_offset.y, _text, arg3, arg3, 0);
+0011:     }
+
+CODE gml_GlobalScript_ui_inventory_sort
+...
+0173:         _player_inventory.ChildrenClear();
+0174:         scr_draw_text_with_box("Not enough inventory space!");
+0175:
+
+CODE gml_GlobalScript_ui_trader_do_deal
+...
+0014:     {
+0015:         scr_draw_text_with_box("Not enough roubles");
+0016:         return false;
+...
+0022:         {
+0023:             scr_draw_text_with_box("Trader does not have enough roubles");
+0024:             return false;
+...
+0028:     {
+0029:         scr_draw_text_with_box("Trader does not have enough roubles");
+0030:         return false;
+...
+0046:     {
+0047:         scr_draw_text_with_box("Not enough inventory space!");
+0048:         exit;
+
+CODE gml_Object_obj_action_prompt_Other_10
+...
+0139:                 draw_gamepad_action_button(action[_lookup_id], _draw_at_x + _icon_offset_h, _draw_at_y + (_height_row * i) + _icon_offset_v, 1, false);
+0140:                 draw_text(_draw_at_x + 15, (_draw_at_y + (_height_row * i)) - 2, language_get_string(text[_lookup_id]));
+0141:             }
+...
+0150:                 draw_set_halign(2);
+0151:                 draw_text((_draw_at_x + _longest_width_left) - 5, (_draw_at_y + (_height_row * i)) - 2, _str);
+0152:                 draw_set_color(16777215);
+0153:                 draw_set_halign(0);
+0154:                 draw_text(_draw_at_x + _longest_width_left, (_draw_at_y + (_height_row * i)) - 2, language_get_string(text[_lookup_id]));
+0155:             }
+
+CODE gml_Object_obj_ai_gym_markers_Draw_0
+...
+0026:     draw_set_alpha(0.8);
+0027:     draw_text(_cx + _r + 4, _cy + 4, string(_r));
+0028: }
+
+CODE gml_Object_obj_bullet_collision_debug_Draw_0
+...
+0008:
+0009: draw_text(x + global.language_font_offset.x, (y + global.language_font_offset.y) - 16, _text);
+0010:
+
+CODE gml_Object_obj_camera_Create_0
+...
+0002: dis_mouse_max = 1500;
+0003: camera_set_view_size(view_camera[0], 480, 270);
+0004:
+
+CODE gml_Object_obj_camera_Step_0
+...
+0057:             _y = clamp(_y, 0, room_height - view_h);
+0058:             camera_set_view_size(view_camera[0], view_w, view_h);
+0059:             camera_set_view_pos(view_camera[0], lerp(cur_x, _x, 0.2), lerp(cur_y, _y, 0.2));
+...
+0100:             camera_set_view_pos(view_camera[0], 0, 0);
+0101:             camera_set_view_size(view_camera[0], room_width, obj_map_generator.map_height);
+0102:         }
+...
+0122:             gety = clamp(gety, 0, room_height - 270);
+0123:             camera_set_view_size(view_camera[0], 480, 270);
+0124:             camera_set_view_pos(view_camera[0], getx, gety);
+...
+0159:         y += (amounty * vel);
+0160:         camera_set_view_size(view_camera[0], 480, 270);
+0161:         camera_set_view_pos(view_camera[0], -(view_w / 2) + x, -(view_h / 2) + y);
+...
+0172:         y += (amounty * vel);
+0173:         camera_set_view_size(view_camera[0], 480, 270);
+0174:         camera_set_view_pos(view_camera[0], -(view_w / 2) + x, -(view_h / 2) + y);
+...
+0185:         y += (amounty * vel);
+0186:         camera_set_view_size(view_camera[0], 480, 270);
+0187:         camera_set_view_pos(view_camera[0], -(view_w / 2) + x, -(view_h / 2) + y);
+...
+0198:                 var _view_h = lerp(270, wl_view_h, power(_k, 1 - _k));
+0199:                 camera_set_view_size(view_camera[0], _view_w, _view_h);
+0200:
+...
+0217:
+0218:                 camera_set_view_size(view_camera[0], wl_view_w, wl_view_h);
+0219:                 break;
+...
+0225:                 var _view_h = lerp(wl_view_h, 270, power(_k, 1 - _k));
+0226:                 camera_set_view_size(view_camera[0], _view_w, _view_h);
+0227:
+...
+0241:         if (player_get_state() == scr_player_state_dead)
+0242:             camera_set_view_size(view_camera[0], 480, 270);
+0243:
+...
+0252:         {
+0253:             camera_set_view_size(view_camera[0], view_w, view_h);
+0254:             camera_set_view_pos(view_camera[0], player_get_local().x - 240, player_get_local().y - 135);
+
+CODE gml_Object_obj_camera_test_Create_0
+...
+0001: camera_set_view_size(view_camera[0], 3840, 2160);
+0002: x = room_width / 2;
+
+CODE gml_Object_obj_camera_test_Step_0
+...
+0007:     var new_h = cam_h - (ris_h * 10);
+0008:     camera_set_view_size(view_camera[0], new_w, new_h);
+0009: }
+...
+0014:     var new_h = cam_h + (ris_h * 10);
+0015:     camera_set_view_size(view_camera[0], new_w, new_h);
+0016: }
+
+CODE gml_Object_obj_controller_Draw_0
+...
+0019: if (_player.reloading && _player.hp >= 0)
+0020:     scr_draw_text_sopra_character(_player, language_get_string("player.text.reloading"));
+0021:
+...
+0083:     {
+0084:         draw_text(x, y, number_of_kills);
+0085:         draw_text(x, y - 15, skill_improvised_sniper_range_max_multiplier);
+0086:     }
+0087:
+0088:     draw_text(obj_cursor.aa_x - 10, obj_cursor.aa_y + 10, _player.hovering_enemy_frames);
+0089:
+...
+0092:         if (hover_frames > 0)
+0093:             draw_text(x, y - 15, string(hover_frames) + " ~ " + string(skill_vital_shooting_frames));
+0094:
+0095:         if (current_move_speed_multiplier != 1)
+0096:             draw_text(x, y - 30, "spd:" + string(round(current_move_speed_multiplier * 100)) + "%");
+0097:     }
+
+CODE gml_Object_obj_controller_Draw_64
+...
+0001: display_set_gui_size(480, 270);
+0002: language_set_font(UnknownEnum.Value_0);
+...
+0044:                 var _t = _ammo_name + " (" + string(_ammo_qnt) + ")";
+0045:                 var _drawn_at = scr_draw_text_outlined(xx + global.language_font_offset.x, ((yy + global.language_font_offset.y) - (16 * i)) + 5, _t, cc, 0, 1, 1);
+0046:             }
+...
+0064:             _offset_jam = 8;
+0065:             draw_text_outlined_with_control(xx + global.language_font_offset.x, yy + global.language_font_offset.y, language_get_string("faction.inter.jam"), UnknownEnum.Value_26);
+0066:         }
+...
+0144:             draw_set_valign(1);
+0145:             draw_text(_xx + global.language_font_offset.x + 8, _yy + global.language_font_offset.y + 10, string(ceil(_player.bleed) div 1));
+0146:
+...
+0153:                 scr_draw_box(s_box_testo_pop_up, (_xx - (_w / 2)) + 8, _yy + 24, _w, _h, 1);
+0154:                 draw_text(_xx + global.language_font_offset.x + 8, _yy + global.language_font_offset.y + 24 + (_h / 2), _t);
+0155:             }
+...
+0181:                     scr_draw_box(s_box_testo_pop_up, (arg0 + 8) - (_tw / 2), arg1 + 18, _tw, 24, 1);
+0182:                     draw_text_ext(arg0 + global.language_font_offset.x + 8, arg1 + global.language_font_offset.y + 15 + 1, arg2, 10, _tw);
+0183:                     draw_text_ext(arg0 + global.language_font_offset.x + 8, arg1 + global.language_font_offset.y + 27 + 1, arg3, 10, _tw);
+0184:                 };
+...
+0347:                         scr_draw_box(s_box_testo_pop_up, (xx + 8) - (w_ / 2), global.status_y + 18, w_, h_, 1);
+0348:                         draw_text_ext(xx + global.language_font_offset.x + 8, global.status_y + global.language_font_offset.y + 15 + 1, t_, 10, w_);
+0349:                         language_set_font(UnknownEnum.Value_0);
+0350:                         draw_text_ext(xx + global.language_font_offset.x + 8, global.status_y + global.language_font_offset.y + 27 + 1, t1, 10, w_);
+0351:                     }
+...
+0367:             draw_set_valign(1);
+0368:             scr_draw_text_outlined(_xx + 8, global.status_y + 3, string(_timer), 16777215, 0, 1, 1);
+0369:
+...
+0496:                             var _string = "[" + scr_key_map(global.kb_now[_action]) + "]";
+0497:                             scr_draw_text_outlined_ext(_x + 8, _starty + 17, _string, 16777215, 0, 0.5, 0.5, show_quickbar_alpha);
+0498:                         }
+...
+0641:
+0642:                 var _drawn_at = draw_text_outlined_with_control(xx + global.language_font_offset.x, ((yy + global.language_font_offset.y) - (16 * i)) + 5, _claim_mark + language_get_string(tt), _button, cc, _animated);
+0643:
+...
+0656:
+0657: display_set_gui_size(1920, 1080);
+0658: __uiGlobal().__defaultOnion.Draw();
+0659: display_set_gui_size(480, 270);
+0660:
+...
+0691:
+0692:         draw_text(_text_x, _text_y, _text);
+0693:
+0694:         if (global.show_roaming_debug && is_in_raid())
+0695:             draw_text_transformed(_text_x, _text_y + string_height(_text), ai_roaming_debug_text(), 0.5, 0.5, 0);
+0696:     }
+...
+0722:             var t = global.sk_na[i] + " " + string(global.sk_k[i]);
+0723:             draw_text(30 + global.language_font_offset.x + xx, 30 + global.language_font_offset.y + (12 * (i - hh)), t);
+0724:         }
+...
+0734:             var get_id = global.sk_id[i];
+0735:             draw_text(50 + global.language_font_offset.x, 50 + global.language_font_offset.y + (10 * i), string(global.sk_lvl[get_id]) + "  " + global.sk_name[get_id]);
+0736:         }
+...
+0756:     draw_set_valign(0);
+0757:     scr_draw_text_outlined(240, 230 - (string_height(t_) - string_height("M")), t_, 16777215, 0, 1, 1);
+0758: }
+...
+0773:     {
+0774:         draw_text_outlined_with_control(240, 254, language_get_string(_text), UnknownEnum.Value_29, 16777215, true);
+0775:     }
+...
+0778:         var _string = "[SPACE] ";
+0779:         scr_draw_text_outlined(240, 254, language_get_string(_string) + language_get_string(_text), 16777215, 0, 1, 1);
+0780:     }
+...
+0791:     var i = 0;
+0792:     draw_text(10 + global.language_font_offset.x, _start_y + global.language_font_offset.y + (10 * i), language_get_string("ui.shootingrange.recoil"));
+0793:     i++;
+0794:     draw_text(10 + global.language_font_offset.x, _start_y + global.language_font_offset.y + (10 * i), language_get_string("ui.shootingrange.move") + " " + string(player_get_local().recoil_from_movement));
+0795:     i++;
+0796:     draw_text(10 + global.language_font_offset.x, _start_y + global.language_font_offset.y + (10 * i), language_get_string("ui.shootingrange.shot") + " " + string(player_get_local().recoil_from_shooting));
+0797:     i++;
+0798:     draw_text(10 + global.language_font_offset.x, _start_y + global.language_font_offset.y + (10 * i), language_get_string("ui.shootingrange.total") + " " + string(player_get_local().recoil_total));
+0799:     i++;
+0800:     draw_text(10 + global.language_font_offset.x, _start_y + global.language_font_offset.y + (10 * i), language_get_string("ui.shootingrange.precision") + " " + string(player_get_local().total_precision));
+0801:     i++;
+...
+0816:         var _base = item_weapon_get_modded_stats(_player.arma_now, player_loadout_get_mod_container(_player, _player.weapon_slot_now)).damage;
+0817:         draw_text(10, 100 + (10 * i), language_get_string("ui.shootingrange.base_dmg") + " " + string(item_weapon_get_modded_stats(_player.arma_now, player_loadout_get_mod_container(_player, _player.weapon_slot_now)).damage));
+0818:         i++;
+0819:         var _mul = _player.weapon_mastery.get_mastery_bonus(item_weapon_get_type(_player.arma_now), "damage");
+0820:         draw_text(10, 100 + (10 * i), language_get_string("ui.shootingrange.mastery") + " " + string(_base) + " x " + string(_mul));
+0821:         i++;
+...
+0823:         _mul = _player.scoped_damage_multiplier;
+0824:         draw_text(10, 100 + (10 * i), language_get_string("ui.shootingrange.scoped") + " " + string(_base) + " x " + string(_mul));
+0825:         i++;
+...
+0827:         _mul = _player.skills_damage_multiplier;
+0828:         draw_text(10, 100 + (10 * i), language_get_string("ui.shootingrange.skills") + " " + string(_base) + " x " + string(_mul));
+0829:         i++;
+0830:         draw_text(10, 100 + (10 * i), language_get_string("ui.shootingrange.final_dmg") + " " + string(_player.now_damage));
+0831:         i++;
+...
+0935:                         var ty = clamp(_marker.draw_y - text_offset_y, camy + 16, (camy + 270) - 32);
+0936:                         scr_draw_text_outlined(tx - camx, ty - camy, language_get_string(text), 16777215, 0, 1, 1);
+0937:                     }
+...
+0944:                         draw_set_valign(1);
+0945:                         scr_draw_text_outlined(npc_x - camx, npc_y - camy - 15, language_get_string(_text), 16777215, 0, 1, 1);
+0946:                     }
+
+CODE gml_Object_obj_damage_bullet_Draw_0
+...
+0008:
+0009: draw_text(x + global.language_font_offset.x, y + global.language_font_offset.y + draw_y, language_get_string(text) + " " + language_get_string(string(_value)));
+0010:
+
+CODE gml_Object_obj_draw_something_Draw_75
+...
+0005: };
+0006: display_set_gui_size(480, 270);
+0007: language_set_font(UnknownEnum.Value_0);
+...
+0012: scr_draw_box(s_box_testo_pop_up, startx, starty, bb_w, bb_h, 1);
+0013: draw_text(startx + (bb_w / 2), starty + 4, t);
+0014: display_set_gui_size(_display_size.width, _display_size.height);
+0015:
+0016: if (room == r_menu)
+0017:     display_set_gui_size(1920, 1080);
+0018:
+
+CODE gml_Object_obj_editor_Create_0
+...
+0033: global.is_emission_now = false;
+0034: camera_set_view_size(view_camera[0], 480, 270);
+0035:
+
+CODE gml_Object_obj_editor_Step_0
+...
+0007:     var new_h = cam_h - (ris_h * 5);
+0008:     camera_set_view_size(view_camera[0], new_w, new_h);
+0009: }
+...
+0014:     var new_h = cam_h + (ris_h * 5);
+0015:     camera_set_view_size(view_camera[0], new_w, new_h);
+0016: }
+
+CODE gml_Object_obj_enemy_mutant_parent_Draw_0
+...
+0036:     var _glance_angle = glance_angle(player_loadout_get_ammo_item(_player, _player.weapon_slot_now), _player.arma_now, npc_get_sweet_angle(npc_id), _dis, _dis2);
+0037:     draw_text(x + global.language_font_offset.x, (y - 20) + global.language_font_offset.y, "Angle: " + string(_glance_angle));
+0038: }
+...
+0061:
+0062:     draw_text(x + global.language_font_offset.x, (y - 18) + global.language_font_offset.y, _t);
+0063: }
+
+CODE gml_Object_obj_example_gamepadInputs_supplied_by_yoyo_Draw_75
+...
+0085:     var _originspr = ensureSpriteExists(_originsprpath);
+0086:     draw_text(_x, _y + (_i * _m), _cs);
+0087:     var _csw = string_width(_cs) + 1;
+
+CODE gml_Object_obj_exit_screen_Draw_64
+...
+0001: display_set_gui_size(480, 270);
+0002: var camx = camera_get_view_x(view_camera[0]);
+...
+0034:
+0035:     scr_draw_text_outlined(xx, yy, language_get_string(t), c1, c2, 3, 3);
+0036:     draw_set_halign(0);
+...
+0044:     yy = 70;
+0045:     scr_draw_text_outlined(xx - 18, yy, t, c1, c2, 2, 2);
+0046:     t = language_get_string("ui.experience");
+...
+0050:     yy = 90;
+0051:     scr_draw_text_outlined(xx, yy, t, c1, c2, 1, 1);
+0052:     sw = sprite_get_width(s_hud_exp_bar);
+...
+0059:     draw_set_halign(2);
+0060:     scr_draw_text_outlined(xx - 7, yy - 6, (exp_da_livello_succ != undefined) ? string(global.xp_level_now + 1) : string(global.xp_level_now), 16777215, 0, 2, 2);
+0061:     draw_set_halign(0);
+0062:     scr_draw_text_outlined(xx + sw + 7, yy - 6, (exp_da_livello_succ != undefined) ? string(global.xp_level_now + 2) : language_get_string("stats.experience.max"), 16777215, 0, 2, 2);
+0063:     var exp_da_livello = global.xp;
+...
+0068:     draw_set_halign(0);
+0069:     scr_draw_text_outlined(xx, yy + sh + 1, language_get_string("ui.current_lower") + ": " + ((_next_level_xp == undefined) ? "0" : string(floor(global.xp))), 16777215, 0, 1, 1);
+0070:     draw_set_halign(2);
+0071:     scr_draw_text_outlined(xx + sw, yy + sh + 1, language_get_string("ui.next_level_lower") + ": " + ((_next_level_xp == undefined) ? language_get_string("stats.experience.max") : string(_next_level_xp)), 16777215, 0, 1, 1);
+0072:     draw_set_halign(1);
+...
+0087:
+0088:         draw_text_transformed_color(button_next_x + global.language_font_offset.x, button_next_y + global.language_font_offset.y, text_next, 2, 2, 0, c1, c1, c1, c1, 1);
+0089:     }
+...
+0094:
+0095:         draw_text_transformed_color(button_next_x + global.language_font_offset.x, button_next_y + global.language_font_offset.y, text_next, 2, 2, 0, c2, c2, c2, c2, 1);
+0096:     }
+...
+0103:         var _t = language_get_string("ui.approx_roubles_made") + ": " + string(value_made);
+0104:         draw_text_color(240 + global.language_font_offset.x, 160 + global.language_font_offset.y, _t, 16777215, 16777215, 16777215, 16777215, 1);
+0105:     }
+...
+0179:         {
+0180:             draw_text_color(240 + global.language_font_offset.x, _y + global.language_font_offset.y, _lines[_i], 16777215, 16777215, 16777215, 16777215, 1);
+0181:             _y += _line_step;
+...
+0188:
+0189: display_set_gui_size(1920, 1080);
+0190:
+
+CODE gml_Object_obj_extraction_point_Draw_64
+...
+0001: display_set_gui_size(480, 270);
+0002:
+...
+0012:     draw_set_colour(1645337);
+0013:     draw_text_transformed(_x + 2, _y, _text, 2, 2, 0);
+0014:     draw_text_transformed(_x - 2, _y, _text, 2, 2, 0);
+0015:     draw_text_transformed(_x - 2, _y - 2, _text, 2, 2, 0);
+0016:     draw_text_transformed(_x + 2, _y - 2, _text, 2, 2, 0);
+0017:     draw_text_transformed(_x - 2, _y + 2, _text, 2, 2, 0);
+0018:     draw_text_transformed(_x + 2, _y + 2, _text, 2, 2, 0);
+0019:     draw_text_transformed(_x, _y + 2, _text, 2, 2, 0);
+0020:     draw_text_transformed(_x, _y - 2, _text, 2, 2, 0);
+0021:     draw_set_colour(65280);
+0022:     draw_text_transformed(_x, _y, _text, 2, 2, 0);
+0023:     draw_set_colour(16777215);
+...
+0025:
+0026: display_set_gui_size(480, 270);
+0027:
+
+CODE gml_Object_obj_extraction_point_Step_0
+...
+0038:                 follow = UnknownEnum.Value_1;
+0039:                 camera_set_view_size(view_camera[0], 480, 270);
+0040:             }
+
+CODE gml_Object_obj_fog_setup_Create_0
+...
+0008: surface_reset = true;
+0009: surface_shadow = surface_create(surf_w, surf_h);
+0010: global.angle_fow = 90;
+
+CODE gml_Object_obj_fog_setup_Draw_0
+...
+0012:         trace("Fog: Surface recreated");
+0013:         surface_shadow = surface_create(surf_w, surf_h);
+0014:     }
+0015:
+0016:     surface_set_target(surface_shadow);
+0017:     draw_clear_alpha(0, settings_get("FOG FOW") ? 1 : 0);
+...
+0054:     shader_reset();
+0055:     surface_reset_target();
+0056:     draw_surface_ext(surface_shadow, _camx - 1, _camy - 1, 1, 1, 0, 0, settings_get("fog of war alpha"));
+
+CODE gml_Object_obj_gamepad_Other_75
+...
+0003:     case "gamepad discovered":
+0004:         scr_draw_text_with_box("Gamepad connected");
+0005:         scr_gamepad_update_glyph_type();
+...
+0011:     case "gamepad lost":
+0012:         scr_draw_text_with_box("Gamepad disconnected");
+0013:         scr_gamepad_update_glyph_type();
+
+CODE gml_Object_obj_hud_cristallo_viola_Draw_75
+...
+0001: display_set_gui_size(480, 270);
+0002: var c1 = 16777215;
+...
+0005: draw_set_alpha(1);
+0006: display_set_gui_size(1920, 1080);
+
+CODE gml_Object_obj_hud_get_hit_Draw_64
+...
+0004:     var _gui_h = display_get_gui_height();
+0005:     display_set_gui_size(480, 270);
+0006:     var _scale = camera_get_view_width(view_camera[0]) / 480;
+0007:     draw_sprite_ext(s_hud_bleed, 0, 0, 0, _scale, _scale, 0, 16777215, a);
+0008:     display_set_gui_size(_gui_w, _gui_h);
+0009: }
+
+CODE gml_Object_obj_hud_get_hit_absorb_Draw_64
+...
+0004:     var _gui_h = display_get_gui_height();
+0005:     display_set_gui_size(480, 270);
+0006:     var _scale = camera_get_view_width(view_camera[0]) / 480;
+0007:     draw_sprite_ext(s_hud_bleed, 0, 0, 0, _scale, _scale, 0, 16777215, a);
+0008:     display_set_gui_size(_gui_w, _gui_h);
+0009: }
+
+CODE gml_Object_obj_hud_get_hit_flesh_Draw_64
+...
+0004:     var _gui_h = display_get_gui_height();
+0005:     display_set_gui_size(480, 270);
+0006:     var _scale = camera_get_view_width(view_camera[0]) / 480;
+0007:     draw_sprite_ext(s_hud_bleed_all, image_index, 0, 0, _scale, _scale, 0, 16777215, a);
+0008:     display_set_gui_size(_gui_w, _gui_h);
+0009: }
+
+CODE gml_Object_obj_hud_minimap_menu_Draw_64
+...
+0015:     draw_sprite(s_hud_minimap_menu, 0, startx - camx, (starty - camy) + sh);
+0016:     draw_text(((startx + global.language_font_offset.x) - camx) + (sw / 2), ((starty + global.language_font_offset.y) - camy) + offy, t_create);
+0017:     draw_text(((startx + global.language_font_offset.x) - camx) + (sw / 2), ((starty + global.language_font_offset.y) - camy) + sh + offy, t_des);
+0018: }
+...
+0023:     draw_sprite(s_hud_minimap_menu, 0, startx - camx, (starty - camy) + sh);
+0024:     draw_text(((startx + global.language_font_offset.x) - 1 - camx) + (sw / 2), ((starty + global.language_font_offset.y) - camy) + offy, t_create);
+0025:     draw_text(((startx + global.language_font_offset.x) - camx) + (sw / 2), ((starty + global.language_font_offset.y) - camy) + sh + offy, t_des);
+0026: }
+...
+0031:     draw_sprite(s_hud_minimap_menu, 1, startx - camx, (starty - camy) + sh);
+0032:     draw_text(((startx + global.language_font_offset.x) - camx) + (sw / 2), ((starty + global.language_font_offset.y) - camy) + offy, t_create);
+0033:     draw_text(((startx + global.language_font_offset.x) - 1 - camx) + (sw / 2), ((starty + global.language_font_offset.y) - camy) + sh + offy, t_des);
+0034: }
+
+CODE gml_Object_obj_hud_outer_deity_Draw_75
+...
+0001: display_set_gui_size(480, 270);
+0002: var c1 = 16777215;
+...
+0005: draw_set_alpha(1);
+0006: display_set_gui_size(1920, 1080);
+
+CODE gml_Object_obj_hud_white_fade_Draw_75
+...
+0001: display_set_gui_size(480, 270);
+0002: var c1 = fade_color;
+...
+0005: draw_set_alpha(1);
+0006: display_set_gui_size(1920, 1080);
+
+CODE gml_Object_obj_light_controller_Draw_0
+...
+0078: var alpha_surf = darkness_tot;
+0079: surface_set_target(surface_light);
+0080: draw_clear_alpha(c_surf, alpha_surf);
+...
+0276:
+0277: surface_reset_target();
+0278: draw_surface(surface_light, camx, camy);
+
+CODE gml_Object_obj_loading_map_Draw_64
+...
+0001: display_set_gui_size(480, 270);
+0002:
+...
+0039:
+0040:     display_set_gui_size(1920, 1080);
+0041:     draw_sprite(_image, 0, 0, 0);
+0042:     display_set_gui_size(480, 270);
+0043:     var bar_sprite = s_hud_loading_bar_2;
+...
+0150:     c2 = 16777215;
+0151:     draw_text_color(barx + global.language_font_offset.x, (bary + global.language_font_offset.y) - 8, language_get_string(t_) + "...", c2, c2, c2, c2, 1);
+0152:     language_set_font(UnknownEnum.Value_0);
+...
+0159:     draw_set_alpha(1);
+0160:     draw_text_color(240 + global.language_font_offset.x, (215 + global.language_font_offset.y) - (string_height(_text) * 0.5), _text, c2, c2, c2, c2, 1);
+0161: }
+...
+0193:
+0194:     draw_text_color(240 + global.language_font_offset.x, 67.5 + global.language_font_offset.y, _text, c2, c2, c2, c2, 1);
+0195: }
+...
+0209:     draw_set_valign(0);
+0210:     draw_text(400 + global.language_font_offset.x, 1 + global.language_font_offset.y, "seed: " + string(global.map_seed));
+0211:     draw_set_halign(0);
+...
+0214:
+0215: display_set_gui_size(1920, 1080);
+0216:
+
+CODE gml_Object_obj_logo_screen_Draw_64
+...
+0023: bar_y = display_get_gui_height() - 180;
+0024: display_set_gui_size(1920, 1080);
+0025:
+...
+0052:
+0053:     draw_text_transformed(floor(display_get_gui_width() / 2) + global.language_font_offset.x, _text_y + global.language_font_offset.y, _text, 4, 4, 0);
+0054:     draw_set_halign(0);
+...
+0070: draw_set_font(font_main_menu);
+0071: draw_text_transformed(5, 1075, string(phase), 2, 2, 0);
+0072:
+...
+0078:     var _text = "It seems the game failed to load correctly the last time it started.\nYou can try again by pressing [Space] or related Gamepad/Steamdeck button,\nif the issue persists then you have to delete the folder named ZERO_Sievert\nusually located in C:  Users  username  AppData  Local  ZERO_Sievert \nPlease make a backup of the folder before deleting it";
+0079:     draw_text_ext_transformed(960, 340, _text, 35, 1400, 2, 2, 0);
+0080: }
+
+CODE gml_Object_obj_main_menu_Create_0
+...
+0046: lista_base();
+0047: camera_set_view_size(view_camera[0], 480, 270);
+0048:
+
+CODE gml_Object_obj_main_menu_Draw_64
+...
+0001: display_set_gui_size(1920, 1080);
+0002: draw_clear(0);
+0003: __uiGlobal().__defaultOnion.Draw();
+
+CODE gml_Object_obj_main_menu_Step_0
+...
+0023: if (room == r_menu && black_overlay_alpha <= 0 && platform_cloud_consent_toast_take())
+0024:     scr_draw_text_with_box("platform.cloud_consent_toast", true, 480);
+0025:
+
+CODE gml_Object_obj_map_generator_Alarm_0
+...
+0002: {
+0003:     surf_radiation = surface_create(room_width div 8, room_height div 8);
+0004:     surface_set_target(surf_radiation);
+0005:     draw_clear_alpha(0, 0);
+...
+0026:
+0027:     surface_reset_target();
+0028:     trace("Surface rad created");
+
+CODE gml_Object_obj_map_generator_Alarm_2
+...
+0408:         {
+0409:             surface_road_zaton = surface_create(grid_strada_w, grid_strada_h);
+0410:             surface_set_target(surface_road_zaton);
+0411:             draw_sprite(s_zaton_road, 0, 0, 0);
+...
+0445:
+0446:             surface_reset_target();
+0447:         }
+
+CODE gml_Object_obj_map_generator_Draw_0
+...
+0004:     {
+0005:         surface_floor2 = surface_create(room_width, room_height);
+0006:         surface_floor2 = surface_ensure(surface_floor2, -1, -1);
+0007:         surface_set_target(surface_floor2);
+0008:         draw_clear_alpha(0, 0);
+...
+0081:
+0082:         surface_reset_target();
+0083:         trace("Surface floor2 created");
+
+CODE gml_Object_obj_minimap_Draw_0
+...
+0017:             var surf_h = (cell_h * 1) + _off;
+0018:             surface_map = surface_create(surf_w, surf_h);
+0019:             surface_set_target(surface_map);
+0020:             draw_clear_alpha(1710618, 1);
+...
+0126:
+0127:             surface_reset_target();
+0128:             trace("Surface map created");
+
+CODE gml_Object_obj_npc_draw_text_Draw_0
+...
+0016: {
+0017:     scr_draw_text_outlined(x + global.language_font_offset.x, y + global.language_font_offset.y + draw_offset_y, sub_t, c1, c2, 1, 1);
+0018: }
+...
+0030:
+0031:             draw_text_transformed_color(_text_x + _outline_x, _text_y + _outline_y, sub_t, 1, 1, 0, c2, c2, c2, c2, bark_alpha * 0.5);
+0032:         }
+...
+0034:
+0035:     draw_text_transformed_color(_text_x, _text_y, sub_t, 1, 1, 0, c1, c1, c1, c1, bark_alpha);
+0036: }
+
+CODE gml_Object_obj_npc_human_parent_Draw_0
+...
+0095:     draw_set_valign(0);
+0096:     draw_text(x + global.language_font_offset.x, (y - 20) + global.language_font_offset.y, language_get_string("ui.shootingrange.hit") + " " + string(round((_glance_angle / npc_get_sweet_angle(npc_id)) * 100)));
+0097: }
+...
+0318:     draw_set_valign(0);
+0319:     draw_text(_label_x, _label_y, _t);
+0320:     draw_set_font(_debug_font);
+...
+0328: {
+0329:     draw_text(x + global.language_font_offset.x, (y - 28) + global.language_font_offset.y, "now: " + string(round(riflessi)));
+0330:     draw_text(x + global.language_font_offset.x, (y - 38) + global.language_font_offset.y, "max: " + string(round(riflessi_max)));
+0331:     draw_text(x + global.language_font_offset.x, (y - 48) + global.language_font_offset.y, "dis: " + string(round(reflexes_distance)));
+0332:     draw_text(x + global.language_font_offset.x, (y - 58) + global.language_font_offset.y, "angle: " + string(round(reflexes_angle)));
+0333:     draw_circle(last_seen_x, last_seen_y, reflex_min_distance_last_known, true);
+
+CODE gml_Object_obj_object_shadow_Draw_0
+...
+0004:     {
+0005:         surface_shadow = surface_create(room_width, room_height);
+0006:         surface_set_target(surface_shadow);
+0007:         draw_clear_alpha(0, 0);
+...
+0068:         gpu_set_fog(false, 16777215, 0, 0);
+0069:         surface_reset_target();
+0070:     }
+
+CODE gml_Object_obj_player_parent_Draw_0
+...
+0106:             draw_set_halign(0);
+0107:             draw_text(x - min((_array_position[0] * _scope_mult) - 30, 200), y, "Green is with mastery");
+0108:             draw_set_colour(16777215);
+
+CODE gml_Object_obj_prologue_Draw_64
+...
+0134:
+0135:     draw_text(_x, _y + (_h * _i), "state : " + _t_state);
+0136:     _i++;
+0137:     draw_text(_x, _y + (_h * _i), "timer_go : " + string(timer_go));
+0138:     _i++;
+0139:     draw_text(_x, _y + (_h * _i), "timer : " + string(timer));
+0140:     _i++;
+0141:     draw_text(_x, _y + (_h * _i), "timer_max : " + string(timer_max));
+0142:     _i++;
+...
+0242:     {
+0243:         draw_text_outlined_with_control(240, _y, language_get_string(_text_objective), _action, 16777215, true);
+0244:     }
+...
+0248:         {
+0249:             draw_text_outlined_with_control(240, _y, language_get_string(_text_objective), UnknownEnum.Value_30, 16777215, true);
+0250:         }
+...
+0253:             var _string = "[RMB] ";
+0254:             scr_draw_text_outlined(240, _y, language_get_string(_string) + language_get_string(_text_objective), 16777215, 0, 1, 1);
+0255:         }
+...
+0258:     {
+0259:         scr_draw_text_outlined(240, _y, language_get_string(_text_objective), 16777215, 0, 1, 1);
+0260:     }
+
+CODE gml_Object_obj_prologue_Draw_75
+...
+0017:         var sub_t = string_copy(text_now, 1, ceil(text_counter));
+0018:         draw_text(240, 135, sub_t);
+0019:     }
+
+CODE gml_Object_obj_radial_menu_Draw_64
+...
+0002: var _current_ammo = player_loadout_get_ammo_item(_player, _player.weapon_slot_now);
+0003: display_set_gui_size(480, 270);
+0004: var _draw_x = display_get_gui_width() / 2;
+...
+0026:
+0027:             scr_draw_text_outlined(_draw_x, _draw_y + 43, _use_text, 9564927, 0, 1, 1);
+0028:         }
+...
+0064:
+0065: display_set_gui_size(1920, 1080);
+0066:
+
+CODE gml_Object_obj_shader_controller_Create_0
+...
+0001: resolution_scale = 1;
+0002: radiation_amount_shader = shader_get_uniform(shd_gray, "gray_amount");
+...
+0012: grain_amount = 0.2;
+0013: canvas1 = surface_create(surface_get_width(application_surface), surface_get_height(application_surface));
+0014: canvas2 = surface_create(surface_get_width(application_surface), surface_get_height(application_surface));
+0015: canvas_current = canvas1;
+
+CODE gml_Object_obj_shader_controller_Draw_77
+...
+0009: canvas_current = surface_ensure(canvas_current, -1, -1);
+0010: surface_set_target(canvas_current);
+0011: draw_clear_alpha(0, 1);
+0012: draw_surface(application_surface, 0, 0);
+0013: surface_reset_target();
+0014: canvas_next = surface_ensure(canvas_next, -1, -1);
+0015: surface_set_target(canvas_next);
+0016: draw_clear_alpha(0, 1);
+0017: draw_surface(application_surface, 0, 0);
+0018: surface_reset_target();
+0019: shader_reset();
+0020: canvas_current = surface_ensure(canvas_current, -1, -1);
+0021: surface_set_target(canvas_current);
+0022: draw_surface(application_surface, 0, 0);
+...
+0025: canvas_next = _temp;
+0026: surface_reset_target();
+0027: var _camera_follows_train = false;
+...
+0057:             canvas_next = surface_ensure(canvas_next, -1, -1);
+0058:             surface_set_target(canvas_current);
+0059:             draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0062:             canvas_next = _temp;
+0063:             surface_reset_target();
+0064:             shader_reset();
+...
+0097:                 canvas_next = surface_ensure(canvas_next, -1, -1);
+0098:                 surface_set_target(canvas_current);
+0099:                 draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0102:                 canvas_next = _temp;
+0103:                 surface_reset_target();
+0104:                 shader_reset();
+...
+0134:             canvas_next = surface_ensure(canvas_next, -1, -1);
+0135:             surface_set_target(canvas_current);
+0136:             draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0139:             canvas_next = _temp;
+0140:             surface_reset_target();
+0141:             shader_reset();
+...
+0175:         canvas_next = surface_ensure(canvas_next, -1, -1);
+0176:         surface_set_target(canvas_current);
+0177:         draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0180:         canvas_next = _temp;
+0181:         surface_reset_target();
+0182:         shader_reset();
+...
+0212:         canvas_next = surface_ensure(canvas_next, -1, -1);
+0213:         surface_set_target(canvas_current);
+0214:         draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0217:         canvas_next = _temp;
+0218:         surface_reset_target();
+0219:         shader_reset();
+...
+0249:         canvas_next = surface_ensure(canvas_next, -1, -1);
+0250:         surface_set_target(canvas_current);
+0251:         draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0254:         canvas_next = _temp;
+0255:         surface_reset_target();
+0256:         shader_reset();
+...
+0268:         canvas_next = surface_ensure(canvas_next, -1, -1);
+0269:         surface_set_target(canvas_current);
+0270:         draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0273:         canvas_next = _temp;
+0274:         surface_reset_target();
+0275:         shader_reset();
+...
+0287:         canvas_next = surface_ensure(canvas_next, -1, -1);
+0288:         surface_set_target(canvas_current);
+0289:         draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0292:         canvas_next = _temp;
+0293:         surface_reset_target();
+0294:         shader_reset();
+...
+0304:         shader_set_uniform_f(uni_brightness_amount, u_chromatic_aberration_amount[2].value);
+0305:         surface_set_target(canvas_current);
+0306:         draw_surface_stretched(canvas_next, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+...
+0309:         canvas_next = _temp;
+0310:         surface_reset_target();
+0311:         shader_reset();
+
+CODE gml_Object_obj_shader_controller_Step_0
+...
+0001: resolution_scale = settings_get("resolution scaling");
+0002: var _aspect_ratio = 1.7777777777777777;
+...
+0019:     canvas_next = undefined;
+0020:     var _new_width = round(_width * resolution_scale);
+0021:     var _new_height = round(_height * resolution_scale);
+0022:
+0023:     if (_new_width > 0 && _new_height > 0)
+0024:         surface_resize(application_surface, _new_width, _new_height);
+0025: }
+
+CODE gml_Object_obj_sleep_fade_Draw_75
+...
+0001: display_set_gui_size(480, 270);
+0002: draw_sprite_ext(s_particles_1px, 0, -1, -1, 481, 271, 0, 0, alpha);
+0003: display_set_gui_size(1920, 1080);
+
+CODE gml_Object_obj_snow_draw_Draw_0
+...
+0008:         {
+0009:             surface_snow = surface_create(room_width, o.map_height);
+0010:             surface_set_target(surface_snow);
+0011:             draw_clear_alpha(0, 0);
+...
+0033:
+0034:             surface_reset_target();
+0035:             trace("Surface Snow created");
+
+CODE gml_Object_obj_surface_aim_Draw_0
+...
+0012:     if (!surface_exists(surface_aim))
+0013:         surface_aim = surface_create(480, 270);
+0014:
+0015:     surface_set_target(surface_aim);
+0016:     draw_clear_alpha(0, 1);
+...
+0058:     draw_sprite_ext(s_scope_general, 0, x - viewx, y - viewy, 1, 1, 0, _c_scope, 1);
+0059:     surface_reset_target();
+0060:     var _blackout_alpha = 1;
+
+CODE gml_Object_obj_train_Draw_64
+...
+0001: display_set_gui_size(480, 270);
+0002:
+...
+0025:             var _str_w = string_width(_str);
+0026:             draw_text(240 + global.language_font_offset.x, (270 - cinema_h) + global.language_font_offset.y, _str);
+0027:             draw_gamepad_action_button(UnknownEnum.Value_6, 240 - (_str_w / 2) - 8, (270 - cinema_h) + 7, 1, false);
+...
+0030:         {
+0031:             draw_text(240 + global.language_font_offset.x, (270 - cinema_h) + global.language_font_offset.y, "[SPACE] " + language_get_string("ui.skip"));
+0032:         }
+...
+0058:
+0059: display_set_gui_size(1920, 1080);
+0060:
+
+CODE gml_Object_ugc_steamworks_installer_Draw_75
+...
+0014: draw_set_valign(0);
+0015: draw_text(_text_running_x, _text_running_y, _text_new_mod);
+0016: draw_set_colour(16777215);
+...
+0018: if (mod_name != "")
+0019:     draw_text(_text_running_x + string_width(_text_new_mod) + 5, _text_running_y, mod_name);
+0020:
+...
+0024: {
+0025:     draw_text(_text_running_x, _text_running_y, "Contents of mod was not as expected.");
+0026:     _text_running_y += 27;
+...
+0030: {
+0031:     draw_text(_text_running_x, _text_running_y, error_string);
+0032:     _text_running_y += 27;
+...
+0040: {
+0041:     draw_text(_text_running_x, _text_running_y, download_string);
+0042:     _text_running_y += 27;
+...
+0074: {
+0075:     draw_text(_text_running_x, _text_running_y, "Successfully installed!");
+0076:     _text_running_y += 27;
+
+UI ZS_vanilla/ui/choose_map.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/context_menu.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/context_menu_confirm_heal.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/context_menu_confirm_module_uninstall.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/context_menu_confirm_repair.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/context_menu_confirm_scrap.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/context_minimap_add_marker.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/context_minimap_remove_marker.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/crafting.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/debug_menu.ui
+0006: build UiRoot {
+0007: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/debug_spawner.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/dropdown_inventory_sort_player.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/dropdown_inventory_sort_stash.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/end_game_credits.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/inventory_chest.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/inventory_player.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/inventory_stash.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/inventory_stash_select_sprite.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/inventory_trader.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/mm_root.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/mm_settings_gamepadmapping.ui
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_cloud_conflict.ui
+0011: build UiRoot {
+0012: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_delete_cloud_saves.ui
+0001: build UiRoot {
+0003: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_exit_survey.ui
+0001: build UiRoot {
+0003: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_game_analytics.ui
+0004: build UiRoot {
+0005: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_letter_zs2.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_minimap_marker.ui
+0001: build UiRoot {
+0003: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_prologue_complete.ui
+0005: build UiRoot {
+0007: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_return_to_main_menu.ui
+0022: build UiRoot {
+0024: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_startup_hang.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_teleport.ui
+0014: build UiRoot {
+0016: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_ugc_upload.ui
+0003: build UiRoot {
+0005: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_update.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modal_zs2_exit.ui
+0001: build UiRoot {
+0003: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/modding.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/npc.ui
+0001: build UiRoot {
+0004: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/npc_join_cc.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/npc_join_ga.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/pda.ui
+0004: build UiRoot {
+0005: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/pda_base.ui
+0004: build UiRoot {
+0005: 	ltrb = [0, 0, "100%", "100%"]
+
+UI ZS_vanilla/ui/pda_base_preview.ui
+0001: build UiRoot {
+0002: 	ltrb = [266, 267, 841, 842]
+
+UI ZS_vanilla/ui/sleep.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/tooltip_difficulty_preset.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/tooltip_follow_pointer.ui
+0001: build UiRoot {
+0002: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/tooltip_item.ui
+0003: build UiRoot {
+0004: 	ltrb = [0, 0, 1920, 1080]
+
+UI ZS_vanilla/ui/tooltip_skill_specialization.ui
+0001: build UiRoot {
+0003: 	ltrb = [reference.worldLeft, reference.worldTop, reference.worldRight, reference.worldBottom]

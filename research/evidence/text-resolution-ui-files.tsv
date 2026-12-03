@@ -1,0 +1,118 @@
+ui_file	sha256	root_declarations	explicit_1920x1080_bounds	selected_text_declarations	scroll_types	limits
+choose_map.ui	ef3e18c4854c6b24c59fc226ef75667dabd61fcd6a41c4eb11074a932b92f39e	1	2: ltrb = [0, 0, 1920, 1080]	27		runtime use not enumerated
+context_menu.ui	d60a95f8d0380f59c5c28e19dea516e1fe3dc1a71d7803173dff6c9c15c8f6a3	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+context_menu_confirm_heal.ui	490b8dffd147355a272dec4194bb849c255047a14bd5ebc4fcfabafddd16e727	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+context_menu_confirm_module_uninstall.ui	b866612ab6c0c976cf90c8e66f0ea8699de0f5d278f04d79e28400efb08de525	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+context_menu_confirm_repair.ui	7e716b8e415320a33f33a70b7d3852cf2c1216e2e22d2bc8b6843622e6ed8ed5	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+context_menu_confirm_scrap.ui	dfd43d8a23f6b1866c42e2aa123724ff008652255365e137aecde91accdeedc8	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+context_minimap_add_marker.ui	17e8acd3bd629f3ff909c3d647dded0acab399406740287cdc30bd3816ab829a	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+context_minimap_remove_marker.ui	d6a34f7f30b2233a58808b241353f2457969555e76bf319be56206507b3fe105	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+crafting.ui	4abc96476449c73e77c4c9da175b7af902a0d9a39989f56766718b3d97103e7e	1	2: ltrb = [0, 0, 1920, 1080]	3		runtime use not enumerated
+debug_menu.ui	0c86bec06ec53a4493329517738724b6d38bcc68d88857a1dbfe6268ca5b249f	1	7: ltrb = [0, 0, 1920, 1080]	10	UiScrollBoxSettings	runtime use not enumerated
+debug_spawner.ui	a5403b39fc6418f40dd507aabf65f1ab88be3173d6157c2cfc97d8d9a61ff1b1	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+dropdown_inventory_sort_player.ui	d16f208d7eab1d13e7d4512a8f09ca008868dee4eda81dffc58f467ae2567e09	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+dropdown_inventory_sort_stash.ui	caa681b8627ee00b6a406e0ae32de11a2cc9426eb6edebf1b2d8a5971aad4097	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+empty.ui	374d1367c2e0ae1349624b9ca3dbc46bc4becd29a9ea205c426fa5f8664f8f45	0		0		runtime use not enumerated
+end_game_credits.ui	fa256746bb40ba3bed7d424de162998b29debcb425742788ce26ea6bad25f9a3	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+inventory_chest.ui	5fedcad336bda79333a133dd724fe2d582bc80a76536667815cfd52d91fddc49	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+inventory_exec_player_gear.ui	93896c42db72b0af263e62263b0bf2774f93cf0cca1c7b81fc1e8e165dc5e0ee	0		4		runtime use not enumerated
+inventory_exec_shared.ui	906aafcf0693394c81cb6adf72bec4bac50b599b052c73c0fd49db737da0c9b0	0		3		runtime use not enumerated
+inventory_player.ui	aa8386994ce6300950d228df7e58f64f4e731054558cf40be5630d88cbf89278	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+inventory_stash.ui	250d7c9dd7edf961a1d8bf80730591b9f88750e0bb008a48dd775a6b7dd0a43a	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+inventory_stash_select_sprite.ui	7dbfd8b485cabd748be0ac26543a17aaf72ecd5b93d1c09a5f65c56ab94831bc	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+inventory_trader.ui	d03702220bec7717990dff2afa3b68ba1b0ba832a319c24d2746e5be24cbf340	1	2: ltrb = [0, 0, 1920, 1080]	4		runtime use not enumerated
+mm_credits.ui	08cf46b85a998fa937e1a7a6b52a637db6cdfb15a68e80500b2d071a1f0c9ec3	0		3	UiScrollBoxCredits	runtime use not enumerated
+mm_difficulty.ui	27d259125a569fc9ced4d7223267bc9fd011eb898acb326fd31847e5997b3cc8	0		13		runtime use not enumerated
+mm_difficulty_presets.ui	17e45f1d4bc77c18f7c2814f4ea266d54de59875ffbcb694f81c56379b39bb1f	0		4		runtime use not enumerated
+mm_difficulty_settings.ui	51a8500e8b13052d4c3e0538ee2c037cc5fb7e3fccb08085f8c28bd05c87f771	0		2	UiScrollBoxSettings	runtime use not enumerated
+mm_difficulty_simple.ui	eacb1c145587b43edb038ffdbea3deedb4115e87a1a753dc62a0cfa33560d8ca	0		14		runtime use not enumerated
+mm_mods.ui	ba198b6c5be9cea057efefccdcfba1dd292b3294a19f04feabdaf66a211bb771	0		9	UiScrollBox	runtime use not enumerated
+mm_new_game_item_preview.ui	65710b73c6004bffbb9aff498f7e9548583cf659a2bca826a03483bd31ad5c80	0		0		runtime use not enumerated
+mm_new_game_items.ui	2ebb9f9551c489a63c47b508260a913346bbcb6b0c0befffa50e44dacc17390a	0		10		runtime use not enumerated
+mm_news.ui	e3d1b6e979cd0343eb5792f2ba9ba6eab7c9da26fa3cf722d04d8e2f70cf18b7	0		3		runtime use not enumerated
+mm_root.ui	8d20b4eac68d048b3b4728a94efe8a3c8861bb8010664627de36d54000cc4097	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+mm_settings.ui	1e3fec0cf7a0c5162cf4d178c012c434adace56d413ebba06752325d26724e3d	0		5		runtime use not enumerated
+mm_settings_controls.ui	3d80335853145e0671dab1c270a770a06c98dba7751be9e91651aafa93cacd6e	0		5		runtime use not enumerated
+mm_settings_gamepadmapping.ui	2684a858eacba08d5ad096c1a63932cf37fe734305733d4a9ee05ed5c1a24b23	0	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+mm_settings_languages.ui	8b4d23c07fc7cc424e02361c077f76b1059e26b15eeff6d17d534841b8760449	0		3	UiScrollBox	runtime use not enumerated
+mm_settings_resolution.ui	aec3bb6cd61c83b266d3bde19648716a20380f50230497fecd658406dcf999d9	0		7		runtime use not enumerated
+mm_settings_scrollable.ui	84170cf0307c8f784f4beefcd671512ff6210729fcc9266b7300c952ab725e9d	0		5	UiScrollBoxSettings	runtime use not enumerated
+mm_sidebar.ui	ddf5abff7bf35751e24eda0f09265589b203bfe972eb59cad2eeff036f21bd50	0		0		runtime use not enumerated
+mm_sidebar_main.ui	e1170c969b462a761d155cac660da435056a10c339eba70e77dc459fb2d2d74e	0		10		runtime use not enumerated
+mm_sidebar_pause.ui	e36d438ce56847cf4eeeddc907b8ce3c0ce5182e0a986c119a51723f1bac597f	0		4		runtime use not enumerated
+mm_sidebar_saveslots.ui	7c3b132963abf5ff0b74ad5c3d893544b94da4ca454180f52b3d52ca67e9c10b	0		2		runtime use not enumerated
+mm_sidebar_settings.ui	eadcbf45bd1b8262b49aa7305f2f4e0a47f08b7686ddae685508bc3134036378	0		11		runtime use not enumerated
+mm_sidebar_tutorial.ui	5cc7c24b6900d1e4ba945119c329a88b55a0c6e6e1df6b05f2a6014e9ab0ed37	0		3		runtime use not enumerated
+mm_tutorial.ui	a1a2c9e1e7da782e282936101cdb15ba26dfb5ee207f7bc8aff24a6eb17fb44a	0		4		runtime use not enumerated
+mm_tutorial_crosshairs.ui	fa43aba51675b5617233e8d532ae03480e41e80551fcf29afed6b4605c414914	0		3		runtime use not enumerated
+mm_tutorial_enemiesandarmor.ui	21e4fe085b285e01db7c436c5d24f304de0d17ae0df0822a1a3d3ea8c07bb97e	0		4		runtime use not enumerated
+modal_cloud_conflict.ui	1bbaa5fb8d19cf86aca031ec24ac76b6349dfe2520c80d42a3bbf3110e2f05b3	1	12: ltrb = [0, 0, 1920, 1080]	2		runtime use not enumerated
+modal_delete_cloud_saves.ui	7da87762f18b1fdc73c8f63fdecb263b76fabb42d6570dc515a0fe2fdcf951e2	1	3: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+modal_exit_survey.ui	d3274e28132d92e6229c16ced348ad83f03df587fb37907d3857bffa50d9c994	1	3: ltrb = [0, 0, 1920, 1080]	2		runtime use not enumerated
+modal_game_analytics.ui	c07317d6dc1177fcc2dac4e4ea08bc9449d52a436619f34d31d1c192a7245d8d	1	5: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+modal_letter_zs2.ui	0c489327fbcff53f640315de67b0dade060fdb016e7d0d31ce3c3803849775c2	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+modal_minimap_marker.ui	4f4369e0727953d2790fe8f48a14ef85896b74aa2c5647c0e476b3e3dbc5b221	1	3: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+modal_prologue_complete.ui	d560b6dd7e383648a59fb67dc500a8b67cbcb1f31e63ad122066a8482a6e036c	1	7: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+modal_return_to_main_menu.ui	7ffca7c3187a747b2411fc7c5db52e314a0a92169fe8f0d2c007cdd53ec5fb98	1	24: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+modal_startup_hang.ui	3191e5fdd450f8648254da25b67a86253669fd038d603fb13fa3d3b8ea999457	1	2: ltrb = [0, 0, 1920, 1080]	2		runtime use not enumerated
+modal_teleport.ui	fbb37899f6fe70415b628312813a725207d296d443a4e95a01e74a78131a51ad	1	16: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+modal_ugc_upload.ui	503aaf0b94c592642a6bc380a0f09507eddc3d5e11c10d63ab0d04788af3946e	1	5: ltrb = [0, 0, 1920, 1080]	13		runtime use not enumerated
+modal_update.ui	c5045b5271bd79e959792a036d5d8c0b7ce22af131d55a93041de4d038e64464	1	2: ltrb = [0, 0, 1920, 1080]	2		runtime use not enumerated
+modal_zs2_exit.ui	137510030dddac043faadaca7489645c8929cb37a060b94f7a3ecf12930a8bf0	1	3: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+modding.ui	91fd3126bbf6d9caa73492c9eabd5aa96ca8a34f96d33918ac089bf7ed88d9a8	1	2: ltrb = [0, 0, 1920, 1080]	0		runtime use not enumerated
+modding_exec_mod_position_list.ui	d7aefa194e7ae4c33e101a1d627fb4e36bf87442a97cd8fe6a5bd5b699ecde63	0		0		runtime use not enumerated
+modding_exec_stats.ui	9ec8913c23bc3bdccd8cde35261529a0bdb8f132569492a28fa3271c7a9f18f1	0		5		runtime use not enumerated
+npc.ui	e900f9d50a85c8a9ffcebc67c2aa8aee937e71170f601099942eebe1f41aeb17	1	4: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+npc_join_cc.ui	767ac2dff7b88f1299c3861bd024874d5d0c8e3199d0fe052a24c38b8a697b89	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+npc_join_ga.ui	ddec7e984601afc1b174c3a02330a53b4eb9da747bff024b04a8aca36491dafa	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+npc_left_heal.ui	cdbfd45ae22e538eb5685b21d455f88aa54517c40b9e235d90c08c49878e30da	0		0		runtime use not enumerated
+npc_left_hunger_thirst.ui	539b2315f7e3e32418cb599142161af066806743a76bac9f12d9a0b36ec1018a	0		0		runtime use not enumerated
+npc_left_qna.ui	5423df75d6918b6594a0f7ce7e826a6e78778104b8d214e4a11577cec481e45a	0		0		runtime use not enumerated
+npc_left_quest.ui	e985b9a3fdcc65b8ccb500a1509121bb5a5c96df21cb8039ce99c24c8d0ba94b	0		3		runtime use not enumerated
+npc_left_quest_selection.ui	6028f6cc564cfa9b31c32881e4f48b9aa555599d96badf0543197d855af55011	0		0		runtime use not enumerated
+npc_left_repair.ui	ae9f9af4c9775154b21cb75c54523f0ed667bcb823746292866184ea88973ece	0		0		runtime use not enumerated
+npc_left_talk.ui	d6bcb28177fefa1d69b350a562181ea3f19efb44800c8bf02cf34bf890ed4ff5	0		0		runtime use not enumerated
+npc_left_train_skin.ui	8ddd79eb3fb63115a3b854d6bc42011f03fc958e5872da8281dd6ed8ef934284	0		0		runtime use not enumerated
+npc_left_unique_dialogue.ui	7ed9851754bd0c821dd07c28642140c10528eec895e0130557802668299eb8a5	0		0		runtime use not enumerated
+npc_right_qna.ui	4eb115f11718377bc9efc815c4bbbd9d183bc3b049e1ab80611d9d22d7ad4562	0		1	UiScrollBox	runtime use not enumerated
+npc_right_quest.ui	94fd7e10b4169122d55a454a153622ac52346d59cd92ea16d9be9540813c6ed5	0		1	UiScrollBoxQuests	runtime use not enumerated
+npc_right_repair.ui	575606859bfaa0e938cb520ffe408a662e97125f4cdb1624e1d640de192692bf	0		1	UiScrollBox	runtime use not enumerated
+npc_right_talk.ui	cdd5e48c49eabeea5162433a07d856ed3e816a4e3c233167ae167f0612f2daa5	0		1	UiScrollBox	runtime use not enumerated
+npc_right_unique_dialogue.ui	7224ffa408b2d72d074ec44c30f700ad5e3345f1449e2411bf20eef72b5f07e0	0		1	UiScrollBox	runtime use not enumerated
+npc_top_left_quest.ui	f5523b75e1d5e24592d4bb635443be3cb8ec5f7e678adc0baa6ceb9618c89205	0		0		runtime use not enumerated
+pda.ui	9b1d9c76d937eb9fc557a4be9ae130af7898c90759a87169c8eee5f5d3a4acb0	1	5: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+pda_base.ui	dbb3bc8159ccf0fb55813669ca6c76537fa7541d894b45cd06c5ac36c3056870	1		0		runtime use not enumerated
+pda_base_description.ui	ad33ac066ec12fa4c9b13911963e2fbf53e81d531cc086137cc20410463b29ad	0		2	UiScrollBox	runtime use not enumerated
+pda_base_module_select.ui	12d5190eae4a480b77943a3bbb73f5f10e81b1cd2d9ee259dbc646418802332c	0		0		runtime use not enumerated
+pda_base_overview.ui	425324b2e443dc065351658cfabade97106276907173102242d91c8c0facfd92	0		0		runtime use not enumerated
+pda_base_preview.ui	58eac871699c128d0eb6c4015b1b346b937d143eaac35006cbe0f24237e635e5	1		2		runtime use not enumerated
+pda_faction.ui	5114920b12273e551d6f474666936942bf5d3ad95f07b4d5b491563846820dfb	0		3		runtime use not enumerated
+pda_hunter_skills_select.ui	81edc3e5ac4dd61c5e5efbc4756f81a8209f2f0784f44738b369aa0ebde3d877	0		5		runtime use not enumerated
+pda_hunter_skills_select_skill.ui	c269e3acffa9a5d3a7066aaf9656ad789667260c1ab309f3cc143bff79a9594b	0		2		runtime use not enumerated
+pda_main.ui	75c0409e0383e9e3290e6c3578dbf5a1bd182d0b64c67f985bff3c89b26cfcc7	0		14		runtime use not enumerated
+pda_map.ui	27b25872c5abadcf8b7dfe20e2be2c343761797eb77cc1f33e5f08b3367a1d80	0		1	UiScrollBoxMap	runtime use not enumerated
+pda_quest.ui	6ac1325a6697cddd2846ec78e4bbdabeb623ae49a46a97a0732bab0f8aa07694	0		0		runtime use not enumerated
+pda_quest_right.ui	cb2dc3bfda32ee666cee9027cf474a14348bd4472ea25c193f35856deeb20cba	0		3	UiScrollBox	runtime use not enumerated
+pda_skill_description_OLD.ui	2a23ef424553f0bbd83e39eb732bcf466c1bdf0f5006b534e25d45d2732d2b17	0		3		legacy filename
+pda_skill_display_OLD.ui	cf0b79f0efc6e0effcb1e63c41778871d8ed76d461db2689e9dff563beaab7da	0		4		legacy filename
+pda_skill_select.ui	9107b6e3cc62caf15cc90dd2aff66cd79c4d2994496edfa4ad1d78aba4ed9759	0		3	UiScrollBox	runtime use not enumerated
+pda_skill_specialize_OLD.ui	6b2fbf23eb5f5f2114f1a10f1e246f97946008aa1e7446cf1480dd472a1c2a98	0		2		legacy filename
+pda_skills.ui	39ce679bb7b5e9ed91ff86e500e459f2b7a0b625dcd0af8d60989f8006c75384	0		4	UiScrollBox	runtime use not enumerated
+pda_skills_OLD.ui	199f2730160748f3d7b49c7179b6e86fb89a362c7877b307cd4e0e53250b7860	0		0		legacy filename
+pda_stats.ui	c19b06f93381906eafdf2761cc9727abb929f8686a4d65ca082ed08747f26357	0		5	UiScrollBox	runtime use not enumerated
+sleep.ui	ef156d8b685e5245a38f684befbf96bab7e89ff070bd7f4121299ccf99598c52	1	2: ltrb = [0, 0, 1920, 1080]	3		runtime use not enumerated
+tooltip_difficulty_preset.ui	b2e2a39c6344a28279ff7a915ef0099b80f7fc8f5d426c3fa2d1240ff23d48fb	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+tooltip_follow_pointer.ui	b36a90361093c11e3259c9cfb2d7d9b21dcd133aeb3627fcca25180c5c8ceae8	1	2: ltrb = [0, 0, 1920, 1080]	1		runtime use not enumerated
+tooltip_item.ui	1ff14a2ebb0ff0a2b3a4fb2a6b8a346543cce24360e987764f637e70a6e04462	1	4: ltrb = [0, 0, 1920, 1080]	6		runtime use not enumerated
+tooltip_item_ammo.ui	06b8dcd1f1d1ddf8b8e8cfded66edd97a8ee0d219cb44d797a9e5f0e865115de	0		5		runtime use not enumerated
+tooltip_item_armor.ui	c3610aea26cdd1ce58a9d9271cf09fe9e75f98151d0efbb8b9483ce829223928	0		6		runtime use not enumerated
+tooltip_item_backpack.ui	018366cfa114550929b6915650ba0a86fa245275b2756845474f89b82013020e	0		3		runtime use not enumerated
+tooltip_item_consumable.ui	e7023179e1783b806c534048e37f304c27ca1bf8393f30c5f9a1f729383d29b1	0		4		runtime use not enumerated
+tooltip_item_grenade.ui	9adb1e3f76c226b8061cbc3758e437ed429f2659905094d4b2d8d736e203fc40	0		4		runtime use not enumerated
+tooltip_item_injector.ui	cb165adf347364291c2987fb7b3a7d1cc29d9727ceddbe6ce4bbe914cfe3be46	0		14		runtime use not enumerated
+tooltip_item_medication.ui	471db2ad1b8e06ebc71a99ef9409085842ee62440429b7a3eb93c69e477c07b6	0		7		runtime use not enumerated
+tooltip_item_repair_armor.ui	66b4a1b3ce12f85627c6d1ecb9ed5ffa47c3f272e6ce54a705f8bad8c061b573	0		4		runtime use not enumerated
+tooltip_item_repair_weapon.ui	d5838f4d379075b8008283f5f0967662bd338409c87688bc7f7ea8204eb560ed	0		4		runtime use not enumerated
+tooltip_item_w_mod.ui	7d81ebcae04be320d6e7808914eb3ef2dc76b2bf37a736baa9a6e0ee84366936	0		13		runtime use not enumerated
+tooltip_item_weapon.ui	d8f3a2da9f4a57a62f4767d100ad865bd58bd0b10dfa6c3d6276d7a3be3efe1e	0		9		runtime use not enumerated
+tooltip_skill_specialization.ui	4c3085195d67f157f2a00e06205766fe526cb5f1b95bb800a85c38721420ee6f	1		2		runtime use not enumerated

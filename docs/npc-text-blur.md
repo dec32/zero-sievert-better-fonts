@@ -1,5 +1,7 @@
 # NPC 名称模糊的原因与实验方案
 
+后续已扩展到全游戏的 [文本绘制规格统计](text-rendering-resolutions.md)，包括 loading tips、HUD、启动/结算页的额外放大、标准 UI、世界文本及局部 surface。
+
 2026-12-03，在独立 worktree、分支 `research/npc-text-blur` 研究。结论绑定游戏 1.4.13 和 [inputs.json](../research/inputs.json) 中的原版 hash。原版输入使用安装目录 `backup.win` 的外部测试副本；没有重编译安装目录，也没有修改存档或 `docs/note.md`。
 
 ## 结论

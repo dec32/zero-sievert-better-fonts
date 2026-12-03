@@ -1,0 +1,2436 @@
+{
+  "engine_calibrated": false,
+  "objective": "Preserve default sample widths and visible ink heights; not a readability optimum",
+  "versions": {
+    "pillow": "13.0.0",
+    "fonttools": "4.69.1"
+  },
+  "reference_language": "chinese_simplified",
+  "reference_font": {
+    "filename": "silver.ttf",
+    "family": "Silver",
+    "subfamily": "Medium",
+    "typographic_subfamily": null,
+    "weight_class": 500,
+    "variable": false,
+    "sha256": "00f72d8bfc0a94b7bfc7f3aa5634ad07673c7c3659585004544174f935ea25d7",
+    "units_per_em": 1900,
+    "hhea": [
+      1200,
+      -900,
+      0
+    ],
+    "typo": [
+      1200,
+      -900,
+      0
+    ],
+    "win": [
+      1200,
+      900
+    ],
+    "use_typo_metrics": true,
+    "cap_height": 900,
+    "x_height": 600,
+    "missing_sample_characters": []
+  },
+  "custom_font": {
+    "filename": "NotoSansSC-Regular.ttf",
+    "family": "Noto Sans SC",
+    "subfamily": "Regular",
+    "typographic_subfamily": "Thin",
+    "weight_class": 400,
+    "variable": false,
+    "sha256": "3cfc4f9f8695e528861b245f1c47ff2a094a88a38656a54c19a5f630316dcb5d",
+    "units_per_em": 1000,
+    "hhea": [
+      1160,
+      -288,
+      0
+    ],
+    "typo": [
+      880,
+      -120,
+      0
+    ],
+    "win": [
+      1160,
+      288
+    ],
+    "use_typo_metrics": false,
+    "cap_height": 733,
+    "x_height": 543,
+    "missing_sample_characters": []
+  },
+  "reference_config": {
+    "display_name": "中文(中华人民共和国)",
+    "csv": "ZS_vanilla/languages/chinese_simplified/chinese_simplified.csv",
+    "font": "ZS_vanilla/languages/chinese_simplified/silver.ttf",
+    "font_sizes": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "font_offset": [
+      {
+        "x": 0,
+        "y": 2,
+        "linebreak_height": 18
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "linebreak_height": 20
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "linebreak_height": 23
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "linebreak_height": 32
+      },
+      {
+        "x": 0,
+        "y": 6,
+        "linebreak_height": 41
+      },
+      {
+        "x": 0,
+        "y": 10,
+        "linebreak_height": 73
+      }
+    ]
+  },
+  "current_config": {
+    "language_id": "chinese_simplified_modded",
+    "font_sizes": [
+      11,
+      13,
+      14,
+      23,
+      29,
+      54
+    ],
+    "font_offset": [
+      {
+        "x": 0,
+        "y": 0,
+        "linebreak_height": 17
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "linebreak_height": 20
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "linebreak_height": 22
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "linebreak_height": 34
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "linebreak_height": 43
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "linebreak_height": 78
+      }
+    ],
+    "antialias": true
+  },
+  "slots": [
+    {
+      "slot": 0,
+      "reference": {
+        "size": 13,
+        "ascent": 9,
+        "descent": 7,
+        "cell_height_estimate": 16,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 12.328125,
+            "ink_bounds_baseline": [
+              0,
+              -6,
+              12,
+              1
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 39.71875,
+            "ink_bounds_baseline": [
+              0,
+              -6,
+              40,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 16.4375,
+            "ink_bounds_baseline": [
+              0,
+              -6,
+              16,
+              1
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 49.21875,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              49,
+              0
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 57.421875,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              57,
+              0
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 19.171875,
+            "ink_bounds_baseline": [
+              4,
+              -8,
+              19,
+              2
+            ]
+          }
+        ]
+      },
+      "current": {
+        "size": 11,
+        "ascent": 13,
+        "descent": 4,
+        "cell_height_estimate": 17,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 19.703125,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              20,
+              2
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 61.09375,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              61,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 25.59375,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              25,
+              2
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 66.0,
+            "ink_bounds_baseline": [
+              0,
+              -10,
+              66,
+              2
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 77.0,
+            "ink_bounds_baseline": [
+              0,
+              -10,
+              77,
+              2
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 44.0,
+            "ink_bounds_baseline": [
+              8,
+              -10,
+              37,
+              2
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "size": 7,
+        "ascent": 9,
+        "descent": 3,
+        "cell_height_estimate": 12,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 12.53125,
+            "ink_bounds_baseline": [
+              1,
+              -5,
+              13,
+              2
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 38.90625,
+            "ink_bounds_baseline": [
+              0,
+              -5,
+              39,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 16.28125,
+            "ink_bounds_baseline": [
+              0,
+              -5,
+              17,
+              2
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 42.0,
+            "ink_bounds_baseline": [
+              0,
+              -7,
+              42,
+              2
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 49.0,
+            "ink_bounds_baseline": [
+              0,
+              -7,
+              49,
+              2
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 28.0,
+            "ink_bounds_baseline": [
+              5,
+              -6,
+              24,
+              1
+            ]
+          }
+        ]
+      },
+      "score": 0.13113234824252065,
+      "nearby_candidates": [
+        {
+          "size": 7,
+          "score": 0.13113234824252065
+        },
+        {
+          "size": 8,
+          "score": 0.1633405984611905
+        },
+        {
+          "size": 9,
+          "score": 0.20135133127597185
+        }
+      ],
+      "offset_estimates_by_alignment": {
+        "top": {
+          "x": 0,
+          "y": 1,
+          "linebreak_height": 18
+        },
+        "middle": {
+          "x": 0,
+          "y": -1,
+          "linebreak_height": 18
+        },
+        "bottom": {
+          "x": 0,
+          "y": -3,
+          "linebreak_height": 18
+        }
+      }
+    },
+    {
+      "slot": 1,
+      "reference": {
+        "size": 15,
+        "ascent": 10,
+        "descent": 8,
+        "cell_height_estimate": 18,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 14.203125,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              13,
+              2
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 45.765625,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              45,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 18.9375,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              18,
+              2
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 56.8125,
+            "ink_bounds_baseline": [
+              0,
+              -10,
+              56,
+              0
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 66.28125,
+            "ink_bounds_baseline": [
+              0,
+              -10,
+              66,
+              0
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 22.109375,
+            "ink_bounds_baseline": [
+              5,
+              -9,
+              22,
+              2
+            ]
+          }
+        ]
+      },
+      "current": {
+        "size": 13,
+        "ascent": 16,
+        "descent": 4,
+        "cell_height_estimate": 20,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 23.265625,
+            "ink_bounds_baseline": [
+              0,
+              -9,
+              24,
+              3
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 72.1875,
+            "ink_bounds_baseline": [
+              0,
+              -9,
+              72,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 30.25,
+            "ink_bounds_baseline": [
+              0,
+              -9,
+              29,
+              3
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 78.0,
+            "ink_bounds_baseline": [
+              0,
+              -12,
+              78,
+              2
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 91.0,
+            "ink_bounds_baseline": [
+              0,
+              -12,
+              91,
+              2
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 52.0,
+            "ink_bounds_baseline": [
+              9,
+              -12,
+              43,
+              2
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "size": 9,
+        "ascent": 11,
+        "descent": 3,
+        "cell_height_estimate": 14,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 16.109375,
+            "ink_bounds_baseline": [
+              1,
+              -7,
+              17,
+              2
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 50.0,
+            "ink_bounds_baseline": [
+              0,
+              -7,
+              49,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 20.9375,
+            "ink_bounds_baseline": [
+              0,
+              -7,
+              20,
+              2
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 54.0,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              54,
+              2
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 63.0,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              63,
+              2
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 36.0,
+            "ink_bounds_baseline": [
+              6,
+              -8,
+              30,
+              1
+            ]
+          }
+        ]
+      },
+      "score": 0.08259505707482862,
+      "nearby_candidates": [
+        {
+          "size": 9,
+          "score": 0.08259505707482862
+        },
+        {
+          "size": 8,
+          "score": 0.10504352441725187
+        },
+        {
+          "size": 10,
+          "score": 0.10610375763611603
+        }
+      ],
+      "offset_estimates_by_alignment": {
+        "top": {
+          "x": 0,
+          "y": 0,
+          "linebreak_height": 20
+        },
+        "middle": {
+          "x": 0,
+          "y": -2,
+          "linebreak_height": 20
+        },
+        "bottom": {
+          "x": 0,
+          "y": -4,
+          "linebreak_height": 20
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "reference": {
+        "size": 18,
+        "ascent": 12,
+        "descent": 9,
+        "cell_height_estimate": 21,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 17.0625,
+            "ink_bounds_baseline": [
+              0,
+              -9,
+              16,
+              2
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 54.984375,
+            "ink_bounds_baseline": [
+              0,
+              -9,
+              54,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 22.75,
+            "ink_bounds_baseline": [
+              0,
+              -9,
+              22,
+              2
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 68.25,
+            "ink_bounds_baseline": [
+              0,
+              -12,
+              68,
+              0
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 79.625,
+            "ink_bounds_baseline": [
+              0,
+              -12,
+              78,
+              0
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 26.53125,
+            "ink_bounds_baseline": [
+              6,
+              -11,
+              26,
+              2
+            ]
+          }
+        ]
+      },
+      "current": {
+        "size": 14,
+        "ascent": 17,
+        "descent": 5,
+        "cell_height_estimate": 22,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 25.046875,
+            "ink_bounds_baseline": [
+              1,
+              -11,
+              25,
+              3
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 77.65625,
+            "ink_bounds_baseline": [
+              0,
+              -11,
+              78,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 32.59375,
+            "ink_bounds_baseline": [
+              0,
+              -11,
+              33,
+              3
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 84.0,
+            "ink_bounds_baseline": [
+              1,
+              -13,
+              83,
+              2
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 98.0,
+            "ink_bounds_baseline": [
+              0,
+              -13,
+              98,
+              2
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 56.0,
+            "ink_bounds_baseline": [
+              9,
+              -12,
+              47,
+              2
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "size": 11,
+        "ascent": 13,
+        "descent": 4,
+        "cell_height_estimate": 17,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 19.703125,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              20,
+              2
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 61.09375,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              61,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 25.59375,
+            "ink_bounds_baseline": [
+              0,
+              -8,
+              25,
+              2
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 66.0,
+            "ink_bounds_baseline": [
+              0,
+              -10,
+              66,
+              2
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 77.0,
+            "ink_bounds_baseline": [
+              0,
+              -10,
+              77,
+              2
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 44.0,
+            "ink_bounds_baseline": [
+              8,
+              -10,
+              37,
+              2
+            ]
+          }
+        ]
+      },
+      "score": 0.07312431682756752,
+      "nearby_candidates": [
+        {
+          "size": 11,
+          "score": 0.07312431682756752
+        },
+        {
+          "size": 12,
+          "score": 0.10968708709723686
+        },
+        {
+          "size": 10,
+          "score": 0.11302642167855965
+        }
+      ],
+      "offset_estimates_by_alignment": {
+        "top": {
+          "x": 0,
+          "y": 1,
+          "linebreak_height": 23
+        },
+        "middle": {
+          "x": 0,
+          "y": -1,
+          "linebreak_height": 23
+        },
+        "bottom": {
+          "x": 0,
+          "y": -3,
+          "linebreak_height": 23
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "reference": {
+        "size": 27,
+        "ascent": 18,
+        "descent": 13,
+        "cell_height_estimate": 31,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 25.59375,
+            "ink_bounds_baseline": [
+              -1,
+              -13,
+              25,
+              3
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 82.46875,
+            "ink_bounds_baseline": [
+              -1,
+              -13,
+              82,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 34.125,
+            "ink_bounds_baseline": [
+              -1,
+              -13,
+              34,
+              3
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 102.28125,
+            "ink_bounds_baseline": [
+              0,
+              -18,
+              101,
+              0
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 119.328125,
+            "ink_bounds_baseline": [
+              0,
+              -18,
+              118,
+              0
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 39.796875,
+            "ink_bounds_baseline": [
+              8,
+              -16,
+              39,
+              3
+            ]
+          }
+        ]
+      },
+      "current": {
+        "size": 23,
+        "ascent": 27,
+        "descent": 7,
+        "cell_height_estimate": 34,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 41.171875,
+            "ink_bounds_baseline": [
+              2,
+              -17,
+              42,
+              5
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 127.65625,
+            "ink_bounds_baseline": [
+              1,
+              -17,
+              127,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 53.53125,
+            "ink_bounds_baseline": [
+              0,
+              -17,
+              52,
+              5
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 138.0,
+            "ink_bounds_baseline": [
+              2,
+              -20,
+              137,
+              3
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 161.0,
+            "ink_bounds_baseline": [
+              0,
+              -20,
+              161,
+              3
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 92.0,
+            "ink_bounds_baseline": [
+              16,
+              -20,
+              77,
+              3
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "size": 17,
+        "ascent": 20,
+        "descent": 5,
+        "cell_height_estimate": 25,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 30.4375,
+            "ink_bounds_baseline": [
+              2,
+              -13,
+              31,
+              4
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 94.375,
+            "ink_bounds_baseline": [
+              1,
+              -13,
+              94,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 39.578125,
+            "ink_bounds_baseline": [
+              -1,
+              -13,
+              39,
+              4
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 102.0,
+            "ink_bounds_baseline": [
+              1,
+              -15,
+              102,
+              2
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 119.0,
+            "ink_bounds_baseline": [
+              0,
+              -15,
+              119,
+              2
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 68.0,
+            "ink_bounds_baseline": [
+              11,
+              -15,
+              57,
+              2
+            ]
+          }
+        ]
+      },
+      "score": 0.07920481663170709,
+      "nearby_candidates": [
+        {
+          "size": 17,
+          "score": 0.07920481663170709
+        },
+        {
+          "size": 18,
+          "score": 0.08335435595861942
+        },
+        {
+          "size": 16,
+          "score": 0.1043729310539576
+        }
+      ],
+      "offset_estimates_by_alignment": {
+        "top": {
+          "x": 0,
+          "y": 1,
+          "linebreak_height": 32
+        },
+        "middle": {
+          "x": 0,
+          "y": -2,
+          "linebreak_height": 32
+        },
+        "bottom": {
+          "x": 0,
+          "y": -5,
+          "linebreak_height": 32
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "reference": {
+        "size": 36,
+        "ascent": 23,
+        "descent": 18,
+        "cell_height_estimate": 41,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 34.125,
+            "ink_bounds_baseline": [
+              0,
+              -18,
+              33,
+              4
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 109.953125,
+            "ink_bounds_baseline": [
+              0,
+              -18,
+              109,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 45.5,
+            "ink_bounds_baseline": [
+              0,
+              -18,
+              44,
+              4
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 136.40625,
+            "ink_bounds_baseline": [
+              0,
+              -24,
+              135,
+              0
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 159.140625,
+            "ink_bounds_baseline": [
+              0,
+              -23,
+              157,
+              0
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 53.0625,
+            "ink_bounds_baseline": [
+              11,
+              -21,
+              52,
+              4
+            ]
+          }
+        ]
+      },
+      "current": {
+        "size": 29,
+        "ascent": 34,
+        "descent": 9,
+        "cell_height_estimate": 43,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 51.90625,
+            "ink_bounds_baseline": [
+              3,
+              -21,
+              51,
+              7
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 160.9375,
+            "ink_bounds_baseline": [
+              1,
+              -21,
+              160,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 67.484375,
+            "ink_bounds_baseline": [
+              0,
+              -21,
+              67,
+              7
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 174.0,
+            "ink_bounds_baseline": [
+              2,
+              -25,
+              173,
+              3
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 203.0,
+            "ink_bounds_baseline": [
+              1,
+              -26,
+              203,
+              3
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 116.0,
+            "ink_bounds_baseline": [
+              20,
+              -25,
+              97,
+              3
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "size": 23,
+        "ascent": 27,
+        "descent": 7,
+        "cell_height_estimate": 34,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 41.171875,
+            "ink_bounds_baseline": [
+              2,
+              -17,
+              42,
+              5
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 127.65625,
+            "ink_bounds_baseline": [
+              1,
+              -17,
+              127,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 53.53125,
+            "ink_bounds_baseline": [
+              0,
+              -17,
+              52,
+              5
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 138.0,
+            "ink_bounds_baseline": [
+              2,
+              -20,
+              137,
+              3
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 161.0,
+            "ink_bounds_baseline": [
+              0,
+              -20,
+              161,
+              3
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 92.0,
+            "ink_bounds_baseline": [
+              16,
+              -20,
+              77,
+              3
+            ]
+          }
+        ]
+      },
+      "score": 0.07045394319436432,
+      "nearby_candidates": [
+        {
+          "size": 23,
+          "score": 0.07045394319436432
+        },
+        {
+          "size": 22,
+          "score": 0.09113089879746042
+        },
+        {
+          "size": 24,
+          "score": 0.09326673760574906
+        }
+      ],
+      "offset_estimates_by_alignment": {
+        "top": {
+          "x": 0,
+          "y": 0,
+          "linebreak_height": 41
+        },
+        "middle": {
+          "x": 0,
+          "y": -4,
+          "linebreak_height": 41
+        },
+        "bottom": {
+          "x": 0,
+          "y": -7,
+          "linebreak_height": 41
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "reference": {
+        "size": 68,
+        "ascent": 43,
+        "descent": 33,
+        "cell_height_estimate": 76,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 64.40625,
+            "ink_bounds_baseline": [
+              0,
+              -33,
+              61,
+              7
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 207.53125,
+            "ink_bounds_baseline": [
+              0,
+              -33,
+              204,
+              0
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 85.875,
+            "ink_bounds_baseline": [
+              0,
+              -33,
+              82,
+              7
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 257.71875,
+            "ink_bounds_baseline": [
+              0,
+              -43,
+              255,
+              0
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 300.671875,
+            "ink_bounds_baseline": [
+              0,
+              -44,
+              298,
+              0
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 100.203125,
+            "ink_bounds_baseline": [
+              21,
+              -40,
+              97,
+              7
+            ]
+          }
+        ]
+      },
+      "current": {
+        "size": 54,
+        "ascent": 63,
+        "descent": 16,
+        "cell_height_estimate": 79,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 96.65625,
+            "ink_bounds_baseline": [
+              5,
+              -39,
+              97,
+              13
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 299.6875,
+            "ink_bounds_baseline": [
+              3,
+              -40,
+              297,
+              1
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 125.65625,
+            "ink_bounds_baseline": [
+              0,
+              -39,
+              123,
+              13
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 324.0,
+            "ink_bounds_baseline": [
+              4,
+              -46,
+              322,
+              5
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 378.0,
+            "ink_bounds_baseline": [
+              2,
+              -46,
+              377,
+              5
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 216.0,
+            "ink_bounds_baseline": [
+              38,
+              -47,
+              180,
+              6
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "size": 43,
+        "ascent": 50,
+        "descent": 13,
+        "cell_height_estimate": 63,
+        "samples": [
+          {
+            "text": "Hgx",
+            "weight": 0.1,
+            "advance": 76.953125,
+            "ink_bounds_baseline": [
+              4,
+              -32,
+              77,
+              11
+            ]
+          },
+          {
+            "text": "0123456789",
+            "weight": 0.1,
+            "advance": 238.59375,
+            "ink_bounds_baseline": [
+              2,
+              -33,
+              237,
+              1
+            ]
+          },
+          {
+            "text": "Agyp",
+            "weight": 0.1,
+            "advance": 100.0625,
+            "ink_bounds_baseline": [
+              0,
+              -32,
+              97,
+              11
+            ]
+          },
+          {
+            "text": "中文酒保博士",
+            "weight": 0.35,
+            "advance": 258.0,
+            "ink_bounds_baseline": [
+              4,
+              -37,
+              256,
+              4
+            ]
+          },
+          {
+            "text": "联络员任务装备",
+            "weight": 0.25,
+            "advance": 301.0,
+            "ink_bounds_baseline": [
+              1,
+              -37,
+              300,
+              5
+            ]
+          },
+          {
+            "text": "（）。，",
+            "weight": 0.1,
+            "advance": 172.0,
+            "ink_bounds_baseline": [
+              29,
+              -37,
+              143,
+              5
+            ]
+          }
+        ]
+      },
+      "score": 0.0793589131559832,
+      "nearby_candidates": [
+        {
+          "size": 43,
+          "score": 0.0793589131559832
+        },
+        {
+          "size": 44,
+          "score": 0.08628023383155921
+        },
+        {
+          "size": 45,
+          "score": 0.09223808310829351
+        }
+      ],
+      "offset_estimates_by_alignment": {
+        "top": {
+          "x": 0,
+          "y": -1,
+          "linebreak_height": 73
+        },
+        "middle": {
+          "x": 0,
+          "y": -7,
+          "linebreak_height": 73
+        },
+        "bottom": {
+          "x": 0,
+          "y": -14,
+          "linebreak_height": 73
+        }
+      }
+    }
+  ],
+  "embedded_fonts": [
+    {
+      "name": "__uiDefaultFont",
+      "display_name": "Droid Sans Mono",
+      "em_size": 11.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 15,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 1,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 19.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 9,
+          "height": 19,
+          "advance": 9,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 9,
+          "height": 19,
+          "advance": 9,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 9,
+          "height": 19,
+          "advance": 9,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 9,
+          "height": 19,
+          "advance": 9,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_credits_32px",
+      "display_name": "Munro",
+      "em_size": 32.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 39,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 49.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 13,
+          "height": 49,
+          "advance": 13,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 17,
+          "height": 49,
+          "advance": 21,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 17,
+          "height": 49,
+          "advance": 21,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 21,
+          "height": 49,
+          "advance": 25,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_credits_64px",
+      "display_name": "Munro",
+      "em_size": 64.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 78,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 98.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 25,
+          "height": 98,
+          "advance": 25,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 33,
+          "height": 98,
+          "advance": 42,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 33,
+          "height": 98,
+          "advance": 42,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 42,
+          "height": 98,
+          "advance": 50,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_credits_big",
+      "display_name": "Munro",
+      "em_size": 16.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 0,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 25.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 6,
+          "height": 25,
+          "advance": 6,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 8,
+          "height": 25,
+          "advance": 10,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 8,
+          "height": 25,
+          "advance": 10,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 10,
+          "height": 25,
+          "advance": 12,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_credits_small",
+      "display_name": "Munro",
+      "em_size": 8.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 0,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 12.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 3,
+          "height": 12,
+          "advance": 3,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 4,
+          "height": 12,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 4,
+          "height": 12,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 5,
+          "height": 12,
+          "advance": 6,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_death_screen",
+      "display_name": "Munro",
+      "em_size": 24.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 30,
+      "ascender_offset": 0,
+      "line_height": 37,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 95,
+      "median_glyph_cell_height": 37,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 9,
+          "height": 37,
+          "advance": 9,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 12,
+          "height": 37,
+          "advance": 15,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 12,
+          "height": 37,
+          "advance": 15,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 16,
+          "height": 37,
+          "advance": 19,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_main_menu",
+      "display_name": "Arial Black",
+      "em_size": 12.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 18,
+      "ascender_offset": 0,
+      "line_height": 23,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 23.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 5,
+          "height": 23,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 11,
+          "height": 23,
+          "advance": 13,
+          "offset_x": 1
+        },
+        {
+          "character": 103,
+          "width": 9,
+          "height": 23,
+          "advance": 11,
+          "offset_x": 1
+        },
+        {
+          "character": 120,
+          "width": 11,
+          "height": 23,
+          "advance": 11,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_minuscolo_16px",
+      "display_name": "Munro",
+      "em_size": 8.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 0,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 12.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 3,
+          "height": 12,
+          "advance": 3,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 4,
+          "height": 12,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 4,
+          "height": 12,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 5,
+          "height": 12,
+          "advance": 6,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_munro_12px",
+      "display_name": "Munro Small",
+      "em_size": 12.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 0,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 18.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 5,
+          "height": 18,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 6,
+          "height": 18,
+          "advance": 8,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 6,
+          "height": 18,
+          "advance": 8,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 8,
+          "height": 18,
+          "advance": 10,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_munro_24",
+      "display_name": "Munro Small",
+      "em_size": 24.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 0,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 37.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 9,
+          "height": 37,
+          "advance": 9,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 12,
+          "height": 37,
+          "advance": 15,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 12,
+          "height": 37,
+          "advance": 15,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 16,
+          "height": 37,
+          "advance": 19,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_munro_32px",
+      "display_name": "Munro Small",
+      "em_size": 32.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 34,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 49.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 13,
+          "height": 49,
+          "advance": 13,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 17,
+          "height": 49,
+          "advance": 21,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 17,
+          "height": 49,
+          "advance": 21,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 21,
+          "height": 49,
+          "advance": 25,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_munro_64px",
+      "display_name": "Munro Small",
+      "em_size": 64.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 70,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 98.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 25,
+          "height": 98,
+          "advance": 25,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 33,
+          "height": 98,
+          "advance": 42,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 33,
+          "height": 98,
+          "advance": 42,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 42,
+          "height": 98,
+          "advance": 50,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_munro_8px",
+      "display_name": "Munro Small",
+      "em_size": 8.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 8,
+      "ascender_offset": 1,
+      "line_height": 12,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 13.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 3,
+          "height": 13,
+          "advance": 3,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 4,
+          "height": 13,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 4,
+          "height": 13,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 5,
+          "height": 13,
+          "advance": 6,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_name_speaker",
+      "display_name": "Munro Small",
+      "em_size": 16.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 0,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 25.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 6,
+          "height": 25,
+          "advance": 6,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 8,
+          "height": 25,
+          "advance": 10,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 8,
+          "height": 25,
+          "advance": 10,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 10,
+          "height": 25,
+          "advance": 12,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_quest_32px",
+      "display_name": "Munro",
+      "em_size": 32.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 39,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 49.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 13,
+          "height": 49,
+          "advance": 13,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 17,
+          "height": 49,
+          "advance": 21,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 17,
+          "height": 49,
+          "advance": 21,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 21,
+          "height": 49,
+          "advance": 25,
+          "offset_x": 0
+        }
+      ]
+    },
+    {
+      "name": "font_quest",
+      "display_name": "Munro",
+      "em_size": 8.0,
+      "bold": false,
+      "italic": false,
+      "scale_x": 1.0,
+      "scale_y": 1.0,
+      "ascender": 0,
+      "ascender_offset": 0,
+      "line_height": 0,
+      "antialias": 0,
+      "sdf_spread": 0,
+      "glyph_count": 96,
+      "median_glyph_cell_height": 12.0,
+      "sample_glyphs": [
+        {
+          "character": 32,
+          "width": 3,
+          "height": 12,
+          "advance": 3,
+          "offset_x": 0
+        },
+        {
+          "character": 72,
+          "width": 4,
+          "height": 12,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 103,
+          "width": 4,
+          "height": 12,
+          "advance": 5,
+          "offset_x": 0
+        },
+        {
+          "character": 120,
+          "width": 5,
+          "height": 12,
+          "advance": 6,
+          "offset_x": 0
+        }
+      ]
+    }
+  ]
+}

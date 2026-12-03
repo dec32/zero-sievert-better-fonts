@@ -30,7 +30,7 @@
 - `gamedata_build_languages` 调用 `font_add` 时使用 `32..255`。
 - `language_set_new_language` 调用 `font_add` 时使用 `32..9467`。
 
-早期 CSX 只修改 `font_add_enable_aa(false)`，没有处理这个差异。当前补丁把启动路径的上限改为 9467，使两条构建路径一致。`9467` 仍低于基本汉字区间起点 `U+4E00`，不能解释成完整中文覆盖范围；本机已实际显示中文菜单和地堡标签，但动态 glyph cache 的完整机制和字符覆盖仍未单独验证。
+早期 CSX 只修改 `font_add_enable_aa(false)`，没有处理这个差异。当前补丁把启动路径的上限改为 9467，使两条构建路径一致。后续核对官方 API 文档发现，文件字体的 first/last 参数被忽略，因此不能从这个上限推断中文覆盖；本机也已实际显示中文菜单和地堡标签。详见 [字体度量研究](font-metrics.md)，完整字符覆盖仍需按字体 cmap 和实际样本验证。
 
 ## 字体路径核对
 
@@ -85,7 +85,7 @@ Windows 测试进一步修复了 `Underanalyzer.Decompiler.DecompileContext` 类
 
 ## 仍需实机验证的项目
 
-- `font_add` 的 `32..9467` 范围对中文 glyph cache 的实际影响。
+- 自定义字体对完整目标字符集的覆盖，以及实际引擎的缓存与渲染结果。
 - NPC 头顶名称、对话标题和 loading tips 各自的实际字体句柄、测量路径和绘制结果。
 - mod 刷新、禁用/卸载恢复及更多分辨率下的字体重建和缓存行为。
 - 多个 mod 同时修改同一目标语言条目时的加载顺序和字段保留。

@@ -1,0 +1,30 @@
+{
+  "game_version": "1.4.13",
+  "data_win_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "root_code_count": 3284,
+  "selected_decompile_roots": 308,
+  "native_text_sites": 174,
+  "native_text_roots": 58,
+  "native_text_symbols": {
+    "draw_text": 105,
+    "draw_text_color": 8,
+    "draw_text_ext": 25,
+    "draw_text_ext_transformed": 1,
+    "draw_text_transformed": 13,
+    "draw_text_transformed_color": 22
+  },
+  "state_symbols": {
+    "application_surface_draw_enable": 11,
+    "camera_set_view_size": 21,
+    "display_get_gui_height": 10,
+    "display_get_gui_width": 13,
+    "display_set_gui_size": 34,
+    "draw_surface_stretched": 9,
+    "surface_create": 16,
+    "surface_reset_target": 27,
+    "surface_resize": 1,
+    "surface_set_target": 27
+  },
+  "gui_setter_roots": 16,
+  "scope": "Static CODE call sites, not displayed strings or runtime draw counts; dynamic dispatch is unresolved."
+}

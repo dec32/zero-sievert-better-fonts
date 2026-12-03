@@ -6,6 +6,8 @@
 - [开发路线](roadmap.md)
 - [Windows 注入验证与故障排查](windows-injection-test.md)
 - [NPC 名称模糊：绘制链路、原因与对照方案](npc-text-blur.md)
+- [各类文本的 GUI、世界与 surface 绘制规格统计](text-rendering-resolutions.md)
+- [字体尺寸、基线与自动配置研究](font-metrics.md)
 - [GMLoader 目录约定](gmloader-layout.md)
 - [逆向结论](reverse-engineering.md)
 - [实验步骤](experiments.md)

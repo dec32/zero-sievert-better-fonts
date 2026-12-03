@@ -65,3 +65,7 @@ CSX 把几乎所有 `draw_set_font(font_xxx)` 替换为 `bf_draw_set_font(font_x
 `gml_GlobalScript_scr_languages` 不参与全局替换，因为其中的 draw_set_font 是 draw_set_font_language 的内部实现，替换后会造成递归。
 
 
+## 未解决的问题
+
+1. 字体发虚：大概已经定位到问题了，是因为游戏是强行用低分辨率绘制字体，然后再强行放大，理论上只要修正这个行为即可
+2. 字体的尺寸/偏移量需要调整：可以计算我们要注入的字体与 silver.ttf 的字面大小的差距，然后自动算出合适的尺寸

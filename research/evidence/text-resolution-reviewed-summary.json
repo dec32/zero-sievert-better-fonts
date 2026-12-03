@@ -1,0 +1,36 @@
+{
+  "gui_setter_arguments": {
+    "1920, 1080": 13,
+    "480, 270": 17,
+    "_display_size.width, _display_size.height": 1,
+    "_gui_w, _gui_h": 3
+  },
+  "ui_files": 117,
+  "ui_files_with_selected_text_declarations": 88,
+  "selected_text_declarations": 367,
+  "ui_files_with_root_declarations": 45,
+  "ui_files_with_explicit_1920x1080_bounds": 43,
+  "root_classifications": {
+    "GUI 1920x1080": 1,
+    "GUI 480x270": 8,
+    "UI host 1920x1080": 21,
+    "caller unresolved / legacy candidate": 6,
+    "caller-dependent": 3,
+    "debug world context": 4,
+    "inherited GUI; unresolved": 5,
+    "local text surface; caller unresolved": 1,
+    "world camera": 9
+  },
+  "native_sites_by_root_classification": {
+    "GUI 1920x1080": 3,
+    "GUI 480x270": 44,
+    "UI host 1920x1080": 54,
+    "caller unresolved / legacy candidate": 9,
+    "caller-dependent": 19,
+    "debug world context": 5,
+    "inherited GUI; unresolved": 18,
+    "local text surface; caller unresolved": 1,
+    "world camera": 21
+  },
+  "limits": "Manual root classification; UI host dimensions apply only through standard onion callers. No runtime draw-state probes. UI declarations are file-local lexical counts."
+}

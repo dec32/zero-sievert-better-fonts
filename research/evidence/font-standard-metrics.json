@@ -1,0 +1,109 @@
+[
+  {
+    "file": "silver.ttf",
+    "units_per_em": 1900,
+    "base": {},
+    "reference_characters": {
+      "x": {
+        "advance": 600,
+        "advance_em": 0.3157894736842105,
+        "outline_bounds": [
+          0,
+          0,
+          500,
+          600
+        ]
+      },
+      "H": {
+        "advance": 600,
+        "advance_em": 0.3157894736842105,
+        "outline_bounds": [
+          0,
+          0,
+          500,
+          900
+        ]
+      },
+      "0": {
+        "advance": 600,
+        "advance_em": 0.3157894736842105,
+        "outline_bounds": [
+          0,
+          0,
+          500,
+          900
+        ]
+      },
+      "水": {
+        "advance": 1200,
+        "advance_em": 0.631578947368421,
+        "outline_bounds": [
+          0,
+          0,
+          1100,
+          1200
+        ]
+      }
+    }
+  },
+  {
+    "file": "NotoSansSC-Regular.ttf",
+    "units_per_em": 1000,
+    "base": {
+      "HorizAxis": {
+        "icfb": -67,
+        "icft": 827,
+        "ideo": -120,
+        "romn": 0
+      },
+      "VertAxis": {
+        "icfb": 53,
+        "icft": 947,
+        "ideo": 0,
+        "romn": 120
+      }
+    },
+    "reference_characters": {
+      "x": {
+        "advance": 498,
+        "advance_em": 0.498,
+        "outline_bounds": [
+          15,
+          0,
+          483,
+          543
+        ]
+      },
+      "H": {
+        "advance": 728,
+        "advance_em": 0.728,
+        "outline_bounds": [
+          101,
+          0,
+          628,
+          733
+        ]
+      },
+      "0": {
+        "advance": 555,
+        "advance_em": 0.555,
+        "outline_bounds": [
+          50,
+          -13,
+          506,
+          746
+        ]
+      },
+      "水": {
+        "advance": 1000,
+        "advance_em": 1.0,
+        "outline_bounds": [
+          39,
+          -81,
+          975,
+          838
+        ]
+      }
+    }
+  }
+]

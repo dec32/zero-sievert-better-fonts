@@ -3,16 +3,43 @@ function bf_settings() {
     return /* SETTINGS */;
 }
 
+// A small local diagnostic, written only during language/font construction.
+function bf_log(_message) {
+    var _log = file_text_open_append("better-fonts-runtime.log");
+    if (_log < 0) return;
+    file_text_write_string(_log, date_datetime_string(date_current_datetime()) + " " + _message);
+    file_text_writeln(_log);
+    file_text_close(_log);
+}
+
+function bf_report_fonts() {
+    var _bf = bf_settings();
+    var _language = global.language_current;
+    var _entry = variable_struct_get(global.language_data.languages, _language);
+    var _fonts = [];
+    for (var _i = 0; _i < array_length(global.language_fonts); _i++) {
+        var _font = global.language_fonts[_i];
+        array_push(_fonts, {handle: _font, exists: font_exists(_font),
+            name: font_get_fontname(_font), size: font_get_size(_font)});
+    }
+    bf_log("built " + json_stringify({language: _language, target: _bf.language_id,
+        path: _entry.font, file_exists: file_exists(_entry.font), fonts: _fonts}));
+}
+
 function bf_apply_font_config() {
     var _bf = bf_settings();
     if (!variable_global_exists("language_data")) return;
     if (!is_struct(global.language_data)) return;
     if (!variable_struct_exists(global.language_data, "languages")) return;
     var _languages = global.language_data.languages;
-    if (!variable_struct_exists(_languages, _bf.language_id)) return;
+    if (!variable_struct_exists(_languages, _bf.language_id)) {
+        bf_log("target language not registered: " + _bf.language_id);
+        return;
+    }
     var _entry = variable_struct_get(_languages, _bf.language_id);
     if (!file_exists(_bf.font)) {
         show_debug_message("[better-fonts] Missing font: " + _bf.font);
+        bf_log("missing font: " + _bf.font);
         return;
     }
     // Compare values, not struct/array identity. Invalidate the build cache only
@@ -25,6 +52,7 @@ function bf_apply_font_config() {
         _entry.font_sizes = _bf.font_sizes;
         _entry.font_offset = _bf.font_offset;
         global.languages_last_compiled = "";
+        bf_log("configured " + _bf.language_id + " -> " + _bf.font);
     }
 }
 

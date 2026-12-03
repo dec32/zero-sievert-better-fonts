@@ -21,7 +21,7 @@ foreach (var code in Data.Code)
     string source;
     try
     {
-        source = new DecompileContext(context, code,
+        source = new Underanalyzer.Decompiler.DecompileContext(context, code,
             defaultDecompSettings ?? Data.ToolInfo.DecompilerSettings).DecompileToString();
     }
     catch (Exception error)
@@ -79,13 +79,15 @@ string PatchLanguageBuilder(string source, string functionName, bool expandIniti
     if (aa != 1)
         throw new InvalidOperationException($"[better-fonts] {functionName}: expected one AA call, found {aa}");
 
-    string patched = Regex.Replace(source, @"font_add_enable_aa\s*\(\s*false\s*\)",
+    string patched = new Regex(@"font_add_enable_aa\s*\(\s*false\s*\)").Replace(source,
         "font_add_enable_aa(bf_antialias())", 1);
 
     if (expandInitialRange)
     {
         const string rangePattern =
-            @"font_add\s*\((?<prefix>[^,]+,\s*[^,]+,\s*[^,]+,\s*[^,]+,\s*)32\s*,\s*255\s*\)";
+            // The first argument contains nested struct/hash calls with commas.
+            // Match the known boolean/range suffix rather than counting commas.
+            @"font_add\s*\((?<prefix>[^\r\n;]+?,\s*false\s*,\s*false\s*,\s*)32\s*,\s*255\s*\)";
         Match range = Regex.Match(patched, rangePattern);
         if (!range.Success || Regex.Matches(patched, rangePattern).Count != 1)
             throw new InvalidOperationException($"[better-fonts] {functionName}: expected one 32..255 font range");
@@ -94,6 +96,12 @@ string PatchLanguageBuilder(string source, string functionName, bool expandIniti
         patched = patched.Remove(range.Index, range.Length)
             .Insert(range.Index, replacement);
     }
+
+    // Report after the game's own builder has created the six font handles.
+    const string reportPattern = @"global\.language_font_offset_array\s*=\s*[^\r\n;]+;";
+    if (Regex.Matches(patched, reportPattern).Count != 1)
+        throw new InvalidOperationException("[better-fonts] language build completion not found");
+    patched = Regex.Replace(patched, reportPattern, match => match.Value + "\n    bf_report_fonts();");
 
     Match function = Regex.Match(patched,
         @"function\s+" + Regex.Escape(functionName) + @"\s*\([^)]*\)\s*\{");

@@ -1,5 +1,5 @@
 {
-  "language_id": "chinese_simplified",
+  "language_id": "chinese_simplified_modded",
   "font_sizes": [11, 13, 14, 23, 29, 54],
   "font_offset": [
     {"x": 0, "y": 0, "linebreak_height": 17},

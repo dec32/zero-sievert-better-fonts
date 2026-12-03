@@ -1,6 +1,6 @@
 # 文本绘制路径总览
 
-这份文档整理 ZERO Sievert 1.4.6 本地 `data.win` 的静态反汇编结果。输入标识记录在 [`research/inputs.json`](../research/inputs.json)，完整调用点见 [`research/evidence/text-paths.tsv`](../research/evidence/text-paths.tsv)，关键函数的反汇编见 [`research/evidence/text-language-and-rendering.txt`](../research/evidence/text-language-and-rendering.txt)。UI 文件中的字体声明见 [`research/evidence/ui-font-summary.tsv`](../research/evidence/ui-font-summary.tsv) 和 [`research/evidence/ui-font-refs.tsv`](../research/evidence/ui-font-refs.tsv)。
+这份文档整理固定 hash 的本地 `data.win` 静态反汇编结果。旧资料中的 1.4.6 标签已修正：同 hash 的本机数据在 Windows 运行时菜单显示 1.4.13。输入标识记录在 [`research/inputs.json`](../research/inputs.json)，完整调用点见 [`research/evidence/text-paths.tsv`](../research/evidence/text-paths.tsv)，关键函数的反汇编见 [`research/evidence/text-language-and-rendering.txt`](../research/evidence/text-language-and-rendering.txt)。UI 文件中的字体声明见 [`research/evidence/ui-font-summary.tsv`](../research/evidence/ui-font-summary.tsv) 和 [`research/evidence/ui-font-refs.tsv`](../research/evidence/ui-font-refs.tsv)。运行验证另见 [Windows 记录](windows-injection-test.md)，本表不代表所有路径已实测。
 
 ## 最简模型
 

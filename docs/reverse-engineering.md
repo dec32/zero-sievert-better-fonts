@@ -2,7 +2,7 @@
 
 ## 输入与结论等级
 
-研究输入：ZERO Sievert 1.4.6 / Mod API 3 的本地 Steam depot，`app_1782120/depot_1782121`。
+研究输入来自本地 Steam depot `app_1782120/depot_1782121`，Mod API 3。早期资料将其标注为 1.4.6；2026-12-03 实测主菜单显示 1.4.13，且本机 backup.win 与下述研究输入的 SHA256 完全一致，因此旧标签不作为另一个已确认版本。见 [输入记录](../research/inputs.json)。
 
 - data.win：375,857,176字节（375.9 MB / 358.4 MiB）。
 - SHA256：`169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092`。
@@ -11,9 +11,10 @@
 | 等级 | 当前内容 |
 | --- | --- |
 | 用户实测 | 官方新语言mod和外部TTF可用，但NPC名称和过场tips不随字体变化 |
+| Windows 实测 | 补丁编译、启动、中文菜单及 English/Better Trans 往返切换通过，六个 Noto Sans SC 字体句柄有效；地堡中文标签可显示 |
 | 静态确认 | 16个FONT资源、六档动态语言字体、UI映射与语言注册/JSON赋值行为 |
-| 工作判断 | 遗漏路径大概率直接使用内嵌字体或未接入语言字体映射，按data.win补丁路线验证 |
-| 待实验 | NPC/tips的确切CODE与FONT、GMLoader对当前版本的运行兼容、补丁后全覆盖 |
+| 工作判断 | 遗漏或模糊可能涉及字体选择、状态继承、字号/偏移或渲染缩放，需要逐场景验证，不能仅凭观感定因 |
+| 待实验 | NPC/tips 的确切 CODE 与 FONT、字号与偏移调整、部分黑体文本模糊的原因及补丁后全覆盖 |
 
 ## 内嵌字体与外部字体
 
@@ -58,7 +59,7 @@ FONT资产使用pushref。例如反汇编 `break.i -11 100663309` 在该输入�
 
 `language_set_new_language` 和 `gamedata_build_languages` 分别读取 CSV、font、font_sizes、font_offset，删除旧动态字体，并对六档字号调用 `font_add`。当前语言构建存在缓存，语言 ID 不变且当前文本表非空时可能提前返回，更新配置须使其失效。
 
-两条构建路径的 `font_add` 初始字符范围不同（32..255 / 32..9467）。GameMaker 动态字形缓存未进一步验证，不能仅据这个范围断言汉字能否显示。
+两条原版构建路径的 `font_add` 初始字符范围不同（32..255 / 32..9467）。当前补丁统一为 32..9467，本机中文菜单和地堡标签已能显示；GameMaker 动态字形缓存机制未单独验证，不能仅据这个范围推断完整字符覆盖。
 
 `class_ui_text` 的实际绘制路径为：
 
@@ -121,4 +122,4 @@ UI为tooltip_item、armor、backpack、repair_weapon、weapon、w_mod。与研�
 
 [disassemble.py](../research/tools/disassemble.py)是针对本输入布局的只读临时工具，解析STRG/CODE/FUNC/VARI并解析引用链。输出是反汇编，不是原始源码；函数end推断可能包含内部匿名函数或父函数尾部，要结合跳转解释。
 
-尚未完成字体调用扫描器、glyph图集导出或游戏补丁。复现方法见[来源与复现](sources.md)。
+字体调用扫描器和 CSX 游戏补丁已实现，后者已通过 Windows 编译及菜单/语言切换测试；glyph 图集导出和 NPC/tips 的独立标记实验尚未完成。复现方法见[来源与复现](sources.md)，运行证据见 [Windows 记录](windows-injection-test.md)。

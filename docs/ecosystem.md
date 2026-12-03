@@ -4,11 +4,11 @@
 
 项目：https://github.com/Senjay-id/GMLoader 。基于UndertaleModLib重编译非YYC GameMaker游戏，Credits引用GMLML。提供ZERO Sievert专用指南及发行链接，配套Vortex/MO2支持说明。当前作为本项目首选工具。
 
-源码快照：[gmloader](../research/sources/gmloader/)，commit `b1ec3471b7467852382694fbdaed32f1021286cc`。Wiki参考中的游戏脚本示例标注1.2.47，不能当作本机1.4.6的兼容验证。
+源码快照：[gmloader](../research/sources/gmloader/)，commit `b1ec3471b7467852382694fbdaed32f1021286cc`。Wiki 中 1.2.47 的脚本示例不作为本机兼容证据。本机 loader 文件版本为 1.1.0.0，游戏菜单显示 1.4.13，已完成的测试见 [Windows 记录](windows-injection-test.md)。
 
 ### 实际运行流程
 
-默认设置：
+仓库源码快照中的默认设置（专用发行包可能不同，本机原配置的 AutoGameStart 为 true，测试后已改为 false）：
 
 ```ini
 BackupData=backup.win
@@ -34,9 +34,9 @@ AutoGameStart=false
 
 | 能力 | 接入位置 | 本项目用途 |
 | --- | --- | --- |
-| GML整段替换 | mods/code/*.gml | 少量新函数；避免用旧全量脚本覆盖新版游戏逻辑 |
-| 局部代码补丁 | mods/config/code_patch/*.yaml | NPC/tips字体调用重定向 |
-| 自定义CSX | mods/csx/pre或post | 直接操作UndertaleData，必要时修改FONT及纹理 |
+| GML整段替换 | mods/code/*.gml | 可选能力；当前发布包不使用 |
+| 局部代码补丁 | mods/config/code_patch/*.yaml | 可选能力；当前发布包不使用 |
+| 自定义CSX | mods/csx/pre或post | 当前使用 post：按根 CODE 名称反编译、局部改写并导入，嵌入 GML helper |
 | 写出后的CSX | mods/csx/after | 文件检查；此时仅改内存Data不会自动写回 |
 
 支持findreplace、trimmed匹配、prepend、append、findprepend/findappend和regex。ImportGML设置ThrowOnNoOpFindReplace=true；仍需检查唯一命中和语义正确性。
@@ -67,7 +67,7 @@ SupportedDataHash默认限制输入版本；游戏更新后可能需要更新适
 2. 单改font能否保留csv、display_name与其他语言。
 3. 对象是递归合并、整条目替换还是顶层替换；数组怎样处理。
 4. 加载顺序是否在字体构建之前，切语言/mod刷新是否重应用。
-5. 与1.4.6及官方LanguageCreate注册的兼容性。
+5. 与目标游戏版本及官方 LanguageCreate 注册机制的兼容性。
 
 ## LazyDataLib
 
@@ -81,16 +81,14 @@ trader_set("bar", "items", 100, "my_item_id", 0, 1);
 
 ### 对 better-fonts 的判断
 
-JSON Override Framework 的作者建议普通 mod 优先使用 LazyDataLib，理由是 JSON Framework 对 JSON 冲突只能提供临时补救。这条建议主要针对多个 mod 修改同一份 `gamedata` JSON 的情况。
-
-better-fonts 当前不是 overhaul mod，也不需要修改大量通用游戏数据。它只需要更新一个官方语言条目的字体字段，并修补若干字体绘制路径；因此目前没有必要把 LazyDataLib 加入正式依赖。JSON 冲突风险可以通过只修改 `chinese_simplified` 的字体字段、保持官方 CSV 和语言 ID，以及在加载后重建字体来控制。
+better-fonts 只需更新配置指定语言的字体字段，并修补若干字体绘制路径。当前 CSX 路线已通过本机菜单及语言切换测试，因此没有必要把 LazyDataLib 加入正式依赖。字体补丁保留目标条目的 CSV、ID 和显示名；当前目标是翻译 mod 注册的 chinese_simplified_modded，多个 mod 争写同一条目时的行为仍需专门测试。
 
 当前资料只确认了 LazyDataLib 的物品和商人 API 示例，没有确认以下能力：
 
-- 修改 `language_data.languages.chinese_simplified` 的 `font`、`font_sizes`、`font_offset`；
+- 修改目标语言条目的 `font`、`font_sizes`、`font_offset`；
 - 在语言 JSON 加载后、`gamedata_build_languages` 之前运行 setter；
 - 触发 `language_fonts` 和 `language_font_offset_array` 重建；
-- 和 GMLoader 1.4.6 / Mod API 3 的字体补丁共存。
+- 和当前 GMLoader / Mod API 3 字体补丁共存。
 
 因此它暂时不应成为 better-fonts 的安装前置依赖。后续可以单独做一个 LazyDataLib 探针：只写入一个不会影响存档的临时语言字段，确认通用 struct setter 和执行时机；探针成功后，再判断是否值得用它替代当前的 GMLoader 注入入口。
 
@@ -108,6 +106,6 @@ mods/csx/post/better_fonts.csx
 外部 TTF + 六档 language_fonts
 ```
 
-JSON Override Framework 和 LazyDataLib 暂不作为依赖。若 CSX 注入在实机上无法稳定命中语言构建入口，再单独评估它们。
+JSON Override Framework 和 LazyDataLib 不作为当前依赖。本机 CSX 注入和语言字体重建已通过测试；只有出现实际需求时再评估替代方案。
 
 若调查运行时hook作为后续备选，Aurie/YYToolkit具备GameMaker函数/变量访问，但YYToolkit对VM runner的支持标为不够可靠；GMML已归档，GS2ML有本地生成数据再以-game启动的源码。这些是候选技术事实，尚未对ZERO Sievert验证，不是当前开发依赖。

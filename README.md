@@ -1,6 +1,6 @@
 # ZERO Sievert better-fonts
 
-这是一个面向 ZERO Sievert 1.4.6 / Mod API 3 的实验性字体 mod。它通过 GMLoader 在用户本机处理 `data.win`，让语言表已经支持的文本使用外部字体，同时把直接引用内嵌 FONT 的绘制路径转接到游戏的语言字体解析逻辑。
+这是一个面向 ZERO Sievert / Mod API 3 的实验性字体 mod，已在本机主菜单显示为 1.4.13 的游戏中验证中文菜单和语言切换。它通过 GMLoader 在用户本机处理 `data.win`，让语言表已经支持的文本使用外部字体，同时把直接引用内嵌 FONT 的绘制路径转接到游戏的语言字体解析逻辑。输入 hash 及旧版本标签的修正见 [输入记录](research/inputs.json)。
 
 当前仓库把实现和研究资料放在一起维护。游戏安装目录、`data.win`、CSV 和 GMLoader 二进制不放进仓库。
 
@@ -40,7 +40,7 @@ python3 tools/build.py
 just build
 ```
 
-输出在 `dist/gmloader/`。把输出内容合并到 ZERO Sievert 专用 GMLoader 的工作目录，再按 GMLoader 的正常流程运行。初版目标是研究中的 1.4.6 输入；请从原版 `data.win` 开始，并保留 GMLoader 的备份。
+输出在 `dist/gmloader/`。把输出内容合并到 ZERO Sievert 专用 GMLoader 的工作目录，再按 GMLoader 的正常流程运行。请从与当前 loader 配置匹配的原版数据开始，保留 GMLoader 的备份；本次验证不代表自动兼容所有版本。
 
 开发者可以把本机游戏目录写入 `.env` 的 `ZS_GAME_DIR`，然后使用：
 
@@ -50,21 +50,42 @@ just install
 
 `install` 会先构建，再把 `dist/gmloader/` 中的文件复制到 `ZS_GAME_DIR`，最后仍需手动运行游戏目录中的 GMLoader 重编译 `data.win`。它要求目标目录存在且包含 `data.win`，不会复制或修改游戏数据本身。
 
-生成包只包含两部分：
+Windows 也可以直接运行以下命令；直接运行 Python 时需要自行设置环境变量，脚本不会读取 `.env`：
+
+```powershell
+$env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
+python tools/build.py
+python tools/install.py
+```
+
+生成包包含：
 
 - `mods/csx/post/better_fonts.csx`：GMLoader 执行的 CODE 补丁。构建时会把 `mod/config.json` 和 [mod/gml/better_fonts.gml](mod/gml/better_fonts.gml) 的字体配置嵌入其中。
 - `mods/fonts/NotoSansSC-Regular.ttf`：运行时由游戏语言系统加载的外部字体。
+- `mods/fonts/OFL.txt`：字体许可证。
 
-因此发布包不再包含 `languages.json`，也不依赖 JSON Override Framework。CSX 会在游戏原本构建语言字体之前直接修改 `language_data.languages.chinese_simplified` 的字体字段，然后让游戏继续执行原有的 `font_add`、字体句柄和偏移构建流程。
+因此发布包不再包含 `languages.json`，也不依赖 JSON Override Framework。CSX 会在游戏原本构建语言字体之前直接修改目标语言条目的字体字段，然后让游戏继续执行原有的 `font_add`、字体句柄和偏移构建流程。
+
+目标语言由 `mod/config.json` 的 `language_id` 决定；当前本机翻译环境使用 `chinese_simplified_modded`，原版简体中文需改为 `chinese_simplified` 后重新构建。测试时可将游戏目录 `GMLoader.ini` 的 `AutoGameStart` 设为 `false`，避免每次重编译自动启动游戏。
 
 ## JSON Override Framework 与 LazyDataLib
 
 当前实现不依赖 JSON Override Framework，也不依赖 LazyDataLib。CSX 在 GMLoader 写回 `data.win` 前直接修改语言构建代码，配置由构建脚本嵌入补丁。
 
-这条路线仍需在 Windows 游戏副本中验证语言构建入口、缓存失效和切换语言行为；如果静态补丁无法稳定接入，再分别评估 JSON Framework 或 LazyDataLib。
+启动及切换语言的构建入口已通过本机验证。mod 刷新、卸载恢复及更广泛的并用场景仍待验证；两个框架的语言支持、合并语义和加载时机没有在本项目中实测。
+
+## 排查字体未生效
+
+先确认游戏当前语言 ID 与 `mod/config.json` 一致，再检查游戏目录的 `mods/fonts/NotoSansSC-Regular.ttf` 是否存在。修改配置后需要重新构建、安装、运行 GMLoader，并重启游戏。
+
+`GMLoader.log` 应包含 `Finished executing 'better_fonts.csx'`，并且没有补丁异常。仅显示重编译完成不足以证明补丁成功：GMLoader 可能在 CSX 失败后继续写出数据。
+
+运行后可查看游戏保存目录中的 `better-fonts-runtime.log`，本机位置为 `%LOCALAPPDATA%\ZERO_Sievert\better-fonts-runtime.log`。`built` 记录包含当前语言、实际字体路径、六个句柄是否有效及其字号；翻译语言注册前短暂出现 `target language not registered` 后，应继续出现目标语言成功加载的记录。
 
 ## 状态和限制
 
-研究结论、证据和下一步工作见 [docs/roadmap.md](docs/roadmap.md) 和 [docs/reverse-engineering.md](docs/reverse-engineering.md)。目前还没有 Windows 实机验证，NPC 名称和过场 tips 的确切 CODE 也还没有完成单资源标记实验，因此本仓库的生成包是初版实验实现，不代表已经覆盖所有文本。
+研究结论、证据和下一步工作见 [docs/roadmap.md](docs/roadmap.md) 和 [docs/reverse-engineering.md](docs/reverse-engineering.md)。Windows 已通过补丁编译、游戏启动、中文菜单显示及 English/Better Trans 往返切换，运行日志确认六个外部字体句柄有效，见 [注入验证记录](docs/windows-injection-test.md)。地堡中文标签可显示，但世界层仍呈像素化；NPC 名称和过场 tips 尚未完成单资源标记实验，不代表已经覆盖所有文本。
+
+当前遗留问题是字号和偏移量仍需调整，部分文本虽然已显示为黑体，渲染效果仍偏模糊。这些排版和清晰度问题留待后续处理，当前配置不是最终视觉参数。
 
 字体文件采用 SIL Open Font License 1.1，许可证在 [mod/font/OFL.txt](mod/font/OFL.txt)。

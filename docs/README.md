@@ -1,7 +1,11 @@
 # 开发文档
 
+当前状态以 [Windows 注入验证](windows-injection-test.md) 为准：已验证外部字体加载和语言切换；字号、偏移量和部分文本模糊问题留待后续调整。
+
 - [研究与逆向资料](../research/README.md)
 - [开发路线](roadmap.md)
+- [Windows 注入验证与故障排查](windows-injection-test.md)
+- [GMLoader 目录约定](gmloader-layout.md)
 - [逆向结论](reverse-engineering.md)
 - [实验步骤](experiments.md)
 - [生态工具](ecosystem.md)

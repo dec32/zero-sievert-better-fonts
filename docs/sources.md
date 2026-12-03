@@ -35,7 +35,7 @@
 
 ## 本地输入标识
 
-[inputs.json](../research/inputs.json)保存研究数据和用户文泉驿压缩包的大小/hash。`data.win`输入版本为1.4.6/Mod API 3。所有游戏文件由当前电脑自己的安装提供。
+[inputs.json](../research/inputs.json)保存研究数据、文泉驿压缩包标识及本机 Windows 工具版本。早期输入的 1.4.6 标签已修正：2026-12-03 的 backup.win SHA256 与原研究输入一致，而主菜单显示 1.4.13。原 hash 保持不变，不能把历史标签当作另一份已验证数据。所有游戏文件由当前电脑自己的安装提供。
 
 游戏自带的 `Modding Documentation` 中LanguageCreate/LanguageSetFontSizes/LanguageSetFontOffsets、ScriptGet及示例41提供了公开API语义；内部实际行为由反汇编证据补充。
 
@@ -50,8 +50,9 @@
 | [font-aliases.txt](../research/evidence/font-aliases.txt) | 旧字体名称到资源的初始化映射 |
 | [ui-font-drawing.txt](../research/evidence/ui-font-drawing.txt) | class_ui_text、tooltip meter/text的测量和绘制 |
 | [mod-api.txt](../research/evidence/mod-api.txt) | mod函数暴露表 |
+| [windows-font-runtime-2026-12-03.txt](../research/evidence/windows-font-runtime-2026-12-03.txt) | 本机启动及语言往返切换的实际字体路径、字号和有效句柄 |
 
-这些输出与上面的固定输入hash对应。工具不恢复原始GML源码，不据函数名称或某条调用单独宣称运行时已经命中。
+静态反汇编输出与上面的固定输入 hash 对应，只读 Python 工具不恢复原始 GML 源码；不据函数名称或某条调用单独宣称运行时已经命中。Windows 运行日志是独立的实测证据，完整过程及边界见 [验证记录](windows-injection-test.md)。
 
 ## 在任意电脑复现
 
@@ -81,4 +82,4 @@ Get-FileHash "$env:ZS_GAME_DIR\data.win" -Algorithm SHA256
 
 hash不同则先记录游戏版本并重新解析；不要把本文旧偏移直接用于补丁。工具在缺少ZS_GAME_DIR时直接给出配置提示，不会寻找或复制云盘中的游戏数据。
 
-生成实验mod、图集、修改后data.win和测试副本的目录须位于云盘外。研究目录只保存实施设计、工具、必要源码、反汇编和结论。
+实现、工具和文档统一在本仓库维护，发布包生成到 `dist/`。游戏数据、图集、修改后 data.win、备份、测试副本和实机生成结果留在仓库外；研究目录只保存工具、必要源码、反汇编和结论证据。

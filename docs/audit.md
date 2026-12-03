@@ -1,8 +1,8 @@
 # Mod 质量审计记录
 
-审计输入是 ZERO Sievert 1.4.6 / Mod API 3。`data.win` 通过 `ZS_GAME_DIR` 读取，SHA256 为 `169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092`。GMLoader Wiki 已加入 [docs/GMLoader.wiki](GMLoader.wiki)，子模块指针为 `5a7f3b1bad02b796567a5bb0c6c2a0cb5dafc2ec`。
+静态审计输入 SHA256 为 `169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092`，通过 `ZS_GAME_DIR` 读取。该输入曾标注为 1.4.6；2026-12-03 核对发现本机 backup.win 与其 hash 一致，而游戏菜单显示 1.4.13，版本标识修正见 [inputs.json](../research/inputs.json)。GMLoader [Wiki 快照](../research/sources/gmloader/wiki/)对应 commit `5a7f3b1bad02b796567a5bb0c6c2a0cb5dafc2ec`。
 
-## 已确认的问题
+## 历史问题与修复
 
 ### 原 CSX 不会命中语言构建函数
 
@@ -30,7 +30,7 @@
 - `gamedata_build_languages` 调用 `font_add` 时使用 `32..255`。
 - `language_set_new_language` 调用 `font_add` 时使用 `32..9467`。
 
-当前 CSX 只修改 `font_add_enable_aa(false)`，没有处理这个差异。补丁现在把启动路径的上限改为 9467，使两条原版构建路径一致。`9467` 仍低于基本汉字区间起点 `U+4E00`，因此它是否足以让 GameMaker 动态字体缓存中文必须通过实机验证。仓库没有把这个数值解释成完整中文覆盖。
+早期 CSX 只修改 `font_add_enable_aa(false)`，没有处理这个差异。当前补丁把启动路径的上限改为 9467，使两条构建路径一致。`9467` 仍低于基本汉字区间起点 `U+4E00`，不能解释成完整中文覆盖范围；本机已实际显示中文菜单和地堡标签，但动态 glyph cache 的完整机制和字符覆盖仍未单独验证。
 
 ## 字体路径核对
 
@@ -58,7 +58,7 @@
 
 ## 完整文本路径盘点
 
-完整的静态路径总览已整理到 [docs/text-paths.md](text-paths.md)。对应证据文件包括。
+完整的静态路径总览已整理到 [文本绘制路径总览](text-paths.md)。对应证据文件包括。
 
 - [text-paths.tsv](../research/evidence/text-paths.tsv) 记录文本绘制、字体设置、字体解析、测量和包装函数的根 CODE、CODE entry 与相对偏移。
 - [text-language-and-rendering.txt](../research/evidence/text-language-and-rendering.txt) 保存语言字体、UI 文本类、loading map、NPC、logo、controller 和 UGC installer 的关键反汇编。
@@ -79,12 +79,14 @@
 5. 跳过 `gml_GlobalScript_scr_languages` 的全局 `draw_set_font` 替换，避免破坏原生 setter。
 6. 要求两个语言根和至少一个 draw 根都成功排队后才执行导入。
 
-构建脚本已成功生成 `dist/gmloader/mods/csx/post/better_fonts.csx`。当前环境没有 `dotnet` 和 Windows GMLoader 可执行文件，因此尚未完成 CSX 编译、`data.win` 写回和游戏启动验证。
+Windows 测试进一步修复了 `Underanalyzer.Decompiler.DecompileContext` 类型引用、正则替换次数调用和带嵌套逗号的 `font_add` 匹配。目标语言配置改为本机翻译 mod 注册的 `chinese_simplified_modded`。两个字体构建入口增加本地运行日志，记录真实字体路径、句柄和字号。
+
+本机已通过 CSX/GML 编译、`data.win` 写回、游戏启动和语言菜单往返切换，六个外部字体句柄有效。详细错误与验收证据见 [Windows 记录](windows-injection-test.md)。
 
 ## 仍需实机验证的项目
 
-- GMLoader 使用的 UndertaleModLib 版本是否能按当前反编译文本识别两个根 CODE 中的函数定义。
 - `font_add` 的 `32..9467` 范围对中文 glyph cache 的实际影响。
 - NPC 头顶名称、对话标题和 loading tips 各自的实际字体句柄、测量路径和绘制结果。
-- 字体重建后的切语言、返回菜单、刷新 mod、重启和禁用恢复。
-- 多个 mod 同时修改 `language_data.languages.chinese_simplified` 时的加载顺序和字段保留。
+- mod 刷新、禁用/卸载恢复及更多分辨率下的字体重建和缓存行为。
+- 多个 mod 同时修改同一目标语言条目时的加载顺序和字段保留。
+- 字号和偏移量仍需调整；部分文本已显示为黑体，但渲染效果偏模糊，留待后续解决。

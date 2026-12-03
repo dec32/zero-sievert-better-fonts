@@ -2,7 +2,7 @@
 
 ## 已检查的依据
 
-本结论基于仓库保存的 GMLoader 源码 b1ec3471b7467852382694fbdaed32f1021286cc 和 Wiki 快照，未核对当前 Nexus 二进制发行包。
+目录与加载机制以仓库保存的 GMLoader 源码 b1ec3471b7467852382694fbdaed32f1021286cc 和 Wiki 快照为依据。本机 loader 已实际验证 post-CSX 执行与重编译，文件版本为 1.1.0.0；未审计 Nexus 发行包的全部内容及其与源码快照的对应关系。
 
 - `research/sources/gmloader/GMLoader/GMLoader.ini`：路径由配置决定，默认 `GMLCodeDirectory=mods/code`、`GMLCodePatchDirectory=mods/config/code_patch`、`ImportPostCSX=mods/csx/post`。
 - `Program.cs` 624–639：对阶段目录直接调用 `Directory.GetFiles(..., "*.csx")`，按文件名忽略大小写排序，不递归扫描 mod 子目录。
@@ -24,4 +24,4 @@ GMLoader 是本机重编译工具。JSON Override Framework 是依赖该生态�
 
 当前路线不再分发 `languages.json`，也不依赖 JSON Override Framework。构建脚本把 `mod/config.json` 和 GML 辅助代码嵌入 `mods/csx/post/better_fonts.csx`，再由 CSX 在语言字体构建前修改内存中的语言条目。外部字体作为 `mods/fonts/NotoSansSC-Regular.ttf` 随包分发。
 
-这只确认了架构方向，尚未证明 CSX 已正确命中 1.4.6 的语言构建 CODE；补丁编译、字体句柄重建和游戏运行仍需验证。
+本机已通过补丁编译、两个语言根匹配、六档字体句柄创建及游戏运行，详见 [Windows 验证记录](windows-injection-test.md)。这不代表已验证所有发行包、游戏版本或 NPC/tips 路径。

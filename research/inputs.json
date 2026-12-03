@@ -1,6 +1,14 @@
 {
-  "game_version": "1.4.6",
+  "game_version": "1.4.13",
+  "previous_version_label": "1.4.6",
+  "version_basis": "Windows main menu observed on 2026-12-03. The local backup.win SHA-256 matches the original research input below; the previous 1.4.6 label was not independently verified.",
   "mod_api": 3,
+  "windows_validation": {
+    "date": "2026-12-03",
+    "gmloader_file_version": "1.1.0.0",
+    "supported_data_xxhash64": "8496981219463214585",
+    "language_id": "chinese_simplified_modded"
+  },
   "data_win": {
     "bytes": 375857176,
     "sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092"

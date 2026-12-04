@@ -23,7 +23,9 @@ function bf_report_fonts() {
             name: font_get_fontname(_font), size: font_get_size(_font)});
     }
     bf_log("built " + json_stringify({language: _language, target: _bf.language_id,
-        path: _entry.font, file_exists: file_exists(_entry.font), fonts: _fonts}));
+        path: _entry.font, file_exists: file_exists(_entry.font),
+        logical_sizes: _bf.font_sizes, raster_sizes: _bf.font_raster_sizes,
+        scales: _bf.font_scale, fonts: _fonts}));
 }
 
 function bf_apply_font_config() {
@@ -45,11 +47,11 @@ function bf_apply_font_config() {
     // Compare values, not struct/array identity. Invalidate the build cache only
     // when this entry changes; the original builder owns font_delete/font_add.
     var _changed = (_entry.font != _bf.font)
-        || (json_stringify(_entry.font_sizes) != json_stringify(_bf.font_sizes))
+        || (json_stringify(_entry.font_sizes) != json_stringify(_bf.font_raster_sizes))
         || (json_stringify(_entry.font_offset) != json_stringify(_bf.font_offset));
     if (_changed) {
         _entry.font = _bf.font;
-        _entry.font_sizes = _bf.font_sizes;
+        _entry.font_sizes = _bf.font_raster_sizes;
         _entry.font_offset = _bf.font_offset;
         global.languages_last_compiled = "";
         bf_log("configured " + _bf.language_id + " -> " + _bf.font);
@@ -105,4 +107,114 @@ function bf_draw_set_font(_font) {
             }
             break;
     }
+}
+
+function bf_font_index(_font) {
+    if (!variable_global_exists("language_fonts")) return -1;
+    for (var _i = 0; _i < array_length(global.language_fonts); _i++) {
+        if (_font == global.language_fonts[_i] && font_exists(_font)) return _i;
+    }
+    return -1;
+}
+
+function bf_text_scale() {
+    if (!variable_global_exists("language_current")) return 1;
+    var _bf = bf_settings();
+    if (global.language_current != _bf.language_id) return 1;
+    var _index = bf_font_index(draw_get_font());
+    if (_index < 0) return 1;
+    return _bf.font_scale[_index];
+}
+
+function bf_text_extent(_value, _scale) {
+    if (_value < 0) return _value;
+    return _value / _scale;
+}
+
+function bf_draw_text(_x, _y, _text) {
+    var _scale = bf_text_scale();
+    if (_scale == 1) {
+        draw_text(_x, _y, _text);
+        return;
+    }
+    draw_text_transformed(_x, _y, _text, _scale, _scale, 0);
+}
+
+function bf_draw_text_ext(_x, _y, _text, _sep, _width) {
+    var _scale = bf_text_scale();
+    if (_scale == 1) {
+        draw_text_ext(_x, _y, _text, _sep, _width);
+        return;
+    }
+    draw_text_ext_transformed(_x, _y, _text,
+        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale),
+        _scale, _scale, 0);
+}
+
+function bf_draw_text_color(_x, _y, _text, _c1, _c2, _c3, _c4, _alpha) {
+    var _scale = bf_text_scale();
+    if (_scale == 1) {
+        draw_text_color(_x, _y, _text, _c1, _c2, _c3, _c4, _alpha);
+        return;
+    }
+    draw_text_transformed_color(_x, _y, _text, _scale, _scale, 0,
+        _c1, _c2, _c3, _c4, _alpha);
+}
+
+function bf_draw_text_transformed(_x, _y, _text, _xscale, _yscale, _angle) {
+    var _scale = bf_text_scale();
+    if (_scale == 1) {
+        draw_text_transformed(_x, _y, _text, _xscale, _yscale, _angle);
+        return;
+    }
+    draw_text_transformed(_x, _y, _text,
+        _xscale * _scale, _yscale * _scale, _angle);
+}
+
+function bf_draw_text_transformed_color(_x, _y, _text, _xscale, _yscale, _angle,
+        _c1, _c2, _c3, _c4, _alpha) {
+    var _scale = bf_text_scale();
+    if (_scale == 1) {
+        draw_text_transformed_color(_x, _y, _text, _xscale, _yscale, _angle,
+            _c1, _c2, _c3, _c4, _alpha);
+        return;
+    }
+    draw_text_transformed_color(_x, _y, _text,
+        _xscale * _scale, _yscale * _scale, _angle,
+        _c1, _c2, _c3, _c4, _alpha);
+}
+
+function bf_draw_text_ext_transformed(_x, _y, _text, _sep, _width,
+        _xscale, _yscale, _angle) {
+    var _scale = bf_text_scale();
+    if (_scale == 1) {
+        draw_text_ext_transformed(_x, _y, _text, _sep, _width,
+            _xscale, _yscale, _angle);
+        return;
+    }
+    draw_text_ext_transformed(_x, _y, _text,
+        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale),
+        _xscale * _scale, _yscale * _scale, _angle);
+}
+
+function bf_string_width(_text) {
+    var _scale = bf_text_scale();
+    return string_width(_text) * _scale;
+}
+
+function bf_string_width_ext(_text, _sep, _width) {
+    var _scale = bf_text_scale();
+    return string_width_ext(_text,
+        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale)) * _scale;
+}
+
+function bf_string_height(_text) {
+    var _scale = bf_text_scale();
+    return string_height(_text) * _scale;
+}
+
+function bf_string_height_ext(_text, _sep, _width) {
+    var _scale = bf_text_scale();
+    return string_height_ext(_text,
+        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale)) * _scale;
 }

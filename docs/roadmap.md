@@ -19,7 +19,7 @@ GMLoader 默认建立 `backup.win`，再重编译写回 `data.win`。它解决�
 
 当前已记录本机 loader 文件版本和输入 hash，并完成带补丁的生成及运行验证；不把它描述成已经完成了独立的空修改对照实验。
 
-字体度量研究已导出 16 个内嵌 FONT 的尺寸/基线元数据，并实现相对默认 silver.ttf 的只读离线拟合原型，见 [自动配置研究](font-metrics.md)。候选尚未经游戏引擎校准，正式配置保持不变。
+字体度量研究已导出 16 个内嵌 FONT 的尺寸/基线元数据，并实现相对默认 silver.ttf 的只读离线拟合原型，见 [自动配置研究](font-metrics.md)。当前配置已采用 `[7, 9, 11, 17, 23, 43]` 作为六档逻辑字号，以四倍字号创建字体并通过 `0.25` 绘制/测量缩放恢复逻辑尺寸。游戏内逐档校准和视觉验收仍待完成。
 
 ## 阶段二：定位并验证遗漏路径
 
@@ -34,7 +34,7 @@ GMLoader 默认建立 `backup.win`，再重编译写回 `data.win`。它解决�
 
 ## 阶段三：实现字体核心补丁
 
-当前通过 CSX 对根 CODE 进行反编译、局部改写和导入，让绘制入口调用 helper，再使用现有 `language_resolve_font` / `draw_set_font_language`。同时在两个语言构建入口应用配置。YAML 是 GMLoader 的可选能力，当前发布包不包含 YAML 补丁。使用外部 TTF 作为字体内容，便于用户换字体。
+当前通过 CSX 对根 CODE 进行反编译、局部改写和导入，让绘制入口调用字体、文本绘制和测量 helper，再使用现有 `language_resolve_font` / `draw_set_font_language`。helper 按语言和当前动态字体档位应用四倍建字形与 `0.25` 缩放，同时在两个语言构建入口应用配置。YAML 是 GMLoader 的可选能力，当前发布包不包含 YAML 补丁。使用外部 TTF 作为字体内容，便于用户换字体。
 
 - 按 CODE 名称与局部结构定位，不硬编码文件偏移和固定资源 ID。
 - 不用整段旧版对象脚本覆盖新版逻辑。
@@ -48,7 +48,7 @@ GMLoader 默认建立 `backup.win`，再重编译写回 `data.win`。它解决�
 | 部分 | 负责字段或行为 |
 | --- | --- |
 | 翻译配置 | 语言条目的 csv |
-| 字体配置 | font、六档 font_sizes、font_offset/linebreak_height |
+| 字体配置 | font、六档逻辑 font_sizes、font_raster_sizes、font_scale、font_offset/linebreak_height |
 | 字体核心补丁 | 让遗漏绘制路径使用上述字体 |
 
 保留所选语言原有的 ID、显示名和 CSV。当前默认目标是 `chinese_simplified_modded`；使用原版简中时需配置为 `chinese_simplified` 并重新构建。
@@ -57,7 +57,7 @@ GMLoader 默认建立 `backup.win`，再重编译写回 `data.win`。它解决�
 
 配置需在启动、切语言和 mod 刷新后重新生效，处理 `language_fonts` 句柄重建与构建缓存。
 
-启动及切语言已通过本机验证，mod 刷新仍待测。当前还需调整六档字号和偏移量，解决部分黑体文本渲染偏模糊的问题；这些视觉参数留待后续逐场景优化。
+启动及切语言已通过本机验证，mod 刷新仍待测。当前还需通过 Windows 实机调整六档逻辑字号、偏移量和缩放参数，检查多行测量、描边、surface 与不同分辨率下的最终清晰度。
 
 **交付物：** 可独立组合的字体/译文配置与加载逻辑。
 

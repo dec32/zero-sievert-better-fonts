@@ -9,6 +9,8 @@ string helperSource = /* HELPER_SOURCE */;
 if (String.IsNullOrWhiteSpace(helperSource))
     throw new InvalidOperationException("[better-fonts] missing embedded helper");
 int drawPatched = 0;
+int textPatched = 0;
+int measurePatched = 0;
 int builderPatched = 0;
 bool helperInjected = false;
 
@@ -45,6 +47,20 @@ foreach (var code in Data.Code)
         }
     }
 
+    string textPatchedSource = PatchTextCalls(patched);
+    if (textPatchedSource != patched)
+    {
+        patched = textPatchedSource;
+        textPatched++;
+    }
+
+    string measurePatchedSource = PatchMeasureCalls(patched);
+    if (measurePatchedSource != patched)
+    {
+        patched = measurePatchedSource;
+        measurePatched++;
+    }
+
     if (name == "gml_GlobalScript_gamedata_build_languages")
     {
         patched = PatchLanguageBuilder(patched, "gamedata_build_languages", true);
@@ -66,11 +82,51 @@ foreach (var code in Data.Code)
     importGroup.QueueReplace(code, patched);
 }
 
-if (builderPatched != 2 || drawPatched == 0 || !helperInjected)
-    throw new InvalidOperationException("[better-fonts] expected both language roots and at least one draw path");
+if (builderPatched != 2 || drawPatched == 0 || textPatched == 0 || measurePatched == 0 || !helperInjected)
+    throw new InvalidOperationException("[better-fonts] expected language roots, draw paths, text paths and measurement paths");
 
-Log.Information("[better-fonts] queued {DrawCount} draw roots and {BuilderCount} language roots",
-    drawPatched, builderPatched);
+Log.Information("[better-fonts] queued {DrawCount} draw roots, {TextCount} text roots, {MeasureCount} measurement roots and {BuilderCount} language roots",
+    drawPatched, textPatched, measurePatched, builderPatched);
+
+string PatchTextCalls(string source)
+{
+    string patched = source;
+    string[] functions =
+    {
+        "draw_text_ext_transformed",
+        "draw_text_transformed_color",
+        "draw_text_transformed",
+        "draw_text_color",
+        "draw_text_ext",
+        "draw_text"
+    };
+    foreach (string function in functions)
+    {
+        patched = Regex.Replace(patched,
+            @"(?<![A-Za-z0-9_])" + Regex.Escape(function) + @"\s*\(",
+            "bf_" + function + "(");
+    }
+    return patched;
+}
+
+string PatchMeasureCalls(string source)
+{
+    string patched = source;
+    string[] functions =
+    {
+        "string_width_ext",
+        "string_height_ext",
+        "string_width",
+        "string_height"
+    };
+    foreach (string function in functions)
+    {
+        patched = Regex.Replace(patched,
+            @"(?<![A-Za-z0-9_])" + Regex.Escape(function) + @"\s*\(",
+            "bf_" + function + "(");
+    }
+    return patched;
+}
 importGroup.Import(true);
 
 string PatchLanguageBuilder(string source, string functionName, bool expandInitialRange)

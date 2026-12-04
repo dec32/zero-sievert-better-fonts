@@ -23,11 +23,22 @@ def write_text(target: Path, content: str) -> None:
 
 def validate(config: dict) -> None:
     sizes = config["font_sizes"]
+    raster_sizes = config["font_raster_sizes"]
+    scales = config["font_scale"]
     offsets = config["font_offset"]
-    if len(sizes) != 6 or len(offsets) != 6:
-        raise ValueError("font_sizes and font_offset must each contain six entries")
+    if len(sizes) != 6 or len(raster_sizes) != 6 or len(scales) != 6 or len(offsets) != 6:
+        raise ValueError(
+            "font_sizes, font_raster_sizes, font_scale and font_offset must each contain six entries"
+        )
     if not all(type(size) in (int, float) and size > 0 for size in sizes):
         raise ValueError("font_sizes must contain positive numbers")
+    if not all(type(size) in (int, float) and size > 0 for size in raster_sizes):
+        raise ValueError("font_raster_sizes must contain positive numbers")
+    if not all(type(scale) in (int, float) and 0 < scale <= 1 for scale in scales):
+        raise ValueError("font_scale must contain values in (0, 1]")
+    for logical_size, raster_size, scale in zip(sizes, raster_sizes, scales):
+        if abs(logical_size / scale - raster_size) > 1e-6:
+            raise ValueError("font_raster_sizes must equal font_sizes divided by font_scale")
     for offset in offsets:
         if set(offset) != {"x", "y", "linebreak_height"}:
             raise ValueError("each font_offset entry needs x, y and linebreak_height")
@@ -47,6 +58,8 @@ def gml_string(value: str) -> str:
 
 def gml_settings(config: dict) -> str:
     sizes = ", ".join(str(value) for value in config["font_sizes"])
+    raster_sizes = ", ".join(str(value) for value in config["font_raster_sizes"])
+    scales = ", ".join(str(value) for value in config["font_scale"])
     offsets = ", ".join(
         "{x: %s, y: %s, linebreak_height: %s}"
         % (item["x"], item["y"], item["linebreak_height"])
@@ -54,11 +67,13 @@ def gml_settings(config: dict) -> str:
     )
     return (
         "{language_id: %s, font: %s, font_sizes: [%s], "
-        "font_offset: [%s], antialias: %s}"
+        "font_raster_sizes: [%s], font_scale: [%s], font_offset: [%s], antialias: %s}"
         % (
             gml_string(config["language_id"]),
             gml_string(FONT_PATH),
             sizes,
+            raster_sizes,
+            scales,
             offsets,
             "true" if config["antialias"] else "false",
         )

@@ -1,13 +1,15 @@
 {
   "language_id": "chinese_simplified_modded",
-  "font_sizes": [11, 13, 14, 23, 29, 54],
+  "font_sizes": [7, 9, 11, 17, 23, 43],
+  "font_raster_sizes": [28, 36, 44, 68, 92, 172],
+  "font_scale": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
   "font_offset": [
-    {"x": 0, "y": 0, "linebreak_height": 17},
-    {"x": 0, "y": 0, "linebreak_height": 20},
-    {"x": 0, "y": 0, "linebreak_height": 22},
-    {"x": 0, "y": 0, "linebreak_height": 34},
-    {"x": 0, "y": 0, "linebreak_height": 43},
-    {"x": 0, "y": 0, "linebreak_height": 78}
+    {"x": 0, "y": 2, "linebreak_height": 18},
+    {"x": 0, "y": 2, "linebreak_height": 20},
+    {"x": 0, "y": 3, "linebreak_height": 23},
+    {"x": 0, "y": 5, "linebreak_height": 32},
+    {"x": 0, "y": 6, "linebreak_height": 41},
+    {"x": 0, "y": 10, "linebreak_height": 73}
   ],
   "antialias": true
 }

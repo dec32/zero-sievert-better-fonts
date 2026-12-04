@@ -77,11 +77,12 @@
 3. 在目标函数体内插入 `bf_apply_font_config()`。
 4. 修改启动构建的 `font_add` 范围，使其和切语言路径相同。
 5. 跳过 `gml_GlobalScript_scr_languages` 的全局 `draw_set_font` 替换，避免破坏原生 setter。
-6. 要求两个语言根和至少一个 draw 根都成功排队后才执行导入。
+6. 将文本绘制调用改写为缩放 helper，将文本测量调用改写为反向缩放 helper。
+7. 要求两个语言根、绘制根、文本根和测量根都成功排队后才执行导入。
 
 Windows 测试进一步修复了 `Underanalyzer.Decompiler.DecompileContext` 类型引用、正则替换次数调用和带嵌套逗号的 `font_add` 匹配。目标语言配置改为本机翻译 mod 注册的 `chinese_simplified_modded`。两个字体构建入口增加本地运行日志，记录真实字体路径、句柄和字号。
 
-本机已通过 CSX/GML 编译、`data.win` 写回、游戏启动和语言菜单往返切换，六个外部字体句柄有效。详细错误与验收证据见 [Windows 记录](windows-injection-test.md)。
+本机已通过 CSX 编译、`data.win` 写回、游戏启动和语言菜单往返切换，六个外部字体句柄有效。当前生产配置已经加入四倍建字形、`0.25` 绘制缩放以及测量反缩放逻辑，但这部分尚未在 Windows 实机运行验证。详细错误与验收证据见 [Windows 记录](windows-injection-test.md)。
 
 ## 仍需实机验证的项目
 
@@ -89,4 +90,4 @@ Windows 测试进一步修复了 `Underanalyzer.Decompiler.DecompileContext` 类
 - NPC 头顶名称、对话标题和 loading tips 各自的实际字体句柄、测量路径和绘制结果。
 - mod 刷新、禁用/卸载恢复及更多分辨率下的字体重建和缓存行为。
 - 多个 mod 同时修改同一目标语言条目时的加载顺序和字段保留。
-- 字号和偏移量仍需调整；部分文本已显示为黑体，但渲染效果偏模糊，留待后续解决。
+- 字号、偏移量和高分辨率字形缩放需要在 Windows 实机中逐场景校准；部分文本已显示为黑体，但新的四倍建字形和文本 wrapper 尚未完成运行验收。

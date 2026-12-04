@@ -26,7 +26,7 @@ try:
     )
 except ImportError as error:
     raise SystemExit(
-        "Install fonttools in .cache/font-research; see docs/font-metrics.md"
+        "Install fonttools in .cache/font-research; see docs/font-configuration.md"
     ) from error
 
 

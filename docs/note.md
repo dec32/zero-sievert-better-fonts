@@ -2,7 +2,7 @@
 
 ## 做两个 MOD
 
-做两个 mod 算了，better-trans 和 better-fonts
+做两个 mod，better-trans 和 better-fonts
 - better-trans 只专注于翻译修正。
 - better-fonts 只专注于字体替换。
 

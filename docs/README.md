@@ -1,26 +1,15 @@
-# 开发文档
+# 文档
 
-第一次阅读建议先看 [字体绘制模型：从字体到屏幕像素](font-rendering-model.md)。它把字体选择、六档映射、坐标系、缩放、基线、行距和补丁实现串成一条完整链路，并注明证据边界。
+| 文档 | 内容 |
+| --- | --- |
+| [状态](status.md) | 适用输入、当前能力、验收证据与限制 |
+| [补丁实现](implementation.md) | 构建、加载、绘制与测量接入 |
+| [字体度量](font-metrics.md) | 字号拟合、基线、行框和配置字段 |
+| [文本路径](text-paths.md) | 字体角色、GUI、世界与 surface 的静态结论 |
+| [字体配置](font-configuration.md) | 生成配置和离线报告 |
+| [开发验证](development.md) | 回归检查、隔离实机测试与证据复现 |
+| [来源](sources.md) | 固定输入、上游快照与证据索引 |
 
-当前四倍建字形、菜单、语言往返切换及地堡名称已实测，见 [Windows 字号与清晰度验证](windows-sizing-test.md)。按用户要求，局部名称细描边实验已撤回，所有文字保留原版描边。完整文本场景与 4K 验收仍待完成。初期加载故障另见 [Windows 注入验证](windows-injection-test.md)。
+安装步骤见 [构建与安装](development.md#安装)，原始材料见 [research](../research/README.md)。[note.md](note.md) 是用户手写笔记，保持原样。
 
-最新补充：[基线与行距校准](font-baseline.md) 从字体数据自动计算基线与逻辑行框，已完成六档 × 三种垂直对齐的像素对照。
-
-- [研究与逆向资料](../research/README.md)
-- [开发路线](roadmap.md)
-- [Windows 注入验证与故障排查](windows-injection-test.md)
-- [Windows 字号映射与清晰度验证](windows-sizing-test.md)
-- [NPC 名称模糊：绘制链路、原因与对照方案](npc-text-blur.md)
-- [各类文本的 GUI、世界与 surface 绘制规格统计](text-rendering-resolutions.md)
-- [字体尺寸、基线与自动配置研究](font-metrics.md)
-- [字体配置生成工具](../tools/generate_font_config.py)
-- [GMLoader 目录约定](gmloader-layout.md)
-- [逆向结论](reverse-engineering.md)
-- [实验步骤](experiments.md)
-- [生态工具](ecosystem.md)
-- [来源与复现](sources.md)
-- [质量审计](audit.md)
-- [文本绘制路径总览](text-paths.md)
-- [用户笔记](note.md)
-
-实现源文件在 [../mod/](../mod/)，构建入口是 [../tools/build.py](../tools/build.py)。
+维护时直接替换失效结论，不追加修订流水账，不另存旧计划或全文快照。代码与配置决定行为，状态页只写证据支持的验收范围；原始证据保留在 `research/evidence/`，普通文档历史由 Git 保存。

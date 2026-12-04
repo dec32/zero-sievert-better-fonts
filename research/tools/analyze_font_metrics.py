@@ -24,7 +24,7 @@ try:
         quantize_raster_size,
     )
 except ImportError as error:
-    raise SystemExit("Install fonttools; see docs/font-metrics.md") from error
+    raise SystemExit("Install fonttools; see docs/font-configuration.md") from error
 
 
 def main() -> None:

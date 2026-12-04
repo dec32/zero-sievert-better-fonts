@@ -1,19 +1,14 @@
-# 研究与逆向资料
+# 研究资料与证据
 
-这里保存 ZERO Sievert 字体与语言系统的研究资料。研究结论见：
+| 位置 | 内容 |
+| --- | --- |
+| [inputs.json](inputs.json) | 原版输入大小、hash 和版本依据 |
+| [evidence/](evidence/) | 反汇编、调用表、运行摘录与小型字体度量数据 |
+| [tools/](tools/) | 原版扫描、导出与度量工具 |
+| [sources/](sources/) | 只读上游源码及文档快照 |
 
-- [逆向结论](../docs/reverse-engineering.md)
-- [实验步骤](../docs/experiments.md)
-- [开发路线](../docs/roadmap.md)
-- [生态工具](../docs/ecosystem.md)
-- [来源与复现](../docs/sources.md)
-- [Windows 注入验证](../docs/windows-injection-test.md)
-- [NPC 名称模糊研究](../docs/npc-text-blur.md)：480×270 GUI、档位 0 和八方向描边；工具为 `tools/export_world_text.csx`，摘录为 `evidence/world-text-rendering.txt`。
-- [各类文本绘制规格统计](../docs/text-rendering-resolutions.md)：全量 CODE 扫描、GUI 切换、局部缩放、世界相机和滚动 surface；证据文件为 `evidence/text-resolution-*`。
-- [字体度量与自动配置研究](../docs/font-metrics.md)
+当前验收见 [状态](../docs/status.md)，结论见 [文本路径](../docs/text-paths.md) 与 [字体度量](../docs/font-metrics.md)，来源和证据索引见 [来源](../docs/sources.md)，复现步骤见 [开发验证](../docs/development.md)。
 
-历史输入曾标注为 1.4.6；本次核对确认同 hash 的本机数据在菜单显示为 1.4.13，版本依据见 `inputs.json`。静态路径证据和运行时字体诊断应分别解读，不能把菜单验证推广为所有文本已完成验收。
+原版输入的早期 1.4.6 标签已纠正，同 hash 的 Windows 菜单显示为 1.4.13。扫描必须使用匹配原版，不能将打过补丁的数据标成原版证据。
 
-`evidence/` 保存与输入版本绑定的反汇编、调用路径和 UI 字体映射证据，`sources/` 保存只读的上游源码快照，`tools/` 保存研究工具，`inputs.json` 保存输入标识。
-
-文本路径的生成入口是 [`tools/build_text_evidence.py`](tools/build_text_evidence.py)。它只读取 `ZS_GAME_DIR` 指向的本地游戏目录，不把 `data.win`、字体 atlas 或测试副本写入仓库。
+完整游戏数据、atlas、备份、测试副本和实机产物留在仓库外，通过 `ZS_GAME_DIR` 指定。导出 CSX 只读不代表 GMLoader 不会写出测试副本。部分完整运行探针仍在仓库外，离线度量回归不能代替实机复现。

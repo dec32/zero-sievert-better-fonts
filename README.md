@@ -43,6 +43,8 @@ python tools/generate_font_config.py
 
 它会生成 `mod/config.json`。生成后可以手动调整字号、建字形字号、缩放、偏移和行距；`tools/build.py` 只使用当前配置，不会覆盖人工调试结果。需要保留候选结果时，使用 `--output` 写入其他 JSON 文件。
 
+生成器同时计算 `font_vertical` 的基线补偿和原版逻辑行框，并检查显式行距是否容纳新字体。更换字体或建字形字号后，应一并重新计算这些参数；算法与实机对照见 [基线与行距校准](docs/font-baseline.md)。
+
 也可以使用 just：
 
 ```sh
@@ -93,9 +95,11 @@ python tools/install.py
 
 ## 状态和限制
 
-研究结论、证据和下一步工作见 [docs/roadmap.md](docs/roadmap.md) 和 [docs/reverse-engineering.md](docs/reverse-engineering.md)。Windows 已通过补丁编译、游戏启动、中文菜单显示及 English/Better Trans 往返切换，运行日志确认六个外部字体句柄有效，见 [注入验证记录](docs/windows-injection-test.md)。地堡中文标签可显示，但世界层仍呈像素化；NPC 名称和过场 tips 尚未完成单资源标记实验，不代表已经覆盖所有文本。
+想了解游戏字体的整体机制，可先看 [字体绘制模型](docs/font-rendering-model.md)：包括字体角色、六档动态字体、GUI/世界坐标、字形采样、基线与行距，以及各层如何影响最终显示。
 
-当前遗留问题是字号和偏移量仍需调整，部分文本虽然已显示为黑体，渲染效果仍偏模糊。这些排版和清晰度问题留待后续处理，当前配置不是最终视觉参数。
+研究结论、证据和下一步工作见 [docs/roadmap.md](docs/roadmap.md) 和 [docs/reverse-engineering.md](docs/reverse-engineering.md)。初期字体加载、语言切换及故障排查见 [注入验证记录](docs/windows-injection-test.md)；最新清晰度结果见下文，不能将这些局部验证推广到所有文本。
+
+四倍建字形与绘制/测量缩放已在 Windows 1.4.13 实测：中文菜单、语言往返切换、六档基本测量和 720p/1080p/1440p 地堡名称通过检查。当前保留所有文字的原版描边；曾进行的 NPC/地点名称细描边实验已撤回。详见 [字号与清晰度验证](docs/windows-sizing-test.md)。长文本 tooltip、全部对话/tips、相机移动与 4K 等场景仍待完整验收。
 
 语言选择目前仍依赖单个精确匹配的 language_id。后续需要自动识别原版与翻译 mod 注册的语言变体，再选择对应字体配置，避免为不同 mod 手动更改 ID；识别不确定时保留原字体并允许显式覆盖。设计与验收要求见 [开发路线](docs/roadmap.md#待实现语言识别与字体配置解耦)，此能力尚未实现。
 

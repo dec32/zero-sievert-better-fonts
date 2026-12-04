@@ -136,6 +136,24 @@ def load_font_metrics(path: Path) -> dict[str, Any]:
             "digit_advance": standard["0"]["advance_em"],
             "descender": max(0.0, -standard["g"]["bounds"][1] / units_per_em),
         }
+        # Controlled table variants in this Windows runner select typo metrics
+        # when USE_TYPO_METRICS is set, and hhea otherwise. usWinAscent/Descent
+        # are clipping bounds, not the line box; the unmodified fonts happen to
+        # use the same numbers for hhea and Windows clipping.
+        os2 = font.get("OS/2")
+        hhea = font["hhea"]
+        use_typo = os2 is not None and bool(os2.fsSelection & (1 << 7))
+        vertical = {
+            "source": "OS/2.sTypo (USE_TYPO_METRICS)" if use_typo else "hhea",
+            "ascent": float(os2.sTypoAscender if use_typo else hhea.ascent),
+            "descent": float(-os2.sTypoDescender if use_typo else -hhea.descent),
+            "line_gap": float(os2.sTypoLineGap if use_typo else hhea.lineGap),
+            "hhea": {"ascent": hhea.ascent, "descent": hhea.descent, "line_gap": hhea.lineGap},
+        }
+        if os2 is not None:
+            vertical["win_clipping"] = {"ascent": os2.usWinAscent, "descent": os2.usWinDescent}
+            vertical["typo"] = {"ascent": os2.sTypoAscender,
+                                "descent": os2.sTypoDescender, "line_gap": os2.sTypoLineGap}
         return {
             "file": path.name,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -144,6 +162,7 @@ def load_font_metrics(path: Path) -> dict[str, Any]:
             "standard_characters": standard,
             "cjk_face": cjk_face,
             "normalized": normalized,
+            "vertical": vertical,
         }
 
 
@@ -177,6 +196,42 @@ def estimate_size(reference_size: float, reference: dict[str, Any], custom: dict
 def quantize_raster_size(continuous_size: float, raster_scale: float) -> int:
     """Round a positive size after scaling it into raster pixels."""
     return max(1, math.floor(continuous_size * raster_scale + 0.5))
+
+
+def windows_vertical_metrics(metrics: dict[str, Any], size: float, dpi: float = 96) -> dict[str, float]:
+    """Predict this game's Windows file-font line box in raster pixels.
+
+    Verified against font_add at all six Silver and Noto raster sizes. Keep the
+    fractional point-to-pixel conversion until the final rounding; rounding the
+    em size first (as CreateFontW does) differs from this runner at several sizes.
+    """
+    if not math.isfinite(size) or size <= 0 or not math.isfinite(dpi) or dpi <= 0:
+        raise ValueError("font size and DPI must be positive and finite")
+    unit_scale = size * dpi / 72 / metrics["units_per_em"]
+    ascent = metrics["vertical"]["ascent"] * unit_scale
+    descent = metrics["vertical"]["descent"] * unit_scale
+    line_gap = metrics["vertical"]["line_gap"] * unit_scale
+    return {"baseline": math.ceil(ascent),
+            "line_height": max(1, math.floor(ascent + descent + line_gap + 0.5))}
+
+
+def estimate_vertical_layout(reference: dict[str, Any], custom: dict[str, Any],
+                             reference_size: float, raster_size: int, scale: float,
+                             old: dict[str, Any], dpi: float = 96) -> dict[str, Any]:
+    reference_box = windows_vertical_metrics(reference, reference_size, dpi)
+    custom_box = windows_vertical_metrics(custom, raster_size, dpi)
+    # Keep the original baseline-to-baseline distance, unless the fitted font's
+    # actual design envelope would overlap. This is not the font's padded cell.
+    standards = custom["standard_characters"].values()
+    ink_top = max(custom["cjk_face"]["top"], *(glyph["bounds"][3] for glyph in standards))
+    ink_bottom = min(custom["cjk_face"]["bottom"], *(glyph["bounds"][1] for glyph in standards))
+    ink_height = (ink_top - ink_bottom) / custom["units_per_em"] * raster_size * dpi / 72 * scale
+    safe_height = math.ceil(ink_height)
+    return {
+        "baseline_shift": reference_box["baseline"] - custom_box["baseline"] * scale,
+        "line_height": max(reference_box["line_height"], safe_height),
+        "linebreak_height": max(old["linebreak_height"], safe_height),
+    }
 
 
 def alignment_coordinate(metrics: dict[str, Any], size: float, alignment: str) -> float:

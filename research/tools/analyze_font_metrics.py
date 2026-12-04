@@ -19,6 +19,7 @@ try:
     from font_metrics import (
         estimate_offset,
         estimate_size,
+    estimate_vertical_layout,
         load_font_metrics,
         quantize_raster_size,
     )
@@ -64,6 +65,9 @@ def main() -> None:
             "raster_size": raster_size,
             "rendered_size": rendered_size,
             "reference_offset": reference_config["font_offset"][index],
+            "vertical_layout": estimate_vertical_layout(
+                reference_metrics, custom_metrics, reference_size, raster_size,
+                1 / args.raster_scale, reference_config["font_offset"][index]),
 
             "offset_estimates": {
                 alignment: estimate_offset(

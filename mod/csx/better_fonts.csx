@@ -1,6 +1,6 @@
 // GMLoader post phase. All edits are queued and imported together after every
-// root CODE has been checked. The helper is injected once and its functions are
-// used by the rewritten roots.
+// root CODE has been checked. Helpers live in a separate appended global script
+// so adding helpers cannot disturb an existing root's function/static layout.
 var context = new GlobalDecompileContext(Data);
 var importGroup = new CodeImportGroup(Data, null, defaultDecompSettings)
 {
@@ -13,7 +13,6 @@ int drawPatched = 0;
 int textPatched = 0;
 int measurePatched = 0;
 int builderPatched = 0;
-bool helperInjected = false;
 
 foreach (var code in Data.Code)
 {
@@ -36,16 +35,21 @@ foreach (var code in Data.Code)
     string patched = PatchRoot(name, source);
     if (patched == source) continue;
 
-    if (!helperInjected)
-    {
-        patched = helperSource + "\n" + patched;
-        helperInjected = true;
-    }
+    // Underanalyzer emits dotted access for the game's struct field "until".
+    // GMLoader's compiler parses that name as a keyword. A struct accessor
+    // preserves the field and its read/write behavior when these roots import.
+    if (name == "gml_GlobalScript_ai_human_combat"
+        || name == "gml_GlobalScript_ai_investigation"
+        || name == "gml_GlobalScript_ai_perception")
+        patched = Regex.Replace(patched, @"\.until\b", "[$ \"until\"]");
+
     importGroup.QueueReplace(code, patched);
 }
 
-if (builderPatched != 2 || drawPatched == 0 || textPatched == 0 || measurePatched == 0 || !helperInjected)
+if (builderPatched != 2 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
     throw new InvalidOperationException("[better-fonts] expected language roots, draw paths, text paths and measurement paths");
+
+importGroup.QueueReplace("gml_GlobalScript_better_fonts", helperSource);
 
 Log.Information("[better-fonts] queued {DrawCount} draw roots, {TextCount} text roots, {MeasureCount} measurement roots and {BuilderCount} language roots",
     drawPatched, textPatched, measurePatched, builderPatched);
@@ -86,6 +90,8 @@ string PatchTextDrawing(string source)
     string patched = source;
     string[] functions =
     {
+        "draw_text_ext_transformed_color",
+        "draw_text_ext_color",
         "draw_text_ext_transformed",
         "draw_text_transformed_color",
         "draw_text_transformed",

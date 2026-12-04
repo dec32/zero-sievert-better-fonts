@@ -1,5 +1,6 @@
 dist/
 .cache/
+__pycache__/
 *.win
 *.ttf
 !mod/font/*.ttf

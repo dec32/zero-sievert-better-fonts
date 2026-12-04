@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -19,6 +20,7 @@ try:
     from font_metrics import (
         estimate_offset,
         estimate_size,
+        estimate_vertical_layout,
         load_font_metrics,
         quantize_raster_size,
     )
@@ -63,12 +65,22 @@ def build_config(args: argparse.Namespace) -> dict:
         )
     ]
 
+    vertical = [
+        estimate_vertical_layout(reference_metrics, custom_metrics, reference_size,
+                                 raster_size, scale, offset, args.font_dpi)
+        for reference_size, raster_size, scale, offset in zip(
+            reference_config["font_sizes"], raster_sizes, scales, reference_config["font_offset"])
+    ]
+    for offset, layout in zip(offsets, vertical):
+        offset["linebreak_height"] = layout.pop("linebreak_height")
+
     return {
         "language_id": args.language_id,
         "font_sizes": logical_sizes,
         "font_raster_sizes": raster_sizes,
         "font_scale": scales,
         "font_offset": offsets,
+        "font_vertical": vertical,
         "antialias": args.antialias,
     }
 
@@ -82,6 +94,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--reference-language", default="chinese_simplified")
     parser.add_argument("--language-id", help="target language ID, defaults to mod/config.json")
     parser.add_argument("--raster-scale", type=float, default=4.0)
+    parser.add_argument("--font-dpi", type=float, default=96.0,
+                        help="Windows file-font raster DPI; verified runner uses 96")
     parser.add_argument("--alignment", choices=["reference", "top", "middle", "bottom"],
                         default="reference")
     parser.add_argument("--output", type=Path, default=ROOT / "mod/config.json")
@@ -89,8 +103,10 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if not args.game_dir:
         parser.error("set ZS_GAME_DIR or pass --game-dir")
-    if args.raster_scale < 1:
+    if not math.isfinite(args.raster_scale) or args.raster_scale < 1:
         parser.error("--raster-scale must be at least 1")
+    if not math.isfinite(args.font_dpi) or args.font_dpi <= 0:
+        parser.error("--font-dpi must be positive and finite")
     if args.output.suffix.lower() != ".json":
         parser.error("--output must be a JSON file")
     args.font = args.font.resolve()

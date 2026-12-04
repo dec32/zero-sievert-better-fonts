@@ -29,6 +29,8 @@ GMLoader 是本机重编译工具。JSON Override Framework 是依赖该生态�
 
 ## `mods/code` 与当前补丁的关系
 
+以下七个根 CODE 是初期字体选择补丁的范围。当前四倍建字形版还接管文本绘制和测量：本机实际为 58 个绘制根、33 个测量根；这些集合可重叠。对三个 AI 调试根修正保留字字段访问；此前对 controller 两处名称调用收细描边的改动已撤回，当前不改描边风格。见 [验证记录](windows-sizing-test.md)。
+
 GMLoader 的内置 `ImportGML` 会读取 `GMLoader.ini` 中 `GMLCodeDirectory` 指定的目录。默认值是 `mods/code`。它只扫描该目录的第一层 `.gml` 文件，按文件名去掉扩展名后，将结果作为 CODE 名称，并把文件内容作为对应 CODE 的完整源码导入。
 
 例如：
@@ -60,6 +62,6 @@ CSX 会先从当前 `data.win` 反编译这些根 CODE，再对原始源码做�
 
 因此，理论上可以为上述七个根 CODE 各保存一份 `mods/code/*.gml` 文件，但每份文件都必须包含对应 CODE 的完整源码。它还需要把当前版本的原始逻辑、helper 函数和补丁结果全部固定在仓库中。游戏更新后，完整源码替换可能覆盖新版本逻辑，维护风险高于当前基于反编译结果的局部结构匹配。
 
-`mod/gml/better_fonts.gml` 也不是一个独立 CODE。它是会被插入多个根 CODE 的 helper 源码片段，所以不能直接作为 `mods/code/better_fonts.gml` 使用。当前方案继续让 CSX 负责反编译、局部修改、唯一匹配检查和导入。以后如果需要减少 CSX 内嵌内容，可以再研究由 CSX 从外部文件读取 helper 和配置，但这不改变 `mods/code` 的完整替换语义。
+`mod/gml/better_fonts.gml` 当前由 CSX 的 `CodeImportGroup.QueueReplace("gml_GlobalScript_better_fonts", helperSource)` 创建为独立的全局脚本，库负责新增 CODE 与全局初始化注册。早期方案把 helper 塞进已有游戏根；新增基线 helper 后遇到 UI 静态初始化故障，改为独立脚本后通过运行。详见 [基线验证](font-baseline.md)。它仍不能直接作为 `mods/code/better_fonts.gml` 分发，因为 GMLoader 的文件导入入口不负责按这个文件名创建全局脚本。
 
 本项目暂不使用 `mods/code` 承载 better-fonts 的正式补丁。

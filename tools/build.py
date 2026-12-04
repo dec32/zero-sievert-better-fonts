@@ -27,9 +27,10 @@ def validate(config: dict) -> None:
     raster_sizes = config["font_raster_sizes"]
     scales = config["font_scale"]
     offsets = config["font_offset"]
-    if len(sizes) != 6 or len(raster_sizes) != 6 or len(scales) != 6 or len(offsets) != 6:
+    vertical = config["font_vertical"]
+    if any(len(values) != 6 for values in (sizes, raster_sizes, scales, offsets, vertical)):
         raise ValueError(
-            "font_sizes, font_raster_sizes, font_scale and font_offset must each contain six entries"
+            "font_sizes, font_raster_sizes, font_scale, font_offset and font_vertical need six entries"
         )
     if not all(type(size) in (int, float) and size > 0 for size in sizes):
         raise ValueError("font_sizes must contain positive numbers")
@@ -42,10 +43,17 @@ def validate(config: dict) -> None:
     for offset in offsets:
         if set(offset) != {"x", "y", "linebreak_height"}:
             raise ValueError("each font_offset entry needs x, y and linebreak_height")
-        if not all(type(value) in (int, float) for value in offset.values()):
+        if not all(type(value) in (int, float) and math.isfinite(value) for value in offset.values()):
             raise ValueError("font offsets must be numeric")
         if offset["linebreak_height"] <= 0:
             raise ValueError("linebreak_height must be positive")
+    for layout in vertical:
+        if set(layout) != {"baseline_shift", "line_height"}:
+            raise ValueError("each font_vertical entry needs baseline_shift and line_height")
+        if not all(type(value) in (int, float) and math.isfinite(value) for value in layout.values()):
+            raise ValueError("font_vertical values must be finite numbers")
+        if layout["line_height"] <= 0:
+            raise ValueError("font_vertical line_height must be positive")
     if not isinstance(config["language_id"], str) or not config["language_id"]:
         raise ValueError("language_id is required")
     if type(config["antialias"]) is not bool:
@@ -65,9 +73,13 @@ def gml_settings(config: dict) -> str:
         % (item["x"], item["y"], item["linebreak_height"])
         for item in config["font_offset"]
     )
+    vertical = ", ".join(
+        "{baseline_shift: %s, line_height: %s}" % (item["baseline_shift"], item["line_height"])
+        for item in config["font_vertical"]
+    )
     return (
         "{language_id: %s, font: %s, font_sizes: [%s], "
-        "font_raster_sizes: [%s], font_scale: [%s], font_offset: [%s], antialias: %s}"
+        "font_raster_sizes: [%s], font_scale: [%s], font_offset: [%s], font_vertical: [%s], antialias: %s}"
         % (
             gml_string(config["language_id"]),
             gml_string(FONT_PATH),
@@ -75,6 +87,7 @@ def gml_settings(config: dict) -> str:
             raster_sizes,
             scales,
             offsets,
+            vertical,
             "true" if config["antialias"] else "false",
         )
     )

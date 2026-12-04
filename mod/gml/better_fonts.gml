@@ -1,6 +1,7 @@
 // Font settings are embedded into this helper by tools/build.py.
 function bf_settings() {
-    return /* SETTINGS */;
+    static _settings = /* SETTINGS */;
+    return _settings;
 }
 
 // Font construction and runtime diagnostics.
@@ -25,7 +26,7 @@ function bf_report_fonts() {
     bf_log("built " + json_stringify({language: _language, target: _bf.language_id,
         path: _entry.font, file_exists: file_exists(_entry.font),
         logical_sizes: _bf.font_sizes, raster_sizes: _bf.font_raster_sizes,
-        scales: _bf.font_scale, fonts: _fonts}));
+        scales: _bf.font_scale, vertical: _bf.font_vertical, fonts: _fonts}));
 }
 
 function bf_apply_font_config() {
@@ -119,104 +120,133 @@ function bf_font_index(_font) {
     return -1;
 }
 
+function bf_text_slot() {
+    if (!variable_global_exists("language_current")) return -1;
+    if (global.language_current != bf_settings().language_id) return -1;
+    return bf_font_index(draw_get_font());
+}
+
 function bf_text_scale() {
-    if (!variable_global_exists("language_current")) return 1;
-    var _bf = bf_settings();
-    if (global.language_current != _bf.language_id) return 1;
-    var _index = bf_font_index(draw_get_font());
-    if (_index < 0) return 1;
-    return _bf.font_scale[_index];
+    var _slot = bf_text_slot();
+    return (_slot < 0) ? 1 : bf_settings().font_scale[_slot];
 }
 
 function bf_text_extent(_value, _scale) {
-    if (_value < 0) return _value;
-    return _value / _scale;
+    return (_value < 0) ? _value : _value / _scale;
+}
+
+function bf_text_sep(_sep, _slot) {
+    var _bf = bf_settings();
+    return ((_sep < 0) ? _bf.font_vertical[_slot].line_height : _sep)
+        / _bf.font_scale[_slot];
+}
+
+// Explicit sep also controls the native renderer's valign box, including the
+// last line (unlike string_height_ext's measured last cell). Giving every draw
+// variant the reference sep preserves top/middle/bottom alignment together.
+// The baseline shift is local to the text, so rotate/scale it with the text.
+function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,
+        _xscale, _yscale, _angle, _c1, _c2, _c3, _c4, _alpha) {
+    var _slot = bf_text_slot();
+    if (_slot < 0) {
+        draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,
+            _xscale, _yscale, _angle, _c1, _c2, _c3, _c4, _alpha);
+        return;
+    }
+    var _bf = bf_settings();
+    var _scale = _bf.font_scale[_slot];
+    var _layout = _bf.font_vertical[_slot];
+    var _shift = _layout.baseline_shift * _yscale;
+    draw_text_ext_transformed_color(_x + _shift * dsin(_angle), _y + _shift * dcos(_angle),
+        _text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale),
+        _xscale * _scale, _yscale * _scale, _angle, _c1, _c2, _c3, _c4, _alpha);
 }
 
 function bf_draw_text(_x, _y, _text) {
-    var _scale = bf_text_scale();
-    if (_scale == 1) {
-        draw_text(_x, _y, _text);
-        return;
-    }
-    draw_text_transformed(_x, _y, _text, _scale, _scale, 0);
+    if (bf_text_slot() < 0) { draw_text(_x, _y, _text); return; }
+    var _color = draw_get_color();
+    bf_draw_text_ext_transformed_color(_x, _y, _text, -1, -1, 1, 1, 0,
+        _color, _color, _color, _color, draw_get_alpha());
 }
 
 function bf_draw_text_ext(_x, _y, _text, _sep, _width) {
-    var _scale = bf_text_scale();
-    if (_scale == 1) {
-        draw_text_ext(_x, _y, _text, _sep, _width);
-        return;
-    }
-    draw_text_ext_transformed(_x, _y, _text,
-        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale),
-        _scale, _scale, 0);
+    var _slot = bf_text_slot();
+    if (_slot < 0) { draw_text_ext(_x, _y, _text, _sep, _width); return; }
+    // The untransformed, uncolored ext API aligns its last font cell, whereas
+    // the transformed/color renderer aligns one full sep for every line.
+    if (_sep >= 0)
+        _y += (_sep - bf_settings().font_vertical[_slot].line_height) * draw_get_valign() * 0.5;
+    var _color = draw_get_color();
+    bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width, 1, 1, 0,
+        _color, _color, _color, _color, draw_get_alpha());
 }
 
 function bf_draw_text_color(_x, _y, _text, _c1, _c2, _c3, _c4, _alpha) {
-    var _scale = bf_text_scale();
-    if (_scale == 1) {
-        draw_text_color(_x, _y, _text, _c1, _c2, _c3, _c4, _alpha);
-        return;
+    if (bf_text_slot() < 0) {
+        draw_text_color(_x, _y, _text, _c1, _c2, _c3, _c4, _alpha); return;
     }
-    draw_text_transformed_color(_x, _y, _text, _scale, _scale, 0,
+    bf_draw_text_ext_transformed_color(_x, _y, _text, -1, -1, 1, 1, 0,
+        _c1, _c2, _c3, _c4, _alpha);
+}
+
+function bf_draw_text_ext_color(_x, _y, _text, _sep, _width, _c1, _c2, _c3, _c4, _alpha) {
+    bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width, 1, 1, 0,
         _c1, _c2, _c3, _c4, _alpha);
 }
 
 function bf_draw_text_transformed(_x, _y, _text, _xscale, _yscale, _angle) {
-    var _scale = bf_text_scale();
-    if (_scale == 1) {
-        draw_text_transformed(_x, _y, _text, _xscale, _yscale, _angle);
-        return;
+    if (bf_text_slot() < 0) {
+        draw_text_transformed(_x, _y, _text, _xscale, _yscale, _angle); return;
     }
-    draw_text_transformed(_x, _y, _text,
-        _xscale * _scale, _yscale * _scale, _angle);
+    var _color = draw_get_color();
+    bf_draw_text_ext_transformed_color(_x, _y, _text, -1, -1, _xscale, _yscale, _angle,
+        _color, _color, _color, _color, draw_get_alpha());
 }
 
 function bf_draw_text_transformed_color(_x, _y, _text, _xscale, _yscale, _angle,
         _c1, _c2, _c3, _c4, _alpha) {
-    var _scale = bf_text_scale();
-    if (_scale == 1) {
+    if (bf_text_slot() < 0) {
         draw_text_transformed_color(_x, _y, _text, _xscale, _yscale, _angle,
-            _c1, _c2, _c3, _c4, _alpha);
-        return;
+            _c1, _c2, _c3, _c4, _alpha); return;
     }
-    draw_text_transformed_color(_x, _y, _text,
-        _xscale * _scale, _yscale * _scale, _angle,
+    bf_draw_text_ext_transformed_color(_x, _y, _text, -1, -1, _xscale, _yscale, _angle,
         _c1, _c2, _c3, _c4, _alpha);
 }
 
 function bf_draw_text_ext_transformed(_x, _y, _text, _sep, _width,
         _xscale, _yscale, _angle) {
-    var _scale = bf_text_scale();
-    if (_scale == 1) {
-        draw_text_ext_transformed(_x, _y, _text, _sep, _width,
-            _xscale, _yscale, _angle);
-        return;
+    if (bf_text_slot() < 0) {
+        draw_text_ext_transformed(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle); return;
     }
-    draw_text_ext_transformed(_x, _y, _text,
-        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale),
-        _xscale * _scale, _yscale * _scale, _angle);
+    var _color = draw_get_color();
+    bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
+        _color, _color, _color, _color, draw_get_alpha());
 }
 
 function bf_string_width(_text) {
-    var _scale = bf_text_scale();
-    return string_width(_text) * _scale;
+    return string_width(_text) * bf_text_scale();
 }
 
 function bf_string_width_ext(_text, _sep, _width) {
-    var _scale = bf_text_scale();
-    return string_width_ext(_text,
-        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale)) * _scale;
+    var _slot = bf_text_slot();
+    if (_slot < 0) return string_width_ext(_text, _sep, _width);
+    var _scale = bf_settings().font_scale[_slot];
+    return string_width_ext(_text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale)) * _scale;
 }
 
 function bf_string_height(_text) {
-    var _scale = bf_text_scale();
-    return string_height(_text) * _scale;
+    if (bf_text_slot() < 0) return string_height(_text);
+    return bf_string_height_ext(_text, -1, -1);
 }
 
 function bf_string_height_ext(_text, _sep, _width) {
-    var _scale = bf_text_scale();
-    return string_height_ext(_text,
-        bf_text_extent(_sep, _scale), bf_text_extent(_width, _scale)) * _scale;
+    var _slot = bf_text_slot();
+    if (_slot < 0) return string_height_ext(_text, _sep, _width);
+    var _bf = bf_settings();
+    var _scale = _bf.font_scale[_slot];
+    var _height = string_height_ext(_text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale));
+    if (_height <= 0) return _height;
+    // Explicit sep controls baseline advance; the final line contributes one
+    // padded native cell. Replace that last cell in measurement as well as valign.
+    return _height * _scale + _bf.font_vertical[_slot].line_height - string_height("M") * _scale;
 }

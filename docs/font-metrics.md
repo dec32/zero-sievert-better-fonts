@@ -112,7 +112,9 @@ ZERO Sievert 使用的 runner 字符串包含 `FreeType :: error ... Unable to s
 
 ## 偏移和行距
 
-`font_offset.x` 和 `linebreak_height` 沿用参考语言配置。`--alignment reference` 默认沿用参考语言的 y 偏移。
+原版基线和行框的自动计算与实机结果见 [基线与行距校准](font-baseline.md)。生成器新增 `font_vertical`，按 USE_TYPO_METRICS 选择 OS/2 typo 或 hhea 度量，计算每档字体基线补偿和原版逻辑行框；所有绘制和高度测量包装同步使用这组参数。
+
+`font_offset.x/y` 表示游戏布局锚点；`--alignment reference` 默认沿用参考语言的锚点偏移。字体基线补偿在绘制时另行应用一次。
 
 使用 `--alignment top`、`middle` 或 `bottom` 时，工具根据参考字体和候选字体的 CJK 字面框对应边界计算 y 偏移：
 
@@ -120,7 +122,7 @@ ZERO Sievert 使用的 runner 字符串包含 `FreeType :: error ... Unable to s
 - `middle` 对齐字面框中心。
 - `bottom` 对齐字面框底部。
 
-这里的 y 偏移仍然是游戏锚点偏移，不是字体自身的 baseline 字段。行距没有从 hhea、OS/2 或 CJK 字面框自动推导，继续使用参考语言的 `linebreak_height`。
+这些选项是额外的字面框设计调整，不代替 `font_vertical` 的字体基线校正。`linebreak_height` 取参考界面的基线步进与新字体安全墨迹高度的较大值；当前字体可安全使用原版六档步进。未显式指定 sep 时，使用从原版字体数据算出的逻辑行框，以保留原版的多行基线位置。
 
 ## 生成配置
 
@@ -135,7 +137,7 @@ python tools/generate_font_config.py
 - 当前 `mod/config.json` 中的目标 `language_id`。
 - `mod/font/NotoSansSC-Regular.ttf`。
 - 四倍建字形。
-- 参考语言的 y 偏移和行距。
+- 参考语言的布局锚点、基线和行框，并计算新字体的安全显式行距。
 
 可用参数：
 
@@ -144,6 +146,7 @@ python tools/generate_font_config.py
 --reference-language
 --language-id
 --raster-scale
+--font-dpi
 --alignment
 --output
 --no-antialias
@@ -168,7 +171,7 @@ $env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 python research/tools/analyze_font_metrics.py --raster-scale 4 --output "$env:TEMP\font-standard-report.json"
 ```
 
-报告是离线估计。GameMaker 的 `font_add`、`font_get_info`、`string_width`、`string_height` 和最终 surface 仍需在 Windows 实机中校准。校准结果应更新生产配置和验证文档。
+报告是离线估计。当前配置已通过 Windows 六档建字形、基本测量框、菜单和地堡名称检查，见 [实机验证](windows-sizing-test.md)；本轮没有调整生成的六档参数。复杂换行、所有对话和 surface 场景仍需继续校准。
 
 ## 证据边界
 

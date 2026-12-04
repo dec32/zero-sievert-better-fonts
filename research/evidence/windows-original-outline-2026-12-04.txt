@@ -1,0 +1,21 @@
+Original outline restored / 2026-12-04
+User requested no per-label outline style changes.
+Installed data SHA256: adf683282d10238b0c7eba0ed7d3e8c15a33783af520dd271828c4e3d236eff4
+Original backup hash and loader settings unchanged. Installed package matches dist.
+High-resolution glyphs and baseline/line-height helpers remain present.
+
+Read-only verification of actual installed data against original backup:
+gml_GlobalScript_scr_draw_text_outlined: original outline geometry, colors, scale and offsets preserved; only font drawing wrapper substituted.
+gml_GlobalScript_scr_draw_text_outlined_ext: original outline geometry, colors, scale and offsets preserved; only font drawing wrapper substituted.
+Both NPC/location marker calls restored to scr_draw_text_outlined(..., 16777215, 0, 1, 1).
+No bf_draw_npc_marker function in installed data.
+
+Production compilation:
+2026-12-04 21:23:24.363 +08:00 [INF] [better-fonts] queued 5 draw roots, 58 text roots, 33 measurement roots and 2 language roots
+2026-12-04 21:23:24.578 +08:00 [INF] Finished executing 'better_fonts.csx'
+2026-12-04 21:23:27.388 +08:00 [INF] All good.
+2026-12-04 21:23:27.389 +08:00 [INF] Game Data has been recompiled, you can now launch the modded data through the game executable.
+2026-12-04 21:23:27.391 +08:00 [ERR] An error occurred: Cannot read keys when either application does not have a console or when console input has been redirected. Try Console.Read.
+
+Console.ReadKey error occurs after successful write when the redirected console waits for a key.
+No game UI was launched for this revert; no player files were modified by this work.

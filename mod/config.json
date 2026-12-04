@@ -1,15 +1,60 @@
 {
   "language_id": "chinese_simplified_modded",
-  "font_sizes": [7, 9, 11, 17, 23, 43],
-  "font_raster_sizes": [28, 36, 44, 68, 92, 172],
-  "font_scale": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+  "font_sizes": [
+    8,
+    10,
+    11,
+    17,
+    23,
+    43
+  ],
+  "font_raster_sizes": [
+    32,
+    40,
+    44,
+    68,
+    92,
+    172
+  ],
+  "font_scale": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
   "font_offset": [
-    {"x": 0, "y": 2, "linebreak_height": 18},
-    {"x": 0, "y": 2, "linebreak_height": 20},
-    {"x": 0, "y": 3, "linebreak_height": 23},
-    {"x": 0, "y": 5, "linebreak_height": 32},
-    {"x": 0, "y": 6, "linebreak_height": 41},
-    {"x": 0, "y": 10, "linebreak_height": 73}
+    {
+      "x": 0,
+      "y": 2,
+      "linebreak_height": 18
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "linebreak_height": 20
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "linebreak_height": 23
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "linebreak_height": 32
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "linebreak_height": 41
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "linebreak_height": 73
+    }
   ],
   "antialias": true
 }

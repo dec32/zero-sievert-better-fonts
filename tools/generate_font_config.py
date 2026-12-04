@@ -1,114 +1,26 @@
 #!/usr/bin/env python3
-"""Generate the production font profile from a game's reference language font.
+"""Generate the production font profile from standard font metrics.
 
-This tool writes the effective mod/config.json by default. The generated JSON is
-intentionally editable. Run the tool again only when regenerating a profile.
+The generated JSON is intentionally editable. Run this tool again only when
+regenerating a profile.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import math
 import os
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".cache/font-research"))
+sys.path.insert(0, str(ROOT / "tools"))
 try:
-    from fontTools.ttLib import TTFont
-    from PIL import ImageFont
+    from font_metrics import estimate_offset, estimate_size, load_font_metrics
 except ImportError as error:
     raise SystemExit(
-        "Install fonttools and Pillow in .cache/font-research; see docs/font-metrics.md"
+        "Install fonttools in .cache/font-research; see docs/font-metrics.md"
     ) from error
-
-SAMPLES = [
-    ("Hgx", 0.10),
-    ("0123456789", 0.10),
-    ("Agyp", 0.10),
-    ("中文酒保博士", 0.35),
-    ("联络员任务装备", 0.25),
-    ("（）。，", 0.10),
-]
-
-
-def load_font_metadata(path: Path) -> dict:
-    with TTFont(path) as font:
-        return {"characters": font.getBestCmap(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-
-
-def measure(path: Path, size: int) -> dict:
-    font = ImageFont.truetype(str(path), size)
-    ascent, descent = font.getmetrics()
-    samples = []
-    for text, weight in SAMPLES:
-        mask, offset = font.getmask2(text, mode="L", anchor="ls")
-        bbox = mask.getbbox()
-        if bbox is None:
-            raise ValueError(f"empty sample at size {size}: {text}")
-        bounds = [bbox[0] + offset[0], bbox[1] + offset[1],
-                  bbox[2] + offset[0], bbox[3] + offset[1]]
-        samples.append({
-            "weight": weight,
-            "advance": font.getlength(text),
-            "ink_bounds": bounds,
-        })
-    return {
-        "size": size,
-        "ascent": ascent,
-        "descent": descent,
-        "cell_height": ascent + descent,
-        "samples": samples,
-    }
-
-
-def score(reference: dict, candidate: dict) -> float:
-    total = 0.0
-    for ref, new in zip(reference["samples"], candidate["samples"]):
-        ref_height = ref["ink_bounds"][3] - ref["ink_bounds"][1]
-        new_height = new["ink_bounds"][3] - new["ink_bounds"][1]
-        total += ref["weight"] * (
-            abs(math.log(new["advance"] / ref["advance"]))
-            + abs(math.log(new_height / ref_height))
-        ) / 2
-    return total
-
-
-def estimate_offset(reference: dict, candidate: dict, old: dict, alignment: str) -> dict:
-    if alignment == "reference":
-        y = old["y"]
-    else:
-        factor = {"top": 0.0, "middle": 0.5, "bottom": 1.0}[alignment]
-        ref_baseline = reference["ascent"] - factor * reference["cell_height"]
-        new_baseline = candidate["ascent"] - factor * candidate["cell_height"]
-        center_delta = sum(
-            item["weight"] * (
-                (item["ink_bounds"][1] + item["ink_bounds"][3]) / 2
-                - (new_item["ink_bounds"][1] + new_item["ink_bounds"][3]) / 2
-            )
-            for item, new_item in zip(reference["samples"], candidate["samples"])
-        )
-        y = round(old["y"] + ref_baseline - new_baseline + center_delta)
-    return {"x": old["x"], "y": y, "linebreak_height": old["linebreak_height"]}
-
-
-def choose_sizes(reference_path: Path, custom_path: Path, reference_sizes: list[int]) -> list[int]:
-    maximum = math.ceil(max(reference_sizes) * 1.5)
-    cache = {size: measure(custom_path, size) for size in range(4, maximum + 1)}
-    chosen = []
-    for reference_size in reference_sizes:
-        reference = measure(reference_path, reference_size)
-        candidates = [
-            (score(reference, candidate), size)
-            for size, candidate in cache.items()
-            if max(4, reference_size * 0.3) <= size <= reference_size * 1.5
-        ]
-        if not candidates:
-            raise ValueError(f"no candidate size found for reference size {reference_size}")
-        chosen.append(min(candidates)[1])
-    return chosen
 
 
 def build_config(args: argparse.Namespace) -> dict:
@@ -119,26 +31,28 @@ def build_config(args: argparse.Namespace) -> dict:
     reference_path = game_dir / reference_config["font"]
     custom_path = args.font.resolve()
 
-    reference_meta = load_font_metadata(reference_path)
-    custom_meta = load_font_metadata(custom_path)
-    missing_reference = sorted({char for text, _ in SAMPLES for char in text if ord(char) not in reference_meta["characters"]})
-    missing_custom = sorted({char for text, _ in SAMPLES for char in text if ord(char) not in custom_meta["characters"]})
-    if missing_reference or missing_custom:
-        raise ValueError(
-            "the reference or custom font lacks sample characters: "
-            + "".join(missing_reference + missing_custom)
-        )
-
-    logical_sizes = choose_sizes(reference_path, custom_path, reference_config["font_sizes"])
+    reference_metrics = load_font_metrics(reference_path)
+    custom_metrics = load_font_metrics(custom_path)
+    estimates = [
+        estimate_size(size, reference_metrics, custom_metrics)
+        for size in reference_config["font_sizes"]
+    ]
+    logical_sizes = [estimate["rounded_size"] for estimate in estimates]
     raster_sizes = [round(size * args.raster_scale) for size in logical_sizes]
     scales = [1 / args.raster_scale] * len(logical_sizes)
-    offsets = []
-    for reference_size, logical_size, old_offset in zip(
-        reference_config["font_sizes"], logical_sizes, reference_config["font_offset"]
-    ):
-        reference = measure(reference_path, reference_size)
-        candidate = measure(custom_path, logical_size)
-        offsets.append(estimate_offset(reference, candidate, old_offset, args.alignment))
+    offsets = [
+        estimate_offset(
+            reference_metrics,
+            custom_metrics,
+            reference_size,
+            logical_size,
+            old_offset,
+            args.alignment,
+        )
+        for reference_size, logical_size, old_offset in zip(
+            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"]
+        )
+    ]
 
     return {
         "language_id": args.language_id,

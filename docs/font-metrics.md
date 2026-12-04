@@ -111,13 +111,13 @@ baseline_shift = reference_baseline_px - custom_baseline_px × font_scale
 virtual_line_height = max(reference_native_line_height, safe_ink_height)
 ```
 
-96/72 是本机文件字体路径实测的换算模型，不把它描述成所有 GameMaker 平台的 API 保证。生成器提供 `--font-dpi`，默认 96。**不能先将换算后的 em 像素取整**；直接用 Windows `CreateFontW` 的整数高度会在部分字号得到不同的结果。
+96/72 是本机文件字体路径实测的换算模型，不把它描述成所有 GameMaker 平台的 API 保证。生产生成器固定采用此已校准的 96 DPI 策略。**不能先将换算后的 em 像素取整**；直接用 Windows `CreateFontW` 的整数高度会在部分字号得到不同的结果。
 
 两种字体各六档的行框预测全部等于游戏 `string_height` 实测值，预测基线也全部等于运行时平底 `H` 字形 cell 的底部。见 [原始字体与运行度量](../research/evidence/font-baseline-metrics-2026-12-04.json)。
 
 仅看原始字体还不足以区分 hhea 和 Windows clipping 字段，因为它们恰好数值相同。因此还在仓库外生成了三份只改元数据的 Noto 实验字体，以字号 33 在游戏里测量：只改 `usWinAscent/Descent`，高度/基线仍为 `64/52`；只改 hhea 为 `1500/-500/lineGap 200`，变为 `97/66`；设置 USE_TYPO_METRICS 并将 typo 改为 `900/-300/lineGap 100`，变为 `57/40`。这组控制实验确认了表的选择和 lineGap 的贡献。Windows clipping 度量不参与这里的行框计算；实验字体没有进入仓库或发布包。
 
-2026-12-04 的校准样例为（实际构建值以 `mod/config.json` 为准）：
+2026-12-04 的校准样例为（实际构建值以 `dist/gmloader/mods/better-fonts/font-config.json` 为准）：
 
 | 档位 | 基线位移 | 原版逻辑行框 |
 | --- | ---: | ---: |
@@ -158,6 +158,6 @@ linebreak_height = max(reference_linebreak_height, safe_ink_height)
 
 ## 配置字段与调整
 
-`font_offset.x/y` 是游戏布局锚点，`font_vertical.baseline_shift` 是字体内部的基线差，二者分开应用。`--alignment reference` 沿用参考语言的锚点；`top/middle/bottom` 则额外对齐 CJK 字面框的上沿、中心或下沿，不能代替基线校正。
+`font_offset.x/y` 是游戏布局锚点，`font_vertical.baseline_shift` 是字体内部的基线差，二者分开应用。生产构建沿用参考语言的锚点；研究报告中的 `top/middle/bottom` 候选额外对齐 CJK 字面框的上沿、中心或下沿，不能代替基线校正。
 
 [配置指南](font-configuration.md) 提供生成命令。更换字体、栅格字号或缩放时，一起重算基线和行距。标准度量只是可复现的初值，不保证所有字符组合、GUI、surface 或分辨率均正确。

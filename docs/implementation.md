@@ -1,18 +1,19 @@
 # 补丁实现
 
-实现以 [CSX](../mod/csx/better_fonts.csx)、[GML helper](../mod/gml/better_fonts.gml) 和 [配置](../mod/config.json) 为准。适用输入及验收范围见 [状态](status.md)。
+实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体声明](../src/config.json) 为准。适用输入及验收范围见 [状态](status.md)。
 
 ## 构建与加载
 
 ```text
-mod/config.json + GML helper + CSX 模板
-  → tools/build.py
+src/config.json + Fontsource 下载/缓存字体 + 本机原版语言/字体度量
+  → tools/build.py 计算配置、原样复制 CSX/GML、打包资源
   → dist/gmloader/mods/csx/post/better_fonts.csx
-  → GMLoader 反编译、局部改写、统一导入
+  → dist/gmloader/mods/better-fonts/{runtime.gml,font-config.json,fonts/}
+  → GMLoader 执行 CSX、读取 GML/JSON、局部改写并统一导入
   → 写回本机 data.win
 ```
 
-TTF 和许可证单独复制到 `mods/fonts/`。字体由游戏运行时的 `font_add` 加载，loader 不会自动把这个目录导入为 FONT 资源。
+TTF 复制到 `mods/better-fonts/fonts/<字体>/<字重>-<样式>/`。字体由游戏运行时的 `font_add` 加载，loader 不会自动把这个目录导入为 FONT 资源。
 
 所检查的 GMLoader 默认读取匹配备份，执行 pre / builtin / post CSX，写出数据，再执行 after CSX；受版本 hash 检查约束。它直接写磁盘，有备份不等于事务式写入。关闭或修改 hash 检查不能证明兼容新版本。
 
@@ -32,7 +33,7 @@ CSX 只向根 CODE 导入，按名称与局部结构检查、排队，满足匹�
 
 ## 运行时行为
 
-helper 精确匹配单个 `language_id`，修改该语言的字体路径、字号和偏移，保留 CSV、ID 和显示名。字段改变时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。翻译 mod 晚注册时，首次未命中后需要继续观察到目标语言成功构建。
+源配置按语言 ID 声明字体；构建为每个声明生成独立的配置。CSX 在补丁阶段读取生成 JSON，追加 `bf_initialize(json_parse(...))` 初始化调用，GML 主体保持合法且与源码一致。helper 按当前语言 ID 选择配置，并修改已注册目标语言的字体路径、字号和偏移，保留 CSV、ID 和显示名。字段改变时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。翻译 mod 晚注册时，首次未命中后需要继续观察到目标语言成功构建。
 
 绘制前确认当前语言和字体句柄属于目标配置，再应用对应档位参数。未知字体、`__uiDefaultFont` 和其他语言保留原生行为。未设置字体的 helper 继承调用者状态，不能凭函数名推断字体档位。
 

@@ -4,27 +4,43 @@
 
 ## 安装
 
-构建需要 Python 3，运行需要与游戏输入匹配的 ZERO Sievert 专用 GMLoader。安装前保留匹配的原版数据和备份；GMLoader 默认备份后写回磁盘 `data.win`，受版本 hash 检查约束。
+构建和安装工具需要 Python 3.12+、FontTools、网络或有效字体缓存，以及本机游戏目录中的原版语言/字体输入，运行需要与游戏输入匹配的 ZERO Sievert 专用 GMLoader。安装前保留匹配的原版数据和备份；GMLoader 默认备份后写回磁盘 `data.win`，受版本 hash 检查约束。
 
 在仓库根目录运行：
 
 ```powershell
-$env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 python tools/build.py
 python tools/install.py
 ```
 
-随后在游戏目录运行 GMLoader，确认 `Finished executing 'better_fonts.csx'` 且没有补丁异常，再启动游戏。`install.py` 只复制发布包，不负责重编译或启动。
+随后在游戏目录运行 GMLoader，确认 `Finished executing 'better_fonts.csx'` 且没有补丁异常，再启动游戏。`install.py` 预检发行包与目标路径，先卸载上次安装，再记录清单并复制发布包；不负责重编译或启动。
 
-发布包生成到 `dist/gmloader/`，包含 CSX、Noto Sans SC 和 [OFL 许可证](../mod/font/OFL.txt)，不含完整游戏数据。也可在 `.env` 中设置 `ZS_GAME_DIR`，使用 `just build` / `just install`；直接运行 Python 不会读取 `.env`。
+发布包生成到 `dist/gmloader/`，包含原样复制的 CSX/GML、生成的字体配置、Noto Sans SC 字体，不含完整游戏数据。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `python tools/game_paths.py`。
 
-`mod/config.json` 的 `language_id` 必须匹配游戏当前语言，示例见 [语言配置](status.md#语言配置)。修改配置后重新构建、安装、运行 GMLoader 并重启游戏。构建不会自动重算字号，生成方法见 [字体配置](font-configuration.md)。
+`src/config.json` 的 `languages` 将游戏语言 ID 映射到字体声明，示例见 [字体配置](font-configuration.md)。构建自动计算字号、基线与行距；修改声明后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
 
-排查时核对语言 ID、游戏目录的 `mods/fonts/NotoSansSC-Regular.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
+排查时核对语言 ID、游戏目录的 `mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
+
+## 卸载与重复安装
+
+```powershell
+just uninstall
+# 或 python tools/uninstall.py --game-dir 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
+```
+
+`just uninstall` 不依赖构建、字体下载或 `dist/`。它读取游戏目录中的 `mods/better-fonts/install-manifest.json`，只删除上次安装记录的文件及空的本项目目录，保留其他 mod 和未记录文件。文件已不存在时跳过，多次执行仍成功；清单损坏、权限不足或路径异常时明确失败。
+
+安装清单包含 `schema_version: 1`、`state` 和相对于游戏根目录的 `files` 数组。安装器在复制前原子写入 `state: "installing"` 的计划清单，成功后改为 `"complete"`。安装中断后，计划中的缺失文件会被跳过，已复制的文件仍可清理。复制失败会立即尝试卸载；删除失败时保留清单，解决文件占用或权限问题后重试。
+
+`install.py` 自己调用卸载函数，直接运行 Python 与 `just install` 行为一致。新包必须先通过完整性、路径和目标冲突检查；缺失新包不会先删除旧安装。卸载旧版失败时不复制新文件；未被旧清单记录的同名文件不会被覆盖。安装清单是游戏目录中的安装状态，不是构建输入或字体 lock 文件，不提交到仓库。
+
+没有清单时，工具只迁移能识别为 better-fonts 的旧入口、独立 GML/配置及配置引用的字体；最初嵌入式版本只清理已知的 `mods/fonts/NotoSansSC-Regular.ttf` 和 `OFL.txt`。不会扫描并清空整个共享字体目录。完全没有旧安装时直接跳过；无法识别的文件保留。
+
+工具拒绝越界路径、绝对路径、符号链接及 Windows junction，不递归删除共享的 `mods/` 或 `mods/csx/post/`。卸载不要求 `data.win` 仍存在，也不修改它。**文件卸载后仍需运行 GMLoader，从匹配备份重新生成不含本补丁的 `data.win`。**
 
 ## 1. 不启动游戏的检查
 
-以下示例为 Windows PowerShell，在仓库根目录运行。回归测试及配置生成器依赖 FontTools，安装方法见 [字体配置指南](font-configuration.md#准备依赖)；`build.py` 本身只使用 Python 标准库。
+以下示例为 Windows PowerShell，在仓库根目录运行。回归测试及配置生成器依赖 FontTools，安装方法见 [字体配置指南](font-configuration.md#准备依赖)；构建同样使用 FontTools 计算配置。
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -32,16 +48,16 @@ python tools/build.py
 git diff --check
 ```
 
-测试读取已保存的 Windows 字体度量，核对垂直度量模型、表选择、同字体替换、行距保护与非法参数。它们不执行 GML，不证明 GMLoader 编译或游戏画面通过。
+测试读取已保存的 Windows 字体度量，并在临时目录中核对字体缓存、构建、升级安装、重复卸载、故障恢复、缺失文件及路径隔离。它们不执行 GML，不证明 GMLoader 编译或游戏画面通过。
 
-构建只生成 `dist/gmloader/`，不会重新计算或覆盖 `mod/config.json`。检查候选配置时可写到仓库外：
+构建只写入 `dist/gmloader/`，重新计算配置，不覆盖 `src/`。如需单独检查计算结果，可以写到仓库外：
 
 ```powershell
 $env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 python tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
 ```
 
-对比候选结果后再决定是否替换生产配置。字体、栅格字号、缩放与垂直参数应一起检查，保留人工调整的依据。
+生成器固定使用已校准的计算策略，不提供生产字号、缩放或偏移微调选项。出现显示问题时修正模型并重新生成，按需进行实机验证。
 
 ## 2. 在仓库外准备隔离副本
 

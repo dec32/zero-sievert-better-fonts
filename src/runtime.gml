@@ -1,7 +1,15 @@
-// Font settings are embedded into this helper by tools/build.py.
+// The CSX reads generated JSON and calls this initializer during script setup.
+function bf_initialize(_profiles) {
+    global.better_fonts_profiles = _profiles;
+}
+
 function bf_settings() {
-    static _settings = /* SETTINGS */;
-    return _settings;
+    if (!variable_global_exists("better_fonts_profiles")) return undefined;
+    if (!variable_global_exists("language_current")) return undefined;
+    var _profiles = global.better_fonts_profiles;
+    var _language = global.language_current;
+    return variable_struct_exists(_profiles, _language)
+        ? variable_struct_get(_profiles, _language) : undefined;
 }
 
 // Font construction and runtime diagnostics.
@@ -15,6 +23,7 @@ function bf_log(_message) {
 
 function bf_report_fonts() {
     var _bf = bf_settings();
+    if (is_undefined(_bf)) return;
     var _language = global.language_current;
     var _entry = variable_struct_get(global.language_data.languages, _language);
     var _fonts = [];
@@ -30,11 +39,19 @@ function bf_report_fonts() {
 }
 
 function bf_apply_font_config() {
-    var _bf = bf_settings();
+    if (!variable_global_exists("better_fonts_profiles")) return;
     if (!variable_global_exists("language_data")) return;
     if (!is_struct(global.language_data)) return;
     if (!variable_struct_exists(global.language_data, "languages")) return;
     var _languages = global.language_data.languages;
+    var _profiles = global.better_fonts_profiles;
+    var _ids = variable_struct_get_names(_profiles);
+    for (var _profile_index = 0; _profile_index < array_length(_ids); _profile_index++) {
+        bf_apply_language_config(_languages, variable_struct_get(_profiles, _ids[_profile_index]));
+    }
+}
+
+function bf_apply_language_config(_languages, _bf) {
     if (!variable_struct_exists(_languages, _bf.language_id)) {
         bf_log("target language not registered: " + _bf.language_id);
         return;
@@ -61,7 +78,7 @@ function bf_apply_font_config() {
 
 function bf_antialias() {
     var _bf = bf_settings();
-    return (global.language_current == _bf.language_id) && _bf.antialias;
+    return !is_undefined(_bf) && _bf.antialias;
 }
 
 // Resolve direct font selections and restore language font offsets.
@@ -71,7 +88,7 @@ function bf_draw_set_font(_font) {
     draw_set_font(_font);
     if (!variable_global_exists("language_current")) return;
     var _bf = bf_settings();
-    if (global.language_current != _bf.language_id) return;
+    if (is_undefined(_bf)) return;
     if (!variable_global_exists("language_fonts")) return;
     if (!variable_global_exists("language_font_offset_array")) return;
 
@@ -122,7 +139,7 @@ function bf_font_index(_font) {
 
 function bf_text_slot() {
     if (!variable_global_exists("language_current")) return -1;
-    if (global.language_current != bf_settings().language_id) return -1;
+    if (is_undefined(bf_settings())) return -1;
     return bf_font_index(draw_get_font());
 }
 

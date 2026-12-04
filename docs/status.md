@@ -1,6 +1,6 @@
 # 项目状态
 
-更新于 2026-12-04。这里统一记录当前实现、验收范围和已知限制；算法细节与原始证据从下方链接查阅。
+更新于 2026-12-05。这里统一记录当前实现、验收范围和已知限制；算法细节与原始证据从下方链接查阅。
 
 ## 适用输入
 
@@ -24,11 +24,13 @@
 - 使用 GMLoader 的本地备份重编译流程，默认写回磁盘 `data.win` 并受版本 hash 检查约束。
 - 不依赖 JSON Override Framework 或 LazyDataLib；它们的语言支持、合并语义与加载时机未在本项目确认。
 
-源码与配置以 [mod/](../mod/) 为准，构建安装见 [安装说明](development.md#安装)。
+构建、安装与卸载共用 Steam 自动定位；`--game-dir` 或 `ZS_GAME_DIR` 为可选覆盖，多安装不自动猜选。
+
+源码与配置以 [src/](../src/) 为准，构建安装见 [安装说明](development.md#安装)。
 
 ## 语言配置
 
-当前只支持单个 `language_id` 精确匹配，不自动识别翻译 mod 的语言变体。
+`src/config.json` 以 `languages` 对象声明语言 ID 与字体的对应；当前使用精确 ID，不自动识别翻译 mod 的语言变体。正则规则尚未实现。字体自动从 Fontsource Registry 下载完整 TTF 并校验 SHA-256，可变源文件按字重生成静态实例，缓存在 `.cache/fonts/`；有效缓存可离线复用。按用户要求不下载或打包许可证，不提交字体资源。构建自动生成各语言配置；中文以外的字体/语言组合尚未实机适配。
 
 | 环境 | ID 示例 |
 | --- | --- |
@@ -41,15 +43,20 @@
 
 | 项目 | 结论与边界 | 证据 |
 | --- | --- | --- |
-| 补丁构建与写出 | 当前输入通过 CSX/GML 编译及数据写出；正式包不含临时测试驱动 | [基线运行摘录](../research/evidence/windows-font-baseline-runtime-2026-12-04.txt) |
+| 结构重构后的构建与写出 | 原样复制 CSX/GML、独立 JSON 初始化通过隔离 GMLoader 编译、数据写出与 sanity check；字号等计算结果与重构前一致 | [构建与验证](development.md) |
 | 字体加载与语言切换 | 中文菜单、设置页及 English/Better Trans 往返通过，六档句柄有效 | [初期日志](../research/evidence/windows-font-runtime-2026-12-03.txt)、[后续日志](../research/evidence/windows-font-baseline-runtime-2026-12-04.txt) |
 | 字形采样与地堡名称 | 完成 720p/1080p/1440p 输出检查；1440p 为引擎窗口输出检查，未代表独立显示器验收 | [字号实验记录](../research/evidence/windows-font-sizing-runtime-2026-12-04.txt) |
 | 基线与行框 | 两种字体六档原生度量、三种控制字体的表选择验证通过；18 处单行基线差为 0 像素，24 组多行/变换样本最大差为 1 像素 | [结构化数据](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | 高度测量 | 六档单行、默认两行、指定行距两行均与参考字体一致 | [基线实验](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | 恢复原版描边 | 撤回后重新编译，反编译核对两个描边 helper 及两处名称调用，原参数和几何关系保留 | [描边恢复记录](../research/evidence/windows-original-outline-2026-12-04.txt) |
-| 自动回归 | 5 项 Python 测试覆盖保存的运行度量、表选择和生成器边界；不启动游戏 | [验证流程](development.md) |
+| 安装与卸载 | 清单记录安装文件；安装前先预检、卸载，缺失文件和重复卸载可接受；实际发行包在仓库外临时目录完成安装两次、卸载两次，其他 mod 与 data.win 哨兵保持不变 | [安装卸载测试](../tests/test_install.py) |
+| 自动回归 | 32 项 Python 测试覆盖保存的运行度量、表选择、生成器边界、下载缓存故障恢复、安装卸载故障恢复、Steam 路径定位和打包契约；不启动游戏 | [验证流程](development.md) |
+
+结构重构后没有重新启动游戏验收画面；上述字体加载、语言切换与视觉记录均来自重构前的验证。
 
 三种分辨率的完整截图来自字形实验阶段，其中包含后来撤回的细描边样本。恢复原描边后的最后一步是编译及反编译核对，没有新增完整视觉矩阵。
+
+Fontsource 自动取得的当前 Noto Sans SC 与历史本地文件不同，生成字号及基线配置已重新计算；历史视觉结论不能直接当作该新文件的验收。下载与缓存检查见 [字体下载测试](../tests/test_fonts.py)。
 
 ## 尚未完整验收
 

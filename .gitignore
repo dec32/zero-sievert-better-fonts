@@ -3,5 +3,3 @@ dist/
 __pycache__/
 *.win
 *.ttf
-!mod/font/*.ttf
-!assets/fonts/*.ttf

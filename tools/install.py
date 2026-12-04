@@ -1,37 +1,78 @@
 #!/usr/bin/env python3
-"""Install the generated GMLoader package into the developer's local game copy."""
+"""Preflight a release, uninstall previous files, and record the new install."""
 from __future__ import annotations
 
+import argparse
+import json
 import os
-import shutil
 from pathlib import Path
+import shutil
+
+from game_paths import game_directory
+from uninstall import (ENTRY, PRIVATE, checked_path,
+                       previous_files, uninstall, validate_files, write_manifest)
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dist/gmloader"
 
 
-def main() -> None:
-    raw_game_dir = os.environ.get("ZS_GAME_DIR", "").strip()
-    if not raw_game_dir:
-        raise SystemExit("Set ZS_GAME_DIR in .env or the environment before running just install")
-    game_dir = Path(raw_game_dir).expanduser().resolve()
-    if not game_dir.is_dir():
-        raise SystemExit(f"Game directory does not exist: {game_dir}")
-    if not (game_dir / "data.win").is_file():
-        raise SystemExit(f"Game directory does not contain data.win: {game_dir}")
-    if not PACKAGE.is_dir():
-        raise SystemExit("Release package is missing; run just build first")
+def install(game: Path, package: Path = PACKAGE) -> int:
+    game = game_directory(str(game), require_data=True)
+    package = package.resolve()
+    if not package.is_dir():
+        raise ValueError("Release package is missing; run just build first")
+    sources = {}
+    for source in sorted(package.rglob("*")):
+        relative = source.relative_to(package).as_posix()
+        if source.is_symlink() or source.is_junction() or not source.resolve().is_relative_to(package):
+            raise ValueError(f"Release package contains a linked path: {relative}")
+        if source.is_file():
+            sources[relative] = source
+    files = validate_files(game, list(sources))
+    required = {ENTRY, PRIVATE + "/runtime.gml", PRIVATE + "/font-config.json"}
+    if not required.issubset(sources):
+        raise ValueError("Release package is incomplete; rebuild before installing")
+    profiles = json.loads(sources[PRIVATE + "/font-config.json"].read_text(encoding="utf-8"))["languages"]
+    if not isinstance(profiles, dict) or not profiles:
+        raise ValueError("Release package has no language profiles")
+    for profile in profiles.values():
+        if profile["font"] not in sources:
+            raise ValueError("Release package is missing a configured font: " + profile["font"])
+    old_files = {path.casefold() for path in previous_files(game)}
+    for relative, source in sources.items():
+        target = checked_path(game, relative)
+        if target.exists() and relative.casefold() not in old_files:
+            raise ValueError(f"Refusing to overwrite an untracked file: {target}")
+        with source.open("rb") as stream:
+            stream.read(1)
 
-    installed = 0
-    for source in sorted(PACKAGE.rglob("*")):
-        if not source.is_file():
-            continue
-        relative = source.relative_to(PACKAGE)
-        target = game_dir / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-        installed += 1
-    print(f"Installed {installed} files into {game_dir}")
+    uninstall(game)
+    # Write ownership before copying so an interrupted install is uninstallable.
+    write_manifest(game, files, "installing")
+    try:
+        for relative, source in sources.items():
+            target = checked_path(game, relative)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+        write_manifest(game, files, "complete")
+    except BaseException as error:
+        try:
+            uninstall(game)
+        except (OSError, ValueError) as cleanup_error:
+            error.add_note(f"Cleanup incomplete; retry uninstall: {cleanup_error}")
+        raise
+    return len(files)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
+    args = parser.parse_args()
+    try:
+        game = game_directory(args.game_dir, require_data=True)
+        print(f"Installed {install(game)} files into {game}")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"Install failed: {error}\n")
     print("Run the ZERO Sievert GMLoader manually to recompile data.win.")
 
 

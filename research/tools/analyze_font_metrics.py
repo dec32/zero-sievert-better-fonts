@@ -1,7 +1,7 @@
 """Report standard font metrics and size estimates.
 
 The report reads the game's default language font and a candidate font. It does
-not edit mod/config.json or any game files.
+not edit src/config.json or any game files.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ try:
     from font_metrics import (
         estimate_offset,
         estimate_size,
-    estimate_vertical_layout,
+        estimate_vertical_layout,
         load_font_metrics,
         quantize_raster_size,
     )
@@ -30,7 +30,7 @@ except ImportError as error:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
-    parser.add_argument("--font", type=Path, default=ROOT / "mod/font/NotoSansSC-Regular.ttf")
+    parser.add_argument("--font", type=Path, help="local candidate; defaults to the declared Chinese font")
     parser.add_argument("--reference-language", default="chinese_simplified")
     parser.add_argument("--raster-scale", type=float, default=4.0)
     parser.add_argument("--embedded", type=Path, help="Optional GMLoader metadata export")
@@ -40,9 +40,9 @@ def main() -> None:
         parser.error("Set ZS_GAME_DIR or --game-dir")
     game = Path(args.game_dir)
     if (args.output.suffix.lower() != ".json"
-            or args.output.resolve().is_relative_to((ROOT / "mod").resolve())
+            or args.output.resolve().is_relative_to((ROOT / "src").resolve())
             or args.output.resolve().is_relative_to(game.resolve())):
-        parser.error("Write a .json research report outside mod/ and the game directory")
+        parser.error("Write a .json research report outside src/ and the game directory")
 
     languages = json.loads(
         (game / "ZS_vanilla/gamedata/languages.json").read_text(encoding="utf-8-sig")
@@ -50,8 +50,15 @@ def main() -> None:
     reference_config = languages[args.reference_language]
     reference_path = game / reference_config["font"]
     reference_metrics = load_font_metrics(reference_path)
+    if args.font is None:
+        from fonts import cached_font
+        declarations = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))["languages"]
+        if len(declarations) != 1:
+            parser.error("Specify --font when multiple language fonts are declared")
+        args.font, _ = cached_font(next(iter(declarations.values())))
     custom_metrics = load_font_metrics(args.font.resolve())
-    current = json.loads((ROOT / "mod/config.json").read_text(encoding="utf-8"))
+    profile_path = ROOT / "dist/gmloader/mods/better-fonts/font-config.json"
+    current = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else None
 
     slots = []
     for index, reference_size in enumerate(reference_config["font_sizes"]):
@@ -111,7 +118,7 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Reference:", reference_config["font_sizes"])
-    print("Current:  ", current["font_sizes"])
+    print("Built profiles:", list(current["languages"]) if current else "not built")
     print("Ideal:     ", [slot["estimate"]["continuous_size"] for slot in slots])
     print("Raster:    ", [slot["raster_size"] for slot in slots])
     print("Estimates only; production configuration was not changed.")

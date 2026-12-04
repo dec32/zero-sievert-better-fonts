@@ -1,0 +1,757 @@
+{
+  "input_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "game_version": "1.4.13",
+  "method": "Read-only FONT metadata parsing using saved UndertaleFont serialization layout; checked against prior UndertaleModLib export. FontTools reads the installed Silver TTF. No textures exported.",
+  "embedded_fonts": [
+    {
+      "name": "__uiDefaultFont",
+      "family": "Droid Sans Mono",
+      "em_size_field": 11.0,
+      "antialias": 1,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 7,
+          "cell_height": 19,
+          "advance": 9
+        },
+        {
+          "character": "H",
+          "cell_width": 9,
+          "cell_height": 19,
+          "advance": 9
+        },
+        {
+          "character": "g",
+          "cell_width": 9,
+          "cell_height": 19,
+          "advance": 9
+        },
+        {
+          "character": "x",
+          "cell_width": 9,
+          "cell_height": 19,
+          "advance": 9
+        }
+      ]
+    },
+    {
+      "name": "font_credits_32px",
+      "family": "Munro",
+      "em_size_field": 32.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "H",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "g",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "x",
+          "cell_width": 21,
+          "cell_height": 49,
+          "advance": 25
+        }
+      ]
+    },
+    {
+      "name": "font_credits_64px",
+      "family": "Munro",
+      "em_size_field": 64.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 33,
+          "cell_height": 98,
+          "advance": 42
+        },
+        {
+          "character": "H",
+          "cell_width": 33,
+          "cell_height": 98,
+          "advance": 42
+        },
+        {
+          "character": "g",
+          "cell_width": 33,
+          "cell_height": 98,
+          "advance": 42
+        },
+        {
+          "character": "x",
+          "cell_width": 42,
+          "cell_height": 98,
+          "advance": 50
+        }
+      ]
+    },
+    {
+      "name": "font_credits_big",
+      "family": "Munro",
+      "em_size_field": 16.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 8,
+          "cell_height": 25,
+          "advance": 10
+        },
+        {
+          "character": "H",
+          "cell_width": 8,
+          "cell_height": 25,
+          "advance": 10
+        },
+        {
+          "character": "g",
+          "cell_width": 8,
+          "cell_height": 25,
+          "advance": 10
+        },
+        {
+          "character": "x",
+          "cell_width": 10,
+          "cell_height": 25,
+          "advance": 12
+        }
+      ]
+    },
+    {
+      "name": "font_credits_small",
+      "family": "Munro",
+      "em_size_field": 8.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "H",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "g",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "x",
+          "cell_width": 5,
+          "cell_height": 12,
+          "advance": 6
+        }
+      ]
+    },
+    {
+      "name": "font_death_screen",
+      "family": "Munro",
+      "em_size_field": 24.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 12,
+          "cell_height": 37,
+          "advance": 15
+        },
+        {
+          "character": "H",
+          "cell_width": 12,
+          "cell_height": 37,
+          "advance": 15
+        },
+        {
+          "character": "g",
+          "cell_width": 12,
+          "cell_height": 37,
+          "advance": 15
+        },
+        {
+          "character": "x",
+          "cell_width": 16,
+          "cell_height": 37,
+          "advance": 19
+        }
+      ]
+    },
+    {
+      "name": "font_main_menu",
+      "family": "Arial Black",
+      "em_size_field": 12.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 9,
+          "cell_height": 23,
+          "advance": 11
+        },
+        {
+          "character": "H",
+          "cell_width": 11,
+          "cell_height": 23,
+          "advance": 13
+        },
+        {
+          "character": "g",
+          "cell_width": 9,
+          "cell_height": 23,
+          "advance": 11
+        },
+        {
+          "character": "x",
+          "cell_width": 11,
+          "cell_height": 23,
+          "advance": 11
+        }
+      ]
+    },
+    {
+      "name": "font_minuscolo_16px",
+      "family": "Munro",
+      "em_size_field": 8.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "H",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "g",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "x",
+          "cell_width": 5,
+          "cell_height": 12,
+          "advance": 6
+        }
+      ]
+    },
+    {
+      "name": "font_munro_12px",
+      "family": "Munro Small",
+      "em_size_field": 12.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 6,
+          "cell_height": 18,
+          "advance": 8
+        },
+        {
+          "character": "H",
+          "cell_width": 6,
+          "cell_height": 18,
+          "advance": 8
+        },
+        {
+          "character": "g",
+          "cell_width": 6,
+          "cell_height": 18,
+          "advance": 8
+        },
+        {
+          "character": "x",
+          "cell_width": 8,
+          "cell_height": 18,
+          "advance": 10
+        }
+      ]
+    },
+    {
+      "name": "font_munro_24",
+      "family": "Munro Small",
+      "em_size_field": 24.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 12,
+          "cell_height": 37,
+          "advance": 15
+        },
+        {
+          "character": "H",
+          "cell_width": 12,
+          "cell_height": 37,
+          "advance": 15
+        },
+        {
+          "character": "g",
+          "cell_width": 12,
+          "cell_height": 37,
+          "advance": 15
+        },
+        {
+          "character": "x",
+          "cell_width": 16,
+          "cell_height": 37,
+          "advance": 19
+        }
+      ]
+    },
+    {
+      "name": "font_munro_32px",
+      "family": "Munro Small",
+      "em_size_field": 32.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "H",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "g",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "x",
+          "cell_width": 21,
+          "cell_height": 49,
+          "advance": 25
+        }
+      ]
+    },
+    {
+      "name": "font_munro_64px",
+      "family": "Munro Small",
+      "em_size_field": 64.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 33,
+          "cell_height": 98,
+          "advance": 42
+        },
+        {
+          "character": "H",
+          "cell_width": 33,
+          "cell_height": 98,
+          "advance": 42
+        },
+        {
+          "character": "g",
+          "cell_width": 33,
+          "cell_height": 98,
+          "advance": 42
+        },
+        {
+          "character": "x",
+          "cell_width": 42,
+          "cell_height": 98,
+          "advance": 50
+        }
+      ]
+    },
+    {
+      "name": "font_munro_8px",
+      "family": "Munro Small",
+      "em_size_field": 8.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 4,
+          "cell_height": 13,
+          "advance": 5
+        },
+        {
+          "character": "H",
+          "cell_width": 4,
+          "cell_height": 13,
+          "advance": 5
+        },
+        {
+          "character": "g",
+          "cell_width": 4,
+          "cell_height": 13,
+          "advance": 5
+        },
+        {
+          "character": "x",
+          "cell_width": 5,
+          "cell_height": 13,
+          "advance": 6
+        }
+      ]
+    },
+    {
+      "name": "font_name_speaker",
+      "family": "Munro Small",
+      "em_size_field": 16.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 8,
+          "cell_height": 25,
+          "advance": 10
+        },
+        {
+          "character": "H",
+          "cell_width": 8,
+          "cell_height": 25,
+          "advance": 10
+        },
+        {
+          "character": "g",
+          "cell_width": 8,
+          "cell_height": 25,
+          "advance": 10
+        },
+        {
+          "character": "x",
+          "cell_width": 10,
+          "cell_height": 25,
+          "advance": 12
+        }
+      ]
+    },
+    {
+      "name": "font_quest_32px",
+      "family": "Munro",
+      "em_size_field": 32.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "H",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "g",
+          "cell_width": 17,
+          "cell_height": 49,
+          "advance": 21
+        },
+        {
+          "character": "x",
+          "cell_width": 21,
+          "cell_height": 49,
+          "advance": 25
+        }
+      ]
+    },
+    {
+      "name": "font_quest",
+      "family": "Munro",
+      "em_size_field": 8.0,
+      "antialias": 0,
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "sample_glyph_cells": [
+        {
+          "character": "0",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "H",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "g",
+          "cell_width": 4,
+          "cell_height": 12,
+          "advance": 5
+        },
+        {
+          "character": "x",
+          "cell_width": 5,
+          "cell_height": 12,
+          "advance": 6
+        }
+      ]
+    }
+  ],
+  "language_font_sizes": {
+    "english": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "spanish_es": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "spanish_latam": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "pt_br": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "german": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "chinese_simplified": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "japanese": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "korean": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "french": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "italian": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "russian": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "turkish": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ],
+    "polish": [
+      13,
+      15,
+      18,
+      27,
+      36,
+      68
+    ]
+  },
+  "silver": {
+    "sha256": "00f72d8bfc0a94b7bfc7f3aa5634ad07673c7c3659585004544174f935ea25d7",
+    "english_and_simplified_chinese_files_identical": true,
+    "units_per_em": 1900,
+    "probes": [
+      {
+        "character": "H",
+        "bounds": [
+          0,
+          0,
+          500,
+          900
+        ],
+        "advance": 600,
+        "all_outline_points_on_100_unit_grid": true
+      },
+      {
+        "character": "x",
+        "bounds": [
+          0,
+          0,
+          500,
+          600
+        ],
+        "advance": 600,
+        "all_outline_points_on_100_unit_grid": true
+      },
+      {
+        "character": "0",
+        "bounds": [
+          0,
+          0,
+          500,
+          900
+        ],
+        "advance": 600,
+        "all_outline_points_on_100_unit_grid": true
+      },
+      {
+        "character": "g",
+        "bounds": [
+          0,
+          -200,
+          500,
+          600
+        ],
+        "advance": 600,
+        "all_outline_points_on_100_unit_grid": true
+      },
+      {
+        "character": "水",
+        "bounds": [
+          0,
+          0,
+          1100,
+          1200
+        ],
+        "advance": 1200,
+        "all_outline_points_on_100_unit_grid": true
+      }
+    ]
+  },
+  "interpretation_limits": [
+    "EmSize metadata and resource names are not visible glyph heights or final output pixels.",
+    "Glyph cell dimensions include padding and are not visible ink bounds.",
+    "The 100-unit grid check covers the five listed probes, not the entire font.",
+    "Artistic intent and a universal pixel-perfect rendering guarantee are not established by these measurements."
+  ]
+}

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Build the GMLoader package from the files under mod/."""
+"""Calculate font profiles and package unmodified sources from src/."""
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import os
+import re
 import shutil
 from pathlib import Path
 
+from fonts import cached_font
+from generate_font_config import calculate_profile
+from game_paths import game_directory
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "gmloader"
-FONT_PATH = "mods/fonts/NotoSansSC-Regular.ttf"
-
 
 def copy(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -60,56 +65,63 @@ def validate(config: dict) -> None:
         raise ValueError("antialias must be boolean")
 
 
-def gml_string(value: str) -> str:
-    return json.dumps(value, ensure_ascii=False)
+def build(game_dir: Path, output: Path = OUTPUT) -> Path:
+    declaration = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))
+    if (not isinstance(declaration, dict) or set(declaration) != {"languages"}
+            or not isinstance(declaration["languages"], dict) or not declaration["languages"]):
+        raise ValueError("src/config.json needs a nonempty languages object")
+    languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
+        encoding="utf-8-sig"))["data"]["languages"]
+    profiles = {}
+    assets = {}
+    for language_id, font in declaration["languages"].items():
+        # Regex selection is a separate change; reject it rather than silently
+        # treating patterns as runtime language IDs.
+        if not re.fullmatch(r"[A-Za-z0-9_]+", language_id):
+            raise ValueError("language keys currently require exact IDs, not regex: " + language_id)
+        reference_ids = [key for key in languages
+                         if language_id == key or language_id.startswith(key + "_")]
+        if not reference_ids:
+            raise ValueError("No original reference language for " + language_id)
+        reference_id = max(reference_ids, key=len)
+        font_file, asset_id = cached_font(font)
+        relative = "fonts/" + asset_id + "/" + font_file.name
+        profile = calculate_profile(game_dir, languages[reference_id], font_file,
+                                    language_id, "mods/better-fonts/" + relative)
+        validate(profile)
+        profiles[language_id] = profile
+        assets[asset_id] = font_file
 
-
-def gml_settings(config: dict) -> str:
-    sizes = ", ".join(str(value) for value in config["font_sizes"])
-    raster_sizes = ", ".join(str(value) for value in config["font_raster_sizes"])
-    scales = ", ".join(str(value) for value in config["font_scale"])
-    offsets = ", ".join(
-        "{x: %s, y: %s, linebreak_height: %s}"
-        % (item["x"], item["y"], item["linebreak_height"])
-        for item in config["font_offset"]
-    )
-    vertical = ", ".join(
-        "{baseline_shift: %s, line_height: %s}" % (item["baseline_shift"], item["line_height"])
-        for item in config["font_vertical"]
-    )
-    return (
-        "{language_id: %s, font: %s, font_sizes: [%s], "
-        "font_raster_sizes: [%s], font_scale: [%s], font_offset: [%s], font_vertical: [%s], antialias: %s}"
-        % (
-            gml_string(config["language_id"]),
-            gml_string(FONT_PATH),
-            sizes,
-            raster_sizes,
-            scales,
-            offsets,
-            vertical,
-            "true" if config["antialias"] else "false",
-        )
-    )
+    # Prepare a complete package before replacing the previous successful build.
+    staging = output.with_name(output.name + ".staging")
+    if staging.exists():
+        shutil.rmtree(staging)
+    try:
+        package = staging / "mods/better-fonts"
+        copy(ROOT / "src/better_fonts.csx", staging / "mods/csx/post/better_fonts.csx")
+        copy(ROOT / "src/runtime.gml", package / "runtime.gml")
+        write_text(package / "font-config.json", json.dumps(
+            {"languages": profiles}, ensure_ascii=False, indent=2) + "\n")
+        for asset_id, font_file in assets.items():
+            copy(font_file, package / "fonts" / asset_id / font_file.name)
+        if output.exists():
+            shutil.rmtree(output)
+        staging.rename(output)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+    return output
 
 
 def main() -> None:
-    config = json.loads((ROOT / "mod/config.json").read_text(encoding="utf-8"))
-    validate(config)
-
-    if OUTPUT.exists():
-        shutil.rmtree(OUTPUT)
-
-    mod = OUTPUT / "mods/fonts"
-    copy(ROOT / "mod/font/NotoSansSC-Regular.ttf", mod / "NotoSansSC-Regular.ttf")
-    copy(ROOT / "mod/font/OFL.txt", mod / "OFL.txt")
-
-    helper = (ROOT / "mod/gml/better_fonts.gml").read_text(encoding="utf-8")
-    helper = helper.replace("/* SETTINGS */", gml_settings(config))
-    csx = (ROOT / "mod/csx/better_fonts.csx").read_text(encoding="utf-8")
-    csx = csx.replace("/* HELPER_SOURCE */", json.dumps(helper))
-    write_text(OUTPUT / "mods/csx/post/better_fonts.csx", csx)
-    print(f"Built {OUTPUT}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
+    args = parser.parse_args()
+    try:
+        result = build(game_directory(args.game_dir, require_data=True))
+    except (OSError, ValueError, KeyError) as error:
+        parser.exit(1, f"Build failed: {error}\n")
+    print(f"Built {result}")
 
 
 if __name__ == "__main__":

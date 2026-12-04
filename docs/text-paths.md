@@ -21,6 +21,14 @@
 
 证据：[字体解析](../research/evidence/font-resolution.txt)、[文本类与语言绘制](../research/evidence/text-language-and-rendering.txt)、[调用表](../research/evidence/text-paths.tsv)、[UI 声明](../research/evidence/ui-font-refs.tsv)。
 
+## 原版像素风格的证据
+
+固定原版输入的 16 个 FONT 中，除 `__uiDefaultFont` 外均关闭抗锯齿；主体使用 Munro / Munro Small，`font_main_menu` 是 Arial Black。资源名不能代替真实字号：`font_minuscolo_16px` 的 EmSize 字段为 8。原版语言字体构建也显式执行 `font_add_enable_aa(false)`，见 [构建反汇编](../research/evidence/font-resolution.txt)。
+
+本机原版 English 与简中 Silver TTF 完全相同，全部 13 个语言配置使用同一组六档请求字号。Silver 的 `H/x/0/g/水` 五个轮廓探针均落在 100 设计单位的网格上；`H` 为 5×9 格、advance 为 6 格，`水` 为 11×12 格、advance 为 12 格。它们支持语言替换仍延续像素字形的判断，但不能证明全部字符或全部分辨率均严格像素对齐。输入标识、真实字号和字形 cell 度量见 [原版字体数据](../research/evidence/original-font-design.json)。
+
+结合 480 GUI 的小字放大、1920 GUI 中的较大字体角色和原版描边，可以推断设计追求分层的像素文字与布局比例。这个推断不等于作者声明；现有 sans 高分辨率方案保留布局度量，但改变了字形的像素颗粒。GUI 尺寸也不代表固定低分辨率 surface。
+
 ## 场景与坐标
 
 | 文本类别 | 绘制坐标规格 | 额外文字比例 / 中间目标 | 入口和结论边界 |

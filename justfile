@@ -3,11 +3,15 @@ set shell := ["sh", "-cu"]
 
 python := if os() == "windows" { "python" } else { "python3" }
 
-# Build the GMLoader release tree.
+# Prepare fonts, calculate profiles, and build the GMLoader release tree.
 build:
     {{python}} tools/build.py
 
 # Build and copy the package into the local ZERO Sievert directory.
-# Set ZS_GAME_DIR in .env or the environment before running this command.
+# Steam is detected automatically; ZS_GAME_DIR is an optional override.
 install: build
     {{python}} tools/install.py
+
+# Remove files recorded by the last installation without requiring a build.
+uninstall:
+    {{python}} tools/uninstall.py

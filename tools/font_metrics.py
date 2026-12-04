@@ -169,10 +169,14 @@ def estimate_size(reference_size: float, reference: dict[str, Any], custom: dict
     return {
         "reference_size": reference_size,
         "continuous_size": estimate,
-        "rounded_size": max(1, round(estimate)),
         "metric_sizes": metric_sizes,
         "weights": {metric: SIZE_WEIGHTS[metric] for metric in metric_sizes},
     }
+
+
+def quantize_raster_size(continuous_size: float, raster_scale: float) -> int:
+    """Round a positive size after scaling it into raster pixels."""
+    return max(1, math.floor(continuous_size * raster_scale + 0.5))
 
 
 def alignment_coordinate(metrics: dict[str, Any], size: float, alignment: str) -> float:

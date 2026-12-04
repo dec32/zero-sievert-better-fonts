@@ -73,30 +73,40 @@ candidate_size = reference_size × reference_metric_em / custom_metric_em
 
 CJK 字面框高度和 `水` 的 advance 占主要权重，因为当前目标是中文 UI。Latin 度量用于保持混合文本的比例和基线关系。
 
-六档参考字号来自默认语言的 `languages.json`。每档独立计算一个连续字号，再四舍五入为 GameMaker 使用的逻辑字号。生成器同时在研究报告中保存每个标准度量给出的候选字号，方便检查某类度量是否明显偏离。
+六档参考字号来自默认语言的 `languages.json`。每档独立计算一个连续字号。这个连续结果就是 `font_sizes` 中的理想逻辑字号记录，不参与字体创建。生成器另行将连续字号乘以栅格化倍率，再以正数四舍五入得到实际传给 `font_add` 的整数建字形字号。
 
-当前 `font_sizes` 表示逻辑字号。它描述目标布局中的字号，供配置校验、报告和后续计算使用。
+当前 `font_sizes` 保留标准度量计算出的连续值。`font_raster_sizes` 保存四倍建字形后的整数值，`font_scale` 负责将绘制和测量恢复到逻辑尺寸。配置校验只要求三组数组长度匹配、数值有效，并不要求它们之间做反向等式约束。
 
-当前使用本机游戏目录中的 `chinese_simplified/silver.ttf` 和仓库中的 Noto Sans SC 生成的六档逻辑字号为：
+当前使用本机游戏目录中的 `chinese_simplified/silver.ttf` 和仓库中的 Noto Sans SC 生成的六档配置为：
 
 ```text
-font_sizes        = [8, 10, 11, 17, 23, 43]
-font_raster_sizes = [32, 40, 44, 68, 92, 172]
-font_scale        = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+continuous estimate = [8.2409, 9.5088, 11.4105, 17.1158, 22.8211, 43.1064]
+font_sizes          = [8.2409, 9.5088, 11.4105, 17.1158, 22.8211, 43.1064]
+font_raster_sizes   = [33, 38, 46, 68, 91, 172]
+font_scale          = [0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
 ```
 
-这组结果已经写入 `mod/config.json`。它是标准度量得到的离线初值，仍需 Windows GameMaker 实机校准。
+这组结果已经写入 `mod/config.json`。其中 `font_sizes` 是可读的理想尺寸记录，`font_raster_sizes` 才是字体构建使用的字号。它仍是标准度量得到的离线初值，需通过 Windows GameMaker 实机校准。
 
 ## 高分辨率建字形
 
-字号估计完成后，工具应用独立的栅格化倍率：
+字号估计完成后，工具应用独立的栅格化倍率，并在栅格化阶段进行量化：
 
 ```text
-font_raster_size = round(font_size × raster_scale)
+continuous_size = standard-metric estimate
+font_size = continuous_size  # retained as the ideal logical-size record
+raster_size = round_half_up(continuous_size × raster_scale)
+font_raster_size = raster_size
 font_scale = 1 / raster_scale
 ```
 
-默认 `raster_scale` 为 4，因此 `font_raster_sizes` 是实际传给 `font_add` 的字号，`font_scale` 负责将绘制和测量恢复到逻辑尺寸。
+默认 `raster_scale` 为 4，因此 `font_raster_sizes` 是实际传给 `font_add` 的整数字号，`font_sizes` 保留标准度量得到的连续理想值，`font_scale` 负责将绘制和测量恢复到逻辑尺寸。这里的四舍五入使用 `floor(value + 0.5)`，避免 Python 内置 `round()` 在 .5 时采用银行家舍入。
+
+GameMaker 官方文档将 `font_add` 的 `size` 参数声明为 `Real`，并说明加载 TTF/OTF 文件时单位是像素。文档没有规定小数像素的内部处理方式，也没有说明 runner 会截断、四舍五入或保留小数。详见 [`font_add` 官方文档](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_add.htm)
+
+ZERO Sievert 使用的 runner 字符串包含 `FreeType :: error ... Unable to set font pixel size`。这证明运行时的文件字体路径使用了 FreeType 的像素字号设置流程，但仓库中没有 runner 实现，无法从该字符串确定 GameMaker 在调用 FreeType 前采用的量化规则。`font_get_size` 官方文档也只说明它返回字号信息，没有说明它返回请求值还是内部栅格化值。详见 [`font_get_size` 官方文档](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_get_size.htm)
+
+因此当前方案主动把栅格字号量化放到可控的离线生成器中。四倍建字形让实际字体纹理获得更高采样分辨率，`font_sizes` 同时保留未经量化的理想值，方便人工比较和后续调试。
 
 四倍建字形提高字体纹理中的采样分辨率。它不改变标准度量计算，也不能单独证明最终 GUI、surface、过滤或描边效果已经通过验收。
 
@@ -149,13 +159,13 @@ python tools/generate_font_config.py
 - BASE ICF 来源或 CJK 回退字符集合。
 - `H`、`x`、`0`、`g`、`水` 的轮廓和 advance。
 - 归一化度量。
-- 每个六档字号的连续估计、四舍五入结果和各度量独立结果。
+- 每个六档字号的连续理想值、整数栅格字号和实际缩放后的字号等结果。
 - 不同字面框对齐方式下的偏移候选。
 
 ```powershell
 python -m pip install --target .cache/font-research fonttools==4.69.1
 $env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
-python research/tools/analyze_font_metrics.py --output "$env:TEMP\font-standard-report.json"
+python research/tools/analyze_font_metrics.py --raster-scale 4 --output "$env:TEMP\font-standard-report.json"
 ```
 
 报告是离线估计。GameMaker 的 `font_add`、`font_get_info`、`string_width`、`string_height` 和最终 surface 仍需在 Windows 实机中校准。校准结果应更新生产配置和验证文档。

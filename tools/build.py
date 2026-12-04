@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 from pathlib import Path
 
@@ -32,13 +33,12 @@ def validate(config: dict) -> None:
         )
     if not all(type(size) in (int, float) and size > 0 for size in sizes):
         raise ValueError("font_sizes must contain positive numbers")
-    if not all(type(size) in (int, float) and size > 0 for size in raster_sizes):
-        raise ValueError("font_raster_sizes must contain positive numbers")
+    if not all(type(size) is int and size > 0 for size in raster_sizes):
+        raise ValueError("font_raster_sizes must contain positive integers")
     if not all(type(scale) in (int, float) and 0 < scale <= 1 for scale in scales):
         raise ValueError("font_scale must contain values in (0, 1]")
-    for logical_size, raster_size, scale in zip(sizes, raster_sizes, scales):
-        if abs(logical_size / scale - raster_size) > 1e-6:
-            raise ValueError("font_raster_sizes must equal font_sizes divided by font_scale")
+    if not all(math.isfinite(float(size)) for size in sizes + raster_sizes + scales):
+        raise ValueError("font sizes and scales must be finite")
     for offset in offsets:
         if set(offset) != {"x", "y", "linebreak_height"}:
             raise ValueError("each font_offset entry needs x, y and linebreak_height")

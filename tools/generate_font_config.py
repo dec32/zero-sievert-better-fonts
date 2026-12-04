@@ -16,7 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".cache/font-research"))
 sys.path.insert(0, str(ROOT / "tools"))
 try:
-    from font_metrics import estimate_offset, estimate_size, load_font_metrics
+    from font_metrics import (
+        estimate_offset,
+        estimate_size,
+        load_font_metrics,
+        quantize_raster_size,
+    )
 except ImportError as error:
     raise SystemExit(
         "Install fonttools in .cache/font-research; see docs/font-metrics.md"
@@ -37,8 +42,12 @@ def build_config(args: argparse.Namespace) -> dict:
         estimate_size(size, reference_metrics, custom_metrics)
         for size in reference_config["font_sizes"]
     ]
-    logical_sizes = [estimate["rounded_size"] for estimate in estimates]
-    raster_sizes = [round(size * args.raster_scale) for size in logical_sizes]
+    logical_sizes = [estimate["continuous_size"] for estimate in estimates]
+    raster_sizes = [
+        quantize_raster_size(size, args.raster_scale)
+        for size in logical_sizes
+    ]
+    rendered_sizes = [size / args.raster_scale for size in raster_sizes]
     scales = [1 / args.raster_scale] * len(logical_sizes)
     offsets = [
         estimate_offset(
@@ -50,7 +59,7 @@ def build_config(args: argparse.Namespace) -> dict:
             args.alignment,
         )
         for reference_size, logical_size, old_offset in zip(
-            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"]
+            reference_config["font_sizes"], rendered_sizes, reference_config["font_offset"]
         )
     ]
 

@@ -16,7 +16,12 @@ sys.path.insert(0, str(ROOT / ".cache/font-research"))
 sys.path.insert(0, str(ROOT / "tools"))
 try:
     import fontTools
-    from font_metrics import estimate_offset, estimate_size, load_font_metrics
+    from font_metrics import (
+        estimate_offset,
+        estimate_size,
+        load_font_metrics,
+        quantize_raster_size,
+    )
 except ImportError as error:
     raise SystemExit("Install fonttools; see docs/font-metrics.md") from error
 
@@ -26,6 +31,7 @@ def main() -> None:
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
     parser.add_argument("--font", type=Path, default=ROOT / "mod/font/NotoSansSC-Regular.ttf")
     parser.add_argument("--reference-language", default="chinese_simplified")
+    parser.add_argument("--raster-scale", type=float, default=4.0)
     parser.add_argument("--embedded", type=Path, help="Optional GMLoader metadata export")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
@@ -49,16 +55,22 @@ def main() -> None:
     slots = []
     for index, reference_size in enumerate(reference_config["font_sizes"]):
         estimate = estimate_size(reference_size, reference_metrics, custom_metrics)
+        raster_size = quantize_raster_size(estimate["continuous_size"], args.raster_scale)
+        rendered_size = raster_size / args.raster_scale
         slots.append({
             "slot": index,
             "estimate": estimate,
+            "raster_scale": args.raster_scale,
+            "raster_size": raster_size,
+            "rendered_size": rendered_size,
             "reference_offset": reference_config["font_offset"][index],
+
             "offset_estimates": {
                 alignment: estimate_offset(
                     reference_metrics,
                     custom_metrics,
                     reference_size,
-                    estimate["rounded_size"],
+                    rendered_size,
                     reference_config["font_offset"][index],
                     alignment,
                 )
@@ -96,7 +108,8 @@ def main() -> None:
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Reference:", reference_config["font_sizes"])
     print("Current:  ", current["font_sizes"])
-    print("Estimated:", [slot["estimate"]["rounded_size"] for slot in slots])
+    print("Ideal:     ", [slot["estimate"]["continuous_size"] for slot in slots])
+    print("Raster:    ", [slot["raster_size"] for slot in slots])
     print("Estimates only; production configuration was not changed.")
 
 

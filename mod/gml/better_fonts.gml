@@ -3,7 +3,7 @@ function bf_settings() {
     return /* SETTINGS */;
 }
 
-// A small local diagnostic, written only during language/font construction.
+// Font construction and runtime diagnostics.
 function bf_log(_message) {
     var _log = file_text_open_append("better-fonts-runtime.log");
     if (_log < 0) return;
@@ -63,6 +63,7 @@ function bf_antialias() {
     return (global.language_current == _bf.language_id) && _bf.antialias;
 }
 
+// Resolve direct font selections and restore language font offsets.
 function bf_draw_set_font(_font) {
     // Bootstrap / other languages / unknown fonts retain the native behavior.
     // This function's own native call must never be redirected by the CSX patch.
@@ -109,6 +110,7 @@ function bf_draw_set_font(_font) {
     }
 }
 
+// Keep high-resolution font rasterization transparent to game layout.
 function bf_font_index(_font) {
     if (!variable_global_exists("language_fonts")) return -1;
     for (var _i = 0; _i < array_length(global.language_fonts); _i++) {

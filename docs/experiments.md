@@ -19,6 +19,24 @@
 
 通过条件：可重复生成并运行。这个结果不代表具体字体补丁已经有效。
 
+### A.1：Mac 验证边界
+
+当前 Mac 不能完成 ZERO Sievert 的实机启动验证。Steam App 1782120 的在线平台信息仅启用 Windows；本机游戏目录中的 `ZERO Sievert.exe` 是 x86-64 PE32+ Windows GUI 程序，`data.win` 是 GameMaker 数据文件，图形、音频、Steam 和 EOS 依赖也都是 Windows DLL。目录中没有 macOS `.app` 或 Mach-O 游戏程序。直接执行主程序返回 macOS 的 `cannot execute binary file`。当前机器没有 Wine、CrossOver、Whisky 或 Game Porting Toolkit，因此也没有可用的兼容层路径。
+
+本机能完成的部分包括配置生成、发布包构建、CSX/GML 静态检查、`data.win` 结构检查，以及 Windows 环境所需的测试命令准备。字体清晰度、窗口行为、GMLoader 写回后的启动结果和运行时日志仍需在 Windows 测试副本中确认。
+
+### A.2：后台启动研究结论
+
+GMLoader 当前的自动启动逻辑只把 `GameExecutable` 传给 `ProcessStartInfo`，设置工作目录并使用 shell 启动，没有传递参数，也没有隐藏窗口选项。`AutoGameStart=false` 只会阻止重编译后自动启动，适合反复构建和手动启动。
+
+ZERO Sievert runner 的字符串中包含 `-headless`、`-manualvsync`、`-output` 和 `-game` 等参数，其中还包含 `Exception detected during headless!`。这证明 runner 具备与 headless 相关的代码路径，但尚未证明该游戏能在 `-headless` 下完成正常初始化，也未证明它会执行需要图形表面的字体绘制路径。Windows 上可以先用以下命令做逻辑和日志冒烟测试：
+
+```powershell
+Start-Process -FilePath '.\ZERO Sievert.exe' -ArgumentList '-headless' -WorkingDirectory (Get-Location)
+```
+
+该命令不能作为字体视觉验收。需要检查字体画面时仍要让 runner 创建图形窗口。若要求窗口不出现在当前屏幕，下一步应在 Windows 测试副本中比较启动后最小化、移到屏幕外和 runner 的 `-headless` 三种方式，并分别收集退出码、GMLoader 日志、游戏日志和窗口状态。不能仅凭 PowerShell 的 `-WindowStyle Hidden` 认定 Windows GUI 游戏窗口已经隐藏，也不能把 `-game` 解释为替代 `data.win` 的加载机制，除非实测确认。
+
 ## B：给一个字体资源加标记
 
 1. 从FONT pushref及draw_set_font/draw_text*定位候选CODE；NPC先查font_name_speaker，tips按引用筛选。

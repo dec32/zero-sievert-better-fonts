@@ -134,6 +134,23 @@ OpenType 规范允许没有 ICF 信息时，用部分或全部表意文字/假�
 
 如果多种对齐和原字体角色的误差无法同时收敛，应扩展为按角色/场景的校准，而不是反复修改一个共享 offset。
 
+## 生产配置生成
+
+[tools/generate_font_config.py](../tools/generate_font_config.py) 是生产配置生成工具，与 `research/tools/` 下的版本绑定研究脚本分开。它读取游戏默认语言的 TTF 和语言配置，使用与离线拟合相同的样本、advance/墨迹高度评分和字号搜索，生成 `mod/config.json`。
+
+默认命令如下：
+
+```powershell
+$env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
+python tools/generate_font_config.py
+```
+
+工具默认保留当前 `mod/config.json` 中的 `language_id`，默认使用 `NotoSansSC-Regular.ttf`、四倍建字形、参考语言的 y 偏移和抗锯齿。可以通过 `--font`、`--language-id`、`--raster-scale`、`--alignment` 和 `--output` 覆盖这些输入。
+
+生成结果中的 `font_sizes` 是逻辑字号，`font_raster_sizes` 是实际传给 `font_add` 的字号，`font_scale` 是绘制和测量缩放。生成后可以直接编辑 `mod/config.json` 覆盖任意字号、偏移、行距或缩放参数。`tools/build.py` 只验证并打包当前配置，不会在构建时重新运行拟合工具。再次运行生成工具会重新写出目标 JSON，因此人工调试结果应在确认后保留在配置文件中，或使用 `--output` 生成候选文件进行比较。
+
+这套生成仍然是离线估计。最终参数需要在 Windows 的 GameMaker 实际测量、绘制和不同 GUI/surface 场景中校准。
+
 ## 复现
 
 安装离线依赖（只写仓库忽略的研究依赖目录）：

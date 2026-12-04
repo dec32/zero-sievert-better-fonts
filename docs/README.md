@@ -1,6 +1,6 @@
 # 开发文档
 
-当前状态以 [Windows 注入验证](windows-injection-test.md) 为准：已验证外部字体加载和语言切换；字号、偏移量和部分文本模糊问题留待后续调整。
+当前状态以 [Windows 注入验证](windows-injection-test.md) 为准：已验证外部字体加载和语言切换。当前生产配置已加入逻辑字号、四倍建字形字号与绘制/测量缩放，Windows 实机校准仍待完成。
 
 - [研究与逆向资料](../research/README.md)
 - [开发路线](roadmap.md)
@@ -8,6 +8,7 @@
 - [NPC 名称模糊：绘制链路、原因与对照方案](npc-text-blur.md)
 - [各类文本的 GUI、世界与 surface 绘制规格统计](text-rendering-resolutions.md)
 - [字体尺寸、基线与自动配置研究](font-metrics.md)
+- [字体配置生成工具](../tools/generate_font_config.py)
 - [GMLoader 目录约定](gmloader-layout.md)
 - [逆向结论](reverse-engineering.md)
 - [实验步骤](experiments.md)

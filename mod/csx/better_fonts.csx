@@ -1,5 +1,6 @@
-// GMLoader post phase: decompile only root CODE entries, then make the smallest
-// source-level redirect possible. Resource IDs and file offsets are never used.
+// GMLoader post phase. All edits are queued and imported together after every
+// root CODE has been checked. The helper is injected once and its functions are
+// used by the rewritten roots.
 var context = new GlobalDecompileContext(Data);
 var importGroup = new CodeImportGroup(Data, null, defaultDecompSettings)
 {
@@ -32,46 +33,7 @@ foreach (var code in Data.Code)
         continue;
     }
 
-    string patched = source;
-
-    // scr_languages contains the game's implementation of draw_set_font_language.
-    // Its native draw_set_font call must remain untouched or the helper recurses.
-    if (name != "gml_GlobalScript_scr_languages")
-    {
-        string drawPatchedSource = Regex.Replace(patched,
-            @"(?<![A-Za-z0-9_])draw_set_font\s*\(", "bf_draw_set_font(");
-        if (drawPatchedSource != patched)
-        {
-            patched = drawPatchedSource;
-            drawPatched++;
-        }
-    }
-
-    string textPatchedSource = PatchTextCalls(patched);
-    if (textPatchedSource != patched)
-    {
-        patched = textPatchedSource;
-        textPatched++;
-    }
-
-    string measurePatchedSource = PatchMeasureCalls(patched);
-    if (measurePatchedSource != patched)
-    {
-        patched = measurePatchedSource;
-        measurePatched++;
-    }
-
-    if (name == "gml_GlobalScript_gamedata_build_languages")
-    {
-        patched = PatchLanguageBuilder(patched, "gamedata_build_languages", true);
-        builderPatched++;
-    }
-    else if (name == "gml_GlobalScript_scr_languages")
-    {
-        patched = PatchLanguageBuilder(patched, "language_set_new_language", false);
-        builderPatched++;
-    }
-
+    string patched = PatchRoot(name, source);
     if (patched == source) continue;
 
     if (!helperInjected)
@@ -88,7 +50,38 @@ if (builderPatched != 2 || drawPatched == 0 || textPatched == 0 || measurePatche
 Log.Information("[better-fonts] queued {DrawCount} draw roots, {TextCount} text roots, {MeasureCount} measurement roots and {BuilderCount} language roots",
     drawPatched, textPatched, measurePatched, builderPatched);
 
-string PatchTextCalls(string source)
+string PatchRoot(string name, string source)
+{
+    string patched = PatchFontSelection(name, source);
+    patched = PatchTextDrawing(patched);
+    patched = PatchTextMeasurement(patched);
+
+    if (name == "gml_GlobalScript_gamedata_build_languages")
+    {
+        patched = PatchLanguageBuilder(patched, "gamedata_build_languages", true);
+        builderPatched++;
+    }
+    else if (name == "gml_GlobalScript_scr_languages")
+    {
+        patched = PatchLanguageBuilder(patched, "language_set_new_language", false);
+        builderPatched++;
+    }
+    return patched;
+}
+
+string PatchFontSelection(string name, string source)
+{
+    if (name == "gml_GlobalScript_scr_languages") return source;
+
+    // Keep the language setter's internal native call untouched. Every other
+    // direct font selection passes through the resolve-aware helper.
+    string patched = Regex.Replace(source,
+        @"(?<![A-Za-z0-9_])draw_set_font\s*\(", "bf_draw_set_font(");
+    if (patched != source) drawPatched++;
+    return patched;
+}
+
+string PatchTextDrawing(string source)
 {
     string patched = source;
     string[] functions =
@@ -106,10 +99,11 @@ string PatchTextCalls(string source)
             @"(?<![A-Za-z0-9_])" + Regex.Escape(function) + @"\s*\(",
             "bf_" + function + "(");
     }
+    if (patched != source) textPatched++;
     return patched;
 }
 
-string PatchMeasureCalls(string source)
+string PatchTextMeasurement(string source)
 {
     string patched = source;
     string[] functions =
@@ -125,8 +119,10 @@ string PatchMeasureCalls(string source)
             @"(?<![A-Za-z0-9_])" + Regex.Escape(function) + @"\s*\(",
             "bf_" + function + "(");
     }
+    if (patched != source) measurePatched++;
     return patched;
 }
+
 importGroup.Import(true);
 
 string PatchLanguageBuilder(string source, string functionName, bool expandInitialRange)

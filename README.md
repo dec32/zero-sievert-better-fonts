@@ -34,6 +34,15 @@ mod/
 python3 tools/build.py
 ```
 
+字体配置可以先用生产工具自动拟合：
+
+```powershell
+$env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
+python tools/generate_font_config.py
+```
+
+它会生成 `mod/config.json`。生成后可以手动调整字号、建字形字号、缩放、偏移和行距；`tools/build.py` 只使用当前配置，不会覆盖人工调试结果。需要保留候选结果时，使用 `--output` 写入其他 JSON 文件。
+
 也可以使用 just：
 
 ```sh
@@ -91,3 +100,5 @@ python tools/install.py
 语言选择目前仍依赖单个精确匹配的 language_id。后续需要自动识别原版与翻译 mod 注册的语言变体，再选择对应字体配置，避免为不同 mod 手动更改 ID；识别不确定时保留原字体并允许显式覆盖。设计与验收要求见 [开发路线](docs/roadmap.md#待实现语言识别与字体配置解耦)，此能力尚未实现。
 
 字体文件采用 SIL Open Font License 1.1，许可证在 [mod/font/OFL.txt](mod/font/OFL.txt)。
+
+实现源文件和配置生成工具位于 [tools/](tools/)，构建入口是 [tools/build.py](tools/build.py)。

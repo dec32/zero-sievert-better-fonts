@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-06",
+  "scope": "Python recipe execution and font build integration; game not launched",
+  "default_recipe": "font_recipe.py",
+  "source_json_removed": true,
+  "unit_tests": {
+    "passed": 68,
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -q"
+  },
+  "default_fonts": {
+    "sc": {
+      "bytes": 16104852,
+      "sha256": "2f00fe56783f58091e47ab8fbbd25cac15d3a46e728868cfa661c2af286a220c",
+      "characters": 45219,
+      "variation_sequences": 4
+    },
+    "tc": {
+      "bytes": 15994372,
+      "sha256": "2f0123e9ae588097c66aaa49a27437bc5dd7f38fec317cf07d08b01c7760eddd",
+      "characters": 45017,
+      "variation_sequences": 4
+    },
+    "jp": {
+      "bytes": 15806592,
+      "sha256": "0b8886b422bf227f0b7c138b2927f51e56e160881686dd6dad08f41b7b7da64a",
+      "characters": 45001,
+      "variation_sequences": 13010
+    }
+  },
+  "default_derived_profile_values_unchanged_except_font_paths": true,
+  "default_complete_outline_and_variation_checks_passed": true,
+  "default_sample_raster_pairs_matching_prepared_inputs": 27,
+  "default_csv_missing": {
+    "sc": {
+      "chinese_simplified": [],
+      "english": []
+    },
+    "tc": {
+      "chinese_simplified": [],
+      "english": []
+    },
+    "jp": {
+      "chinese_simplified": [],
+      "english": []
+    }
+  },
+  "zip_integrity_and_all_packaged_files_equal": true,
+  "default_offline_recipe_cache_reuse": true,
+  "alternative_recipe": {
+    "path": ".cache/python-font-recipe/noto_original.py",
+    "base": "cached Noto Sans SC Regular",
+    "overlay": null,
+    "physical_fonts": 1,
+    "profiles": 4,
+    "sc_tc_jp_share_sc_font": true,
+    "six_slot_profiles_and_preview_generated": true,
+    "regional_shape_correctness_asserted": false
+  },
+  "real_variable_input": {
+    "family": "Inter",
+    "wght": 450,
+    "static_instance_and_full_cmap_checked": true
+  },
+  "temporary_install_uninstall": {
+    "packages": [
+      "default",
+      "Noto original"
+    ],
+    "iterations_each": 2,
+    "unrelated_game_sentinel_unchanged": true
+  },
+  "gmloader": {
+    "report": ".cache/gmloader-tests/20261206-023814-a804674e/result.json",
+    "cases": [
+      {
+        "name": "standard",
+        "verified": true
+      },
+      {
+        "name": "color-alias",
+        "verified": true
+      }
+    ],
+    "game_launched": false
+  },
+  "limits": [
+    "Collection and CFF conversion regression fixtures are synthetic.",
+    "No new in-game acceptance of TTC/OTF, converted outlines or alternative regional shapes.",
+    "Merged glyph equality is relative to prepared inputs; cubic conversion is approximate."
+  ]
+}

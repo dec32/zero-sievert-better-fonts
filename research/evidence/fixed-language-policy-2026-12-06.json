@@ -1,0 +1,1224 @@
+{
+  "date": "2026-12-06",
+  "policy": {
+    "chinese_simplified": "SC_cjk",
+    "japanese": "JP_cjk",
+    "chinese_traditional": "TC_cjk",
+    "korean": "TC_cjk",
+    "other_nonempty_ids": "TC_lgc"
+  },
+  "removed": [
+    "src/config.json",
+    "tools/language_rules.py",
+    "runtime DFA and alias matching"
+  ],
+  "profiles": {
+    "SC_cjk": {
+      "language_id": "SC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "font_sizes": [
+        8.354134592613015,
+        9.639386068399636,
+        11.567263282079562,
+        17.35089492311935,
+        23.134526564159128,
+        43.698550176745016
+      ],
+      "font_offset": [
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 18
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 20
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "linebreak_height": 23
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "linebreak_height": 32
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "linebreak_height": 41
+        },
+        {
+          "x": 0,
+          "y": 10,
+          "linebreak_height": 73
+        }
+      ],
+      "font_vertical": [
+        {
+          "baseline_shift": 1.0,
+          "line_height": 19
+        },
+        {
+          "baseline_shift": 1.0,
+          "line_height": 22
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 27
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 40
+        },
+        {
+          "baseline_shift": 3.0,
+          "line_height": 53
+        },
+        {
+          "baseline_shift": 6.0,
+          "line_height": 100
+        }
+      ],
+      "font_ascent": 1.1733333333333333,
+      "antialias": true,
+      "metrics": "cjk"
+    },
+    "JP_cjk": {
+      "language_id": "JP_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "font_sizes": [
+        8.334899092115108,
+        9.617191260132818,
+        11.540629512159379,
+        17.310944268239073,
+        23.08125902431876,
+        43.5979337126021
+      ],
+      "font_offset": [
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 18
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 20
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "linebreak_height": 23
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "linebreak_height": 32
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "linebreak_height": 41
+        },
+        {
+          "x": 0,
+          "y": 10,
+          "linebreak_height": 73
+        }
+      ],
+      "font_vertical": [
+        {
+          "baseline_shift": 1.0,
+          "line_height": 19
+        },
+        {
+          "baseline_shift": 1.0,
+          "line_height": 22
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 27
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 40
+        },
+        {
+          "baseline_shift": 3.0,
+          "line_height": 53
+        },
+        {
+          "baseline_shift": 6.0,
+          "line_height": 100
+        }
+      ],
+      "font_ascent": 1.1733333333333333,
+      "antialias": true,
+      "metrics": "cjk"
+    },
+    "TC_cjk": {
+      "language_id": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "font_sizes": [
+        8.334899092115108,
+        9.617191260132818,
+        11.540629512159379,
+        17.310944268239073,
+        23.08125902431876,
+        43.5979337126021
+      ],
+      "font_offset": [
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 18
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 20
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "linebreak_height": 23
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "linebreak_height": 32
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "linebreak_height": 41
+        },
+        {
+          "x": 0,
+          "y": 10,
+          "linebreak_height": 73
+        }
+      ],
+      "font_vertical": [
+        {
+          "baseline_shift": 1.0,
+          "line_height": 19
+        },
+        {
+          "baseline_shift": 1.0,
+          "line_height": 22
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 27
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 40
+        },
+        {
+          "baseline_shift": 3.0,
+          "line_height": 53
+        },
+        {
+          "baseline_shift": 6.0,
+          "line_height": 100
+        }
+      ],
+      "font_ascent": 1.1733333333333333,
+      "antialias": true,
+      "metrics": "cjk"
+    },
+    "TC_lgc": {
+      "language_id": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "font_sizes": [
+        7.841133266249727,
+        9.047461461057381,
+        10.856953753268856,
+        16.28543062990328,
+        21.713907506537705,
+        41.015158623460124
+      ],
+      "font_offset": [
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 18
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 20
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "linebreak_height": 23
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "linebreak_height": 32
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "linebreak_height": 41
+        },
+        {
+          "x": 0,
+          "y": 10,
+          "linebreak_height": 73
+        }
+      ],
+      "font_vertical": [
+        {
+          "baseline_shift": 1.0,
+          "line_height": 19
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 22
+        },
+        {
+          "baseline_shift": 3.0,
+          "line_height": 27
+        },
+        {
+          "baseline_shift": 3.0,
+          "line_height": 40
+        },
+        {
+          "baseline_shift": 5.0,
+          "line_height": 53
+        },
+        {
+          "baseline_shift": 9.0,
+          "line_height": 100
+        }
+      ],
+      "font_ascent": 1.1733333333333333,
+      "antialias": true,
+      "metrics": "lgc"
+    }
+  },
+  "fonts": {
+    "SC": {
+      "path": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "bytes": 16104540,
+      "sha256": "45e5016bcd7b7b9f8faa58dc885b330d57878b56a0b34fd768168145eb4f91cd"
+    },
+    "TC": {
+      "path": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "bytes": 15994064,
+      "sha256": "6c4c6c401de35b601be03536cccb869de790558ee30f8a90a7bab6a730c7b94a"
+    },
+    "JP": {
+      "path": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "bytes": 15806296,
+      "sha256": "af407acad6d4e1bdc9877c6bf5e1a18404ad04feeebcd1607f7ef2db518c0893"
+    }
+  },
+  "official_csv_coverage": {
+    "english": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 89,
+      "missing": []
+    },
+    "spanish_es": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 118,
+      "missing": []
+    },
+    "spanish_latam": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 94,
+      "missing": []
+    },
+    "pt_br": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 103,
+      "missing": []
+    },
+    "german": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 93,
+      "missing": []
+    },
+    "chinese_simplified": {
+      "region": "SC",
+      "metrics": "cjk",
+      "characters": 1901,
+      "missing": []
+    },
+    "japanese": {
+      "region": "JP",
+      "metrics": "cjk",
+      "characters": 1363,
+      "missing": []
+    },
+    "korean": {
+      "region": "TC",
+      "metrics": "cjk",
+      "characters": 973,
+      "missing": []
+    },
+    "french": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 110,
+      "missing": []
+    },
+    "italian": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 93,
+      "missing": []
+    },
+    "russian": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 153,
+      "missing": []
+    },
+    "turkish": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 95,
+      "missing": []
+    },
+    "polish": {
+      "region": "TC",
+      "metrics": "lgc",
+      "characters": 104,
+      "missing": []
+    }
+  },
+  "runtime_checks": [
+    {
+      "language": "chinese_simplified",
+      "slot": 0,
+      "profile": "SC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "native_height": 11.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 11
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified",
+      "slot": 1,
+      "profile": "SC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "native_height": 13.0,
+      "baseline": 12.0,
+      "predicted": {
+        "baseline": 12,
+        "line_height": 13
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified",
+      "slot": 2,
+      "profile": "SC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "native_height": 15.0,
+      "baseline": 14.0,
+      "predicted": {
+        "baseline": 14,
+        "line_height": 15
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified",
+      "slot": 3,
+      "profile": "SC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "native_height": 23.0,
+      "baseline": 21.0,
+      "predicted": {
+        "baseline": 21,
+        "line_height": 23
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified",
+      "slot": 4,
+      "profile": "SC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "native_height": 31.0,
+      "baseline": 28.0,
+      "predicted": {
+        "baseline": 28,
+        "line_height": 31
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified",
+      "slot": 5,
+      "profile": "SC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/SC/ZSBetterFonts-SC-Regular.ttf",
+      "native_height": 58.0,
+      "baseline": 52.0,
+      "predicted": {
+        "baseline": 52,
+        "line_height": 58
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    },
+    {
+      "language": "japanese",
+      "slot": 0,
+      "profile": "JP_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "native_height": 11.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 11
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "japanese",
+      "slot": 1,
+      "profile": "JP_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "native_height": 13.0,
+      "baseline": 12.0,
+      "predicted": {
+        "baseline": 12,
+        "line_height": 13
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "japanese",
+      "slot": 2,
+      "profile": "JP_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "native_height": 15.0,
+      "baseline": 14.0,
+      "predicted": {
+        "baseline": 14,
+        "line_height": 15
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "japanese",
+      "slot": 3,
+      "profile": "JP_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "native_height": 23.0,
+      "baseline": 21.0,
+      "predicted": {
+        "baseline": 21,
+        "line_height": 23
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "japanese",
+      "slot": 4,
+      "profile": "JP_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "native_height": 31.0,
+      "baseline": 28.0,
+      "predicted": {
+        "baseline": 28,
+        "line_height": 31
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "japanese",
+      "slot": 5,
+      "profile": "JP_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/JP/ZSBetterFonts-JP-Regular.ttf",
+      "native_height": 58.0,
+      "baseline": 52.0,
+      "predicted": {
+        "baseline": 52,
+        "line_height": 58
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    },
+    {
+      "language": "korean",
+      "slot": 0,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 11.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 11
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "korean",
+      "slot": 1,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 13.0,
+      "baseline": 12.0,
+      "predicted": {
+        "baseline": 12,
+        "line_height": 13
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "korean",
+      "slot": 2,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 15.0,
+      "baseline": 14.0,
+      "predicted": {
+        "baseline": 14,
+        "line_height": 15
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "korean",
+      "slot": 3,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 23.0,
+      "baseline": 21.0,
+      "predicted": {
+        "baseline": 21,
+        "line_height": 23
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "korean",
+      "slot": 4,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 31.0,
+      "baseline": 28.0,
+      "predicted": {
+        "baseline": 28,
+        "line_height": 31
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "korean",
+      "slot": 5,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 58.0,
+      "baseline": 52.0,
+      "predicted": {
+        "baseline": 52,
+        "line_height": 58
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    },
+    {
+      "language": "chinese_traditional",
+      "slot": 0,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 11.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 11
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "chinese_traditional",
+      "slot": 1,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 13.0,
+      "baseline": 12.0,
+      "predicted": {
+        "baseline": 12,
+        "line_height": 13
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "chinese_traditional",
+      "slot": 2,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 15.0,
+      "baseline": 14.0,
+      "predicted": {
+        "baseline": 14,
+        "line_height": 15
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "chinese_traditional",
+      "slot": 3,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 23.0,
+      "baseline": 21.0,
+      "predicted": {
+        "baseline": 21,
+        "line_height": 23
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "chinese_traditional",
+      "slot": 4,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 31.0,
+      "baseline": 28.0,
+      "predicted": {
+        "baseline": 28,
+        "line_height": 31
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "chinese_traditional",
+      "slot": 5,
+      "profile": "TC_cjk",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 58.0,
+      "baseline": 52.0,
+      "predicted": {
+        "baseline": 52,
+        "line_height": 58
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    },
+    {
+      "language": "english",
+      "slot": 0,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 10.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 10
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "english",
+      "slot": 1,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 12.0,
+      "baseline": 11.0,
+      "predicted": {
+        "baseline": 11,
+        "line_height": 12
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "english",
+      "slot": 2,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 14.0,
+      "baseline": 13.0,
+      "predicted": {
+        "baseline": 13,
+        "line_height": 14
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "english",
+      "slot": 3,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 22.0,
+      "baseline": 20.0,
+      "predicted": {
+        "baseline": 20,
+        "line_height": 22
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "english",
+      "slot": 4,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 29.0,
+      "baseline": 26.0,
+      "predicted": {
+        "baseline": 26,
+        "line_height": 29
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "english",
+      "slot": 5,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 55.0,
+      "baseline": 49.0,
+      "predicted": {
+        "baseline": 49,
+        "line_height": 55
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    },
+    {
+      "language": "russian",
+      "slot": 0,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 10.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 10
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "russian",
+      "slot": 1,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 12.0,
+      "baseline": 11.0,
+      "predicted": {
+        "baseline": 11,
+        "line_height": 12
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "russian",
+      "slot": 2,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 14.0,
+      "baseline": 13.0,
+      "predicted": {
+        "baseline": 13,
+        "line_height": 14
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "russian",
+      "slot": 3,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 22.0,
+      "baseline": 20.0,
+      "predicted": {
+        "baseline": 20,
+        "line_height": 22
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "russian",
+      "slot": 4,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 29.0,
+      "baseline": 26.0,
+      "predicted": {
+        "baseline": 26,
+        "line_height": 29
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "russian",
+      "slot": 5,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 55.0,
+      "baseline": 49.0,
+      "predicted": {
+        "baseline": 49,
+        "line_height": 55
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    },
+    {
+      "language": "french",
+      "slot": 0,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 10.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 10
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "french",
+      "slot": 1,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 12.0,
+      "baseline": 11.0,
+      "predicted": {
+        "baseline": 11,
+        "line_height": 12
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "french",
+      "slot": 2,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 14.0,
+      "baseline": 13.0,
+      "predicted": {
+        "baseline": 13,
+        "line_height": 14
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "french",
+      "slot": 3,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 22.0,
+      "baseline": 20.0,
+      "predicted": {
+        "baseline": 20,
+        "line_height": 22
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "french",
+      "slot": 4,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 29.0,
+      "baseline": 26.0,
+      "predicted": {
+        "baseline": 26,
+        "line_height": 29
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "french",
+      "slot": 5,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 55.0,
+      "baseline": 49.0,
+      "predicted": {
+        "baseline": 49,
+        "line_height": 55
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified_modded",
+      "slot": 0,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 10.0,
+      "baseline": 10.0,
+      "predicted": {
+        "baseline": 10,
+        "line_height": 10
+      },
+      "logical_height": 19.0,
+      "expected_logical_height": 19,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified_modded",
+      "slot": 1,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 12.0,
+      "baseline": 11.0,
+      "predicted": {
+        "baseline": 11,
+        "line_height": 12
+      },
+      "logical_height": 22.0,
+      "expected_logical_height": 22,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified_modded",
+      "slot": 2,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 14.0,
+      "baseline": 13.0,
+      "predicted": {
+        "baseline": 13,
+        "line_height": 14
+      },
+      "logical_height": 27.0,
+      "expected_logical_height": 27,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified_modded",
+      "slot": 3,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 22.0,
+      "baseline": 20.0,
+      "predicted": {
+        "baseline": 20,
+        "line_height": 22
+      },
+      "logical_height": 40.0,
+      "expected_logical_height": 40,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified_modded",
+      "slot": 4,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 29.0,
+      "baseline": 26.0,
+      "predicted": {
+        "baseline": 26,
+        "line_height": 29
+      },
+      "logical_height": 53.0,
+      "expected_logical_height": 53,
+      "passed": true
+    },
+    {
+      "language": "chinese_simplified_modded",
+      "slot": 5,
+      "profile": "TC_lgc",
+      "font": "mods/BetterFonts/fonts/swei-titillium/TC/ZSBetterFonts-TC-Regular.ttf",
+      "native_height": 55.0,
+      "baseline": 49.0,
+      "predicted": {
+        "baseline": 49,
+        "line_height": 55
+      },
+      "logical_height": 100.0,
+      "expected_logical_height": 100,
+      "passed": true
+    }
+  ],
+  "synthetic_ids": [
+    "chinese_traditional",
+    "chinese_simplified_modded"
+  ],
+  "raw_runtime_sha256": "1b066531774110f52becb61277462cbba0f6d878504a0507e4428bc095f0052e",
+  "loader_cases": [
+    {
+      "name": "standard",
+      "verified": {
+        "verified": true,
+        "mode": "serialized_output",
+        "required_helpers": [
+          "gml_Script_bf_try_draw_sdf",
+          "gml_Script_bf_try_draw_ui_outline",
+          "gml_Script_bf_draw_text_ext_transformed_color",
+          "gml_Script_bf_ui_surface_begin",
+          "gml_Script_bf_ui_surface_draw",
+          "gml_Script_bf_font_add",
+          "gml_Script_bf_bitmap_font",
+          "gml_Script_bf_release_bitmap_fonts",
+          "gml_Script_bf_target_scale",
+          "gml_Script_bf_texfilter"
+        ],
+        "sdf_dispatches": 2,
+        "outline_roots": [
+          "gml_GlobalScript_scr_draw_text_outlined",
+          "gml_GlobalScript_scr_draw_text_outlined_ext",
+          "gml_Object_obj_npc_draw_text_Draw_0",
+          "gml_Object_obj_extraction_point_Draw_64",
+          "gml_GlobalScript_class_ui_text",
+          "gml_GlobalScript_class_ui_text_action"
+        ],
+        "scroll_surface_roots": [
+          "gml_GlobalScript_uiClassScrollBox",
+          "gml_GlobalScript_uiClassScrollBoxCredits",
+          "gml_GlobalScript_uiClassScrollBoxMap"
+        ],
+        "bitmap_font_builders": [
+          "gml_GlobalScript_gamedata_build_languages",
+          "gml_GlobalScript_scr_languages"
+        ],
+        "font_shaders": [
+          "shd_better_fonts_outline"
+        ],
+        "wrote_game_data": false
+      },
+      "output_sha256": "c917ede86bd928c2e50f17a8cc7710e3736eaf41a52d7e17059e981bdc680ec0"
+    },
+    {
+      "name": "color-alias",
+      "verified": {
+        "verified": true,
+        "mode": "serialized_output",
+        "required_helpers": [
+          "gml_Script_bf_try_draw_sdf",
+          "gml_Script_bf_try_draw_ui_outline",
+          "gml_Script_bf_draw_text_ext_transformed_color",
+          "gml_Script_bf_ui_surface_begin",
+          "gml_Script_bf_ui_surface_draw",
+          "gml_Script_bf_font_add",
+          "gml_Script_bf_bitmap_font",
+          "gml_Script_bf_release_bitmap_fonts",
+          "gml_Script_bf_target_scale",
+          "gml_Script_bf_texfilter"
+        ],
+        "sdf_dispatches": 2,
+        "outline_roots": [
+          "gml_GlobalScript_scr_draw_text_outlined",
+          "gml_GlobalScript_scr_draw_text_outlined_ext",
+          "gml_Object_obj_npc_draw_text_Draw_0",
+          "gml_Object_obj_extraction_point_Draw_64",
+          "gml_GlobalScript_class_ui_text",
+          "gml_GlobalScript_class_ui_text_action"
+        ],
+        "scroll_surface_roots": [
+          "gml_GlobalScript_uiClassScrollBox",
+          "gml_GlobalScript_uiClassScrollBoxCredits",
+          "gml_GlobalScript_uiClassScrollBoxMap"
+        ],
+        "bitmap_font_builders": [
+          "gml_GlobalScript_gamedata_build_languages",
+          "gml_GlobalScript_scr_languages"
+        ],
+        "font_shaders": [
+          "shd_better_fonts_outline"
+        ],
+        "wrote_game_data": false
+      },
+      "output_sha256": "21bcbdfe6feb5f7f28bd986cc9888fc5c5e8ac450f6b4f408d95fea759640ba3"
+    }
+  ],
+  "unittest_passed": 59,
+  "zip_integrity_and_payload_equality": true,
+  "player_files_restored_and_sha256_checked": 22,
+  "limits": "Traditional Chinese uses cloned vanilla SC data in the probe to test dispatch only; no full traditional localization, NPC/PDA/tooltip or unsupported-mod acceptance. No formal installation.",
+  "passed": true
+}

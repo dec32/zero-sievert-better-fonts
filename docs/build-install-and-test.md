@@ -17,11 +17,11 @@
 
 自动编译与集成测试共用 [GMLoader 执行与日志检查](../tools/gmloader.py)，要求补丁明确执行完成且没有提前错误，不能以 `All good` 代替成功。执行期间临时设置 `AutoGameStart=false`，结束或失败后按原字节恢复 INI，不自动启动游戏；保留其他配置。编译失败时命令返回非零，保留已部署文件和游戏目录中的 `GMLoader.log`，不宣称安装生效。
 
-构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、描边用的 `outline.bin`、Noto Sans SC 与 Inter 字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe tools/game_paths.py`。
+构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、描边用的 `outline.bin`、所需地区的狮尾 / Titillium 缝合字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe tools/game_paths.py`。
 
-`src/config.json` 的 `languages` 将游戏语言 ID 映射到字体声明，示例见 [字体配置](font-configuration.md)。构建自动计算字号、基线与行距；修改声明后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
+语言选择按[固定策略](font-configuration.md)执行，不维护语言配置文件或正则。构建三地区字体并自动计算四组字号、基线与行距；修改来源或构建逻辑后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
 
-排查时核对语言 ID、游戏目录的 `mods/BetterFonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
+排查时核对语言 ID、游戏目录的 `mods/BetterFonts/fonts/ZSBetterFonts-sc-Regular.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
 
 发布渠道共用同一套内容：Nexus Mods / GitHub Releases 分发 ZIP，Workshop 使用对应目录内容或 ZIP 作为下载载荷；当前不生成 Workshop 原生模组入口，也不自动上传。各发布页开头使用玩家安装说明中的依赖提示，明确订阅后仍需部署和运行 GMLoader。玩家安装说明只保留基本操作；管理器的路径与生成文件处理见下节。本页的清单安装器用于开发测试，不与管理器混用。Workshop 上传/订阅、MO2 和 Vortex 的实际流程尚未验收，不能仅凭 ZIP 结构宣称完整兼容。
 
@@ -88,6 +88,18 @@ research/.venv/Scripts/python.exe research/tools/analyze_text_sampling.py .cache
 ```
 
 英文将语言 ID 改为 `english` 并使用独立输出目录。探针在副本启动 runner，完成 720p/1080p 固定样本、六档布局与 SDF 检查、原生 surface 像素读回，以及真实菜单中各 60 帧的逻辑字号/输出密度字号/逻辑字号/输出密度字号对照（均为原生 bitmap）；截图位于计时窗口之外。它不读取存档场景，结束后按 SHA256 恢复本地玩家文件；副本的 `data.win` 仍为测试数据，不能用于正常游玩或复制回安装目录。输出包括原始结果、编译日志、参考 PNG、画面对照和分析 JSON。
+
+#### 候选字体的字面换算
+
+`--font` 可将本地 TTF 仅注入隔离副本，按命中的原有 `metrics` 策略重新计算配置，不修改源配置、发布包或正式安装。它同时生成 Win clipping、hhea、typo 控制字体，并记录六档 1×/2×/4× 请求、真实行框与 `H` cell 基线、包装后的多行高度。控制字体只在副本使用；typo 控制显式提升 OS/2 版本以使 USE_TYPO_METRICS 位有效。
+
+```powershell
+research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py --isolated-dir 'C:/external/zero-sievert' --output .cache/merged-sc-runtime/chinese --language-id chinese_simplified --font .cache/fonts/recipes/font_recipe/ZSBetterFonts-sc-Regular.ttf
+research/.venv/Scripts/python.exe research/tools/analyze_font_conversion.py --font .cache/fonts/recipes/font_recipe/ZSBetterFonts-sc-Regular.ttf --runtime .cache/merged-sc-runtime/chinese/bf-bitmap-result.json --isolated-dir 'C:/external/zero-sievert' --output .cache/merged-sc-runtime/chinese/conversion-analysis.json
+research/.venv/Scripts/python.exe research/tools/analyze_text_sampling.py .cache/merged-sc-runtime/chinese
+```
+
+英文策略改用 `--language-id english` 和独立输出目录。换算分析与图像采样分析分别写 `conversion-analysis.json`、`analysis.json`，不要使用同一文件名。副本除 `ZS_vanilla` 外还需要根目录的 `template_index.json`、模板 `.bin`、音频和视频等运行资源；只复制 loader、exe 和语言文件不能形成有效实验。启动诊断见 `runner-console.log`。结果与范围见[字体度量](font-metrics.md#缝合字体的定标边界)，不据菜单计时宣称完整性能验收。
 
 对照板左/中列为四倍字形的最近邻/双线性缩小，右列为当前原生字号方案。面积参考只用于分析旧大字号缩小，不应用于给不同字号 hinting 的字形作画质排名。输出中记录窗口/GUI 高度、缓存及六档局部 surface 布局一致性、SDF 源字号与绘制状态。完整 NPC 任务页或 PDA 仍需现场验收，证据见 [原生正文结果](../research/evidence/native-bitmap-rendering-2026-12-05.json)。
 
@@ -173,7 +185,7 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 
 启动后核对进程的可执行文件路径、输入/配置标识及新产生的运行日志。Steam 或 GPU 重启曾把隔离副本转回安装目录，因此进程存在和旧日志都不能单独作为本次测试通过的依据。
 
-`better-fonts-runtime.log` 应记录当前语言、命中规则、实际字体路径、六档有效句柄、请求字号、缩放和垂直配置。晚注册语言需要在后续构建入口被发现，并看到对应实际 ID 的成功构建。
+`better-fonts-runtime.log` 应记录当前语言、选择的地区/度量组、实际字体路径、六档有效句柄、请求字号、缩放和垂直配置。晚注册语言需要在后续构建入口被发现，并看到对应实际 ID 的成功构建。
 
 需要临时探针时，使用明确的测试开关或独立脚本，并在生成包中检查其缺席。当前完整实机驱动尚未整理成仓库内的一键工具；历史 TEMP 脚本不能当作其他机器必备的依赖。
 
@@ -197,7 +209,7 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 
 按前述步骤准备隔离副本、备份玩家目录并安装构建包后，复制 [outline_probe.csx](../research/tools/outline_probe.csx) 为测试副本的 `mods/csx/post/zz_outline_probe.csx`，设置 `ZS_OUTLINE_PROBE_GML` 为 [outline_probe.gml](../research/tools/outline_probe.gml) 的绝对路径，再运行 GMLoader。确认 `[outline-probe] test-only boot and drawing hooks installed` 后才能启动；任何导入错误都需先修复。
 
-启动隔离可执行文件时为该进程设置 `SteamAppId=1782120` 和 `SteamGameId=1782120`，并核对进程绝对路径，避免 Steam 转回安装目录。探针跳过启动视频，选择首条规则命中的已注册语言，在主菜单绘制对照板，生成 720p/1080p/1440p 截图、六档度量和绘制状态 JSON，执行 French/目标语言往返，再自动退出。当前默认配置未匹配 French，用于检查非目标语言回退。不进入存档；仍需按前述流程备份、恢复玩家目录。
+启动隔离可执行文件时为该进程设置 `SteamAppId=1782120` 和 `SteamGameId=1782120`，并核对进程绝对路径，避免 Steam 转回安装目录。探针跳过启动视频，选择首组计算结果对应的已注册语言，在主菜单绘制对照板，生成 720p/1080p/1440p 截图、六档度量和绘制状态 JSON，执行 French/目标语言往返，再自动退出。French 现在按默认 tc/lgc 规则处理。不进入存档；仍需按前述流程备份、恢复玩家目录。
 
 产物在游戏保存目录，文件名前缀为 `bf-outline-`。左右分别是原八方向与 SDF；六行分别为 `s/o=0.5/0.5、1/1、2/1、3/3`、红字绿边、正文 alpha 0.5/描边 alpha 0.25。度量 JSON 检查宽高、字体/颜色/alpha/对齐/过滤/shader 恢复和自定义 shader 回退；语言 JSON 检查专用句柄释放和非目标语言回退。删除测试 CSX 后重新编译，核对发行包和最终数据不含探针。对照板不代替真实世界文本与 surface 的验收。
 
@@ -219,15 +231,17 @@ research/.venv/Scripts/python.exe research/tools/run_sdf_menu_probe.py --isolate
 
 探针不进入存档，启动前备份玩家目录，结束后恢复并核对全部文件 hash。120 帧结束后自动退出，保存默认页与生产策略的截图、JSON 及编译日志；重新编译隔离数据移除测试 CODE。菜单新闻内容和帧同步会影响帧间隔，不能把一次菜单结果推广为所有语言、文本、分辨率或设备均已通过。完整截图与逐帧原始结果留在 `.cache/`，小型汇总在 [性能证据](../research/evidence/windows-sdf-menu-performance-2026-12-05.json)。
 
-### 中英文与晚注册语言探针
+### 固定语言选择探针
 
-在已备份玩家目录的隔离副本中，将 [language_probe.csx](../research/tools/language_probe.csx) 复制为 `mods/csx/post/zz_language_probe.csx`，设置 `ZS_LANGUAGE_PROBE_GML` 为 [language_probe.gml](../research/tools/language_probe.gml) 的绝对路径，运行 GMLoader 并确认 `[language-probe] test-only runtime hooks installed`。此轮仅启用这一种运行探针；启动方式和进程路径检查同上。
+在准备好的完整隔离副本上运行：
 
-探针不进入存档，在初次字体构建之后向内存语言表新增 `mod_english_runtime_probe` 和 `mod_chinese_simplified_runtime_probe`，另注册冲突 ID `english_chinese_simplified`，使用原版对应 CSV/字体声明模拟晚注册。随后执行中英文和两个新增 ID 的切换，生成 `bf-language-*.png` 与 `bf-language-result.json`，检查六档实际字体、bitmap/SDF 宽高、逻辑行高，以及前后缀部分匹配、未匹配 French 和空 ID 的回退、冲突 ID 的日志与原版字体保留，再自动退出。它验证注册表中晚出现的 ID，不代表所有翻译 mod 的注册流程或任意字体声明都已验收。
+```powershell
+research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py --isolated-dir 'C:/external/zero-sievert' --output .cache/fixed-language-policy/runner --routing
+```
 
-检查结果后恢复玩家目录及全部文件 hash，移除测试 CSX，重新编译并检查最终数据中没有 `bf_language_probe` CODE。完整截图和临时数据留在仓库外，必要的小型结果与结论保存在 `research/evidence/`。
+驱动复用玩家目录备份/恢复和真实 GMLoader 流程，加载 [language_probe.csx](../research/tools/language_probe.csx) 与 [language_probe.gml](../research/tools/language_probe.gml)。依次切换简中、日文、韩文、繁中测试条目、英文、俄文、法文和非官方简中测试 ID，核对地区、度量与六档真实句柄路径。原版不含繁中语言条目，因此繁中和非官方 ID 仅克隆原版简中数据用于验证选择逻辑，不是翻译内容验收。非官方简中 ID 应走 tc/lgc 默认值，空 ID 应不选择配置。
 
-测试结束后核对正常退出和玩家文件恢复，归档必要日志/度量，移除发布包中的临时 helper、启动跳过和截图钩子。完整运行产物留在仓库外，仓库只保存必要的输入标识、文本证据和小型度量数据。
+输出为 `bf-language-result.json`、截图和编译日志。探针不进入存档，结束后恢复并核对全部玩家文件 hash；不得把测试 `data.win` 复制回正式安装。
 
 ### AI until 字段回归
 

@@ -38,7 +38,7 @@ class InstallTests(unittest.TestCase):
         self.put(self.package, uninstall.PRIVATE + "/runtime.gml")
         self.put(self.package, uninstall.PRIVATE + "/outline.bin")
         self.put(self.package, uninstall.PRIVATE + "/font-config.json",
-                 json.dumps({"languages": {"test": {"font": font}}}))
+                 json.dumps({"profiles": {"test": {"font": font}}}))
         self.put(self.package, font)
 
     def test_command_preflights_loader_then_installs_and_compiles(self):
@@ -271,6 +271,8 @@ class InstallTests(unittest.TestCase):
         for source in self.package.rglob("*"):
             if source.is_file() and source.name not in ("outline.bin", "bitmap.bin"):
                 self.put(self.game, source.relative_to(self.package), source.read_text())
+        self.put(self.game, uninstall.PRIVATE + "/font-config.json",
+                 json.dumps({"languages": {"old": {"font": self.font}}}))
         other = self.put(self.game, uninstall.PRIVATE + "/fonts/unrelated.ttf", "keep")
         license_file = self.put(self.game, uninstall.PRIVATE + "/fonts/OFL.txt")
         self.assertEqual(uninstall.uninstall(self.game), 5)

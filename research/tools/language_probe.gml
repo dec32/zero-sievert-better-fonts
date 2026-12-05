@@ -1,4 +1,4 @@
-// Test-only: registers two previously unknown IDs after initial font building.
+// Test-only fixed routing checks; includes two synthetic IDs without alias inference.
 function bf_language_probe_write(_name, _data) {
     var _f = file_text_open_write(_name);
     file_text_write_string(_f, json_stringify(_data)); file_text_close(_f);
@@ -8,51 +8,40 @@ function bf_language_probe_tick() {
     if (!variable_global_exists("bf_language_probe_frame")) {
         global.bf_language_probe_frame = 0;
         global.bf_language_probe_results = [];
+        global.bf_language_probe_ids = ["chinese_simplified", "japanese", "korean",
+            "chinese_traditional", "english", "russian", "french", "chinese_simplified_modded"];
+        // The current official catalog has no traditional-Chinese entry. Clone
+        // the vanilla Chinese data only to exercise its exact ID and the default.
+        for (var _i = 0; _i < 2; _i++) {
+            var _id = (_i == 0) ? "chinese_traditional" : "chinese_simplified_modded";
+            if (!variable_struct_exists(global.language_data.languages, _id))
+                variable_struct_set(global.language_data.languages, _id,
+                    json_parse(json_stringify(global.bf_language_probe_references.chinese_simplified)));
+        }
     }
     global.bf_language_probe_frame++;
     var _frame = global.bf_language_probe_frame;
     if (_frame == 10) window_set_size(1920, 1080);
-    if (_frame == 30) {
-        var _id = variable_struct_exists(global.language_data.languages, "chinese_simplified_modded")
-            ? "chinese_simplified_modded" : "chinese_simplified";
-        language_set_new_language(_id); reload_main_menu();
-    }
-    if (_frame > 40 && _frame < 270) bf_language_probe_panel();
-    if (_frame == 60) screen_save("bf-language-chinese.png");
-    if (_frame == 65 || _frame == 125 || _frame == 185 || _frame == 245)
-        bf_language_probe_measure();
-    if (_frame == 80) {
-        // These IDs did not exist when bf_initialize or the initial builder ran.
-        var _zh = global.bf_language_probe_references.chinese_simplified;
-        var _en = global.bf_language_probe_references.english;
-        variable_struct_set(global.language_data.languages, "mod_chinese_simplified_runtime_probe", _zh);
-        variable_struct_set(global.language_data.languages, "mod_english_runtime_probe", _en);
-        variable_struct_set(global.language_data.languages, "english_chinese_simplified",
-            json_parse(json_stringify(_en)));
-    }
-    if (_frame == 90) { language_set_new_language("mod_english_runtime_probe"); reload_main_menu(); }
-    if (_frame == 120) screen_save("bf-language-english-mod.png");
-    if (_frame == 150) { language_set_new_language("mod_chinese_simplified_runtime_probe"); reload_main_menu(); }
-    if (_frame == 180) screen_save("bf-language-chinese-mod.png");
-    if (_frame == 210) { language_set_new_language("english"); reload_main_menu(); }
-    if (_frame == 240) screen_save("bf-language-english.png");
-    if (_frame == 270) { language_set_new_language("french"); reload_main_menu(); }
-    if (_frame == 300) {
-        var _entry = global.language_data.languages.french;
+    if (_frame < 30) return;
+    var _index = floor((_frame - 30) / 60);
+    if (_index >= array_length(global.bf_language_probe_ids)) {
         bf_language_probe_write("bf-language-result.json", {
             samples: global.bf_language_probe_results,
-            unsupported_language: global.language_current,
-            unsupported_profile: is_undefined(bf_settings()),
             empty_profile: is_undefined(bf_profile_for("")),
-            partial_rule: bf_profile_for("not_english").language_id,
-            conflicting_profile: is_undefined(bf_profile_for("english_chinese_simplified")),
-            conflicting_cached: variable_struct_exists(global.better_fonts_matches, "english_chinese_simplified"),
-            unsupported_font: font_get_fontname(global.language_fonts[0]),
-            unsupported_path: _entry.font,
-            conflicting_path: global.language_data.languages.english_chinese_simplified.font
-        });
+            synthetic_ids: ["chinese_traditional", "chinese_simplified_modded"]});
+        game_end();
+        return;
     }
-    if (_frame == 320) game_end();
+    var _phase = (_frame - 30) mod 60;
+    if (_phase == 0) {
+        language_set_new_language(global.bf_language_probe_ids[_index]);
+        reload_main_menu();
+    }
+    if (_phase > 10) bf_language_probe_panel();
+    if (_phase == 35) {
+        bf_language_probe_measure();
+        screen_save("bf-language-" + global.language_current + ".png");
+    }
 }
 
 function bf_language_probe_panel() {

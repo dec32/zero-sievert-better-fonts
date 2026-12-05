@@ -9,9 +9,9 @@ var importGroup = new CodeImportGroup(Data, null, defaultDecompSettings)
 string packagePath = Path.Combine(modsPath, "BetterFonts");
 string helperSource = File.ReadAllText(Path.Combine(packagePath, "runtime.gml"));
 var fontConfig = JObject.Parse(File.ReadAllText(Path.Combine(packagePath, "font-config.json")));
-var profiles = fontConfig["languages"] as JObject;
+var profiles = fontConfig["profiles"] as JObject;
 if (profiles == null || !profiles.HasValues)
-    throw new InvalidOperationException("[better-fonts] missing generated language profiles");
+    throw new InvalidOperationException("[better-fonts] missing generated font profiles");
 if (String.IsNullOrWhiteSpace(helperSource))
     throw new InvalidOperationException("[better-fonts] missing runtime helper");
 // Generate only the initialization call. The maintained GML is copied unchanged.

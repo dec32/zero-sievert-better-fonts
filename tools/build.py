@@ -10,11 +10,11 @@ import shutil
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from fonts import cached_font
+from build_fonts import DEFAULT_RECIPE, build_fonts
 from game_paths import game_directory
 from generate_font_config import calculate_profile
 from json_format import format_json
-from language_rules import compile_matcher, font_declaration, select_rule
+from languages import PROFILE_VARIANTS
 from shader import compile_outline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,31 +65,25 @@ def validate(config: dict) -> None:
         raise ValueError("font_ascent must be positive and finite")
 
 
-def build(game_dir: Path, output: Path = OUTPUT) -> Path:
-    declaration = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))
-    if (not isinstance(declaration, dict) or set(declaration) != {"languages"}
-            or not isinstance(declaration["languages"], dict) or not declaration["languages"]):
-        raise ValueError("src/config.json needs a nonempty languages object")
+def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE) -> Path:
     languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]
     profiles = {}
-    assets = {}
-    matchers = {key: compile_matcher(key) for key in declaration["languages"]}
-    for registered_id in languages:
-        select_rule(matchers, registered_id)
-    for language_id, font in declaration["languages"].items():
-        font_source = font_declaration(font)
-        script = font.get("metrics", "cjk")
-        if script not in ("cjk", "lgc"):
-            raise ValueError("metrics must be cjk or lgc")
-        font_file, asset_id = cached_font(font_source)
-        relative = "fonts/" + asset_id + "/" + font_file.name
+    assets = build_fonts(recipe)
+    packaged = {}
+    for font_file in assets.values():
+        key = font_file.name.casefold()
+        if key in packaged and packaged[key].read_bytes() != font_file.read_bytes():
+            raise ValueError(f"Recipe outputs have conflicting filenames: {font_file.name}")
+        packaged[key] = font_file
+    for region, script in PROFILE_VARIANTS:
+        key = f"{region}_{script}"
+        font_file = assets[region]
+        relative = f"fonts/{packaged[font_file.name.casefold()].name}"
         profile = calculate_profile(game_dir, languages["english"], font_file,
-                                    language_id, "mods/BetterFonts/" + relative, script)
+                                    key, "mods/BetterFonts/" + relative, script)
         validate(profile)
-        profile.update(matcher=matchers[language_id])
-        profiles[language_id] = profile
-        assets[asset_id] = font_file
+        profiles[key] = profile
 
     # Prepare a complete package before replacing the previous successful build.
     staging = output.with_name(output.name + ".staging")
@@ -103,9 +97,9 @@ def build(game_dir: Path, output: Path = OUTPUT) -> Path:
         copy(ROOT / "src/runtime.gml", package / "runtime.gml")
         copy(ROOT / "INSTALL.md", staging / "INSTALL.md")
         (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
-        write_text(package / "font-config.json", format_json({"languages": profiles}))
-        for asset_id, font_file in assets.items():
-            copy(font_file, package / "fonts" / asset_id / font_file.name)
+        write_text(package / "font-config.json", format_json({"profiles": profiles}))
+        for font_file in packaged.values():
+            copy(font_file, package / "fonts" / font_file.name)
         # Keep INSTALL.md beside mods/ for manual installation and managers.
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as release:
             for source in sorted(staging.rglob("*")):
@@ -125,9 +119,11 @@ def build(game_dir: Path, output: Path = OUTPUT) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
+    parser.add_argument("--recipe", type=Path, default=DEFAULT_RECIPE)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     try:
-        result = build(game_directory(args.game_dir, require_data=True))
+        result = build(game_directory(args.game_dir, require_data=True), args.output, args.recipe)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Build failed: {error}\n")
     print(f"Built {result}")

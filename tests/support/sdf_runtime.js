@@ -87,6 +87,20 @@ function check(name, fn) {
     reset();
     try { fn(); checks++; } catch (e) { e.message = name + ': ' + e.message; throw e; }
 }
+for (const [language, expected] of [
+    ['chinese_simplified', 'sc_cjk'], ['japanese', 'jp_cjk'],
+    ['chinese_traditional', 'tc_cjk'], ['korean', 'tc_cjk'],
+    ['english', 'tc_lgc'], ['russian', 'tc_lgc'], ['french', 'tc_lgc'],
+    ['chinese_simplified_modded', 'tc_lgc'], ['mod_japanese', 'tc_lgc'],
+    ['unknown', 'tc_lgc'],
+]) {
+    check('fixed language routing ' + language, () => {
+        ctx.global.better_fonts_profiles = Object.fromEntries(
+            ['sc_cjk', 'jp_cjk', 'tc_cjk', 'tc_lgc'].map(id => [id, { id }]));
+        assert.equal(ctx.bf_profile_for(language).id, expected);
+        assert.equal(ctx.bf_profile_for(''), undefined);
+    });
+}
 function renderedOnce(before) {
     assert.equal(draws.length, 1);
     assert.equal(draws[0].state.shader, 9);

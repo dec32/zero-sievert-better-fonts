@@ -11,7 +11,7 @@ setup:
 
 # Check Python lint and JavaScript syntax; C#/GML compile as part of test.
 lint:
-    {{python}} -m ruff check tools tests
+    {{python}} -m ruff check tools tests font_recipe.py
     node --check tests/support/sdf_runtime.js
     node --check tests/support/outline_control_flow.js
 

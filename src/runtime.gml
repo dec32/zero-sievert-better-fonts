@@ -195,8 +195,8 @@ function bf_text_sep(_sep, _slot) {
         / _bf.font_scale[_slot];
 }
 
-// All supported text draws use these SDF handles. Keep the language-owned
-// bitmap handles for layout measurement and custom-shader/unsupported fallback.
+// Only outlined text uses these SDF handles. Language-owned bitmap fonts
+// draw ordinary text, measure layout and provide unsupported-shader fallback.
 // Discard lazy copies whenever the language builder completes.
 function bf_release_outline_fonts() {
     for (var _i = 0; _i < array_length(global.better_fonts_outline_fonts); _i++) {
@@ -213,7 +213,7 @@ function bf_outline_font(_slot) {
     var _aa = font_add_get_enable_aa();
     font_add_enable_aa(_bf.antialias);
     // SDF cache misses regenerate expensive distance fields. The default 1024
-    // page thrashes on the menu's larger CJK labels at our 4x raster sizes.
+    // page thrashed on larger CJK labels in the all-SDF menu experiment.
     // Budget a power-of-two page by raster size, without changing GUI/layout.
     var _old_page_size = font_texture_page_size;
     var _page_size = 1024;
@@ -230,8 +230,8 @@ function bf_outline_font(_slot) {
     return _font;
 }
 
-// Coordinates already include the caller's language offsets. This is the only
-// SDF draw implementation: ordinary text uses radius zero, outlines add a border.
+// Coordinates already include the caller's language offsets. This SDF draw
+// implementation is shared by the outline entry points.
 function bf_try_draw_sdf(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
         _c1, _c2, _c3, _c4, _alpha, _outline_color, _outline_alpha, _radius) {
     var _slot = bf_text_slot();
@@ -296,8 +296,6 @@ function bf_try_draw_ui_outline(_x, _y, _text, _sep, _width, _color, _alpha, _ra
 // The baseline shift is local to the text, so rotate/scale it with the text.
 function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,
         _xscale, _yscale, _angle, _c1, _c2, _c3, _c4, _alpha) {
-    if (bf_try_draw_sdf(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
-        _c1, _c2, _c3, _c4, _alpha, c_black, 0, 0)) return;
     var _slot = bf_text_slot();
     if (_slot < 0) {
         draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,

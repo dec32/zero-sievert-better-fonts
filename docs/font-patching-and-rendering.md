@@ -26,7 +26,7 @@ post 阶段默认扫描 `mods/csx/post` 第一层，并按文件名排序。`mod
 | `gml_GlobalScript_gamedata_build_languages` | 启动字体构建前应用目标语言配置 |
 | `gml_GlobalScript_scr_languages` | 切语言构建前应用配置；保留内部原生字体 setter，避免递归 |
 | 已知角色的直接 `draw_set_font` | 接入语言解析；恢复动态句柄时同步恢复语言偏移 |
-| 八种文字绘制调用 | 统一尝试零描边半径的 SDF 正文，保留缩放、旋转、四角颜色、透明度、基线与逻辑行框 |
+| 八种文字绘制调用 | 使用语言构建器的 bitmap 字体，保留缩放、旋转、四角颜色、透明度、基线与逻辑行框 |
 | 宽高测量调用 | 继续用语言构建器拥有的字体句柄测量，应用相同的缩放、行距与行框补偿 |
 | 六个描边根入口 | 两个公共 helper、NPC 淡出、撤离倒计时、`class_ui_text` 与 `class_ui_text_action` |
 | 三个 AI 调试根的 `.until` | 简单赋值改为 `variable_struct_set`，读取改为 `variable_struct_get`，保留原字段名与 AI 计时语义 |
@@ -57,19 +57,19 @@ AI 根中包含调试文字，因此字体接入会重新编译同一根中的�
 
 基线补偿随局部纵向缩放和旋转变换。默认行距使用参考字体的逻辑行框，显式行距和最后一行 cell 的差异分别处理；绘制与测量必须一致，公式见 [基线与行距](font-metrics.md#基线与行距)。
 
-## SDF 正文与描边
+## Bitmap 正文与 SDF 描边
 
-所有已接入的目标语言/字体普通文字经 `bf_try_draw_sdf` 绘制，正文的描边半径为 0；不再仅在描边文字上使用 SDF。该入口保留行距、换行宽度、独立横纵缩放、旋转、四角渐变色及透明度。字形分辨率和既有布局度量不变。
+普通正文使用语言构建器创建的抗锯齿 bitmap 字体，保留四倍栅格化、缩放、基线、换行及测量补偿。八种普通绘制入口都不会调用 SDF 渲染器，也不会创建 SDF 字体，包括 NPC 任务滚动框中没有描边的长文。
 
-SDF 字体按六档惰性创建，由正文和描边共用。语言构建器拥有的 bitmap 句柄继续用于测量和不支持场景的回退；它们不被原地改成 SDF，以免调用者自定义 shader 误把距离场当作正文透明度。语言构建完成时释放缓存 SDF 字体，下一次绘制再创建，避免切语言或重建后的失效句柄。
+只有描边入口会使用独立的 SDF 字体：一次绘制完成边框和该段文字的正文，不再额外叠画 bitmap 正文。`bf_try_draw_outline` 与 `bf_try_draw_ui_outline` 共用 `bf_try_draw_sdf`，其行距、缩放、旋转、颜色和透明度处理保持不变。SDF 句柄按需创建，语言构建完成时释放；普通正文与测量始终保留 bitmap 句柄，已有 SDF 缓存也不会改变正文的绘制方式。
 
 ### SDF 字形缓存预算
 
-SDF 字形生成的成本高于普通 bitmap 字形。GameMaker 的 `font_texture_page_size` 默认上限为 1024；一页放不下当前绘制的字形时，会淘汰并重新缓存。四倍栅格字号、CJK 字形和描边 padding 会放大这个工作集，主菜单和新闻面板共用的大字档可能每帧反复重算。此时增大 GUI 坐标范围不能解决缓存容量问题。
+SDF 字形生成的成本高于普通 bitmap 字形。GameMaker 的 `font_texture_page_size` 默认上限为 1024；一页放不下当前绘制的字形时，会淘汰并重新缓存。四倍栅格字号、CJK 字形和描边 padding 会放大这个工作集。先前全量 SDF 方案中，主菜单和新闻面板共用的大字档因此每帧反复重算；普通正文目前已改回 bitmap。此时增大 GUI 坐标范围不能解决缓存容量问题。
 
 `bf_outline_font` 创建 SDF 字体前按栅格字号选择页上限：从 1024 起按 2 倍增长，直到不少于 `font_raster_size * 16` 或达到 4096；若调用者原设置更大则保留较大值。创建后立即恢复 `font_texture_page_size` 和建字形 AA 设置，不改变其他字体或 GUI。当前中文六档为 `[1024,1024,1024,2048,2048,4096]`，英文为 `[1024,1024,1024,1024,2048,4096]`。这是一项缓存预算策略，不是保证任意文本都可完全驻留的上界。
 
-主菜单预热后，以相同 GUI、语言和绘制次数执行默认 / 2048 / 默认 / 生产策略对照，确认默认缓存下的持续卡顿可重复出现，扩大缓存后消失。测量、分档耗时及边界见 [运行证据](../research/evidence/windows-sdf-menu-performance-2026-12-05.json)。这项验证针对主菜单，不追认所有游戏文本场景；更大的字体页也需要更多缓存空间。
+全量 SDF 实验中的主菜单预热后，以相同 GUI、语言和绘制次数执行默认 / 2048 / 默认 / 生产策略对照，确认默认缓存下的持续卡顿可重复出现，扩大缓存后消失。测量、分档耗时及边界见 [运行证据](../research/evidence/windows-sdf-menu-performance-2026-12-05.json)。这项验证针对主菜单，不追认所有游戏文本场景；更大的字体页也需要更多缓存空间。
 
 GameMaker 的 [缓存说明](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_texture_page_size.htm) 和 [SDF 缓存不足性能报告](https://github.com/YoYoGames/GameMaker-Bugs/issues/14534)解释了同类机制。它与内置描边效果异常是两项独立问题。
 
@@ -85,7 +85,7 @@ GameMaker 的 [缓存说明](https://manual.gamemaker.io/monthly/en/GameMaker_La
 | `class_ui_text` | 接入 `outlineThickness > 0` 分支，保留预换行文本、显式行距和 `4*outlineThickness` 距离 |
 | `class_ui_text_action` | 接入换行/不换行两种描边分支，保留换行宽度和自动行距 |
 
-两个 UI 类在 SDF 成功后跳过旧边框与正文，仍执行颜色、alpha、字体和对齐恢复；失败时保留整组原始绘制。`dropShadow` 的优先级、偏移、颜色与多次绘制逻辑不变，只随普通文字改走 SDF，不新增阴影效果。
+两个 UI 类在 SDF 成功后跳过旧边框与正文，仍执行颜色、alpha、字体和对齐恢复；失败时保留整组原始绘制。`dropShadow` 的优先级、偏移、颜色与多次绘制逻辑不变，使用普通 bitmap 绘制，不新增阴影效果。
 
 保留调用者坐标与逻辑描边距离，不按输出像素缩小。地堡原版 1 GUI 单位描边在 1080p 输出下仍约为 4 像素；轮廓从偏移副本改为连续距离场的等距外扩。
 
@@ -107,4 +107,4 @@ NPC 淡出仍保留正文 `bark_alpha`、描边 `bark_alpha*0.5` 的关系。描
 
 [构建器](../tools/shader.py) 在 Windows 调用系统 `d3dcompiler_47.dll` 编译像素阶段，并写入 GameMaker HLSL11 参数绑定表。CSX 从匹配游戏的 `shd_full_alpha` 复用标准透传顶点阶段及其语言/矩阵约定，追加独立 shader；发行包不包含游戏 shader 字节码。
 
-绘制前暂时开启线性过滤，结束后恢复字体、过滤和默认 shader，颜色、alpha、对齐及语言偏移不变。非目标语言、未知字体、零缩放、过大半径、shader 不可用或调用者已有自定义 shader 时，使用 bitmap 回退；不覆盖调用者的裁剪或其他自定义 shader。普通正文及新增描边路径已通过离线逻辑、内存编译，以及真实 GMLoader 的标准/颜色别名两种隔离流程；写出后重新读取数据检查六个接入调用。已完成主菜单 SDF 性能对照和截图检查，未完成全部新增描边入口的 runner 验收，见 [GMLoader 测试流程](build-install-and-test.md#3-检查-gmloader-编译)。
+绘制前暂时开启线性过滤，结束后恢复字体、过滤和默认 shader，颜色、alpha、对齐及语言偏移不变。非目标语言、未知字体、零缩放、过大半径、shader 不可用或调用者已有自定义 shader 时，使用 bitmap 回退；不覆盖调用者的裁剪或其他自定义 shader。Bitmap 正文隔离与新增描边路径通过离线逻辑、内存编译，以及真实 GMLoader 的标准/颜色别名两种隔离流程；写出后重新读取数据检查六个接入调用。已完成主菜单 SDF 性能对照和截图检查，未完成全部新增描边入口的 runner 验收，见 [GMLoader 测试流程](build-install-and-test.md#3-检查-gmloader-编译)。

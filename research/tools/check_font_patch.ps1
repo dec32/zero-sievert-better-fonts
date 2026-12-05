@@ -83,6 +83,15 @@ public static class FontPatchCheck {
             "gml_Script_bf_draw_text_ext_transformed_color" };
         if (required.Any(n => !names.Contains(n)))
             throw new Exception("Missing compiled SDF helper");
+        var runtime = data.Code.Single(c => c.ParentEntry == null
+            && c.Name.Content == "gml_GlobalScript_better_fonts");
+        // Only the two outline adapters may enter the shared SDF renderer.
+        // This also rejects accidental reintroduction of the ordinary-text route.
+        int sdfDispatches = runtime.Instructions.Count(i =>
+            i.Kind == UndertaleModLib.Models.UndertaleInstruction.Opcode.Call
+            && i.ValueFunction != null && i.ValueFunction.Name.Content == "gml_Script_bf_try_draw_sdf");
+        if (sdfDispatches != 2)
+            throw new Exception($"Expected two outline SDF dispatches, found {sdfDispatches}");
         string[] outlineRoots = {
             "gml_GlobalScript_scr_draw_text_outlined", "gml_GlobalScript_scr_draw_text_outlined_ext",
             "gml_Object_obj_npc_draw_text_Draw_0", "gml_Object_obj_extraction_point_Draw_64",
@@ -97,7 +106,7 @@ public static class FontPatchCheck {
                 throw new Exception("Missing/duplicate compiled outline hook: " + root);
         }
         return JsonConvert.SerializeObject(new { verified = true, mode,
-            required_helpers = required, outline_roots = outlineRoots, wrote_game_data = false });
+            required_helpers = required, sdf_dispatches = sdfDispatches, outline_roots = outlineRoots, wrote_game_data = false });
     }
 }
 '@

@@ -1,0 +1,1719 @@
+{
+  "input_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "method": "Read-only original bytecode scan and selected decompilation; no runner or live GPU-state capture",
+  "root_count": 3284,
+  "general_flags": "Scale, ScreenKey",
+  "options_flags": "ScreenKey, VariableErrors, DisableSandbox, LegacyJsonParsing, LegacyNumberConversion, LegacyOtherBehavior, AudioErrorBehavior, AllowInstanceChange, LegacyPrimitiveDrawing",
+  "general_interpolate": false,
+  "options_interpolate_pixels": false,
+  "direct_state_calls": [
+    {
+      "root": "gml_GlobalScript_class_ui_minimap",
+      "calls": [
+        "gpu_set_blendenable"
+      ]
+    },
+    {
+      "root": "gml_GlobalScript_uiClassVideo",
+      "calls": [
+        "gpu_set_texfilter"
+      ]
+    },
+    {
+      "root": "gml_Object_obj_fog_setup_Draw_0",
+      "calls": [
+        "gpu_set_blendmode"
+      ]
+    },
+    {
+      "root": "gml_Object_obj_light_controller_Draw_0",
+      "calls": [
+        "gpu_set_blendmode"
+      ]
+    },
+    {
+      "root": "gml_Object_obj_shader_controller_Draw_77",
+      "calls": [
+        "gpu_set_blendenable"
+      ]
+    },
+    {
+      "root": "gml_Object_obj_surface_aim_Draw_0",
+      "calls": [
+        "gpu_set_blendmode"
+      ]
+    },
+    {
+      "root": "gml_Object_obj_vertex_grass_Draw_0",
+      "calls": [
+        "gpu_set_blendenable"
+      ]
+    },
+    {
+      "root": "gml_Object_obj_vertex_props_Draw_0",
+      "calls": [
+        "gpu_set_blendenable"
+      ]
+    }
+  ],
+  "state_function_references": [
+    {
+      "root": "gml_GlobalScript___scr_katspeak_gml_interface",
+      "references": [
+        "gpu_pop_state",
+        "gpu_push_state",
+        "gpu_set_alphatestenable",
+        "gpu_set_alphatestref",
+        "gpu_set_blendenable",
+        "gpu_set_blendmode",
+        "gpu_set_blendmode_ext",
+        "gpu_set_blendmode_ext_sepalpha",
+        "gpu_set_colorwriteenable",
+        "gpu_set_colourwriteenable",
+        "gpu_set_texfilter",
+        "gpu_set_texfilter_ext"
+      ]
+    }
+  ],
+  "root_excerpts": {
+    "gml_Object_obj_main_menu_Draw_64": [
+      {
+        "line": 1,
+        "text": "display_set_gui_size(1920, 1080);"
+      },
+      {
+        "line": 2,
+        "text": "draw_clear(0);"
+      },
+      {
+        "line": 3,
+        "text": "__uiGlobal().__defaultOnion.Draw();"
+      },
+      {
+        "line": 4,
+        "text": ""
+      }
+    ],
+    "gml_Object_obj_controller_Draw_64": [
+      {
+        "line": 1,
+        "text": "display_set_gui_size(480, 270);"
+      },
+      {
+        "line": 2,
+        "text": "language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 3,
+        "text": "if (!player_exists_local())"
+      },
+      {
+        "line": 4,
+        "text": "{"
+      },
+      {
+        "line": 5,
+        "text": "    exit;"
+      },
+      {
+        "line": 24,
+        "text": "        if (_tipi_ammo > 0)"
+      },
+      {
+        "line": 25,
+        "text": "        {"
+      },
+      {
+        "line": 26,
+        "text": "            language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 27,
+        "text": "            draw_set_halign(1);"
+      },
+      {
+        "line": 28,
+        "text": "            draw_set_valign(1);"
+      },
+      {
+        "line": 29,
+        "text": "            var xx = _player.x - camx;"
+      },
+      {
+        "line": 53,
+        "text": "        if (item_exists(_player.arma_now))"
+      },
+      {
+        "line": 54,
+        "text": "        {"
+      },
+      {
+        "line": 55,
+        "text": "            language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 56,
+        "text": "            draw_set_halign(1);"
+      },
+      {
+        "line": 57,
+        "text": "            draw_set_valign(0);"
+      },
+      {
+        "line": 58,
+        "text": "            var xx = _player.x - camx;"
+      },
+      {
+        "line": 133,
+        "text": "            var _yy = 6;"
+      },
+      {
+        "line": 134,
+        "text": "            draw_sprite(s_bleed_icon, 0, _xx, _yy);"
+      },
+      {
+        "line": 135,
+        "text": "            language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 136,
+        "text": "            draw_set_halign(1);"
+      },
+      {
+        "line": 137,
+        "text": "            draw_set_valign(1);"
+      },
+      {
+        "line": 138,
+        "text": "            draw_text(_xx + global.language_font_offset.x + 8, _yy + global.language_font_offset.y + 10, string(ceil(_player.bleed) div 1));"
+      },
+      {
+        "line": 142,
+        "text": "                _w = string_width(_t) + 4;"
+      },
+      {
+        "line": 143,
+        "text": "                var _h = 12;"
+      },
+      {
+        "line": 144,
+        "text": "                language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 145,
+        "text": "                scr_draw_box(s_box_testo_pop_up, (_xx - (_w / 2)) + 8, _yy + 24, _w, _h, 1);"
+      },
+      {
+        "line": 146,
+        "text": "                draw_text(_xx + global.language_font_offset.x + 8, _yy + global.language_font_offset.y + 24 + (_h / 2), _t);"
+      },
+      {
+        "line": 147,
+        "text": "            }"
+      },
+      {
+        "line": 148,
+        "text": "        }"
+      },
+      {
+        "line": 149,
+        "text": "        language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 150,
+        "text": "        draw_set_halign(1);"
+      },
+      {
+        "line": 151,
+        "text": "        draw_set_valign(0);"
+      },
+      {
+        "line": 152,
+        "text": "        if (!player_get_local_var(\"aiming\", false))"
+      },
+      {
+        "line": 165,
+        "text": "                var _dur_tooltip = function(arg0, arg1, arg2, arg3)"
+      },
+      {
+        "line": 166,
+        "text": "                {"
+      },
+      {
+        "line": 167,
+        "text": "                    language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 168,
+        "text": "                    var _tw = max(string_width(arg2), string_width(arg3)) + 4;"
+      },
+      {
+        "line": 169,
+        "text": "                    scr_draw_box(s_box_testo_pop_up, (arg0 + 8) - (_tw / 2), arg1 + 18, _tw, 24, 1);"
+      },
+      {
+        "line": 170,
+        "text": "                    draw_text_ext(arg0 + global.language_font_offset.x + 8, arg1 + global.language_font_offset.y + 15 + 1, arg2, 10, _tw);"
+      },
+      {
+        "line": 317,
+        "text": "                        var t_w_e = string_width(t1);"
+      },
+      {
+        "line": 318,
+        "text": "                        w_ = (off_w * 2) + max(t_w_s, t_w_e);"
+      },
+      {
+        "line": 319,
+        "text": "                        language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 320,
+        "text": "                        scr_draw_box(s_box_testo_pop_up, (xx + 8) - (w_ / 2), global.status_y + 18, w_, h_, 1);"
+      },
+      {
+        "line": 321,
+        "text": "                        draw_text_ext(xx + global.language_font_offset.x + 8, global.status_y + global.language_font_offset.y + 15 + 1, t_, 10, w_);"
+      },
+      {
+        "line": 322,
+        "text": "                        language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 323,
+        "text": "                        draw_text_ext(xx + global.language_font_offset.x + 8, global.status_y + global.language_font_offset.y + 27 + 1, t1, 10, w_);"
+      },
+      {
+        "line": 324,
+        "text": "                    }"
+      },
+      {
+        "line": 325,
+        "text": "                }"
+      },
+      {
+        "line": 334,
+        "text": "            var _timer = floor(global.injector_active[i].timer / 60);"
+      },
+      {
+        "line": 335,
+        "text": "            draw_sprite_ext(item_get_sprite_inv(_id), 0, _xx, global.status_y, 1, 1, 0, 16777215, 1);"
+      },
+      {
+        "line": 336,
+        "text": "            language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 337,
+        "text": "            draw_set_halign(1);"
+      },
+      {
+        "line": 338,
+        "text": "            draw_set_valign(1);"
+      },
+      {
+        "line": 339,
+        "text": "            scr_draw_text_outlined(_xx + 8, global.status_y + 3, string(_timer), 16777215, 0, 1, 1);"
+      },
+      {
+        "line": 508,
+        "text": "        if (ds_list_size(global.list_interact) > 0)"
+      },
+      {
+        "line": 509,
+        "text": "        {"
+      },
+      {
+        "line": 510,
+        "text": "            language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 511,
+        "text": "            draw_set_halign(1);"
+      },
+      {
+        "line": 512,
+        "text": "            draw_set_valign(1);"
+      },
+      {
+        "line": 513,
+        "text": "            var xx = _player.x - camx;"
+      },
+      {
+        "line": 602,
+        "text": "    }"
+      },
+      {
+        "line": 603,
+        "text": "}"
+      },
+      {
+        "line": 604,
+        "text": "display_set_gui_size(1920, 1080);"
+      },
+      {
+        "line": 605,
+        "text": "__uiGlobal().__defaultOnion.Draw();"
+      },
+      {
+        "line": 606,
+        "text": "display_set_gui_size(480, 270);"
+      },
+      {
+        "line": 607,
+        "text": "with (obj_action_prompt)"
+      },
+      {
+        "line": 608,
+        "text": "{"
+      },
+      {
+        "line": 609,
+        "text": "    event_user(0);"
+      },
+      {
+        "line": 618,
+        "text": "    if (_show_debug == true)"
+      },
+      {
+        "line": 619,
+        "text": "    {"
+      },
+      {
+        "line": 620,
+        "text": "        language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 621,
+        "text": "        draw_set_halign(2);"
+      },
+      {
+        "line": 622,
+        "text": "        draw_set_valign(0);"
+      },
+      {
+        "line": 623,
+        "text": "        var _menu_open = debug_menu_is_open();"
+      },
+      {
+        "line": 646,
+        "text": "    {"
+      },
+      {
+        "line": 647,
+        "text": "        scr_draw_box(s_box_testo2, 25, 25, 430, 220, 1);"
+      },
+      {
+        "line": 648,
+        "text": "        language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 649,
+        "text": "        draw_set_halign(0);"
+      },
+      {
+        "line": 650,
+        "text": "        draw_set_valign(0);"
+      },
+      {
+        "line": 651,
+        "text": "        for (var i = 0; i < array_length(global.sk_k); i++)"
+      },
+      {
+        "line": 692,
+        "text": "{"
+      },
+      {
+        "line": 693,
+        "text": "    var t_ = text_split(language_get_string(\"misc.debug.you_are_stuck_hold_ctrl_and_press_wasd\"), 360, true);"
+      },
+      {
+        "line": 694,
+        "text": "    language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 695,
+        "text": "    draw_set_halign(1);"
+      },
+      {
+        "line": 696,
+        "text": "    draw_set_valign(0);"
+      },
+      {
+        "line": 697,
+        "text": "    scr_draw_text_outlined(240, 230 - (string_height(t_) - string_height(\"M\")), t_, 16777215, 0, 1, 1);"
+      },
+      {
+        "line": 818,
+        "text": "    }"
+      },
+      {
+        "line": 819,
+        "text": "}"
+      },
+      {
+        "line": 820,
+        "text": "if (settings_get(\"display_npc_marker\") && is_in_hub() && player_get_local().x < 1278)"
+      },
+      {
+        "line": 821,
+        "text": "{"
+      },
+      {
+        "line": 822,
+        "text": "    if (player_local_state_is(scr_player_state_move))"
+      },
+      {
+        "line": 823,
+        "text": "    {"
+      },
+      {
+        "line": 854,
+        "text": "                        draw_sprite_ext(s_minimap_marker, 0, _marker.draw_x - camx, _marker.draw_y - camy, 1, 1, dir + 90, 16777215, 1);"
+      },
+      {
+        "line": 855,
+        "text": "                        var text = _marker.text;"
+      },
+      {
+        "line": 856,
+        "text": "                        language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 857,
+        "text": "                        draw_set_halign(1);"
+      },
+      {
+        "line": 858,
+        "text": "                        draw_set_valign(1);"
+      },
+      {
+        "line": 859,
+        "text": "                        var text_offset_y = 16;"
+      },
+      {
+        "line": 866,
+        "text": "                        draw_sprite_ext(s_minimap_marker, 0, npc_x - camx, npc_y - camy, 1, 1, 0, 16777215, 1);"
+      },
+      {
+        "line": 867,
+        "text": "                        var _text = _marker.text;"
+      },
+      {
+        "line": 868,
+        "text": "                        language_set_font(UnknownEnum.Value_0);"
+      },
+      {
+        "line": 869,
+        "text": "                        draw_set_halign(1);"
+      },
+      {
+        "line": 870,
+        "text": "                        draw_set_valign(1);"
+      },
+      {
+        "line": 871,
+        "text": "                        scr_draw_text_outlined(npc_x - camx, npc_y - camy - 15, language_get_string(_text), 16777215, 0, 1, 1);"
+      },
+      {
+        "line": 872,
+        "text": "                    }"
+      },
+      {
+        "line": 873,
+        "text": "                }"
+      },
+      {
+        "line": 874,
+        "text": "            }"
+      }
+    ],
+    "gml_GlobalScript_uiClassScrollBox": [
+      {
+        "line": 104,
+        "text": "    };"
+      },
+      {
+        "line": 105,
+        "text": "    "
+      },
+      {
+        "line": 106,
+        "text": "    static __EnsureSurface = function()"
+      },
+      {
+        "line": 107,
+        "text": "    {"
+      },
+      {
+        "line": 108,
+        "text": "        var _new = false;"
+      },
+      {
+        "line": 109,
+        "text": "        if (!surface_exists(__surface))"
+      },
+      {
+        "line": 118,
+        "text": "        if (_new)"
+      },
+      {
+        "line": 119,
+        "text": "        {"
+      },
+      {
+        "line": 120,
+        "text": "            __surface = __uiSurfaceCreate(self, __localRight - __localLeft, __localBottom - __localTop);"
+      },
+      {
+        "line": 121,
+        "text": "        }"
+      },
+      {
+        "line": 122,
+        "text": "    };"
+      },
+      {
+        "line": 123,
+        "text": "    "
+      },
+      {
+        "line": 219,
+        "text": "            __CallbackGet(UnknownEnum.Value_12).__Call(self);"
+      },
+      {
+        "line": 220,
+        "text": "        }"
+      },
+      {
+        "line": 221,
+        "text": "        __EnsureSurface();"
+      },
+      {
+        "line": 222,
+        "text": "        surface_set_target(__surface);"
+      },
+      {
+        "line": 223,
+        "text": "        draw_clear_alpha(0, 0);"
+      },
+      {
+        "line": 224,
+        "text": "        var _i = 0;"
+      },
+      {
+        "line": 225,
+        "text": "        repeat (array_length(__children))"
+      },
+      {
+        "line": 226,
+        "text": "        {"
+      },
+      {
+        "line": 232,
+        "text": "            else"
+      },
+      {
+        "line": 233,
+        "text": "            {"
+      },
+      {
+        "line": 234,
+        "text": "                _child.__Draw(-scrollX, -scrollY, arg2);"
+      },
+      {
+        "line": 235,
+        "text": "                _i++;"
+      },
+      {
+        "line": 236,
+        "text": "            }"
+      },
+      {
+        "line": 237,
+        "text": "        }"
+      },
+      {
+        "line": 273,
+        "text": "            draw_set_color(_oldColor);"
+      },
+      {
+        "line": 274,
+        "text": "        }"
+      },
+      {
+        "line": 275,
+        "text": "        surface_reset_target();"
+      },
+      {
+        "line": 276,
+        "text": "        draw_surface(__surface, __drawLeft, __drawTop);"
+      },
+      {
+        "line": 277,
+        "text": "        __uiContextStackPop();"
+      },
+      {
+        "line": 278,
+        "text": "    };"
+      },
+      {
+        "line": 279,
+        "text": "    "
+      }
+    ],
+    "gml_GlobalScript_uiClassScrollBoxQuests": [
+      {
+        "line": 1,
+        "text": "uiAddBoxType(\"UiScrollBoxQuests\", uiClassScrollBoxQuests, false);"
+      },
+      {
+        "line": 2,
+        "text": ""
+      },
+      {
+        "line": 3,
+        "text": "function uiClassScrollBoxQuests() : uiClassScrollBox() constructor"
+      },
+      {
+        "line": 4,
+        "text": "{"
+      },
+      {
+        "line": 5,
+        "text": "    static __Step = function(arg0, arg1, arg2)"
+      },
+      {
+        "line": 6,
+        "text": "    {"
+      },
+      {
+        "line": 7,
+        "text": "        __uiContextStackPush(self);"
+      },
+      {
+        "line": 8,
+        "text": "        if (arg2 && __animMode == 1)"
+      }
+    ],
+    "gml_GlobalScript___uiSurfaceCreate": [
+      {
+        "line": 3,
+        "text": "    static _surfaceArray = __uiGlobal().__surfaceArray;"
+      },
+      {
+        "line": 4,
+        "text": "    "
+      },
+      {
+        "line": 5,
+        "text": "    var _surface = surface_create(arg1, arg2);"
+      },
+      {
+        "line": 6,
+        "text": "    array_push(_surfaceArray, "
+      },
+      {
+        "line": 7,
+        "text": "    {"
+      },
+      {
+        "line": 8,
+        "text": "        __weakRef: weak_ref_create(arg0),"
+      }
+    ],
+    "gml_GlobalScript_class_ui_text": [
+      {
+        "line": 3,
+        "text": "function class_ui_text() : uiClassText() constructor"
+      },
+      {
+        "line": 4,
+        "text": "{"
+      },
+      {
+        "line": 5,
+        "text": "    dropShadow = false;"
+      },
+      {
+        "line": 6,
+        "text": "    outlineThickness = 0;"
+      },
+      {
+        "line": 7,
+        "text": "    Set(\"font\", font_get_name(font_munro_32px));"
+      },
+      {
+        "line": 8,
+        "text": "    CallbackSet(UnknownEnum.Value_12, function()"
+      },
+      {
+        "line": 9,
+        "text": "    {"
+      },
+      {
+        "line": 16,
+        "text": "        draw_set_color(_color);"
+      },
+      {
+        "line": 17,
+        "text": "        draw_set_alpha(_alpha);"
+      },
+      {
+        "line": 18,
+        "text": "        draw_set_font_language(language_resolve_font(__font));"
+      },
+      {
+        "line": 19,
+        "text": "        switch (hAlign)"
+      },
+      {
+        "line": 20,
+        "text": "        {"
+      },
+      {
+        "line": 21,
+        "text": "            case \"left\":"
+      },
+      {
+        "line": 56,
+        "text": "        {"
+      },
+      {
+        "line": 57,
+        "text": "            draw_set_color(0);"
+      },
+      {
+        "line": 58,
+        "text": "            draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y + 4, _label, global.language_font_offset.linebreak_height, 999999);"
+      },
+      {
+        "line": 59,
+        "text": "            draw_set_color(_color);"
+      },
+      {
+        "line": 60,
+        "text": "        }"
+      },
+      {
+        "line": 61,
+        "text": "        else if (outlineThickness > 0)"
+      },
+      {
+        "line": 62,
+        "text": "        {"
+      },
+      {
+        "line": 63,
+        "text": "            draw_set_color(0);"
+      },
+      {
+        "line": 64,
+        "text": "            var _x = (0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x;"
+      },
+      {
+        "line": 71,
+        "text": "            draw_set_color(_color);"
+      },
+      {
+        "line": 72,
+        "text": "        }"
+      },
+      {
+        "line": 73,
+        "text": "        draw_text_ext((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, _label, global.language_font_offset.linebreak_height, 999999);"
+      },
+      {
+        "line": 74,
+        "text": "        draw_set_color(_oldColor);"
+      },
+      {
+        "line": 75,
+        "text": "        draw_set_alpha(_oldAlpha);"
+      },
+      {
+        "line": 76,
+        "text": "        draw_set_font_language(_oldFont);"
+      },
+      {
+        "line": 77,
+        "text": "        draw_set_halign(0);"
+      },
+      {
+        "line": 78,
+        "text": "        draw_set_valign(0);"
+      },
+      {
+        "line": 79,
+        "text": "    });"
+      }
+    ],
+    "gml_GlobalScript_class_ui_text_button": [
+      {
+        "line": 3,
+        "text": "function class_ui_text_button() : uiClassButton() constructor"
+      },
+      {
+        "line": 4,
+        "text": "{"
+      },
+      {
+        "line": 5,
+        "text": "    oversize = false;"
+      },
+      {
+        "line": 6,
+        "text": "    enabled = true;"
+      },
+      {
+        "line": 7,
+        "text": "    __input_action = undefined;"
+      },
+      {
+        "line": 8,
+        "text": "    __label = \"???\";"
+      },
+      {
+        "line": 9,
+        "text": "    __font = font_get_name(font_munro_32px);"
+      },
+      {
+        "line": 10,
+        "text": "    __sprite_color = undefined;"
+      },
+      {
+        "line": 11,
+        "text": "    __hover_invert_color = true;"
+      },
+      {
+        "line": 12,
+        "text": "    __xScale = 2.8;"
+      },
+      {
+        "line": 15,
+        "text": "    CallbackSet(UnknownEnum.Value_14, function()"
+      },
+      {
+        "line": 16,
+        "text": "    {"
+      },
+      {
+        "line": 17,
+        "text": "        if (oversize)"
+      },
+      {
+        "line": 18,
+        "text": "        {"
+      },
+      {
+        "line": 19,
+        "text": "            __font = font_get_name(font_munro_64px);"
+      },
+      {
+        "line": 20,
+        "text": "            __xScale = 4;"
+      },
+      {
+        "line": 21,
+        "text": "            __yScale = 4;"
+      },
+      {
+        "line": 22,
+        "text": "            Set(\"size\", [__xScale * sprite_get_width(s_button_background), __yScale * sprite_get_height(s_button_background)]);"
+      },
+      {
+        "line": 59,
+        "text": "    }, function(arg0)"
+      },
+      {
+        "line": 60,
+        "text": "    {"
+      },
+      {
+        "line": 61,
+        "text": "        __font = arg0;"
+      },
+      {
+        "line": 62,
+        "text": "    });"
+      },
+      {
+        "line": 63,
+        "text": "    CallbackSet(UnknownEnum.Value_12, function()"
+      },
+      {
+        "line": 64,
+        "text": "    {"
+      },
+      {
+        "line": 76,
+        "text": "        draw_set_colour(_color);"
+      },
+      {
+        "line": 77,
+        "text": "        draw_set_alpha(_alpha);"
+      },
+      {
+        "line": 78,
+        "text": "        draw_set_font_language(language_resolve_font(__font));"
+      },
+      {
+        "line": 79,
+        "text": "        draw_set_halign(1);"
+      },
+      {
+        "line": 80,
+        "text": "        draw_set_valign(1);"
+      },
+      {
+        "line": 81,
+        "text": "        var _label = language_get_string(__label);"
+      },
+      {
+        "line": 101,
+        "text": "        }"
+      },
+      {
+        "line": 102,
+        "text": "        draw_set_alpha(_alpha);"
+      },
+      {
+        "line": 103,
+        "text": "        draw_text((0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, (0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, _label);"
+      },
+      {
+        "line": 104,
+        "text": "        if (__input_action != undefined && !obj_gamepad.last_input_keyboard)"
+      },
+      {
+        "line": 105,
+        "text": "        {"
+      },
+      {
+        "line": 106,
+        "text": "            draw_gamepad_action_button(__input_action, (0.5 * (__drawLeft + __drawRight)) + (string_width(_label) * 4 * 0.5), 0.5 * (__drawTop + __drawBottom), 4, false);"
+      },
+      {
+        "line": 108,
+        "text": "        draw_set_color(_oldColor);"
+      },
+      {
+        "line": 109,
+        "text": "        draw_set_alpha(_oldAlpha);"
+      },
+      {
+        "line": 110,
+        "text": "        draw_set_font_language(_oldFont);"
+      },
+      {
+        "line": 111,
+        "text": "        draw_set_halign(0);"
+      },
+      {
+        "line": 112,
+        "text": "        draw_set_halign(0);"
+      },
+      {
+        "line": 113,
+        "text": "    });"
+      }
+    ],
+    "gml_GlobalScript_scr_draw_text_outlined": [
+      {
+        "line": 1,
+        "text": "function scr_draw_text_outlined(arg0, arg1, arg2, arg3, arg4, arg5, arg6)"
+      },
+      {
+        "line": 2,
+        "text": "{"
+      },
+      {
+        "line": 3,
+        "text": "    var xx = arg0 + global.language_font_offset.x;"
+      },
+      {
+        "line": 4,
+        "text": "    var yy = arg1 + global.language_font_offset.y;"
+      },
+      {
+        "line": 8,
+        "text": "    var s = arg5;"
+      },
+      {
+        "line": 9,
+        "text": "    var o = arg6;"
+      },
+      {
+        "line": 10,
+        "text": "    draw_text_transformed_color(xx + o, yy, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 11,
+        "text": "    draw_text_transformed_color(xx - o, yy, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 12,
+        "text": "    draw_text_transformed_color(xx - o, yy - o, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 13,
+        "text": "    draw_text_transformed_color(xx + o, yy - o, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 14,
+        "text": "    draw_text_transformed_color(xx - o, yy + o, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 15,
+        "text": "    draw_text_transformed_color(xx + o, yy + o, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 16,
+        "text": "    draw_text_transformed_color(xx, yy + o, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 17,
+        "text": "    draw_text_transformed_color(xx, yy - o, t, s, s, 0, c2, c2, c2, c2, 1);"
+      },
+      {
+        "line": 18,
+        "text": "    draw_text_transformed_color(xx, yy, t, s, s, 0, c1, c1, c1, c1, 1);"
+      },
+      {
+        "line": 19,
+        "text": "}"
+      },
+      {
+        "line": 20,
+        "text": ""
+      }
+    ],
+    "gml_GlobalScript_uiClassVideo": [
+      {
+        "line": 30,
+        "text": "        var surf = _video[1];"
+      },
+      {
+        "line": 31,
+        "text": "        var chromasurf = _video[2];"
+      },
+      {
+        "line": 32,
+        "text": "        var drawInYUV = false;"
+      },
+      {
+        "line": 33,
+        "text": "        if (rv == 0 && !global.is_steamdeck && surface_exists(surf))"
+      },
+      {
+        "line": 34,
+        "text": "        {"
+      },
+      {
+        "line": 35,
+        "text": "            if (drawInYUV)"
+      },
+      {
+        "line": 36,
+        "text": "            {"
+      },
+      {
+        "line": 37,
+        "text": "                if (rv == 0 && surface_exists(surf) && surface_exists(chromasurf))"
+      },
+      {
+        "line": 38,
+        "text": "                {"
+      },
+      {
+        "line": 41,
+        "text": "                    var chroma_tex_id = surface_get_texture(chromasurf);"
+      },
+      {
+        "line": 42,
+        "text": "                    texture_set_stage(videochromasampler, chroma_tex_id);"
+      },
+      {
+        "line": 43,
+        "text": "                    gpu_set_texfilter(false);"
+      },
+      {
+        "line": 44,
+        "text": "                    draw_primitive_begin_texture(5, tex_id);"
+      },
+      {
+        "line": 45,
+        "text": "                    draw_vertex_texture(0, 0, 0, 0);"
+      },
+      {
+        "line": 46,
+        "text": "                    draw_vertex_texture(__localRight - __localLeft, 0, 1, 0);"
+      }
+    ]
+  },
+  "ui_files": [
+    {
+      "path": "ZS_vanilla/ui/mm_root.ui",
+      "sha256": "8d20b4eac68d048b3b4728a94efe8a3c8861bb8010664627de36d54000cc4097",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "build UiRoot {"
+        },
+        {
+          "line": 2,
+          "text": "\tltrb = [0, 0, 1920, 1080]"
+        },
+        {
+          "line": 3,
+          "text": ""
+        },
+        {
+          "line": 4,
+          "text": "\t// Background video"
+        },
+        {
+          "line": 5,
+          "text": "\tbuild UiVideo {"
+        }
+      ]
+    },
+    {
+      "path": "ZS_vanilla/ui/mm_sidebar_main.ui",
+      "sha256": "e1170c969b462a761d155cac660da435056a10c339eba70e77dc459fb2d2d74e",
+      "excerpts": [
+        {
+          "line": 21,
+          "text": "\t\t\t// Didn't find any savedata, only offer \"New Game\" as a choice"
+        },
+        {
+          "line": 22,
+          "text": "\t\t\t"
+        },
+        {
+          "line": 23,
+          "text": "\t\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 24,
+          "text": "\t\t\t\toversize = true"
+        },
+        {
+          "line": 25,
+          "text": "\t\t\t\tidentifier = \"new_game\""
+        },
+        {
+          "line": 26,
+          "text": "\t\t\t\tlabel = \"New Game\""
+        },
+        {
+          "line": 27,
+          "text": "\t\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 43,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 44,
+          "text": "\t\t} else {"
+        },
+        {
+          "line": 45,
+          "text": "\t\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 46,
+          "text": "\t\t\t\toversize = true"
+        },
+        {
+          "line": 47,
+          "text": "\t\t\t\tidentifier = \"resume_game\""
+        },
+        {
+          "line": 48,
+          "text": "\t\t\t\tlabel = \"Resume Game\""
+        },
+        {
+          "line": 49,
+          "text": "\t\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 64,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 65,
+          "text": ""
+        },
+        {
+          "line": 66,
+          "text": "\t\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 67,
+          "text": "\t\t\t\tlabel = \"New Game\""
+        },
+        {
+          "line": 68,
+          "text": "\t\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 69,
+          "text": "\t\t\t\tclick = fn {"
+        },
+        {
+          "line": 79,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 80,
+          "text": ""
+        },
+        {
+          "line": 81,
+          "text": "\t\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 82,
+          "text": "\t\t\t\tlabel = \"Load Game\""
+        },
+        {
+          "line": 83,
+          "text": "\t\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 84,
+          "text": "\t\t\t\tclick = fn {"
+        },
+        {
+          "line": 99,
+          "text": "\t\t}"
+        },
+        {
+          "line": 100,
+          "text": ""
+        },
+        {
+          "line": 101,
+          "text": "\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 102,
+          "text": "\t\t\tlabel = \"Settings\""
+        },
+        {
+          "line": 103,
+          "text": "\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 104,
+          "text": "\t\t\tclick = fn {"
+        },
+        {
+          "line": 108,
+          "text": "\t\t}"
+        },
+        {
+          "line": 109,
+          "text": ""
+        },
+        {
+          "line": 110,
+          "text": "\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 111,
+          "text": "\t\t\tlabel = \"Tutorial\""
+        },
+        {
+          "line": 112,
+          "text": "\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 113,
+          "text": "\t\t\tclick = fn {"
+        },
+        {
+          "line": 117,
+          "text": "\t\t}"
+        },
+        {
+          "line": 118,
+          "text": ""
+        },
+        {
+          "line": 119,
+          "text": "\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 120,
+          "text": "\t\t\tlabel = \"Mods\""
+        },
+        {
+          "line": 121,
+          "text": "\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 122,
+          "text": "\t\t\tclick = fn {"
+        },
+        {
+          "line": 127,
+          "text": "\t\t}"
+        },
+        {
+          "line": 128,
+          "text": ""
+        },
+        {
+          "line": 129,
+          "text": "\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 130,
+          "text": "\t\t\tlabel = \"Patch Notes\""
+        },
+        {
+          "line": 131,
+          "text": "\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 132,
+          "text": "\t\t\tclick = fn {"
+        },
+        {
+          "line": 136,
+          "text": "\t\t}"
+        },
+        {
+          "line": 137,
+          "text": ""
+        },
+        {
+          "line": 138,
+          "text": "\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 139,
+          "text": "\t\t\tlabel = \"Credits\""
+        },
+        {
+          "line": 140,
+          "text": "\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 141,
+          "text": "\t\t\tclick = fn {"
+        },
+        {
+          "line": 146,
+          "text": "\t\t}"
+        },
+        {
+          "line": 147,
+          "text": ""
+        },
+        {
+          "line": 148,
+          "text": "\t\tbuild UiTextButton {"
+        },
+        {
+          "line": 149,
+          "text": "\t\t\tlabel = \"Exit\""
+        },
+        {
+          "line": 150,
+          "text": "\t\t\tcaptureClick = \"action\""
+        },
+        {
+          "line": 151,
+          "text": "\t\t\tclick = fn {"
+        },
+        {
+          "line": 165,
+          "text": "\t\t\tx = 416"
+        },
+        {
+          "line": 166,
+          "text": "\t\t\ty = parent.height - 335"
+        },
+        {
+          "line": 167,
+          "text": "\t\t\tfont = \"font_munro_24\""
+        },
+        {
+          "line": 168,
+          "text": "\t\t}"
+        },
+        {
+          "line": 169,
+          "text": "\t}"
+        },
+        {
+          "line": 170,
+          "text": "\telse"
+        },
+        {
+          "line": 177,
+          "text": "\t\t\tx = 400"
+        },
+        {
+          "line": 178,
+          "text": "\t\t\ty = parent.height - 335"
+        },
+        {
+          "line": 179,
+          "text": "\t\t\tfont = \"font_munro_24\""
+        },
+        {
+          "line": 180,
+          "text": "\t\t\tLog(\"Remember to remove this code of Daves. \")"
+        },
+        {
+          "line": 181,
+          "text": "\t\t}"
+        },
+        {
+          "line": 182,
+          "text": "\t}"
+        }
+      ]
+    },
+    {
+      "path": "ZS_vanilla/ui/npc.ui",
+      "sha256": "e900f9d50a85c8a9ffcebc67c2aa8aee937e71170f601099942eebe1f41aeb17",
+      "excerpts": [
+        {
+          "line": 2,
+          "text": "\tidentifier = \"npc root\""
+        },
+        {
+          "line": 3,
+          "text": "\t"
+        },
+        {
+          "line": 4,
+          "text": "\tltrb = [0, 0, 1920, 1080]"
+        },
+        {
+          "line": 5,
+          "text": ""
+        },
+        {
+          "line": 6,
+          "text": "\tcaptureCast = \"pause\""
+        },
+        {
+          "line": 7,
+          "text": "\tclick = fn {"
+        },
+        {
+          "line": 17,
+          "text": "\t\tstretch = true"
+        },
+        {
+          "line": 18,
+          "text": ""
+        },
+        {
+          "line": 19,
+          "text": "\t\tbuild UiText {"
+        },
+        {
+          "line": 20,
+          "text": "\t\t\txy = [\"50%\", \"19%\"]"
+        },
+        {
+          "line": 21,
+          "text": "\t\t\tlabel = NPCDialogueGetName(data.npc_instance)"
+        },
+        {
+          "line": 22,
+          "text": "\t\t\tfont = \"font_munro_64px\""
+        },
+        {
+          "line": 23,
+          "text": "\t\t}"
+        },
+        {
+          "line": 24,
+          "text": ""
+        },
+        {
+          "line": 25,
+          "text": "\t\tbuild UiBox {"
+        }
+      ]
+    },
+    {
+      "path": "ZS_vanilla/ui/npc_right_quest.ui",
+      "sha256": "94fd7e10b4169122d55a454a153622ac52346d59cd92ea16d9be9540813c6ed5",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "\tvar textButton = build UiToggleButton {"
+        },
+        {
+          "line": 5,
+          "text": "\t\tvisible = true"
+        },
+        {
+          "line": 6,
+          "text": "\t\tfont = \"font_munro_32px\""
+        },
+        {
+          "line": 7,
+          "text": "\t\txy = [\"31%\", \"6%\"]"
+        },
+        {
+          "line": 8,
+          "text": "\t\tlabel = \"TEXT\""
+        },
+        {
+          "line": 9,
+          "text": "\t\tactive = false"
+        },
+        {
+          "line": 21,
+          "text": "\tbuild UiToggleButton {"
+        },
+        {
+          "line": 22,
+          "text": "\t\tvisible = true"
+        },
+        {
+          "line": 23,
+          "text": "\t\tfont = \"font_munro_32px\""
+        },
+        {
+          "line": 24,
+          "text": "\t\txy = [\"64%\", \"6%\"]"
+        },
+        {
+          "line": 25,
+          "text": "\t\tlabel = \"OBJECTIVE\""
+        },
+        {
+          "line": 26,
+          "text": "\t\tactive = false"
+        },
+        {
+          "line": 36,
+          "text": "\t}"
+        },
+        {
+          "line": 37,
+          "text": ""
+        },
+        {
+          "line": 38,
+          "text": "\tscrollbox = build UiScrollBoxQuests {"
+        },
+        {
+          "line": 39,
+          "text": "\t\tvisible = true"
+        },
+        {
+          "line": 40,
+          "text": "\t\tltrb = [0, 20, parent.width - 40, \"98%\"]"
+        },
+        {
+          "line": 41,
+          "text": ""
+        },
+        {
+          "line": 42,
+          "text": "\t\tbuild UiText {"
+        },
+        {
+          "line": 43,
+          "text": "\t\t\tDebugBreak()"
+        },
+        {
+          "line": 44,
+          "text": "\t\t\twrap = true"
+        },
+        {
+          "line": 45,
+          "text": "\t\t\twrapWidth = parent.right - parent.left"
+        },
+        {
+          "line": 46,
+          "text": "\t\t\thAlign = \"left\""
+        },
+        {
+          "line": 47,
+          "text": "\t\t\tvAlign = \"top\""
+        },
+        {
+          "line": 48,
+          "text": "\t\t\tfont = \"font_quest_32px\""
+        },
+        {
+          "line": 49,
+          "text": "\t\t\tlabel = \"\""
+        },
+        {
+          "line": 50,
+          "text": "\t\t}"
+        },
+        {
+          "line": 51,
+          "text": ""
+        },
+        {
+          "line": 63,
+          "text": ""
+        },
+        {
+          "line": 64,
+          "text": "\t//UiClick(textButton, \"action\")"
+        },
+        {
+          "line": 65,
+          "text": "\tscrollbox.children[0].label = NPCDialogueGetQuestFull(data.npc_instance, data.npc_quest_index)"
+        },
+        {
+          "line": 66,
+          "text": "}"
+        }
+      ]
+    }
+  ],
+  "shader_names": [
+    "shd_chromatic_aberration_full",
+    "shd_chromatic_aberration_inside",
+    "shd_chromatic_aberration_outside",
+    "shd_colour_changer_ring_inside",
+    "shd_colour_changer_ring_outside",
+    "shd_colour_changer",
+    "shd_crosshair",
+    "shd_emission",
+    "shd_flash_hit_black",
+    "shd_flash_hit_blocked",
+    "shd_flash_hit_glance",
+    "shd_flash_hit",
+    "shd_fog_light",
+    "shd_fog_new",
+    "shd_fog_shadow",
+    "shd_full_alpha",
+    "shd_grass",
+    "shd_gray",
+    "shd_loot_seen",
+    "shd_night_vision_hud",
+    "shd_night_vision",
+    "shd_outline_black",
+    "shd_outline",
+    "shd_props",
+    "shd_radiation",
+    "shd_tree",
+    "shd_videochroma_switch",
+    "shd_water"
+  ],
+  "limits": [
+    "Function references are not direct calls; dynamic dispatch and mods can change state.",
+    "Project flags establish configuration, not every live draw's sampler/blend state.",
+    "Does not measure the user's NPC quest page, PDA, pixel coverage or visual preference."
+  ]
+}

@@ -1,4 +1,4 @@
-"""Compare SDF cache budgets in a prepared external game copy; restore player files."""
+"""Time a menu in an external copy; optionally reproduce the historical all-SDF route."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +17,7 @@ from game_paths import game_directory
 from gmloader import run_gmloader
 
 
-def instrument(source: str, language: str) -> str:
+def instrument(source: str, language: str, all_text_sdf: bool = False) -> str:
     def replace(old: str, new: str) -> None:
         nonlocal source
         if source.count(old) != 1:
@@ -49,6 +49,13 @@ def instrument(source: str, language: str) -> str:
     if (display_get_gui_width() == 1920) global.bf_perf.gui1920++;
     if (display_get_gui_width() == 480) global.bf_perf.gui480++;
     return true;""")
+    if all_text_sdf:
+        replace("function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,\n"
+                "        _xscale, _yscale, _angle, _c1, _c2, _c3, _c4, _alpha) {",
+                "function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,\n"
+                "        _xscale, _yscale, _angle, _c1, _c2, _c3, _c4, _alpha) {\n"
+                "    if (bf_try_draw_sdf(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,\n"
+                "        _c1, _c2, _c3, _c4, _alpha, c_black, 0, 0)) return;")
     return source
 
 
@@ -57,7 +64,7 @@ def hashes(directory: Path) -> dict:
             for p in directory.rglob("*") if p.is_file()}
 
 
-def run(isolated: Path, output: Path, language: str) -> None:
+def run(isolated: Path, output: Path, language: str, all_text_sdf: bool = False) -> None:
     game = game_directory(require_data=True)
     isolated, output = isolated.resolve(), output.resolve()
     if isolated == game.resolve() or isolated.is_relative_to(ROOT):
@@ -86,7 +93,7 @@ def run(isolated: Path, output: Path, language: str) -> None:
             shutil.copytree(ROOT / "dist/better-fonts/mods", isolated / "mods", dirs_exist_ok=True)
             shutil.copytree(game / "GameSpecificData", isolated / "GameSpecificData", dirs_exist_ok=True)
             (isolated / "mods/BetterFonts/runtime.gml").write_text(
-                instrument((ROOT / "src/runtime.gml").read_text(), language))
+                instrument((ROOT / "src/runtime.gml").read_text(), language, all_text_sdf))
             (isolated / "mods/csx/post/better_fonts.csx").write_text(
                 (ROOT / "src/better_fonts.csx").read_text() + "\n"
                 + Path(__file__).with_name("sdf_menu_probe.csx").read_text())
@@ -135,5 +142,7 @@ if __name__ == "__main__":
     parser.add_argument("--isolated-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--language-id", default="chinese_simplified")
+    parser.add_argument("--all-text-sdf", action="store_true",
+                        help="test-only: restore the former ordinary-text SDF route for comparison")
     args = parser.parse_args()
-    run(args.isolated_dir, args.output, args.language_id)
+    run(args.isolated_dir, args.output, args.language_id, args.all_text_sdf)

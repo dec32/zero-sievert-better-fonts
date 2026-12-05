@@ -17,7 +17,7 @@
 
 - 简体中文使用 Noto Sans SC，英文使用 Inter，以六档高分辨率字形配合逻辑缩放绘制；同步处理宽高测量、默认行框和显式行距。
 - 从字体数据选择 hhea 或 OS/2 typo 度量，计算与原版对齐的基线补偿。字段、公式与控制实验见 [字体度量](font-metrics.md)。
-- 目标语言/字体的普通文字与描边共用惰性创建的 SDF 字体和自定义 Windows 着色器；覆盖两个公共描边 helper、NPC 对白淡出、撤离倒计时及两个 UI 描边类。drop shadow 的绘制逻辑保留。语言原句柄用于度量及自定义 shader 等场景的 bitmap 回退。主菜单缓存修复已安装并重新编译，完成 SDF 性能对照与截图检查；其余新增入口尚未全面实机验收，覆盖与边界见 [SDF 实现](font-patching-and-rendering.md#sdf-正文与描边)。
+- 普通正文使用抗锯齿 bitmap 字体；仅描边文字使用独立 SDF 字体和自定义 Windows 着色器，覆盖两个公共描边 helper、NPC 对白淡出、撤离倒计时及两个 UI 描边类。保留字体替换、四倍栅格化、布局和测量补偿，drop shadow 继续使用 bitmap。普通绘制入口不再创建或使用 SDF 字体，覆盖与边界见 [绘制实现](font-patching-and-rendering.md#bitmap-正文与-sdf-描边)。
 - 在两个语言构建入口应用配置，由游戏原有构建器创建、删除动态字体句柄；已知直接字体选择也接入语言解析。
 - GML helper 由 CSX 创建为独立全局脚本。按 CODE 名称和局部结构改写，避免固定资源 ID 与旧版偏移。
 - 保留翻译语言的 CSV、ID 和显示名；不创建翻译、不重建整套内嵌字体 atlas。
@@ -55,10 +55,12 @@
 | 中英文正则规则 | 1080p 原版英文 Inter、中文 Noto 菜单与描边样本通过；启动后新增两个测试 ID，均正确命中并构建六档字体；四组逻辑行高保持原版，未匹配法语回退通过 | [语言规则验证](../research/evidence/windows-language-rules-2026-12-05.txt) |
 | 正则搜索与冲突回退 | 默认规则对前后缀部分匹配；启动后新注册的中英文 ID 构建六档字体；冲突 ID 保留 Silver 并记录日志，空 ID 与法语回退通过；39 项测试含 `re.search` 对照与显式精确覆盖 | [搜索语义验证](../research/evidence/windows-language-search-2026-12-05.json) |
 | 字形采样与地堡名称 | 完成 720p/1080p/1440p 输出检查；1440p 为引擎窗口输出检查，未代表独立显示器验收 | [字号实验记录](../research/evidence/windows-font-sizing-runtime-2026-12-04.txt) |
+| 主菜单与 NPC 任务正文的锐利感 | 只读检查确认原版关闭插值、任务正文继承透明 scroll surface 绘制、菜单按钮单次直接画正文；记录默认混合对 AA 边缘的损伤推导。历史菜单已确认进入 SDF，但其锐利感主因和任务页实际 GPU 状态尚未做画质 A/B；PDA 不在本次观察范围 | [链路分析与实验边界](text-rendering-paths.md#无衬线文字的锐利感)、[静态审计](../research/evidence/text-sampling-static-2026-12-05.json) |
 | 基线与行框 | 两种字体六档原生度量、三种控制字体的表选择验证通过；18 处单行基线差为 0 像素，24 组多行/变换样本最大差为 1 像素 | [结构化数据](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | 高度测量 | 六档单行、默认两行、指定行距两行均与参考字体一致 | [基线实验](../research/evidence/font-baseline-metrics-2026-12-04.json) |
-| SDF 全文字与六个描边入口 | 离线模拟检查绘制/布局与状态恢复；真实 GMLoader 在保留完整 `GameSpecificData` 的标准/颜色别名流程中均完成 builtin/post/写出，并重新读取输出确认六个唯一接入调用；已复现并修复 `#RRGGBB` 导致的倒计时匹配失败。主菜单已完成 runner 性能对照与截图检查；其他新增描边入口仍以编译和离线逻辑验证为主 | [GMLoader 集成验证](build-install-and-test.md#3-检查-gmloader-编译)、[结果](../research/evidence/gmloader-integration-2026-12-05.json) |
-| 先前 SDF 描边实机证据 | 仅覆盖扩展前的两个公共入口及 NPC 淡出：720p/1080p/1440p 对照板、六档度量/状态恢复、语言往返及 1080p 地堡名称与快捷键；不代表当前全文字路径通过 | [先前描边验证](../research/evidence/windows-sdf-outline-2026-12-05.txt) |
+| 正文与描边分流 | 八种普通入口不创建 SDF；建立描边缓存后反复绘制 500 个不同汉字仍为 bitmap。编译输出仅有两个描边适配器调用 SDF 核心，旧全量 SDF 输出会被检查器拒绝。已安装重编译，NPC 任务页性能尚未复测 | [分流验证](../research/evidence/outline-only-sdf-2026-12-05.json) |
+| 六个 SDF 描边入口 | 离线模拟检查绘制/布局与状态恢复；真实 GMLoader 在保留完整 `GameSpecificData` 的标准/颜色别名流程中均完成 builtin/post/写出，并重新读取输出确认六个唯一接入调用；已复现并修复 `#RRGGBB` 导致的倒计时匹配失败。普通文字的 bitmap 分流与 SDF 描边缓存复用已离线验证；其他新增描边入口仍以编译和离线逻辑验证为主 | [GMLoader 集成验证](build-install-and-test.md#3-检查-gmloader-编译)、[结果](../research/evidence/gmloader-integration-2026-12-05.json) |
+| 先前 SDF 描边实机证据 | 仅覆盖扩展前的两个公共入口及 NPC 淡出：720p/1080p/1440p 对照板、六档度量/状态恢复、语言往返及 1080p 地堡名称与快捷键；不代表所有新描边入口均已实机通过 | [先前描边验证](../research/evidence/windows-sdf-outline-2026-12-05.txt) |
 | 通用发布包 | ZIP 顶层为并列的 `INSTALL.md` 与 `mods/`，逐文件与发行目录一致，随包安装说明一致；压缩失败保留旧产物；实际 ZIP 在临时目录完成安装两次、卸载两次，游戏数据及其他 mod 哨兵不变；不代表管理器或 Workshop 端到端通过 | [打包测试](../tests/test_package.py)、[开发验证流程](build-install-and-test.md) |
 | 安装与卸载 | 清单记录安装文件；安装前先预检、卸载，缺失文件和重复卸载可接受；实际发行包在仓库外临时目录完成安装两次、卸载两次，其他 mod 与 data.win 哨兵保持不变 | [安装卸载测试](../tests/test_install.py) |
 | 自动回归 | Python 测试覆盖度量、字体/安装/打包/语言规则，以及 SDF 注入、颜色别名/格式/坐标验证、GMLoader 错误日志与隔离配置检查；SDF 分支检查需要 Node.js/PowerShell。统一入口 `just test` 依次执行回归、构建与真实 loader 集成检查；全程不启动游戏 | [验证流程](build-install-and-test.md) |

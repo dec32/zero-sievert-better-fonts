@@ -79,6 +79,68 @@ surface_height = round(height × settings_get("resolution scaling"))
 
 滚动框的 surface 由 `__uiSurfaceCreate(self, localRight-localLeft, localBottom-localTop)` 创建；普通文本条则创建 `testo_surface_w[i] × string_height_ext(...)` 像素的目标。它们没有一组适用于所有控件的固定像素尺寸。本次没有运行时枚举所有框体实例的实际宽高。
 
+## 无衬线文字的锐利感
+
+用户观察到地堡 NPC 名称改用 SDF 后明显柔和，而主菜单和 NPC 接任务正文在全量 SDF 实验中仍显锐利。以下区分静态事实、公式推导和待实测原因；**没有在用户测试中的游戏上采集 GPU 状态或做画质 A/B，也没有将 PDA 任务详情视为已复现页面。** 当前普通文字已经恢复 bitmap，不能拿当前主菜单截图作为历史全量 SDF 的对照。
+
+### 建字形抗锯齿与缩放过滤是两回事
+
+对固定原版的 3,284 个根 CODE 和项目标志做了只读检查：`GEN8.Interpolate` 与 `OPTN.InterpolatePixels` 均关闭。直接调用扫描没有找到开启线性过滤的游戏代码；`uiClassVideo` 唯一的直接过滤设置是未启用的 YUV 分支中的 `gpu_set_texfilter(false)`。脚本接口表中保存的 API 引用不是执行这些 API 的证据。详见 [静态采样审计](../research/evidence/text-sampling-static-2026-12-05.json)。其他 mod、动态调用和 runner 状态仍可能改变具体绘制时的设置。
+
+原版建字体还关闭了字形 AA。BetterFonts 已开启字形 AA，但普通 [bitmap wrapper](../src/runtime.gml) 没有临时开启线性过滤；SDF wrapper 则在绘制时开启、结束后恢复。两者必须分别检查：[建字形 AA](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_add_enable_aa.htm) 决定字体纹理中的边缘灰阶，[纹理过滤](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/GPU_Control/gpu_set_texfilter.htm) 决定缩放时如何取样。
+
+因此“四倍字号 + 0.25 缩放”只保证提供更细的字形纹理，**并不自动执行超采样平均**。最近邻缩小会跳过源纹素，已有的 AA 边缘也可能被跳过。线性过滤改善相邻纹素间的插值，但一次双线性采样同样不等于对整个缩小 footprint 求面积平均。这是当前 bitmap 正文的明确风险，不能用于解释已经在线性过滤下直接绘制的历史 SDF 主菜单。
+
+假定 16:9 GUI 铺满同尺寸输出、文字局部缩放为 1，当前 `font_scale=0.25`：
+
+| 路径 | 720p 字形纹素到输出的倍率 | 1080p 倍率 | 含义 |
+| --- | ---: | ---: | --- |
+| 地堡 NPC 名称，480×270 GUI | 2/3 | 1 | 字形纹理接近最终输出尺寸 |
+| 主菜单，1920×1080 GUI | 1/6 | 1/4 | 大幅缩小字形；不能仅凭源纹理较大推断画质 |
+| 任务滚动框内的文字 | 先约 1/4 到局部 surface | 先约 1/4 到局部 surface | 再随 UI 合成；实际矩阵、viewport 和 surface 尺寸仍需运行时核对 |
+
+这是几何倍率，不是字形的实际墨迹高度。GUI 只定义虚拟坐标，并不证明整个 GUI 先渲染到一张固定 1920×1080 的图片；直接绘制的主菜单尤其不能据此臆造一层全屏缩放 surface。
+
+### NPC 名称同时换了轮廓算法
+
+地堡名称使用档位 0 和八方向描边 helper。原算法除了横纵偏移 `o`，还使用 `(±o, ±o)`，对角副本位移长度为 `sqrt(2) × o`；它不是恒定半径的圆形外扩。1080p 下 `o=1` 对应横纵 4 输出像素，对角副本约 5.66 像素，轮廓的方向差异相当可见。
+
+SDF 改为等距离阈值外扩，保留横纵逻辑半径，同时改变了转角和斜边的形状。这部分改善来自描边几何，不能全部归功于正文 AA。原版 `class_ui_text_button` 的菜单标签只画一次正文；NPC 任务的 `UiText` 默认 `outlineThickness=0、dropShadow=false`，两者没有相同的旧轮廓可供改善。任务使用 `font_quest_32px`（档位 4），菜单普通/oversize 按钮分别使用档位 4/5；也不是同一档位同屏幕字号的对照。
+
+### 任务滚动框会再次损伤半透明边缘
+
+`npc_right_quest.ui` 的正文由 `UiScrollBoxQuests` 承载。该类只覆写 Step，继承 `uiClassScrollBox` 的 Draw：
+
+```gml
+surface_set_target(__surface);
+draw_clear_alpha(0, 0);
+// children 在透明黑 surface 上绘制，包含任务 UiText。
+surface_reset_target();
+draw_surface(__surface, __drawLeft, __drawTop);
+```
+
+这一段没有设置分别处理 RGB/alpha 的混合方式，也没有为最终 `draw_surface` 开启过滤。SDF wrapper 自己恢复过滤后，后续合成仍使用进入它之前的状态。
+
+按 GameMaker 默认 `bm_normal`，一枚不与其他图元重叠、颜色为白色且覆盖率为 `a` 的边缘像素，写入透明黑 surface 后得到 `RGB=a、alpha=a²`，再以默认方式画到黑色背景，白色贡献变为 `a³`。例如 `a=0.5`，直接画应贡献 0.5，经过这条路径只贡献 0.125；不透明内部 `a=1` 不变。边缘灰阶被压暗，外观会更细、更硬。此处是默认状态下的公式推导，不是对真实任务页像素的测量；重叠、背景和透明度会改变具体数值。[官方 surface 文档](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/Surfaces.htm)明确说明了 alpha 平方，完整推导与预乘方案见 [混合指南](https://manual.gamemaker.io/monthly/en/Additional_Information/Guide_To_Using_Blendmodes.htm)。
+
+这条链路作用于 bitmap 和 SDF 输出：SDF 只是生成了一份更好的半透明边缘，后续仍可能损伤它。低于 1080p 时，局部 surface 还需要随 GUI 缩小；shader 的导数只看当前渲染目标，不知道稍后还有一次缩放。若合成使用最近邻，已经生成的细灰阶也可能丢失。后者需要结合实际 surface 与矩阵测量，不能仅凭 GUI 数字认定损伤程度。
+
+### 历史 SDF 主菜单仍锐利的结论边界
+
+主菜单按钮是直接绘制路径，不经过任务滚动框；不能把上述 alpha 问题套在它身上。[菜单性能探针](../research/evidence/windows-sdf-menu-performance-2026-12-05.json)已经记录每帧 17 次成功的 SDF 调用，排除了“整个菜单从未进入 SDF”的解释，但没有逐标签比较边缘像素。
+
+当前 [HLSL](../src/outline.hlsl) 使用 `aa=0.5*fwidth(distance)` 和 `smoothstep(-aa,aa,distance)`。按照 [HLSL 导数定义](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-fwidth)，它为当前目标提供约一个像素量级的边缘过渡，目标是清楚的抗锯齿边缘，而不是随字号扩大柔化范围。轴对齐、单位距离梯度的例子中，距离 `-0.25/+0.25` 像素对应 alpha `0.15625/0.84375`；理想直边面积覆盖的线性 ramp 则为 `0.25/0.75`。这种 `smoothstep` 本身具有较强的边缘对比，但还不足以证明它就是用户所见主菜单锐利感的主因。
+
+因此目前可以确认描边几何、缩小倍率与任务 surface 混合的差异，**尚不能把历史主菜单 SDF 的观感归结为单一故障**。小字的实际输出尺寸、取样相位和当前 AA 曲线需要同字号对照；SDF 并不保证所有 UI 正文都比已有的 AA bitmap 更柔和。增大 SDF 字形缓存页只处理持续重建的性能问题，不改变这些采样或混合步骤。
+
+### 下一次受控实验
+
+优先比较同一字体、同一屏幕墨迹尺寸、同一位置的 bitmap 最近邻 / bitmap 线性 / SDF，不混入不同描边、字号或布局变化。分别测主菜单直接绘制与 NPC 任务滚动框，记录有效字体、SDF 成功/回退、sampler、RGB/alpha blend factors、目标 surface/viewport、GUI 和输出尺寸，在 720p 与 1080p 做像素对照。
+
+任务框再单独比较原合成与成对的预乘 alpha 流程：写入时 `gpu_set_blendmode_ext_sepalpha(bm_src_alpha,bm_inv_src_alpha,bm_one,bm_inv_src_alpha)`，合成时 `gpu_set_blendmode_ext(bm_one,bm_inv_src_alpha)`，并恢复所有调用者状态。仅改写入的 alpha 或仅改合成一端都不是完整修复；嵌套 surface、子控件自定义 shader/混合、父层透明度也要纳入验证。需要缩放时，再独立测试文字 surface 的线性过滤。直接主菜单则独立对照 AA ramp，不能靠修滚动框解决。
+
+这些是研究实验方向，尚未写入生产渲染器。不应开启全局纹理过滤而影响像素美术，也不应为验证画质重新全面启用 SDF。静态审计的复现命令见 [只读工具](../research/tools/inspect_text_sampling.ps1)；它不启动游戏，不读写玩家文件。
+
 ## 扫描范围
 
 扫描 3,284 个根 CODE，选择 308 个反编译；174 个原生文字调用分布在 58 个根中，包括描边副本、调试和遗留分支，不等于可见字符串数。34 个 GUI 尺寸设置分布在 16 个根中。117 个 UI 文件中，排除整行注释后有 88 个文件包含 367 个指定文本类声明；词法统计不代表运行次数。

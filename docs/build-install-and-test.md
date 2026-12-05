@@ -119,7 +119,7 @@ just test
 
 驱动分别运行标准流程及 `draw_set_colour` → `draw_set_color` 等价别名夹具，保留真实 builtin、post、写出与 sanity check 阶段。每次都要求补丁明确执行完成、六个描边根匹配、没有提前的错误/警告；即使出现 `All good` 或 loader 返回 0，任何脚本错误仍会失败。唯一容许的非零退出是全部成功阶段之后、重定向控制台引起的已知 `Console.ReadKey` 错误，其他错误仍拒绝。
 
-写出后，复用 [检查工具](../research/tools/check_font_patch.ps1)的 `-PatchedData` 模式重新读取 `data.win`，确认 SDF helper 存在且六个描边根各有一次接入调用；不以日志代替序列化结果验证。需要 Windows、本机 loader 及可加载其依赖的 PowerShell，无研究 Python 环境依赖。结果与日志保存在 `.cache/gmloader-tests/`，成功时清理临时游戏数据，失败时保留隔离目录；`--keep-sandbox` 可保留成功副本。
+写出后，复用 [检查工具](../research/tools/check_font_patch.ps1)的 `-PatchedData` 模式重新读取 `data.win`，确认 SDF helper 存在、六个描边根各有一次接入调用，且运行时只有两个描边适配器调用 SDF 绘制核心，普通正文没有接入；不以日志代替序列化结果验证。需要 Windows、本机 loader 及可加载其依赖的 PowerShell，无研究 Python 环境依赖。结果与日志保存在 `.cache/gmloader-tests/`，成功时清理临时游戏数据，失败时保留隔离目录；`--keep-sandbox` 可保留成功副本。
 
 这项检查不会运行安装器或启动游戏，能在玩家游戏运行时检查仓库构建包，但不证明字体实际画面或完整游戏流程通过。输入、旧版失败和修复结果见 [GMLoader 集成证据](../research/evidence/gmloader-integration-2026-12-05.json)。
 
@@ -172,10 +172,12 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 先按隔离流程准备外部副本并关闭游戏，构建当前发行包，再运行：
 
 ```powershell
-research/.venv/Scripts/python.exe research/tools/run_sdf_menu_probe.py --isolated-dir "$testDir" --output .cache/sdf-performance/chinese
+research/.venv/Scripts/python.exe research/tools/run_sdf_menu_probe.py --isolated-dir "$testDir" --all-text-sdf --output .cache/sdf-performance/chinese
 # 英文对照
-research/.venv/Scripts/python.exe research/tools/run_sdf_menu_probe.py --isolated-dir "$testDir" --language-id english --output .cache/sdf-performance/english
+research/.venv/Scripts/python.exe research/tools/run_sdf_menu_probe.py --isolated-dir "$testDir" --all-text-sdf --language-id english --output .cache/sdf-performance/english
 ```
+
+`--all-text-sdf` 仅在测试副本中恢复先前的普通正文 SDF 路径，用于复现历史缓存问题；生产代码只对描边使用 SDF。不加此参数可检查当前生产绘制，普通菜单文字的 SDF 调用应为零。
 
 [驱动](../research/tools/run_sdf_menu_probe.py)只对隔离副本加入 [计时钩子](../research/tools/sdf_menu_probe.csx)与 [菜单探针](../research/tools/sdf_menu_probe.gml)，使用完整 `GameSpecificData`。先以 2048 页预热 40 帧，随后每 20 帧依次使用原生页预算、2048、原生预算、生产策略；阶段转换时释放 SDF 句柄以便按新预算重建。比较每阶段最后 10 帧，避免冷建字形和切换开销。探针保持游戏本来的 GUI 设置，记录 `delta_time`、菜单 Draw 耗时、SDF 调用耗时、每档调用次数/耗时、GUI 宽高以及字体创建事件。两次原生预算阶段用于排除一次性预热的影响；`delta_time` 含完整帧间隔，不等同于 GPU 专项计时。
 

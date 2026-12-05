@@ -87,10 +87,14 @@ const wrappers = [
     ['bf_draw_text_ext_transformed_color', [10, 20, 'sample', 30, 12, 2, 3, 90, ...corners, 0.4]],
 ];
 for (const [name, args] of wrappers) {
-    check(name + ' uses SDF and restores state', () => {
-        const before = { ...state }; ctx[name](...args); renderedOnce(before);
-        assert.equal(uniforms.bf_distance[0], 0);
-        assert.equal(uniforms.bf_border[3], 0);
+    check(name + ' uses bitmap without creating SDF fonts', () => {
+        const before = { ...state }; ctx[name](...args);
+        assert.equal(draws.length, 1);
+        assert.equal(draws[0].state.font, before.font);
+        assert.equal(draws[0].state.shader, -1);
+        assert.equal(fonts.size, 6);
+        assert.deepEqual(uniforms, {});
+        assert.deepEqual(state, before);
         if (name.endsWith('_color')) {
             assert.deepEqual(draws[0].args.slice(8, 12), corners);
             assert.equal(draws[0].args[12], 0.4);
@@ -152,11 +156,11 @@ check('zero scale rejects before mutating state', () => {
     assert.deepEqual(state, before);
 });
 check('all six slots cache SDF and release on rebuild', () => {
-    for (let i = 0; i < 6; i++) { state.font = 100 + i; ctx.bf_draw_text(0, 0, 'line'); }
+    for (let i = 0; i < 6; i++) { state.font = 100 + i; ctx.bf_try_draw_outline(0, 0, 'line', 1, 0, 1, 1, 1, 1); }
     assert.equal(fonts.size, 12);
     ctx.bf_release_outline_fonts(); assert.equal(fonts.size, 6);
     assert.equal(ctx.global.better_fonts_outline_fonts.every(f => f === -1), true);
-    state.font = 100; ctx.bf_draw_text(0, 0, 'line'); assert.equal(fonts.size, 7);
+    state.font = 100; ctx.bf_try_draw_outline(0, 0, 'line', 1, 0, 1, 1, 1, 1); assert.equal(fonts.size, 7);
 });
 check('measurement still uses language-owned handles', () => {
     ctx.bf_draw_text(0, 0, 'line');
@@ -164,7 +168,7 @@ check('measurement still uses language-owned handles', () => {
     assert.equal(ctx.bf_string_height('line'), 20);
 });
 check('SDF creation restores AA and reuses same font', () => {
-    ctx.bf_draw_text(0, 0, 'line'); ctx.bf_try_draw_outline(0, 0, 'line', 1, 0, 1, 1, 1, 1);
+    ctx.bf_try_draw_outline(0, 0, 'line', 1, 0, 1, 1, 1, 1); ctx.bf_try_draw_outline(0, 0, 'line', 1, 0, 1, 1, 1, 1);
     assert.equal(fonts.size, 7); assert.equal(state.aa, false);
     assert.equal(draws[0].state.font, draws[1].state.font);
 });
@@ -188,5 +192,15 @@ check('failed SDF font allocation restores cache size and AA', () => {
     try { assert.equal(ctx.bf_outline_font(4), -1); }
     finally { ctx.font_add = original; }
     assert.deepEqual(state, before);
+});
+check('long ordinary text remains bitmap after an outline warms the SDF cache', () => {
+    ctx.bf_try_draw_outline(0, 0, 'title', 1, 0, 1, 1, 1, 1);
+    const outlineFont = draws[0].state.font;
+    const longText = Array.from({ length: 500 }, (_, i) => String.fromCharCode(0x4e00 + i)).join('');
+    for (let i = 0; i < 10; i++) ctx.bf_draw_text_ext(0, 0, longText, -1, 400);
+    assert.equal(fonts.size, 7);
+    assert.notEqual(outlineFont, 100);
+    assert.equal(draws.slice(1).every(draw => draw.state.font === 100 && draw.state.shader === -1), true);
+    assert.equal(ctx.bf_outline_font(0), outlineFont);
 });
 process.stdout.write(JSON.stringify({ checks }));

@@ -165,7 +165,7 @@ research/.venv/Scripts/python.exe research/tools/analyze_font_metrics.py --raste
 ```text
 预检字体资源与生成配置
 → 在安全时机应用方案并重建六档字体
-→ 清理正文与描边共用的 SDF 句柄及相关缓存
+→ 清理描边专用 SDF 句柄及相关缓存
 → 刷新受影响 UI 的字体引用、宽高测量、换行与布局
 → 保存成功应用的方案 ID
 ```

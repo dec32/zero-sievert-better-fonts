@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-05",
+  "scope": "Ordinary text reverted to bitmap; only outline adapters enter SDF. No NPC task screen was launched in this verification.",
+  "source_sha256": {
+    "src\\runtime.gml": "1077b0adf13b66baf20d8894aa31d0ad106d582b0b9b03155d393e5d9ac7ac21",
+    "tests\\support\\sdf_runtime.js": "f207f598fbf7d37688d969bfdca0f3e102692bb0a3926ef1b14fc9ecfb06604f",
+    "research\\tools\\check_font_patch.ps1": "d31947258e71a0879be04c862fd085cd644652918366ae53ea40a52d95610197"
+  },
+  "python_tests": 54,
+  "offline_render_checks": 25,
+  "contracts": [
+    "All eight ordinary wrappers draw bitmap without allocating an SDF font.",
+    "Drawing ten 500-distinct-CJK-character paragraphs after an SDF outline still uses the bitmap handle.",
+    "Outline adapters preserve layout, color/alpha, cache reuse and render-state restoration."
+  ],
+  "serialized_output": {
+    "verified": true,
+    "mode": "serialized_output",
+    "required_helpers": [
+      "gml_Script_bf_try_draw_sdf",
+      "gml_Script_bf_try_draw_ui_outline",
+      "gml_Script_bf_draw_text_ext_transformed_color"
+    ],
+    "sdf_dispatches": 2,
+    "outline_roots": [
+      "gml_GlobalScript_scr_draw_text_outlined",
+      "gml_GlobalScript_scr_draw_text_outlined_ext",
+      "gml_Object_obj_npc_draw_text_Draw_0",
+      "gml_Object_obj_extraction_point_Draw_64",
+      "gml_GlobalScript_class_ui_text",
+      "gml_GlobalScript_class_ui_text_action"
+    ],
+    "wrote_game_data": false
+  },
+  "negative_control": "The previous installed all-text-SDF data was rejected: Expected two outline SDF dispatches, found 3.",
+  "isolated_loader_cases": [
+    "standard",
+    "color-alias"
+  ],
+  "installed_and_recompiled": true,
+  "game_started": false
+}

@@ -41,6 +41,39 @@ class InstallTests(unittest.TestCase):
                  json.dumps({"languages": {"test": {"font": font}}}))
         self.put(self.package, font)
 
+    def test_command_preflights_loader_then_installs_and_compiles(self):
+        events = []
+        with patch.object(sys, 'argv', ['install.py']), \
+             patch('install.game_directory', return_value=self.game), \
+             patch('install.preflight_gmloader', side_effect=lambda game: events.append('preflight')), \
+             patch('install.install', side_effect=lambda game: events.append('install') or 6), \
+             patch('install.run_gmloader', side_effect=lambda game: events.append('compile')), \
+             patch('builtins.print'):
+            install.main()
+        self.assertEqual(events, ['preflight', 'install', 'compile'])
+
+    def test_command_does_not_install_when_loader_is_missing(self):
+        with patch.object(sys, 'argv', ['install.py']), \
+             patch('install.game_directory', return_value=self.game), \
+             patch('install.preflight_gmloader', side_effect=ValueError('GMLoader is missing')), \
+             patch('install.install') as deploy, patch('install.run_gmloader') as compile_game, \
+             patch('sys.stderr'):
+            with self.assertRaises(SystemExit) as error:
+                install.main()
+        self.assertEqual(error.exception.code, 1)
+        deploy.assert_not_called()
+        compile_game.assert_not_called()
+
+    def test_command_reports_loader_failure(self):
+        with patch.object(sys, 'argv', ['install.py']), \
+             patch('install.game_directory', return_value=self.game), \
+             patch('install.preflight_gmloader'), patch('install.install', return_value=6), \
+             patch('install.run_gmloader', side_effect=RuntimeError('script failed')), \
+             patch('builtins.print'), patch('sys.stderr'):
+            with self.assertRaises(SystemExit) as error:
+                install.main()
+        self.assertEqual(error.exception.code, 1)
+
     def test_upgrade_removes_previous_paths_and_uninstall_is_repeatable(self):
         other = self.put(self.game, "mods/csx/post/other.csx", "other mod")
         untracked = self.put(self.game, uninstall.PRIVATE + "/user-note.txt", "keep")

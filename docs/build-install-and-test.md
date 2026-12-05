@@ -13,7 +13,9 @@
 .venv/Scripts/python.exe tools/install.py
 ```
 
-随后在游戏目录运行 GMLoader，确认 `Finished executing 'better_fonts.csx'` 且没有补丁异常，再启动游戏。`install.py` 跳过发行包根目录的 `INSTALL.md`，只部署模组文件；它预检发行包与目标路径，先卸载上次安装，再记录清单并复制发布包；不负责重编译或启动。
+`just install` 依次构建、部署并自动在目标游戏目录运行 GMLoader；直接运行 `tools/install.py` 也会在部署后自动编译。命令先检查 GMLoader 可用，再预检发行包与目标路径、卸载上次安装、记录清单并复制模组文件，跳过发行包根目录的 `INSTALL.md`。缺少 loader 时不会先删除旧安装。
+
+自动编译与集成测试共用 [GMLoader 执行与日志检查](../tools/gmloader.py)，要求补丁明确执行完成且没有提前错误，不能以 `All good` 代替成功。执行期间临时设置 `AutoGameStart=false`，结束或失败后按原字节恢复 INI，不自动启动游戏；保留其他配置。编译失败时命令返回非零，保留已部署文件和游戏目录中的 `GMLoader.log`，不宣称安装生效。
 
 构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、编译后的 shader、Noto Sans SC 与 Inter 字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe tools/game_paths.py`。
 
@@ -57,12 +59,29 @@ just uninstall
 以下示例为 Windows PowerShell，在仓库根目录运行。回归测试及配置生成器依赖 FontTools，安装方法见 [字体配置指南](font-configuration.md#准备依赖)；构建同样使用 FontTools 计算配置。
 
 ```powershell
-.venv/Scripts/python.exe -m unittest discover -s tests -v
-.venv/Scripts/python.exe tools/build.py
+just test
 git diff --check
 ```
 
-测试读取已保存的 Windows 字体度量，并在临时目录中核对字体缓存、构建、ZIP 根路径与逐文件内容、随包安装说明、压缩失败时保留旧产物、升级安装、重复卸载、故障恢复、缺失文件及路径隔离。它们不执行 GML，不证明 GMLoader 编译或游戏画面通过。
+`just test` 依次运行回归测试、构建发行包、执行真实 GMLoader 的隔离编译与输出检查；任一阶段失败立即停止，全程不安装或启动游戏。需要本机游戏、匹配原版备份、GMLoader 和 PowerShell，详细过程见 [GMLoader 编译检查](#3-检查-gmloader-编译)。
+
+回归测试读取已保存的 Windows 字体度量，并在临时目录中核对字体缓存、构建、ZIP 根路径与逐文件内容、随包安装说明、压缩失败时保留旧产物、升级安装、重复卸载、故障恢复、缺失文件及路径隔离。若只需离线回归，可直接运行 `.venv/Scripts/python.exe -m unittest discover -s tests -v`；该部分不执行 GML，也不证明游戏画面通过。
+
+### 离线 SDF 检查
+
+[SDF 回归](../tests/test_sdf.py)使用 Node.js 执行生产 GML 渲染函数的兼容语法子集，mock 原生绘制函数，检查八种入口、换行/行距、旋转/缩放、四角颜色、透明度、缓存和状态恢复；这不是真实 runner 或 GPU 执行。PowerShell 直接编译/执行生产 CSX 中的纯 C# 描边改写函数，检查完整绘制组接入、结构不匹配拒绝、成功时跳过原绘制及 dropShadow 优先级。缺少 Node.js/PowerShell 时对应测试明确跳过。
+
+在 Windows PowerShell 中，还可使用本机 GMLoader 随附的编译库，对匹配的原版输入运行完整的内存编译检查：
+
+```powershell
+.venv/Scripts/python.exe tools/build.py
+pwsh -NoProfile -File research/tools/check_font_patch.ps1 `
+  -OriginalData 'D:\ZERO Sievert\backup.win' `
+  -LibraryDirectory 'D:\ZERO Sievert\mods\lib' `
+  -PackageDirectory dist/better-fonts
+```
+
+该工具读取数据与依赖，执行完整生产 CSX，将修改仅保存在内存，并检查六个描边根中各有一次接入调用。它不运行 GMLoader、不调用 `UndertaleIO.Write`、不安装模组、不启动游戏，也不访问玩家目录；编译诊断留在 `.cache/font-patch-check/`。独立 PowerShell 宿主不保证与 GMLoader 的 `GameSpecificData` 加载环境一致，不能代替 `just test` 的真实流程检查。结果与覆盖边界见 [离线结果](../research/evidence/sdf-offline-2026-12-05.json)。全 SDF 的画面、真实 surface 合成与实际 GPU 状态仍需在允许启动隔离游戏后另行验收。
 
 构建只写入 `dist/` 中的发行目录和 ZIP，重新计算配置，不覆盖 `src/`。如需单独检查计算结果，可以写到仓库外：
 
@@ -86,6 +105,23 @@ $env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 `install.py` 可以复制发布包，但目标目录须已存在并含 `data.win`。源配置、游戏数据和输出目录的职责保持不变。
 
 ## 3. 检查 GMLoader 编译
+
+发布前运行完整检查：
+
+```powershell
+just test
+# 单独排查 GMLoader 时，先构建，再直接调用驱动：
+.venv/Scripts/python.exe tools/build.py
+.venv/Scripts/python.exe tests/check_gmloader.py
+```
+
+[集成驱动](../tests/check_gmloader.py)从本机安装只读复制 loader、完整 `GameSpecificData`、原有 builtin/after 和 ZERO Sievert 支持脚本、匹配原版 `backup.win` 与当前发行包到新建临时目录，不复制游戏可执行文件或玩家数据。`GameSpecificData` 是反编译环境的一部分，不能省略：其中类型定义会将整数颜色输出成 `#RRGGBB` 或具名常量；缺失时的通过结果不代表真实安装流程。报告记录定义文件 hash，回归测试检查该目录被完整保留。测试副本固定 `AutoGameStart=false`、`AutoDeleteBackup=false`、`CheckHash=true`，禁用转换/isolated-mod 模式，拒绝越界配置路径。
+
+驱动分别运行标准流程及 `draw_set_colour` → `draw_set_color` 等价别名夹具，保留真实 builtin、post、写出与 sanity check 阶段。每次都要求补丁明确执行完成、六个描边根匹配、没有提前的错误/警告；即使出现 `All good` 或 loader 返回 0，任何脚本错误仍会失败。唯一容许的非零退出是全部成功阶段之后、重定向控制台引起的已知 `Console.ReadKey` 错误，其他错误仍拒绝。
+
+写出后，复用 [检查工具](../research/tools/check_font_patch.ps1)的 `-PatchedData` 模式重新读取 `data.win`，确认 SDF helper 存在且六个描边根各有一次接入调用；不以日志代替序列化结果验证。需要 Windows、本机 loader 及可加载其依赖的 PowerShell，无研究 Python 环境依赖。结果与日志保存在 `.cache/gmloader-tests/`，成功时清理临时游戏数据，失败时保留隔离目录；`--keep-sandbox` 可保留成功副本。
+
+这项检查不会运行安装器或启动游戏，能在玩家游戏运行时检查仓库构建包，但不证明字体实际画面或完整游戏流程通过。输入、旧版失败和修复结果见 [GMLoader 集成证据](../research/evidence/gmloader-integration-2026-12-05.json)。
 
 从隔离目录运行 loader，检查具体补丁日志：
 
@@ -131,6 +167,20 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 
 可选设置 `ZS_OUTLINE_PROBE_BUNKER=1` 后再编译探针，会在对照板完成后恢复当前存档，生成地堡截图及实际使用的 SDF 档位，再自动退出。该模式会进入游戏的正常自动保存路径，必须先备份玩家目录，结束后恢复并核对全部文件 hash。
 
+### 主菜单 SDF 性能探针
+
+先按隔离流程准备外部副本并关闭游戏，构建当前发行包，再运行：
+
+```powershell
+research/.venv/Scripts/python.exe research/tools/run_sdf_menu_probe.py --isolated-dir "$testDir" --output .cache/sdf-performance/chinese
+# 英文对照
+research/.venv/Scripts/python.exe research/tools/run_sdf_menu_probe.py --isolated-dir "$testDir" --language-id english --output .cache/sdf-performance/english
+```
+
+[驱动](../research/tools/run_sdf_menu_probe.py)只对隔离副本加入 [计时钩子](../research/tools/sdf_menu_probe.csx)与 [菜单探针](../research/tools/sdf_menu_probe.gml)，使用完整 `GameSpecificData`。先以 2048 页预热 40 帧，随后每 20 帧依次使用原生页预算、2048、原生预算、生产策略；阶段转换时释放 SDF 句柄以便按新预算重建。比较每阶段最后 10 帧，避免冷建字形和切换开销。探针保持游戏本来的 GUI 设置，记录 `delta_time`、菜单 Draw 耗时、SDF 调用耗时、每档调用次数/耗时、GUI 宽高以及字体创建事件。两次原生预算阶段用于排除一次性预热的影响；`delta_time` 含完整帧间隔，不等同于 GPU 专项计时。
+
+探针不进入存档，启动前备份玩家目录，结束后恢复并核对全部文件 hash。120 帧结束后自动退出，保存默认页与生产策略的截图、JSON 及编译日志；重新编译隔离数据移除测试 CODE。菜单新闻内容和帧同步会影响帧间隔，不能把一次菜单结果推广为所有语言、文本、分辨率或设备均已通过。完整截图与逐帧原始结果留在 `.cache/`，小型汇总在 [性能证据](../research/evidence/windows-sdf-menu-performance-2026-12-05.json)。
+
 ### 中英文与晚注册语言探针
 
 在已备份玩家目录的隔离副本中，将 [language_probe.csx](../research/tools/language_probe.csx) 复制为 `mods/csx/post/zz_language_probe.csx`，设置 `ZS_LANGUAGE_PROBE_GML` 为 [language_probe.gml](../research/tools/language_probe.gml) 的绝对路径，运行 GMLoader 并确认 `[language-probe] test-only runtime hooks installed`。此轮仅启用这一种运行探针；启动方式和进程路径检查同上。
@@ -140,6 +190,19 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 检查结果后恢复玩家目录及全部文件 hash，移除测试 CSX，重新编译并检查最终数据中没有 `bf_language_probe` CODE。完整截图和临时数据留在仓库外，必要的小型结果与结论保存在 `research/evidence/`。
 
 测试结束后核对正常退出和玩家文件恢复，归档必要日志/度量，移除发布包中的临时 helper、启动跳过和截图钩子。完整运行产物留在仓库外，仓库只保存必要的输入标识、文本证据和小型度量数据。
+
+### AI until 字段回归
+
+在已准备完整游戏资源、匹配原版 `backup.win` 和 GMLoader 的仓库外隔离副本中，关闭游戏，设置 `AutoGameStart=false`、`CheckHash=true`，移除其他实验探针，先构建发行包，再运行：
+
+```powershell
+.venv/Scripts/python.exe tools/build.py
+python research/tools/run_ai_until_probe.py --isolated-dir 'D:\isolated-zero-sievert'
+```
+
+[驱动](../research/tools/run_ai_until_probe.py)将 [CSX 探针](../research/tools/ai_until_probe.csx)临时追加到隔离副本中的生产入口，直接复用 `PatchUntilMembers` 编译 [GML 回归](../research/tools/ai_until_probe.gml)，再启动游戏。10 项断言覆盖实际 `__ai_human_can_search` 的截止时间前/等于/后、阻塞及知识条件，以及嵌套字段和数组内结构体的读取、赋值、比较和原字段更新。结果保存到隔离目录的 `ai-until-result.json`；失败、超时或缺失结果均报错。测试不加载玩家存档，运行前备份玩家目录并在结束时恢复文件。
+
+驱动会在结束时移除 CSX 中的测试钩子，但已生成的隔离 `data.win` 仍含探针，必须重新编译后才能用于其他测试。不要将其复制回正式游戏或发行包。该检查需要真实 Windows runner 与游戏数据，不属于普通离线 unittest。旧 accessor 实现会在第一个断言前复现 `unable to convert string "until" to int64`；修复版通过 10 项，见 [原始结果](../research/evidence/windows-ai-until-2026-12-05.json)。此证据不代替完整战局与全部 AI 分支验收。
 
 ## 6. 证据与文档更新
 

@@ -195,9 +195,9 @@ function bf_text_sep(_sep, _slot) {
         / _bf.font_scale[_slot];
 }
 
-// Separate handles keep ordinary bitmap text and its cached glyphs unchanged.
-// The game's builder owns the source fonts; discard our lazy copies whenever
-// that builder completes, including when switching away from a target language.
+// All supported text draws use these SDF handles. Keep the language-owned
+// bitmap handles for layout measurement and custom-shader/unsupported fallback.
+// Discard lazy copies whenever the language builder completes.
 function bf_release_outline_fonts() {
     for (var _i = 0; _i < array_length(global.better_fonts_outline_fonts); _i++) {
         var _font = global.better_fonts_outline_fonts[_i];
@@ -212,7 +212,16 @@ function bf_outline_font(_slot) {
     var _bf = bf_settings();
     var _aa = font_add_get_enable_aa();
     font_add_enable_aa(_bf.antialias);
+    // SDF cache misses regenerate expensive distance fields. The default 1024
+    // page thrashes on the menu's larger CJK labels at our 4x raster sizes.
+    // Budget a power-of-two page by raster size, without changing GUI/layout.
+    var _old_page_size = font_texture_page_size;
+    var _page_size = 1024;
+    while (_page_size < _bf.font_raster_sizes[_slot] * 16 && _page_size < 4096)
+        _page_size *= 2;
+    font_texture_page_size = max(_old_page_size, _page_size);
     _font = font_add(_bf.font, _bf.font_raster_sizes[_slot], false, false, 32, 9467);
+    font_texture_page_size = _old_page_size;
     font_add_enable_aa(_aa);
     if (_font == -1 || !font_exists(_font)) return -1;
     font_enable_sdf(_font, true);
@@ -221,19 +230,18 @@ function bf_outline_font(_slot) {
     return _font;
 }
 
-// x/y already include the original helper's language offsets. o is a distance
-// in caller coordinates, independent of s: undo both s and our font scale when
-// converting it into an SDF texture distance. Never normalize it to screen pixels.
-function bf_try_draw_outline(_x, _y, _text, _color, _outline_color, _s, _o,
-        _alpha, _outline_alpha) {
+// Coordinates already include the caller's language offsets. This is the only
+// SDF draw implementation: ordinary text uses radius zero, outlines add a border.
+function bf_try_draw_sdf(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
+        _c1, _c2, _c3, _c4, _alpha, _outline_color, _outline_alpha, _radius) {
     var _slot = bf_text_slot();
-    if (_slot < 0 || _s == 0) return false;
+    if (_slot < 0 || _xscale == 0 || _yscale == 0) return false;
     if (!shader_is_compiled(shd_better_fonts_outline)) return false;
     // Preserve custom caller shaders (including their clipping/color behavior).
     if (shader_current() != -1) return false;
     var _bf = bf_settings();
     var _scale = _bf.font_scale[_slot];
-    var _distance = abs(_o / (_s * _scale));
+    var _distance = abs(_radius / (_xscale * _scale));
     // Leave space for the antialiased edge; unsupported radii use the original.
     if (_distance > 31) return false;
     var _font = bf_outline_font(_slot);
@@ -247,22 +255,39 @@ function bf_try_draw_outline(_x, _y, _text, _color, _outline_color, _s, _o,
     var _filter = gpu_get_texfilter();
     gpu_set_texfilter(true);
     shader_set(shd_better_fonts_outline);
-    shader_set_uniform_f(_u_core,
-        color_get_red(_color) / 255, color_get_green(_color) / 255,
-        color_get_blue(_color) / 255, _alpha);
+    // Native vertex colours preserve all four gradient corners and core alpha.
+    // Border colour/alpha are independent of those vertex colours.
+    shader_set_uniform_f(_u_core, 1, 1, 1, 1);
     shader_set_uniform_f(_u_border,
         color_get_red(_outline_color) / 255, color_get_green(_outline_color) / 255,
         color_get_blue(_outline_color) / 255, _outline_alpha);
     shader_set_uniform_f(_u_distance,
         _distance, font_get_sdf_spread(_font), 0, 0);
     draw_set_font(_font);
-    draw_text_ext_transformed_color(_x, _y + _bf.font_vertical[_slot].baseline_shift * _s,
-        _text, bf_text_sep(-1, _slot), -1, _s * _scale, _s * _scale, 0,
-        c_white, c_white, c_white, c_white, 1);
+    var _shift = _bf.font_vertical[_slot].baseline_shift * _yscale;
+    draw_text_ext_transformed_color(_x + _shift * dsin(_angle), _y + _shift * dcos(_angle),
+        _text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale),
+        _xscale * _scale, _yscale * _scale, _angle, _c1, _c2, _c3, _c4, _alpha);
     draw_set_font(_oldfont);
     shader_reset();
     gpu_set_texfilter(_filter);
     return true;
+}
+
+function bf_try_draw_outline(_x, _y, _text, _color, _outline_color, _s, _o,
+        _alpha, _outline_alpha) {
+    return bf_try_draw_sdf(_x, _y, _text, -1, -1, _s, _s, 0,
+        _color, _color, _color, _color, _alpha, _outline_color, _outline_alpha, _o);
+}
+
+// UiText uses the untransformed ext API's last-cell alignment convention.
+function bf_try_draw_ui_outline(_x, _y, _text, _sep, _width, _color, _alpha, _radius) {
+    var _slot = bf_text_slot();
+    if (_slot < 0) return false;
+    if (_sep >= 0)
+        _y += (_sep - bf_settings().font_vertical[_slot].line_height) * draw_get_valign() * 0.5;
+    return bf_try_draw_sdf(_x, _y, _text, _sep, _width, 1, 1, 0,
+        _color, _color, _color, _color, _alpha, c_black, _alpha, _radius);
 }
 
 // Explicit sep also controls the native renderer's valign box, including the
@@ -271,6 +296,8 @@ function bf_try_draw_outline(_x, _y, _text, _color, _outline_color, _s, _o,
 // The baseline shift is local to the text, so rotate/scale it with the text.
 function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,
         _xscale, _yscale, _angle, _c1, _c2, _c3, _c4, _alpha) {
+    if (bf_try_draw_sdf(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
+        _c1, _c2, _c3, _c4, _alpha, c_black, 0, 0)) return;
     var _slot = bf_text_slot();
     if (_slot < 0) {
         draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,

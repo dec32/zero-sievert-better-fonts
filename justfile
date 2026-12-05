@@ -9,15 +9,17 @@ setup:
     {{system_python}} -m venv .venv
     {{python}} -m pip install -r requirements.txt
 
-# Run the offline regression suite.
+# Run regressions, build, and verify with isolated GMLoader; never launch the game.
 test:
     {{python}} -m unittest discover -s tests -v
+    {{python}} tools/build.py
+    {{python}} tests/check_gmloader.py
 
 # Prepare fonts, calculate profiles, and build the release tree and ZIP.
 build:
     {{python}} tools/build.py
 
-# Build and copy the package into the local ZERO Sievert directory.
+# Build, install, and recompile with GMLoader without launching the game.
 # Steam is detected automatically; ZS_GAME_DIR is an optional override.
 install: build
     {{python}} tools/install.py

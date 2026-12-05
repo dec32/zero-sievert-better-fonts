@@ -71,19 +71,18 @@ foreach (var code in Data.Code)
     string patched = PatchRoot(name, source);
     if (patched == source) continue;
 
-    // Underanalyzer emits dotted access for the game's struct field "until".
-    // GMLoader's compiler parses that name as a keyword. A struct accessor
-    // preserves the field and its read/write behavior when these roots import.
+    // Escape the keyword field with explicit struct calls. This compiler
+    // miscompiles chained [$ "until"] access as a numeric array subscript.
     if (name == "gml_GlobalScript_ai_human_combat"
         || name == "gml_GlobalScript_ai_investigation"
         || name == "gml_GlobalScript_ai_perception")
-        patched = Regex.Replace(patched, @"\.until\b", "[$ \"until\"]");
+        patched = PatchUntilMembers(patched);
 
     importGroup.QueueReplace(code, patched);
 }
 
-if (builderPatched != 2 || outlinePatched != 3 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
-    throw new InvalidOperationException("[better-fonts] expected 2 language roots, 3 outline roots, draw paths, text paths and measurement paths");
+if (builderPatched != 2 || outlinePatched != 6 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
+    throw new InvalidOperationException("[better-fonts] expected 2 language roots, 6 outline roots, draw paths, text paths and measurement paths");
 
 importGroup.QueueReplace("gml_GlobalScript_better_fonts", helperSource);
 
@@ -139,7 +138,84 @@ string PatchOutline(string name, string source)
             "if (!bf_try_draw_outline(_text_x, _text_y, sub_t, c1, c2, 1, 1, bark_alpha, bark_alpha * 0.5))\n{\n"
             + match.Value + "\n}");
     }
+    if (name == "gml_Object_obj_extraction_point_Draw_64")
+        return PatchCountdownOutline(source);
+    if (name == "gml_GlobalScript_class_ui_text" || name == "gml_GlobalScript_class_ui_text_action")
+        return PatchUiOutline(name, source);
     return source;
+}
+
+string PatchCountdownOutline(string source)
+{
+    // Native aliases and colour formatting are not a structural contract.
+    // Capture side-effect-free colour literals/names, then validate every draw
+    // coordinate so accepting aliases cannot silently change outline geometry.
+    const string color = @"(?:#[0-9a-fA-F]{6}|0[xX][0-9a-fA-F]+|\$[0-9a-fA-F]+|[0-9]+|[A-Za-z_]\w*)";
+    const string draw = @"draw_text_transformed\s*\((?<args>[^;\r\n]+)\)\s*;";
+    string countdown = @"draw_set_colou?r\s*\(\s*(?<border>" + color + @")\s*\)\s*;\s*"
+        + "(?:" + draw + @"\s*){8}draw_set_colou?r\s*\(\s*(?<core>" + color + @")\s*\)\s*;\s*" + draw;
+    MatchCollection blocks = Regex.Matches(source, countdown);
+    if (blocks.Count != 1)
+        throw new InvalidOperationException("[better-fonts] extraction countdown outline not found: groups="
+            + blocks.Count + ", draws=" + Regex.Matches(source, @"\bdraw_text_transformed\s*\(").Count);
+    Match block = blocks[0];
+    string[] offsets = { "_x+2,_y", "_x-2,_y", "_x-2,_y-2", "_x+2,_y-2",
+        "_x-2,_y+2", "_x+2,_y+2", "_x,_y+2", "_x,_y-2", "_x,_y" };
+    var draws = block.Groups["args"].Captures;
+    if (draws.Count != offsets.Length)
+        throw new InvalidOperationException("[better-fonts] unexpected extraction countdown draw count");
+    for (int i = 0; i < offsets.Length; i++)
+        if (Regex.Replace(draws[i].Value, @"\s+", "") != offsets[i] + ",_text,2,2,0")
+            throw new InvalidOperationException("[better-fonts] unexpected extraction countdown geometry at draw " + i);
+    outlinePatched++;
+    return source.Remove(block.Index, block.Length).Insert(block.Index,
+        "if (!bf_try_draw_outline(_x, _y, _text, " + block.Groups["core"].Value
+        + ", " + block.Groups["border"].Value + ", 2, 2, draw_get_alpha(), draw_get_alpha()))\n{\n"
+        + block.Value + "\n}");
+}
+
+string PatchUiOutline(string name, string source)
+{
+    bool action = name.EndsWith("_action");
+    // The reviewed branches have at most one level of nested blocks (wrap/no
+    // wrap). Keep their bodies verbatim as fallback, including colour restores.
+    const string branch = @"else if\s*\(outlineThickness\s*>\s*0\)\s*(?<block>\{(?:[^{}]|\{[^{}]*\})*\})";
+    Match outline = Regex.Match(source, branch);
+    int expectedCalls = action ? 8 : 4;
+    if (Regex.Matches(source, branch).Count != 1
+        || Regex.Matches(outline.Value, @"\bdraw_text(?:_ext)?\s*\(").Count != expectedCalls
+        || Regex.Matches(source, @"if\s*\(dropShadow\)").Count != 1)
+        throw new InvalidOperationException("[better-fonts] unexpected UI outline branch: " + name);
+
+    // Find only the foreground statement immediately after the outline branch;
+    // do not wrap the callback's closing scopes or its render-state cleanup.
+    int end = outline.Index + outline.Length;
+    const string extStatement = @"(?:draw_text_ext\([^;]+;|\{\s*draw_text_ext\([^;]+;\s*\})";
+    const string plainStatement = @"(?:draw_text\([^;]+;|\{\s*draw_text\([^;]+;\s*\})";
+    string foregroundPattern = action
+        ? @"^\s*(?<draw>if\s*\(__wrap\s*&&\s*__wrapWidth\s*>\s*0\)\s*" + extStatement + @"\s*else\s*" + plainStatement + ")"
+        : @"^\s*(?<draw>draw_text_ext\([^;]+;)";
+    Match foreground = Regex.Match(source.Substring(end), foregroundPattern);
+    if (!foreground.Success)
+        throw new InvalidOperationException("[better-fonts] UI outline foreground not found: " + name);
+    string draw = foreground.Groups["draw"].Value;
+    string patched = source.Remove(end, foreground.Length).Insert(end,
+        "\nif (!_bf_outline_drawn)\n{\n" + draw + "\n}\n");
+
+    string sep = action ? "-1" : "global.language_font_offset.linebreak_height";
+    string width = action ? "(__wrap && __wrapWidth > 0 ? __wrapWidth : -1)" : "999999";
+    string body = outline.Groups["block"].Value;
+    string replacement = "else if (outlineThickness > 0)\n{\n"
+        + "_bf_outline_drawn = bf_try_draw_ui_outline("
+        + "(0.5 * (__drawLeft + __drawRight)) + global.language_font_offset.x, "
+        + "(0.5 * (__drawTop + __drawBottom)) + global.language_font_offset.y, "
+        + "_label, " + sep + ", " + width + ", _color, _alpha, 4 * outlineThickness);\n"
+        + "if (!_bf_outline_drawn)\n" + body + "\n}";
+    patched = patched.Remove(outline.Index, outline.Length).Insert(outline.Index, replacement);
+    patched = new Regex(@"if\s*\(dropShadow\)").Replace(patched,
+        "var _bf_outline_drawn = false;\nif (dropShadow)", 1);
+    outlinePatched++;
+    return patched;
 }
 
 string PatchFontSelection(string name, string source)
@@ -199,6 +275,23 @@ string PatchTextMeasurement(string source)
 }
 
 importGroup.Import(true);
+
+string PatchUntilMembers(string source)
+{
+    // These game roots use side-effect-free member/index chains and simple
+    // assignments. Reject unfamiliar syntax rather than silently changing AI.
+    const string member = @"\b[A-Za-z_]\w*(?:(?:\.[A-Za-z_]\w*)|(?:\[[A-Za-z_0-9]+\]))*";
+    string patched = Regex.Replace(source,
+        @"(?<owner>" + member + @")\.until\s*=\s*(?!=)(?<value>[^;\r\n]+);",
+        match => "variable_struct_set(" + match.Groups["owner"].Value
+            + ", \"until\", " + match.Groups["value"].Value + ");");
+    patched = Regex.Replace(patched, @"(?<owner>" + member + @")\.until\b",
+        match => "variable_struct_get(" + match.Groups["owner"].Value + ", \"until\")");
+    if (Regex.IsMatch(patched, @"\.until\b")
+        || Regex.IsMatch(patched, @"variable_struct_get\([^;\r\n]+, ""until""\)\s*(?:\+\+|--|[+*/-]?=(?!=))"))
+        throw new InvalidOperationException("[better-fonts] unsupported until member expression");
+    return patched;
+}
 
 string PatchLanguageBuilder(string source, string functionName, bool expandInitialRange)
 {

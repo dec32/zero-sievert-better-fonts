@@ -1,0 +1,110 @@
+[CmdletBinding(DefaultParameterSetName='Compile')]
+param(
+    [Parameter(Mandatory=$true, ParameterSetName='Compile')][string]$OriginalData,
+    [Parameter(Mandatory=$true, ParameterSetName='Verify')][string]$PatchedData,
+    [Parameter(Mandatory=$true)][string]$LibraryDirectory,
+    [Parameter(Mandatory=$true, ParameterSetName='Compile')][string]$PackageDirectory
+)
+# Compile the production CSX/GML entirely in memory. No GMLoader executable,
+# UndertaleIO.Write, game launch, installation, or save-directory access.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$expected = (Get-Content -Raw -LiteralPath (Join-Path $root 'research/inputs.json') | ConvertFrom-Json).data_win.sha256
+if ($PSCmdlet.ParameterSetName -eq 'Compile' -and
+    (Get-FileHash -LiteralPath $OriginalData -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) {
+    throw 'OriginalData must match research/inputs.json; patched game data is not a valid input'
+}
+$cache = Join-Path $root '.cache/font-patch-check'
+[void][IO.Directory]::CreateDirectory($cache)
+foreach ($file in @('Underanalyzer.dll', 'UndertaleModLib.dll', 'Newtonsoft.Json.dll',
+                    'Serilog.dll', 'Microsoft.CodeAnalysis.Scripting.dll',
+                    'Microsoft.CodeAnalysis.CSharp.Scripting.dll')) {
+    [void][Reflection.Assembly]::LoadFrom((Join-Path $LibraryDirectory $file))
+}
+$references = @((Get-ChildItem (Join-Path $PSHOME 'ref') -Filter '*.dll').FullName) + @(
+    'Underanalyzer.dll', 'UndertaleModLib.dll', 'Newtonsoft.Json.dll', 'Serilog.dll',
+    'Microsoft.CodeAnalysis.dll', 'Microsoft.CodeAnalysis.CSharp.dll',
+    'Microsoft.CodeAnalysis.Scripting.dll', 'Microsoft.CodeAnalysis.CSharp.Scripting.dll'
+    | ForEach-Object { Join-Path $LibraryDirectory $_ }
+)
+$assembly = Join-Path $cache ('check-' + [Guid]::NewGuid().ToString('N') + '.dll')
+Add-Type -ReferencedAssemblies $references -CompilerOptions '/nowarn:1701' -OutputAssembly $assembly -TypeDefinition @'
+using System;
+using System.IO;
+using System.Linq;
+using Microsoft.CodeAnalysis.CSharp.Scripting;
+using Microsoft.CodeAnalysis.Scripting;
+using Newtonsoft.Json;
+using Underanalyzer.Decompiler;
+using UndertaleModLib;
+
+public class FontPatchGlobals {
+    public UndertaleData Data;
+    public string modsPath;
+    public IDecompileSettings defaultDecompSettings;
+}
+public static class FontPatchCheck {
+    public static string Run(string original, string package, string diagnostics) {
+        using var stream = File.OpenRead(original);
+        var data = UndertaleIO.Read(stream);
+        var references = AppDomain.CurrentDomain.GetAssemblies()
+            .Where(a => !a.IsDynamic && !String.IsNullOrEmpty(a.Location));
+        var options = ScriptOptions.Default.WithReferences(references).WithImports(
+            "System", "System.IO", "System.Linq", "System.Collections.Generic",
+            "System.Text.RegularExpressions", "Newtonsoft.Json", "Newtonsoft.Json.Linq",
+            "Serilog", "UndertaleModLib", "UndertaleModLib.Models",
+            "UndertaleModLib.Compiler", "UndertaleModLib.Decompiler");
+        var globals = new FontPatchGlobals {
+            Data = data, modsPath = Path.Combine(package, "mods"),
+            defaultDecompSettings = new DecompileSettings {
+                RemoveSingleLineBlockBraces = true,
+                EmptyLineAroundBranchStatements = true,
+                EmptyLineBeforeSwitchCases = true
+            }
+        };
+        var context = new UndertaleModLib.Decompiler.GlobalDecompileContext(data);
+        foreach (string root in new[] { "gml_GlobalScript_class_ui_text", "gml_GlobalScript_class_ui_text_action" }) {
+            var code = data.Code.Single(c => c.Name.Content == root && c.ParentEntry == null);
+            var source = new Underanalyzer.Decompiler.DecompileContext(context, code,
+                globals.defaultDecompSettings).DecompileToString();
+            File.WriteAllText(Path.Combine(diagnostics, root + ".gml"), source);
+        }
+        CSharpScript.RunAsync(File.ReadAllText(Path.Combine(package,
+            "mods/csx/post/better_fonts.csx")), options, globals).GetAwaiter().GetResult();
+        return Verify(data, "memory_compile");
+    }
+    public static string ReadPatched(string path) {
+        using var stream = File.OpenRead(path);
+        return Verify(UndertaleIO.Read(stream), "serialized_output");
+    }
+    static string Verify(UndertaleData data, string mode) {
+        var names = data.Code.Select(c => c.Name.Content).ToHashSet();
+        string[] required = { "gml_Script_bf_try_draw_sdf", "gml_Script_bf_try_draw_ui_outline",
+            "gml_Script_bf_draw_text_ext_transformed_color" };
+        if (required.Any(n => !names.Contains(n)))
+            throw new Exception("Missing compiled SDF helper");
+        string[] outlineRoots = {
+            "gml_GlobalScript_scr_draw_text_outlined", "gml_GlobalScript_scr_draw_text_outlined_ext",
+            "gml_Object_obj_npc_draw_text_Draw_0", "gml_Object_obj_extraction_point_Draw_64",
+            "gml_GlobalScript_class_ui_text", "gml_GlobalScript_class_ui_text_action"
+        };
+        foreach (string root in outlineRoots) {
+            string callee = root.Contains("class_ui_text") ? "gml_Script_bf_try_draw_ui_outline"
+                : "gml_Script_bf_try_draw_outline";
+            var code = data.Code.Single(c => c.ParentEntry == null && c.Name.Content == root);
+            if (code.Instructions.Count(i => i.ValueFunction != null
+                && i.ValueFunction.Name.Content == callee) != 1)
+                throw new Exception("Missing/duplicate compiled outline hook: " + root);
+        }
+        return JsonConvert.SerializeObject(new { verified = true, mode,
+            required_helpers = required, outline_roots = outlineRoots, wrote_game_data = false });
+    }
+}
+'@
+[void][Reflection.Assembly]::LoadFrom($assembly)
+if ($PSCmdlet.ParameterSetName -eq 'Compile') {
+    [FontPatchCheck]::Run((Resolve-Path -LiteralPath $OriginalData).Path,
+        (Resolve-Path -LiteralPath $PackageDirectory).Path, $cache)
+} else {
+    [FontPatchCheck]::ReadPatched((Resolve-Path -LiteralPath $PatchedData).Path)
+}

@@ -11,9 +11,9 @@ float4 main(float4 colour : TEXCOORD0, float2 uv : TEXCOORD1) : SV_Target {
     float aa = max(fwidth(distance) * 0.5, 0.001);
     float core = smoothstep(-aa, aa, distance);
     float outer = smoothstep(-_bf_distance.x - aa, -_bf_distance.x + aa, distance);
-    float coreAlpha = core * _bf_core.a;
+    float coreAlpha = core * _bf_core.a * colour.a;
     float borderAlpha = max(outer - core, 0.0) * _bf_border.a;
     float alpha = coreAlpha + borderAlpha;
-    float3 rgb = (_bf_core.rgb * coreAlpha + _bf_border.rgb * borderAlpha) / max(alpha, 0.00001);
-    return float4(rgb, alpha) * colour;
+    float3 rgb = (_bf_core.rgb * colour.rgb * coreAlpha + _bf_border.rgb * borderAlpha) / max(alpha, 0.00001);
+    return float4(rgb, alpha);
 }

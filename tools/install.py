@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preflight a release, uninstall previous files, and record the new install."""
+"""Deploy the release with a manifest, then recompile it with GMLoader."""
 from __future__ import annotations
 
 import argparse
@@ -7,8 +7,10 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 
 from game_paths import game_directory
+from gmloader import preflight_gmloader, run_gmloader
 from uninstall import (ENTRY, PRIVATE, checked_path,
                        previous_files, uninstall, validate_files, write_manifest)
 
@@ -73,10 +75,13 @@ def main() -> None:
     args = parser.parse_args()
     try:
         game = game_directory(args.game_dir, require_data=True)
+        preflight_gmloader(game)
         print(f"Installed {install(game)} files into {game}")
-    except (OSError, ValueError, KeyError, TypeError) as error:
+        print("Running GMLoader to recompile data.win...")
+        run_gmloader(game)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"Install failed: {error}\n")
-    print("Run the ZERO Sievert GMLoader manually to recompile data.win.")
+    print("GMLoader completed successfully. The game has not been started.")
 
 
 if __name__ == "__main__":

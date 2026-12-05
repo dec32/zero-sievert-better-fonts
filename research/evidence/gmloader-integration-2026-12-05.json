@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "cases": [
+    {
+      "name": "standard",
+      "verified": {
+        "verified": true,
+        "mode": "serialized_output",
+        "required_helpers": [
+          "gml_Script_bf_try_draw_sdf",
+          "gml_Script_bf_try_draw_ui_outline",
+          "gml_Script_bf_draw_text_ext_transformed_color"
+        ],
+        "outline_roots": [
+          "gml_GlobalScript_scr_draw_text_outlined",
+          "gml_GlobalScript_scr_draw_text_outlined_ext",
+          "gml_Object_obj_npc_draw_text_Draw_0",
+          "gml_Object_obj_extraction_point_Draw_64",
+          "gml_GlobalScript_class_ui_text",
+          "gml_GlobalScript_class_ui_text_action"
+        ],
+        "wrote_game_data": false
+      },
+      "output_sha256": "c82eb5cf162969ddedb6dcef019dab1297cd9bc3bd7acd28be33c01a85a23229"
+    },
+    {
+      "name": "color-alias",
+      "verified": {
+        "verified": true,
+        "mode": "serialized_output",
+        "required_helpers": [
+          "gml_Script_bf_try_draw_sdf",
+          "gml_Script_bf_try_draw_ui_outline",
+          "gml_Script_bf_draw_text_ext_transformed_color"
+        ],
+        "outline_roots": [
+          "gml_GlobalScript_scr_draw_text_outlined",
+          "gml_GlobalScript_scr_draw_text_outlined_ext",
+          "gml_Object_obj_npc_draw_text_Draw_0",
+          "gml_Object_obj_extraction_point_Draw_64",
+          "gml_GlobalScript_class_ui_text",
+          "gml_GlobalScript_class_ui_text_action"
+        ],
+        "wrote_game_data": false
+      },
+      "output_sha256": "01967b5342dd35123f853d8399efd98ecc7fb468479dacd5b5f2e3a4117fbb78"
+    }
+  ],
+  "game_launched": false,
+  "loader_sha256": "6db155a813cf6a4ddaa3892f026027b43896336359fbb6c3d3bf0bc2d8d25c37",
+  "entry_sha256": "79948d4f5957a90dc3e46e52900066f68104f23472b30c523152f89d399ed82c",
+  "definition_files": {
+    "Definitions/deltarune.json": "5411c0be79f1302cdef65a8b905d8babd09912f6a4bfdccf7c8ea78bdcef3626",
+    "Definitions/gamemaker.json": "42c6d2867ae4ee9829f00c216ef8e73bdca46793a4610a8e2934ed31bc8b30f4",
+    "Definitions/undertale.json": "6fc5c59152b98305cd58c61037c541e4d0ebf2064206aa1a09aae782d0662511",
+    "README.txt": "f9f91dfd7383345e9298bd1f4f4b052e8ea4ba8a64f949632d6fa8425e909c13",
+    "Underanalyzer/deltarune.json": "780ae27a03f9babd0628ac864f8706f62631cacbd7cf8d627417679e55910f9b",
+    "Underanalyzer/gamemaker.json": "4c98d3cf96685eba041f8a5ab28598be4dc1f2bb597857b9d83a5b24f75ee2a5",
+    "Underanalyzer/template.json": "4cedfa9e4a94f899169a0703ad7a59753649aba89e14a8c31928fccef54e1416",
+    "Underanalyzer/undertale.json": "ad0dda209e3c35e6e79596382c0f9267f074c3702b4cc008959d3a4dcd618c88"
+  },
+  "date": "2026-12-05",
+  "commands": [
+    ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+    ".venv/Scripts/python.exe tools/build.py",
+    ".venv/Scripts/python.exe tests/check_gmloader.py"
+  ],
+  "unit_tests": {
+    "passed": 54,
+    "skipped": 0
+  },
+  "failure_reproduction": {
+    "environment": "Disposable GMLoader copy with the installed distribution GameSpecificData and pre-fix patch",
+    "error": "[better-fonts] extraction countdown outline not found: groups=0, draws=9",
+    "relevant_decompiled_line": "draw_set_colour(#191B19);",
+    "cause": "GameSpecificData causes typed color output; the old parser rejected #RRGGBB. Previous integration tests omitted this directory and therefore exercised a different decompiler environment.",
+    "offline_fixture_failed_before_fix": true,
+    "fix": "Accept #RRGGBB, preserve the original color expression, and retain complete nine-draw geometry validation. Copy all GameSpecificData into integration sandboxes and record its hashes."
+  },
+  "parser_regressions": [
+    "color/colour alias",
+    "decimal/0x/dollar/Hash-RRGGBB/named palette",
+    "whitespace",
+    "reject changed geometry",
+    "reject missing/duplicate groups",
+    "preserve loader definition directories"
+  ],
+  "installed_game_modified": false,
+  "installed": false,
+  "scope": "Real GMLoader builtin/post/write pipeline in disposable directories with full GameSpecificData. Re-read serialized output and verify six unique outline hooks. No game launch or visual runtime acceptance."
+}

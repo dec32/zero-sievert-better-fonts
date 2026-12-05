@@ -1,0 +1,423 @@
+{
+  "date": "2026-12-05",
+  "game": "ZERO Sievert 1.4.13",
+  "runner": "2026.0.0.23",
+  "loader": "1.1.0.0",
+  "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "source_sha256": {
+    "src\\runtime.gml": "daea105b5ce4f2b6fa994778631ad2c613f19ff5ebb75f82d8810e5c66ffde43",
+    "src\\better_fonts.csx": "79948d4f5957a90dc3e46e52900066f68104f23472b30c523152f89d399ed82c",
+    "src\\outline.hlsl": "cfd73298e3870b3ac3b3b3430e38b8ab0ee81793b927466ca8eb294e354c75a1",
+    "research\\tools\\run_sdf_menu_probe.py": "13cb26907947cfa13da196cfc214bd9d7e0c3c7f71f402b5c313f0fd45f67b17",
+    "research\\tools\\sdf_menu_probe.gml": "880869612ad8c28281939b0ac3e7654ff4d9f8958a642128a6485d5f1bfe50a7",
+    "research\\tools\\sdf_menu_probe.csx": "3308371e040e28e582bd9beb18486a872f9b82cd756a165cea87deab4f249978"
+  },
+  "method": "Warm up 40 menu frames, then 20 frames each at native page budget, 2048, native again, and production policy; compare final ten frames of each stage. Same GUI and 17 SDF calls, no font creation in steady samples. No save loaded.",
+  "observations": {
+    "chinese": {
+      "language_id": "chinese_simplified",
+      "window_pixels": [
+        1280,
+        720
+      ],
+      "stages": [
+        {
+          "name": "default_1024",
+          "sample_frames": [
+            51,
+            60
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 374085.9,
+            "menu_draw_us": 373057.9,
+            "sdf_us": 324339.3
+          },
+          "median_frame_us": 372850.5,
+          "approx_fps_from_mean_interval": 2.6731828171016336,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            32.0,
+            158.9,
+            324122.1,
+            26.3
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        },
+        {
+          "name": "fixed_2048",
+          "sample_frames": [
+            71,
+            80
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 16890.7,
+            "menu_draw_us": 8179.1,
+            "sdf_us": 346.6
+          },
+          "median_frame_us": 16701.5,
+          "approx_fps_from_mean_interval": 59.20417744676064,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            25.8,
+            118.4,
+            184.8,
+            17.6
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        },
+        {
+          "name": "default_1024_repeat",
+          "sample_frames": [
+            91,
+            100
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 365357.7,
+            "menu_draw_us": 365501.6,
+            "sdf_us": 325374.9
+          },
+          "median_frame_us": 366599.5,
+          "approx_fps_from_mean_interval": 2.737043724547204,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            31.6,
+            159.0,
+            325156.6,
+            27.7
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        },
+        {
+          "name": "production_policy",
+          "sample_frames": [
+            111,
+            120
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 16497.0,
+            "menu_draw_us": 10082.1,
+            "sdf_us": 353.7
+          },
+          "median_frame_us": 16670.5,
+          "approx_fps_from_mean_interval": 60.617081893677636,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            25.7,
+            118.6,
+            192.6,
+            16.8
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        }
+      ],
+      "production_font_allocations": [
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 2048,
+          "creation_us": 42969.0,
+          "slot": 4.0,
+          "size": 91.0
+        },
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 2048,
+          "creation_us": 41665.0,
+          "slot": 3.0,
+          "size": 68.0
+        },
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 1024,
+          "creation_us": 39846.0,
+          "slot": 2.0,
+          "size": 45.0
+        },
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 4096,
+          "creation_us": 52606.0,
+          "slot": 5.0,
+          "size": 171.0
+        }
+      ],
+      "raw_results": "C:\\Users\\Administrator\\Documents\\workspace\\zero-sievert-better-fonts\\.cache\\sdf-performance\\final-chinese",
+      "player_files_restored_and_verified": 22
+    },
+    "english": {
+      "language_id": "english",
+      "window_pixels": [
+        1280,
+        720
+      ],
+      "stages": [
+        {
+          "name": "default_1024",
+          "sample_frames": [
+            51,
+            60
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 19499.8,
+            "menu_draw_us": 9501.2,
+            "sdf_us": 313.5
+          },
+          "median_frame_us": 15638.0,
+          "approx_fps_from_mean_interval": 51.28257725720264,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            24.5,
+            111.5,
+            163.0,
+            14.5
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        },
+        {
+          "name": "fixed_2048",
+          "sample_frames": [
+            71,
+            80
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 16151.5,
+            "menu_draw_us": 10437.6,
+            "sdf_us": 327.8
+          },
+          "median_frame_us": 16693.5,
+          "approx_fps_from_mean_interval": 61.91375414048231,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            26.7,
+            124.0,
+            162.1,
+            15.0
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        },
+        {
+          "name": "default_1024_repeat",
+          "sample_frames": [
+            91,
+            100
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 19677.1,
+            "menu_draw_us": 11524.9,
+            "sdf_us": 307.3
+          },
+          "median_frame_us": 18593.5,
+          "approx_fps_from_mean_interval": 50.82049692281892,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            24.0,
+            108.0,
+            161.1,
+            14.2
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        },
+        {
+          "name": "production_policy",
+          "sample_frames": [
+            111,
+            120
+          ],
+          "samples": 10,
+          "mean_us": {
+            "frame_us": 16476.1,
+            "menu_draw_us": 10149.9,
+            "sdf_us": 322.2
+          },
+          "median_frame_us": 16655.5,
+          "approx_fps_from_mean_interval": 60.69397490911078,
+          "sdf_calls_per_frame": 17,
+          "slot_calls": [
+            0.0,
+            0.0,
+            2.0,
+            3.0,
+            11.0,
+            1.0
+          ],
+          "mean_slot_sdf_us": [
+            0.0,
+            0.0,
+            24.5,
+            110.2,
+            172.6,
+            14.9
+          ],
+          "gui_size": [
+            1920,
+            1080
+          ],
+          "font_creations_in_samples": 0
+        }
+      ],
+      "production_font_allocations": [
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 2048,
+          "creation_us": 6211.0,
+          "slot": 4.0,
+          "size": 82.0
+        },
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 1024,
+          "creation_us": 3466.0,
+          "slot": 3.0,
+          "size": 62.0
+        },
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 1024,
+          "creation_us": 3158.0,
+          "slot": 2.0,
+          "size": 41.0
+        },
+        {
+          "frame": 101.0,
+          "original_limit": 1024,
+          "page": 4096,
+          "creation_us": 19799.0,
+          "slot": 5.0,
+          "size": 155.0
+        }
+      ],
+      "raw_results": "C:\\Users\\Administrator\\Documents\\workspace\\zero-sievert-better-fonts\\.cache\\sdf-performance\\final-english",
+      "player_files_restored_and_verified": 22
+    }
+  },
+  "conclusion": "The default 1024 page budget reproduces persistent Chinese menu slowdown twice; expanding only SDF cache budgets removes it with unchanged GUI coordinates. Cost is concentrated in raster-size-91 slot 4. The supported explanation is repeated SDF glyph cache eviction/regeneration, consistent with GameMaker documentation; internal cache evictions were not directly instrumented.",
+  "sources": [
+    "https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_texture_page_size.htm",
+    "https://github.com/YoYoGames/GameMaker-Bugs/issues/14534"
+  ],
+  "validation": {
+    "python_tests": 54,
+    "offline_sdf_contract_checks": 24,
+    "main_menu_screenshots_inspected": true,
+    "isolated_gmloader_standard_and_color_alias": true,
+    "installed_to_local_game": true,
+    "local_game_recompiled_without_probe": true
+  },
+  "limits": [
+    "Single Windows machine and 1280x720 output; GUI coordinates 1920x1080.",
+    "Dynamic menu news and synchronization affect frame intervals. No standalone GPU profiler was used.",
+    "Not a universal glyph-capacity guarantee or a full gameplay/new-outline-path acceptance test.",
+    "No bunker/save was entered during this benchmark."
+  ]
+}

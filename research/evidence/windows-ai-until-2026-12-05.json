@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-05",
+  "game": "1.4.13",
+  "runner": "2026.0.0.23",
+  "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "fixed": {
+    "passed": true,
+    "checks": 10.0
+  },
+  "old_accessor": {
+    "passed": false,
+    "error": {
+      "message": "unable to convert string \"until\" to int64",
+      "script": "gml_Script___ai_human_can_search",
+      "stacktrace": [
+        "gml_Script___ai_human_can_search (line -1)",
+        "gml_Script_bf_ai_until_probe_run",
+        "gml_Object_obj_main_menu_Draw_64"
+      ],
+      "longMessage": "ERROR in action number 1\nof Draw Event for object obj_main_menu:\nunable to convert string \"until\" to int64\nat gml_Script___ai_human_can_search\n",
+      "line": 0.0
+    },
+    "checks": 0.0
+  },
+  "scope": "Isolated menu probe calls the actual __ai_human_can_search and compiles nested/indexed read/write fixtures through production PatchUntilMembers. No save loaded; not a full raid acceptance test.",
+  "direct_dotted_access_compile": {
+    "passed": false,
+    "errors": [
+      "ai_human_combat: Expected variable or function call after dot",
+      "ai_investigation: Expected variable or function call after dot",
+      "ai_perception: Expected variable or function call after dot"
+    ]
+  },
+  "reproducible_driver": {
+    "passed": true,
+    "checks": 10
+  },
+  "production_install": {
+    "compiled": true,
+    "probe_absent": true,
+    "source_sha256": "517446636d60c7350a5f56e7039e9bcccc79b794cb9584b3c9115432abdc1e45",
+    "player_files_restored": true
+  }
+}

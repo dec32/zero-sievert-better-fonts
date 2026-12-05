@@ -3,7 +3,7 @@ set shell := ["sh", "-cu"]
 
 python := if os() == "windows" { "python" } else { "python3" }
 
-# Prepare fonts, calculate profiles, and build the GMLoader release tree.
+# Prepare fonts, calculate profiles, and build the release tree and ZIP.
 build:
     {{python}} tools/build.py
 

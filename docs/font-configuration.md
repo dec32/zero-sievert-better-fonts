@@ -76,21 +76,26 @@ python tools/build.py
 
 游戏目录默认从 Steam 自动定位，`--game-dir` 和 `ZS_GAME_DIR` 可覆盖。工具读取游戏目录中的 `ZS_vanilla/gamedata/languages.json` 和原版字体，只读计算，不修改游戏。所有规则统一使用原版 `english` 条目的 Silver 字体、六档字号及偏移作为布局基准，不提供逐语言参考配置。当前原版各语言的字号及偏移相同，中英文 Silver 文件内容一致；俄语 Silver 文件不同，但当前采用的拉丁采样与行框度量一致。布局基准不会替换实际匹配语言的 ID、CSV 或显示名。
 
-字号、四倍栅格化、基线和安全行距按 [字体度量模型](font-metrics.md) 自动计算，不提供手工微调选项。生成结果位于 `dist/gmloader/mods/better-fonts/font-config.json`，以 `languages` 保存各目标语言配置。它与源声明不是同一个文件。
+字号、四倍栅格化、基线和安全行距按 [字体度量模型](font-metrics.md) 自动计算，不提供手工微调选项。生成结果位于 `dist/better-fonts/mods/BetterFonts/font-config.json`，以 `languages` 保存各目标语言配置。它与源声明不是同一个文件。
 
 生成配置继续使用标准 JSON。构建包和单独导出共用 [排版函数](../tools/json_format.py)：外层对象保留两空格缩进，短数组和仅含标量的小对象尽量单行；长标量数组按约 120 字符行宽分组，复杂数组逐项展开。字符串和数值保持标准 JSON 编码，不拆分、不截断或降低精度；排版只改变空白。
+
+构建还生成 `dist/better-fonts.zip`，ZIP 顶层为并列的 `INSTALL.md` 与 `mods/`，与下列目录的文件一致。玩家安装及 GMLoader 依赖说明见 [安装说明](../INSTALL.md)。
 
 发行目录：
 
 ```text
-dist/gmloader/mods/
-├── csx/post/better_fonts.csx
-└── better-fonts/
-    ├── runtime.gml
-    ├── font-config.json
-    ├── outline.bin
-    └── fonts/noto-sans-sc/400-normal/
-        └── noto-sans-sc-400-normal.ttf
+dist/better-fonts/
+├── INSTALL.md
+└── mods/
+    ├── csx/post/better_fonts.csx
+    └── BetterFonts/
+        ├── runtime.gml
+        ├── font-config.json
+        ├── outline.bin
+        └── fonts/
+            ├── noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf
+            └── inter/400-normal/inter-400-normal.ttf
 ```
 
 CSX 和 GML 原样复制。CSX 读取生成 JSON 和 GML，通过初始化调用传入配置，不使用源码占位符。安装包不携带源声明，也不包含游戏数据。

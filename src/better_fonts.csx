@@ -6,7 +6,7 @@ var importGroup = new CodeImportGroup(Data, null, defaultDecompSettings)
 {
     ThrowOnNoOpFindReplace = true
 };
-string packagePath = Path.Combine(modsPath, "better-fonts");
+string packagePath = Path.Combine(modsPath, "BetterFonts");
 string helperSource = File.ReadAllText(Path.Combine(packagePath, "runtime.gml"));
 var fontConfig = JObject.Parse(File.ReadAllText(Path.Combine(packagePath, "font-config.json")));
 var profiles = fontConfig["languages"] as JObject;

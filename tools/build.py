@@ -8,6 +8,7 @@ import math
 import os
 import shutil
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from fonts import cached_font
 from generate_font_config import calculate_profile
@@ -17,7 +18,7 @@ from language_rules import compile_matcher, font_declaration, select_rule
 from json_format import format_json
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "dist" / "gmloader"
+OUTPUT = ROOT / "dist" / "better-fonts"
 
 def copy(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -87,7 +88,7 @@ def build(game_dir: Path, output: Path = OUTPUT) -> Path:
         font_file, asset_id = cached_font(font_source)
         relative = "fonts/" + asset_id + "/" + font_file.name
         profile = calculate_profile(game_dir, languages["english"], font_file,
-                                    language_id, "mods/better-fonts/" + relative, script)
+                                    language_id, "mods/BetterFonts/" + relative, script)
         validate(profile)
         profile.update(matcher=matchers[language_id])
         profiles[language_id] = profile
@@ -95,22 +96,32 @@ def build(game_dir: Path, output: Path = OUTPUT) -> Path:
 
     # Prepare a complete package before replacing the previous successful build.
     staging = output.with_name(output.name + ".staging")
+    archive = output.with_name(output.name + ".zip")
+    staged_archive = archive.with_name(archive.name + ".staging")
     if staging.exists():
         shutil.rmtree(staging)
     try:
-        package = staging / "mods/better-fonts"
+        package = staging / "mods/BetterFonts"
         copy(ROOT / "src/better_fonts.csx", staging / "mods/csx/post/better_fonts.csx")
         copy(ROOT / "src/runtime.gml", package / "runtime.gml")
+        copy(ROOT / "INSTALL.md", staging / "INSTALL.md")
         (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
         write_text(package / "font-config.json", format_json({"languages": profiles}))
         for asset_id, font_file in assets.items():
             copy(font_file, package / "fonts" / asset_id / font_file.name)
+        # Keep INSTALL.md beside mods/ for manual installation and managers.
+        with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as release:
+            for source in sorted(staging.rglob("*")):
+                if source.is_file():
+                    release.write(source, source.relative_to(staging).as_posix())
         if output.exists():
             shutil.rmtree(output)
         staging.rename(output)
+        staged_archive.replace(archive)
     finally:
         if staging.exists():
             shutil.rmtree(staging)
+        staged_archive.unlink(missing_ok=True)
     return output
 
 
@@ -123,6 +134,7 @@ def main() -> None:
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Build failed: {error}\n")
     print(f"Built {result}")
+    print(f"Archive {result.with_name(result.name + '.zip')}")
 
 
 if __name__ == "__main__":

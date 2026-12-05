@@ -1,6 +1,6 @@
 # 开发验证流程
 
-适用输入和已验收范围见 [项目状态](project-status.md)。本页描述如何检查改动。
+适用输入和已验收范围见 [项目状态](project-status.md)。本页描述开发构建和检查流程。玩家安装及可复用于各发布页的依赖说明见 [玩家安装说明](../INSTALL.md)。
 
 ## 安装
 
@@ -13,13 +13,23 @@ python tools/build.py
 python tools/install.py
 ```
 
-随后在游戏目录运行 GMLoader，确认 `Finished executing 'better_fonts.csx'` 且没有补丁异常，再启动游戏。`install.py` 预检发行包与目标路径，先卸载上次安装，再记录清单并复制发布包；不负责重编译或启动。
+随后在游戏目录运行 GMLoader，确认 `Finished executing 'better_fonts.csx'` 且没有补丁异常，再启动游戏。`install.py` 跳过发行包根目录的 `INSTALL.md`，只部署模组文件；它预检发行包与目标路径，先卸载上次安装，再记录清单并复制发布包；不负责重编译或启动。
 
-发布包生成到 `dist/gmloader/`，包含原样复制的 CSX/GML、生成的字体配置、Noto Sans SC 字体，不含完整游戏数据。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `python tools/game_paths.py`。
+构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、编译后的 shader、Noto Sans SC 与 Inter 字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `python tools/game_paths.py`。
 
 `src/config.json` 的 `languages` 将游戏语言 ID 映射到字体声明，示例见 [字体配置](font-configuration.md)。构建自动计算字号、基线与行距；修改声明后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
 
-排查时核对语言 ID、游戏目录的 `mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
+排查时核对语言 ID、游戏目录的 `mods/BetterFonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
+
+发布渠道共用同一套内容：Nexus Mods / GitHub Releases 分发 ZIP，Workshop 使用对应目录内容或 ZIP 作为下载载荷；当前不生成 Workshop 原生模组入口，也不自动上传。各发布页开头使用玩家安装说明中的依赖提示，明确订阅后仍需部署和运行 GMLoader。玩家安装说明只保留基本操作；管理器的路径与生成文件处理见下节。本页的清单安装器用于开发测试，不与管理器混用。Workshop 上传/订阅、MO2 和 Vortex 的实际流程尚未验收，不能仅凭 ZIP 结构宣称完整兼容。
+
+## 管理器部署与排查
+
+按 [GMLoader 上游指南](https://github.com/Senjay-id/GMLoader/wiki/Users-guide)配置 ZERO Sievert 的 MO2 插件或 Vortex 扩展。MO2 要求将 GMLoader 本体手动安装在游戏目录，再从 MO2 运行 GMLoader 和游戏，让补丁输入和运行时字体资源都可见；Vortex 需先启用并部署模组，再运行其 GMLoader 工具入口。不要从下载目录、Workshop 条目目录或管理器暂存目录运行 GMLoader，也不要将管理器部署与手动复制、清单安装器叠加使用。
+
+MO2 生成的文件可能位于 Overwrite 或配置的输出模组中。切换配置档时核对当前生效的 `data.win` 是否对应该配置档；旧输出可能覆盖新结果。按插件与 loader 指南处理输出，不混用不同配置档的数据。更新、禁用或卸载后，先更新部署，再从同一管理器环境重新编译；只取消勾选或取消订阅不会撤销已编译的改动。
+
+出现问题时收集游戏、模组及 GMLoader 版本、安装方式、语言 ID、`GMLoader.log` 和保存目录中的 `better-fonts-runtime.log`。遇到 hash 不匹配先核对版本、原版数据与备份；不以关闭检查作为兼容性解决办法。补丁日志的检查方法见下文。
 
 ## 卸载与重复安装
 
@@ -28,11 +38,13 @@ just uninstall
 # 或 python tools/uninstall.py --game-dir 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 ```
 
-`just uninstall` 不依赖构建、字体下载或 `dist/`。它读取游戏目录中的 `mods/better-fonts/install-manifest.json`，只删除上次安装记录的文件及空的本项目目录，保留其他 mod 和未记录文件。文件已不存在时跳过，多次执行仍成功；清单损坏、权限不足或路径异常时明确失败。
+`just uninstall` 不依赖构建、字体下载或 `dist/`。它读取游戏目录中的 `mods/BetterFonts/install-manifest.json`，只删除上次安装记录的文件及空的本项目目录，保留其他 mod 和未记录文件。文件已不存在时跳过，多次执行仍成功；清单损坏、权限不足或路径异常时明确失败。
 
 安装清单包含 `schema_version: 1`、`state` 和相对于游戏根目录的 `files` 数组。安装器在复制前原子写入 `state: "installing"` 的计划清单，成功后改为 `"complete"`。安装中断后，计划中的缺失文件会被跳过，已复制的文件仍可清理。复制失败会立即尝试卸载；删除失败时保留清单，解决文件占用或权限问题后重试。
 
 `install.py` 自己调用卸载函数，直接运行 Python 与 `just install` 行为一致。新包必须先通过完整性、路径和目标冲突检查；缺失新包不会先删除旧安装。卸载旧版失败时不复制新文件；未被旧清单记录的同名文件不会被覆盖。安装清单是游戏目录中的安装状态，不是构建输入或字体 lock 文件，不提交到仓库。
+
+从旧 `mods/better-fonts/` 升级时，工具读取旧清单，清理已记录文件后安装到 `mods/BetterFonts/`；没有清单的旧布局只清理可识别的入口、运行资源和配置引用的字体，保留未记录文件。
 
 没有清单时，工具只迁移能识别为 better-fonts 的旧入口、独立 GML/配置及配置引用的字体；最初嵌入式版本只清理已知的 `mods/fonts/NotoSansSC-Regular.ttf` 和 `OFL.txt`。不会扫描并清空整个共享字体目录。完全没有旧安装时直接跳过；无法识别的文件保留。
 
@@ -48,9 +60,9 @@ python tools/build.py
 git diff --check
 ```
 
-测试读取已保存的 Windows 字体度量，并在临时目录中核对字体缓存、构建、升级安装、重复卸载、故障恢复、缺失文件及路径隔离。它们不执行 GML，不证明 GMLoader 编译或游戏画面通过。
+测试读取已保存的 Windows 字体度量，并在临时目录中核对字体缓存、构建、ZIP 根路径与逐文件内容、随包安装说明、压缩失败时保留旧产物、升级安装、重复卸载、故障恢复、缺失文件及路径隔离。它们不执行 GML，不证明 GMLoader 编译或游戏画面通过。
 
-构建只写入 `dist/gmloader/`，重新计算配置，不覆盖 `src/`。如需单独检查计算结果，可以写到仓库外：
+构建只写入 `dist/` 中的发行目录和 ZIP，重新计算配置，不覆盖 `src/`。如需单独检查计算结果，可以写到仓库外：
 
 ```powershell
 $env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'

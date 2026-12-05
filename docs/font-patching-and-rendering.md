@@ -6,14 +6,14 @@
 
 ```text
 src/config.json + Fontsource 下载/缓存字体 + 本机原版语言/字体度量
-  → tools/build.py 计算配置、原样复制 CSX/GML、编译 HLSL、打包资源
-  → dist/gmloader/mods/csx/post/better_fonts.csx
-  → dist/gmloader/mods/better-fonts/{runtime.gml,font-config.json,outline.bin,fonts/}
+  → tools/build.py 计算配置、原样复制 CSX/GML、编译 HLSL、打包资源与安装说明，并生成 ZIP
+  → dist/better-fonts/mods/csx/post/better_fonts.csx
+  → dist/better-fonts/mods/BetterFonts/{runtime.gml,font-config.json,outline.bin,fonts/}
   → GMLoader 执行 CSX、读取 GML/JSON、局部改写并统一导入
   → 写回本机 data.win
 ```
 
-TTF 复制到 `mods/better-fonts/fonts/<字体>/<字重>-<样式>/`。字体由游戏运行时的 `font_add` 加载，loader 不会自动把这个目录导入为 FONT 资源。
+TTF 复制到 `mods/BetterFonts/fonts/<字体>/<字重>-<样式>/`。字体由游戏运行时的 `font_add` 加载，loader 不会自动把这个目录导入为 FONT 资源。
 
 所检查的 GMLoader 默认读取匹配备份，执行 pre / builtin / post CSX，写出数据，再执行 after CSX；受版本 hash 检查约束。它直接写磁盘，有备份不等于事务式写入。关闭或修改 hash 检查不能证明兼容新版本。
 

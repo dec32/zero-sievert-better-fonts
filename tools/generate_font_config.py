@@ -116,9 +116,9 @@ def main() -> None:
     if args.font is None:
         from fonts import cached_font
         args.font, asset_id = cached_font(font_declaration(rule))
-        font_path = "mods/better-fonts/fonts/" + asset_id + "/" + args.font.name
+        font_path = "mods/BetterFonts/fonts/" + asset_id + "/" + args.font.name
     else:
-        font_path = "mods/better-fonts/fonts/" + args.font.name
+        font_path = "mods/BetterFonts/fonts/" + args.font.name
     config = calculate_profile(game_dir, languages["english"], args.font,
                                args.language_id, font_path, script)
     args.output.parent.mkdir(parents=True, exist_ok=True)

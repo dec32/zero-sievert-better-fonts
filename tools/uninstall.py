@@ -10,7 +10,8 @@ from pathlib import Path
 from game_paths import game_directory
 
 ENTRY = "mods/csx/post/better_fonts.csx"
-PRIVATE = "mods/better-fonts"
+PRIVATE = "mods/BetterFonts"
+OLD_PRIVATE = "mods/better-fonts"
 MANIFEST = PRIVATE + "/install-manifest.json"
 PENDING = MANIFEST + ".tmp"
 LEGACY_FONT = "mods/fonts/NotoSansSC-Regular.ttf"
@@ -29,7 +30,8 @@ def checked_path(game: Path, relative: str, *, legacy: bool = False) -> Path:
            or part.split(".")[0].upper() in reserved for part in parts):
         raise ValueError(f"Unsafe installation path: {relative!r}")
     if not (relative == ENTRY or relative.startswith(PRIVATE + "/")
-            or legacy and relative in (LEGACY_FONT, LEGACY_LICENSE)):
+            or legacy and (relative.startswith(OLD_PRIVATE + "/")
+                           or relative in (LEGACY_FONT, LEGACY_LICENSE))):
         raise ValueError(f"Path is not owned by better-fonts: {relative}")
     target = game.joinpath(*parts)
     current = game
@@ -52,7 +54,9 @@ def validate_files(game: Path, files: list, *, legacy: bool = False) -> list[str
     seen = set()
     for relative in files:
         checked_path(game, relative, legacy=legacy)
-        if relative.casefold() in (MANIFEST.casefold(), PENDING.casefold()):
+        if relative.casefold() in {name.casefold() for directory in (PRIVATE, OLD_PRIVATE)
+                                   for name in (directory + "/install-manifest.json",
+                                                directory + "/install-manifest.json.tmp")}:
             raise ValueError("The installation manifest cannot list itself")
         if relative.casefold() in seen:
             raise ValueError(f"Duplicate installation path: {relative}")
@@ -61,8 +65,17 @@ def validate_files(game: Path, files: list, *, legacy: bool = False) -> list[str
 
 
 def previous_files(game: Path) -> list[str]:
-    manifest = checked_path(game, MANIFEST)
-    checked_path(game, PENDING)
+    checked_path(game, OLD_PRIVATE + "/install-manifest.json", legacy=True)
+    checked_path(game, OLD_PRIVATE + "/install-manifest.json.tmp", legacy=True)
+    files = _previous_files(game, PRIVATE)
+    if (game / OLD_PRIVATE).exists():
+        files += _previous_files(game, OLD_PRIVATE)
+    return list(dict.fromkeys(files))
+
+
+def _previous_files(game: Path, private: str) -> list[str]:
+    manifest = checked_path(game, private + "/install-manifest.json", legacy=True)
+    checked_path(game, private + "/install-manifest.json.tmp", legacy=True)
     if manifest.is_file():
         record = json.loads(manifest.read_text(encoding="utf-8"))
         if (not isinstance(record, dict) or type(record.get("schema_version")) is not int
@@ -70,10 +83,10 @@ def previous_files(game: Path) -> list[str]:
                 or record.get("state") not in ("installing", "complete")):
             raise ValueError("Unsupported or damaged better-fonts installation manifest")
         return validate_files(game, record.get("files"), legacy=True)
-    return legacy_files(game)
+    return legacy_files(game, private)
 
 
-def legacy_files(game: Path) -> list[str]:
+def legacy_files(game: Path, private: str = PRIVATE) -> list[str]:
     """Migrate former layouts only when the project entry is recognizable."""
     entry = checked_path(game, ENTRY)
     source = ""
@@ -85,28 +98,28 @@ def legacy_files(game: Path) -> list[str]:
         files.append(ENTRY)
     else:
         # A partially removed former installation may have lost its entry.
-        runtime = checked_path(game, PRIVATE + "/runtime.gml")
-        config = checked_path(game, PRIVATE + "/font-config.json")
+        runtime = checked_path(game, private + "/runtime.gml", legacy=True)
+        config = checked_path(game, private + "/font-config.json", legacy=True)
         if not runtime.is_file() or not config.is_file():
             return []
         text = runtime.read_text(encoding="utf-8-sig")
         if "function bf_settings(" not in text or "function bf_apply_font_config(" not in text:
             return []
-    for relative in (PRIVATE + "/runtime.gml", PRIVATE + "/font-config.json"):
-        if checked_path(game, relative).is_file():
+    for relative in (private + "/runtime.gml", private + "/font-config.json", private + "/outline.bin"):
+        if checked_path(game, relative, legacy=True).is_file():
             files.append(relative)
-    config_path = checked_path(game, PRIVATE + "/font-config.json")
+    config_path = checked_path(game, private + "/font-config.json", legacy=True)
     if config_path.is_file():
         config = json.loads(config_path.read_text(encoding="utf-8"))
         if not isinstance(config, dict) or not isinstance(config.get("languages"), dict):
             raise ValueError("Cannot migrate damaged legacy font-config.json")
         for profile in config["languages"].values():
             relative = profile["font"]
-            checked_path(game, relative)
+            checked_path(game, relative, legacy=True)
             files.append(relative)
             for name in ("OFL.txt", "LICENSE.txt", "LICENSE"):
                 license_path = str(Path(relative).parent / name).replace("\\", "/")
-                if checked_path(game, license_path).is_file():
+                if checked_path(game, license_path, legacy=True).is_file():
                     files.append(license_path)
     # The original embedded helper used this shared font location. Never scan
     # or recursively delete mods/fonts; migrate only its two exact known files.
@@ -148,19 +161,21 @@ def uninstall(game: Path) -> int:
             target.unlink(missing_ok=True)
             removed += 1
         parent = target.parent
-        while parent.is_relative_to(game / PRIVATE):
+        while any(parent.is_relative_to(game / directory) for directory in (PRIVATE, OLD_PRIVATE)):
             parents.add(parent)
             parent = parent.parent
     # Keep ownership until nested directory cleanup has succeeded as well.
-    private = game / PRIVATE
-    parents.discard(private)
+    for directory in (PRIVATE, OLD_PRIVATE):
+        parents.discard(game / directory)
     for directory in sorted(parents, key=lambda p: len(p.parts), reverse=True):
         if directory.is_dir() and not any(directory.iterdir()):
             directory.rmdir()
-    checked_path(game, PENDING).unlink(missing_ok=True)
-    checked_path(game, MANIFEST).unlink(missing_ok=True)
-    if private.is_dir() and not any(private.iterdir()):
-        private.rmdir()
+    for directory in (OLD_PRIVATE, PRIVATE):
+        checked_path(game, directory + "/install-manifest.json.tmp", legacy=True).unlink(missing_ok=True)
+        checked_path(game, directory + "/install-manifest.json", legacy=True).unlink(missing_ok=True)
+        private = game / directory
+        if private.is_dir() and not any(private.iterdir()):
+            private.rmdir()
     return removed
 
 

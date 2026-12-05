@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / ".cache/font-research"), str(ROOT / "tools")]
@@ -42,19 +43,39 @@ class PackageTests(unittest.TestCase):
                  patch("build.calculate_profile", return_value={"language_id": "chinese_simplified_modded"}), \
                  patch("build.validate"):
                 build.build(game, output)
-                first_generated = (output / "mods/better-fonts/font-config.json").read_bytes()
+                first_generated = (output / "mods/BetterFonts/font-config.json").read_bytes()
+                archive = output.with_name(output.name + ".zip")
+                first_archive = archive.read_bytes()
+                with ZipFile(archive) as release:
+                    files = {p.relative_to(output).as_posix(): p.read_bytes()
+                             for p in output.rglob("*") if p.is_file()}
+                    self.assertEqual(set(release.namelist()), set(files))
+                    self.assertEqual({name.split("/")[0] for name in release.namelist()},
+                                     {"INSTALL.md", "mods"})
+                    self.assertIsNone(release.testzip())
+                    for name, content in files.items():
+                        self.assertEqual(release.read(name), content)
+                    self.assertEqual(release.read("INSTALL.md"),
+                                     (ROOT / "INSTALL.md").read_bytes())
+                with patch("build.ZipFile", side_effect=OSError("archive failed")):
+                    with self.assertRaisesRegex(OSError, "archive failed"):
+                        build.build(game, output)
+                self.assertEqual(archive.read_bytes(), first_archive)
+                self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
                 with patch("build.compile_outline", side_effect=ValueError("shader compile failed")):
                     with self.assertRaisesRegex(ValueError, "shader compile failed"):
                         build.build(game, output)
-                self.assertEqual((output / "mods/better-fonts/font-config.json").read_bytes(), first_generated)
-                self.assertEqual((output / "mods/better-fonts/outline.bin").read_bytes(), b"test shader")
+                self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
+                self.assertEqual((output / "mods/BetterFonts/outline.bin").read_bytes(), b"test shader")
+                self.assertEqual(archive.read_bytes(), first_archive)
+                self.assertFalse(output.with_name(output.name + ".zip.staging").exists())
             self.assertEqual((output / "mods/csx/post/better_fonts.csx").read_bytes(),
                              source_before["better_fonts.csx"])
-            self.assertEqual((output / "mods/better-fonts/runtime.gml").read_bytes(),
+            self.assertEqual((output / "mods/BetterFonts/runtime.gml").read_bytes(),
                              source_before["runtime.gml"])
-            self.assertFalse((output / "mods/better-fonts/config.json").exists())
-            self.assertEqual((output / "mods/better-fonts/outline.bin").read_bytes(), b"test shader")
-            generated = output / "mods/better-fonts/font-config.json"
+            self.assertFalse((output / "mods/BetterFonts/config.json").exists())
+            self.assertEqual((output / "mods/BetterFonts/outline.bin").read_bytes(), b"test shader")
+            generated = output / "mods/BetterFonts/font-config.json"
             previous = generated.read_bytes()
             with patch("build.cached_font", side_effect=ValueError("missing font")):
                 with self.assertRaisesRegex(ValueError, "missing font"):

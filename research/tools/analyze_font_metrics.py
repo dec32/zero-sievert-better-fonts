@@ -58,7 +58,7 @@ def main() -> None:
         args.font, _ = cached_font(font_declaration(rule))
     reference_metrics = load_font_metrics(reference_path, script)
     custom_metrics = load_font_metrics(args.font.resolve(), script)
-    profile_path = ROOT / "dist/gmloader/mods/better-fonts/font-config.json"
+    profile_path = ROOT / "dist/better-fonts/mods/BetterFonts/font-config.json"
     current = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else None
 
     slots = []

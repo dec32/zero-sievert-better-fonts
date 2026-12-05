@@ -24,6 +24,8 @@
 - 使用 GMLoader 的本地备份重编译流程，默认写回磁盘 `data.win` 并受版本 hash 检查约束。
 - 不依赖 JSON Override Framework 或 LazyDataLib；它们的语言支持、合并语义与加载时机未在本项目确认。
 
+发行构建提供通用 `dist/better-fonts/` 和顶层为并列的 `INSTALL.md` 与 `mods/` 的 `dist/better-fonts.zip`，随包携带中英双语安装说明。GMLoader 是独立依赖，Workshop、Nexus Mods 与 GitHub Releases 按渠道分发同一内容；管理器部署与重新编译要求见 [玩家安装说明](../INSTALL.md)。Workshop 上传/订阅及 MO2、Vortex 端到端流程尚未验收。
+
 构建、安装与卸载共用 Steam 自动定位；`--game-dir` 或 `ZS_GAME_DIR` 为可选覆盖，多安装不自动猜选。
 
 源码与配置以 [src/](../src/) 为准，构建安装见 [安装说明](build-install-and-test.md#安装)。
@@ -55,8 +57,9 @@
 | 基线与行框 | 两种字体六档原生度量、三种控制字体的表选择验证通过；18 处单行基线差为 0 像素，24 组多行/变换样本最大差为 1 像素 | [结构化数据](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | 高度测量 | 六档单行、默认两行、指定行距两行均与参考字体一致 | [基线实验](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | SDF 描边 | 两个公共入口及 NPC 淡出分支编译通过；720p/1080p/1440p 对照板检查局部缩放、独立宽度、颜色和透明度；六档度量一致，绘制状态恢复、自定义 shader 回退、English 往返释放重建通过；1080p 地堡名称与快捷键实景检查通过 | [描边验证](../research/evidence/windows-sdf-outline-2026-12-05.txt) |
+| 通用发布包 | ZIP 顶层为并列的 `INSTALL.md` 与 `mods/`，逐文件与发行目录一致，随包安装说明一致；压缩失败保留旧产物；实际 ZIP 在临时目录完成安装两次、卸载两次，游戏数据及其他 mod 哨兵不变；不代表管理器或 Workshop 端到端通过 | [打包测试](../tests/test_package.py)、[开发验证流程](build-install-and-test.md) |
 | 安装与卸载 | 清单记录安装文件；安装前先预检、卸载，缺失文件和重复卸载可接受；实际发行包在仓库外临时目录完成安装两次、卸载两次，其他 mod 与 data.win 哨兵保持不变 | [安装卸载测试](../tests/test_install.py) |
-| 自动回归 | 39 项 Python 测试覆盖保存的运行度量、表选择、生成器边界、下载缓存故障恢复、安装卸载故障恢复、Steam 路径定位和打包契约，以及正则语义/冲突、Latin 无汉字字体与重音安全包络；不启动游戏 | [验证流程](build-install-and-test.md) |
+| 自动回归 | 41 项 Python 测试覆盖保存的运行度量、表选择、生成器边界、下载缓存故障恢复、安装卸载故障恢复、Steam 路径定位和打包契约，以及正则语义/冲突、Latin 无汉字字体与重音安全包络；不启动游戏 | [验证流程](build-install-and-test.md) |
 
 2026-12-05 使用当前构建包重新启动隔离副本完成 SDF 运行探针；这不追认所有历史场景在结构重构后的视觉表现。
 

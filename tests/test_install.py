@@ -69,6 +69,44 @@ class InstallTests(unittest.TestCase):
         self.assertTrue((self.game / self.font).is_file())
         self.assertTrue((self.game / uninstall.MANIFEST).is_file())
 
+    def test_package_instructions_do_not_own_game_root_files(self):
+        self.put(self.package, "INSTALL.md", "package instructions")
+        existing = self.put(self.game, "INSTALL.md", "another project's instructions")
+        self.assertEqual(install.install(self.game, self.package), 5)
+        self.assertNotIn("INSTALL.md", uninstall.previous_files(self.game))
+        self.assertEqual(uninstall.uninstall(self.game), 5)
+        self.assertEqual(existing.read_text(), "another project's instructions")
+
+    def test_old_directory_upgrade_with_and_without_manifest(self):
+        for recorded in (True, False):
+            with self.subTest(manifest=recorded):
+                game = self.root / ("recorded" if recorded else "unrecorded")
+                old = uninstall.OLD_PRIVATE
+                self.put(game, "data.win", "original data")
+                entry = self.put(game, uninstall.ENTRY,
+                                 '// [better-fonts] gml_GlobalScript_better_fonts')
+                self.put(game, old + "/runtime.gml",
+                         "function bf_settings() {}\nfunction bf_apply_font_config() {}")
+                self.put(game, old + "/outline.bin")
+                self.put(game, old + "/font-config.json", json.dumps(
+                    {"languages": {"test": {"font": old + "/fonts/old.ttf"}}}))
+                self.put(game, old + "/fonts/old.ttf")
+                note = self.put(game, old + "/user-note.txt", "keep")
+                if recorded:
+                    self.put(game, old + "/install-manifest.json", json.dumps({
+                        "schema_version": 1, "state": "complete",
+                        "files": [uninstall.ENTRY, old + "/runtime.gml", old + "/outline.bin",
+                                  old + "/font-config.json", old + "/fonts/old.ttf"]}))
+                self.assertEqual(install.install(game, self.package), 5)
+                self.assertTrue(entry.exists())
+                self.assertTrue((game / self.font).exists())
+                for relative in ("runtime.gml", "outline.bin", "font-config.json",
+                                 "fonts/old.ttf", "install-manifest.json"):
+                    self.assertFalse((game / old / relative).exists())
+                self.assertEqual(note.read_text(), "keep")
+                self.assertEqual(uninstall.uninstall(game), 5)
+                self.assertEqual((game / "data.win").read_text(), "original data")
+
     def test_missing_shader_does_not_remove_previous_installation(self):
         install.install(self.game, self.package)
         (self.package / uninstall.PRIVATE / "outline.bin").unlink()
@@ -150,8 +188,8 @@ class InstallTests(unittest.TestCase):
     def test_damaged_or_unsafe_manifest_fails_before_any_deletion(self):
         installed = self.put(self.game, uninstall.ENTRY, "keep")
         for files in ([uninstall.ENTRY, "data.win"],
-                      [uninstall.ENTRY, "mods/better-fonts/../../data.win"],
-                      [uninstall.ENTRY, "mods/better-fonts/file:stream"],
+                      [uninstall.ENTRY, "mods/BetterFonts/../../data.win"],
+                      [uninstall.ENTRY, "mods/BetterFonts/file:stream"],
                       [uninstall.ENTRY, uninstall.MANIFEST]):
             with self.subTest(files=files):
                 self.put(self.game, uninstall.MANIFEST, json.dumps(

@@ -117,7 +117,7 @@ virtual_line_height = max(reference_native_line_height, safe_ink_height)
 
 仅看原始字体还不足以区分 hhea 和 Windows clipping 字段，因为它们恰好数值相同。因此还在仓库外生成了三份只改元数据的 Noto 实验字体，以字号 33 在游戏里测量：只改 `usWinAscent/Descent`，高度/基线仍为 `64/52`；只改 hhea 为 `1500/-500/lineGap 200`，变为 `97/66`；设置 USE_TYPO_METRICS 并将 typo 改为 `900/-300/lineGap 100`，变为 `57/40`。这组控制实验确认了表的选择和 lineGap 的贡献。Windows clipping 度量不参与这里的行框计算；实验字体没有进入仓库或发布包。
 
-2026-12-04 的校准样例为（实际构建值以 `dist/gmloader/mods/better-fonts/font-config.json` 为准）：
+2026-12-04 的校准样例为（实际构建值以 `dist/better-fonts/mods/BetterFonts/font-config.json` 为准）：
 
 | 档位 | 基线位移 | 原版逻辑行框 |
 | --- | ---: | ---: |

@@ -5,11 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
+
 from game_paths import game_directory
-from language_rules import font_declaration, resolve_rule
 from json_format import format_json
+from language_rules import font_declaration, resolve_rule
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -48,7 +49,7 @@ def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
             "reference",
         )
         for reference_size, logical_size, old_offset in zip(
-            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"]
+            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"], strict=True
         )
     ]
 
@@ -56,9 +57,9 @@ def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
         estimate_vertical_layout(reference_metrics, custom_metrics, reference_size,
                                  logical_size, 1.0, offset, 96.0)
         for reference_size, logical_size, offset in zip(
-            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"])
+            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"], strict=True)
     ]
-    for offset, layout in zip(offsets, vertical):
+    for offset, layout in zip(offsets, vertical, strict=True):
         offset["linebreak_height"] = layout.pop("linebreak_height")
 
     return {

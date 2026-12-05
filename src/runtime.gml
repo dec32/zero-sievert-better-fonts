@@ -207,14 +207,20 @@ function bf_antialias() {
     return !is_undefined(_bf) && _bf.antialias;
 }
 
+// Shared bitmap/SDF page budget; callers preserve a larger native setting.
+function bf_font_page_size(_size) {
+    var _page_size = 1024;
+    while (_page_size < _size * 16 && _page_size < 4096) _page_size *= 2;
+    return _page_size;
+}
+
 function bf_font_add(_name, _size, _bold, _italic, _first, _last) {
     var _old_page_size = font_texture_page_size;
     var _bf = bf_settings();
     if (!is_undefined(_bf) && _bf.antialias && _name == _bf.font) {
         // Large bitmap glyphs also need room for a UI page's CJK working set.
         // Avoid regenerating the page's glyph working set on every draw.
-        var _page_size = 1024;
-        while (_page_size < _size * 16 && _page_size < 4096) _page_size *= 2;
+        var _page_size = bf_font_page_size(_size);
         font_texture_page_size = max(_old_page_size, _page_size);
     }
     var _font = font_add(_name, _size, _bold, _italic, _first, _last);
@@ -354,9 +360,7 @@ function bf_outline_font(_slot) {
     // page thrashed on larger CJK labels in the all-SDF menu experiment.
     // Budget a power-of-two page by raster size, without changing GUI/layout.
     var _old_page_size = font_texture_page_size;
-    var _page_size = 1024;
-    while (_page_size < _raster_size * 16 && _page_size < 4096)
-        _page_size *= 2;
+    var _page_size = bf_font_page_size(_raster_size);
     font_texture_page_size = max(_old_page_size, _page_size);
     _font = font_add(_bf.font, _raster_size, false, false, 32, 9467);
     font_texture_page_size = _old_page_size;

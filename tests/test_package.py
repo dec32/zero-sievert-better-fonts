@@ -1,9 +1,9 @@
 """Packaging contract: source files stay intact and generated data stays out of src."""
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -18,13 +18,13 @@ class PackageTests(unittest.TestCase):
         evidence = json.loads((ROOT / "research/evidence/font-baseline-metrics-2026-12-04.json").read_text())
         reference = {"font": "silver.ttf", "font_sizes": [13, 15, 18, 27, 36, 68],
                      "font_offset": [{"x": 0, "y": y, "linebreak_height": h}
-                                     for y, h in zip([2, 2, 3, 5, 6, 10], [18, 20, 23, 32, 41, 73])]}
+                                     for y, h in zip([2, 2, 3, 5, 6, 10], [18, 20, 23, 32, 41, 73], strict=True)]}
         with patch("generate_font_config.load_font_metrics",
                    side_effect=[evidence["reference"], evidence["custom"]]):
             result = calculate_profile(Path("."), reference, Path("font.ttf"), "test", "font.ttf")
         expected = [8.240937411840427, 9.508773936738955, 11.410528724086747,
                     17.115793086130118, 22.821057448173498, 43.106441846549956]
-        for actual, ideal in zip(result["font_sizes"], expected):
+        for actual, ideal in zip(result["font_sizes"], expected, strict=True):
             self.assertAlmostEqual(actual, ideal, places=12)
         self.assertNotIn("font_raster_sizes", result)
         self.assertNotIn("font_scale", result)

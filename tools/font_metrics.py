@@ -51,7 +51,7 @@ def _base_axis_values(font: TTFont, axis_name: str) -> dict[str, float]:
         if values is None:
             continue
         result = {}
-        for tag, coordinate in zip(tags, values.BaseCoord):
+        for tag, coordinate in zip(tags, values.BaseCoord, strict=True):
             value = getattr(coordinate, "Coordinate", None)
             if value is not None:
                 result[tag] = float(value)

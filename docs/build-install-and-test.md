@@ -59,9 +59,12 @@ just uninstall
 以下示例为 Windows PowerShell，在仓库根目录运行。回归测试及配置生成器依赖 FontTools，安装方法见 [字体配置指南](font-configuration.md#准备依赖)；构建同样使用 FontTools 计算配置。
 
 ```powershell
+just lint
 just test
 git diff --check
 ```
+
+`just lint` 使用仓库内的 Ruff 配置检查 `tools/`、`tests/` 的 Python 错误、导入顺序和常见陷阱，并用 Node.js 检查两个 JavaScript 测试宿主的语法；缓存放在 `.cache/ruff/`。它不扫描研究数据或第三方源码，也不宣称检查 GML/C# 语义。C# 结构适配器由离线夹具编译，完整 CSX、GML 和 HLSL 由 `just test` 的构建及隔离 GMLoader 流程验证。`just setup` 安装固定版本 Ruff。
 
 `just test` 依次运行回归测试、构建发行包、执行真实 GMLoader 的隔离编译与输出检查；任一阶段失败立即停止，全程不安装或启动游戏。需要本机游戏、匹配原版备份、GMLoader 和 PowerShell，详细过程见 [GMLoader 编译检查](#3-检查-gmloader-编译)。
 

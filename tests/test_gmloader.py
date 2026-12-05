@@ -1,14 +1,13 @@
 """The loader gate must reject script failures even when serialization succeeds."""
-from pathlib import Path
 import subprocess
 import tempfile
-from types import SimpleNamespace
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from check_gmloader import isolated_config, prepare
 from gmloader import run_gmloader, validate_log, without_autostart
-
 
 SUCCESS = "\n".join([
     "[INF] Attempting to execute 'better_fonts.csx'",
@@ -121,7 +120,7 @@ class GmloaderGateTests(unittest.TestCase):
                 with self.subTest(outcome=outcome):
                     ini.write_bytes(original)
 
-                    def execute(command, **kwargs):
+                    def execute(command, outcome=outcome, **kwargs):
                         self.assertEqual(command, [str(game / 'GMLoader.exe')])
                         self.assertEqual(kwargs['cwd'], game)
                         self.assertEqual(kwargs['stdin'], subprocess.DEVNULL)

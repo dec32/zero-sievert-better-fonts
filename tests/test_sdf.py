@@ -1,10 +1,10 @@
 """Offline SDF contracts; never install, compile game data, or start the game."""
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 

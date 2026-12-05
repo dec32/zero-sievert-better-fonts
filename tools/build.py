@@ -11,11 +11,11 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from fonts import cached_font
-from generate_font_config import calculate_profile
 from game_paths import game_directory
-from shader import compile_outline
-from language_rules import compile_matcher, font_declaration, select_rule
+from generate_font_config import calculate_profile
 from json_format import format_json
+from language_rules import compile_matcher, font_declaration, select_rule
+from shader import compile_outline
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "better-fonts"

@@ -2,12 +2,12 @@
 import itertools
 import re
 import sys
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from language_rules import compile_matcher, matches, select_rule, resolve_rule
+from language_rules import compile_matcher, matches, resolve_rule, select_rule
 
 
 class LanguageRuleTests(unittest.TestCase):

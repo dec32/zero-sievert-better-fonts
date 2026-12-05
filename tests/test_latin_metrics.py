@@ -1,15 +1,15 @@
 """Latin fonts must not require ideographs or inherit CJK fitting weights."""
 import copy
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from font_metrics import estimate_size, estimate_vertical_layout, load_font_metrics
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from font_metrics import load_font_metrics, estimate_size, estimate_vertical_layout
 
 
 class LatinMetricsTests(unittest.TestCase):
@@ -24,8 +24,11 @@ class LatinMetricsTests(unittest.TestCase):
             pen = TTGlyphPen(None)
             top = 1200 if name == "Á" else 700
             bottom = -200 if name == "g" else 0
-            pen.moveTo((0, bottom)); pen.lineTo((500, bottom))
-            pen.lineTo((500, top)); pen.lineTo((0, top)); pen.closePath()
+            pen.moveTo((0, bottom))
+            pen.lineTo((500, bottom))
+            pen.lineTo((500, top))
+            pen.lineTo((0, top))
+            pen.closePath()
             glyphs[name] = pen.glyph()
         builder.setupGlyf(glyphs)
         builder.setupHorizontalMetrics({name: (600, 0) for name in names})

@@ -1,9 +1,9 @@
 """Regression checks against measurements from the Windows game runner."""
 import json
 import math
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -27,7 +27,7 @@ class VerticalMetricsTests(unittest.TestCase):
 
     def test_replacing_a_font_with_itself_preserves_layout(self):
         reference = self.evidence["reference"]
-        for size, leading in zip([13, 15, 18, 27, 36, 68], [18, 20, 23, 32, 41, 73]):
+        for size, leading in zip([13, 15, 18, 27, 36, 68], [18, 20, 23, 32, 41, 73], strict=True):
             with self.subTest(size=size):
                 layout = estimate_vertical_layout(reference, reference, size, size, 1,
                                                   {"linebreak_height": leading})

@@ -1,7 +1,7 @@
 """Run GMLoader without launching the game, and require actual patch success."""
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 
 def validate_log(log: str, returncode: int) -> None:

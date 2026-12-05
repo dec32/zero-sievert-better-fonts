@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import ctypes
 import os
-from pathlib import Path
 import struct
+from pathlib import Path
 
 
 def compile_outline(source: Path) -> bytes:

@@ -17,7 +17,7 @@ if (String.IsNullOrWhiteSpace(helperSource))
 // Generate only the initialization call. The maintained GML is copied unchanged.
 string profileJson = profiles.ToString(Newtonsoft.Json.Formatting.None);
 helperSource += "\nbf_initialize(json_parse(" + JsonConvert.SerializeObject(profileJson) + "));\n";
-int drawPatched = 0;
+int fontSelectionPatched = 0;
 int textPatched = 0;
 int measurePatched = 0;
 int builderPatched = 0;
@@ -82,16 +82,20 @@ foreach (var code in Data.Code)
     importGroup.QueueReplace(code, patched);
 }
 
-if (builderPatched != 2 || outlinePatched != 6 || surfacePatched != 3 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
+if (builderPatched != 2 || outlinePatched != 6 || surfacePatched != 3
+    || fontSelectionPatched == 0 || textPatched == 0 || measurePatched == 0)
     throw new InvalidOperationException("[better-fonts] expected 2 language roots, 6 outline roots, 3 scroll surface roots, draw paths, text paths and measurement paths");
 
 importGroup.QueueReplace("gml_GlobalScript_better_fonts", helperSource);
 
-Log.Information("[better-fonts] queued {DrawCount} draw roots, {TextCount} text roots, {MeasureCount} measurement roots and {BuilderCount} language roots",
-    drawPatched, textPatched, measurePatched, builderPatched);
+Log.Information("[better-fonts] queued {FontCount} font selection roots, {TextCount} text roots, {MeasureCount} measurement roots and {BuilderCount} language roots",
+    fontSelectionPatched, textPatched, measurePatched, builderPatched);
 Log.Information("[better-fonts] patched {OutlineCount} SDF outline roots", outlinePatched);
 Log.Information("[better-fonts] patched {SurfaceCount} scroll surface roots", surfacePatched);
 
+importGroup.Import(true);
+
+// Root orchestration: structural adapters run before generic call redirection.
 string PatchRoot(string name, string source)
 {
     string patched = PatchOutline(name, source);
@@ -122,8 +126,10 @@ string PatchUiSurface(string name, string source)
     // reset/composite adapter. Text, icons and nested children keep their Draw.
     const string begin = @"surface_set_target\s*\(\s*__surface\s*\)\s*;\s*draw_clear_alpha\s*\(\s*(?:0|c_black|0[xX]0+|\$0+|\#000000)\s*,\s*0\s*\)\s*;";
     const string end = @"surface_reset_target\s*\(\s*\)\s*;\s*draw_surface\s*\(\s*__surface\s*,\s*__drawLeft\s*,\s*__drawTop\s*\)\s*;";
-    if (Regex.Matches(source, begin).Count != 1 || Regex.Matches(source, end).Count != 1)
-        throw new InvalidOperationException($"[better-fonts] scroll surface draw structure changed (begin={Regex.Matches(source, begin).Count}, end={Regex.Matches(source, end).Count})");
+    int beginCount = Regex.Matches(source, begin).Count;
+    int endCount = Regex.Matches(source, end).Count;
+    if (beginCount != 1 || endCount != 1)
+        throw new InvalidOperationException($"[better-fonts] {name}: scroll surface draw structure changed (begin={beginCount}, end={endCount})");
     string patched = Regex.Replace(source, begin,
         m => "var _bf_surface_state = bf_ui_surface_begin();\n        " + m.Value);
     patched = Regex.Replace(patched, end,
@@ -240,23 +246,31 @@ string PatchUiOutline(string name, string source)
     return patched;
 }
 
+// Generic native-call adapters. Keep counting and root exceptions at the caller.
+string RedirectCalls(string source, params string[] functions)
+{
+    string patched = source;
+    foreach (string function in functions)
+        patched = Regex.Replace(patched,
+            @"(?<![A-Za-z0-9_])" + Regex.Escape(function) + @"\s*\(",
+            "bf_" + function + "(");
+    return patched;
+}
+
 string PatchFontSelection(string name, string source)
 {
     if (name == "gml_GlobalScript_scr_languages") return source;
 
     // Keep the language setter's internal native call untouched. Every other
     // direct font selection passes through the resolve-aware helper.
-    string patched = Regex.Replace(source,
-        @"(?<![A-Za-z0-9_])draw_set_font\s*\(", "bf_draw_set_font(");
-    if (patched != source) drawPatched++;
+    string patched = RedirectCalls(source, "draw_set_font");
+    if (patched != source) fontSelectionPatched++;
     return patched;
 }
 
 string PatchTextDrawing(string source)
 {
-    string patched = source;
-    string[] functions =
-    {
+    string patched = RedirectCalls(source,
         "draw_text_ext_transformed_color",
         "draw_text_ext_color",
         "draw_text_ext_transformed",
@@ -264,40 +278,23 @@ string PatchTextDrawing(string source)
         "draw_text_transformed",
         "draw_text_color",
         "draw_text_ext",
-        "draw_text"
-    };
-    foreach (string function in functions)
-    {
-        patched = Regex.Replace(patched,
-            @"(?<![A-Za-z0-9_])" + Regex.Escape(function) + @"\s*\(",
-            "bf_" + function + "(");
-    }
+        "draw_text");
     if (patched != source) textPatched++;
     return patched;
 }
 
 string PatchTextMeasurement(string source)
 {
-    string patched = source;
-    string[] functions =
-    {
+    string patched = RedirectCalls(source,
         "string_width_ext",
         "string_height_ext",
         "string_width",
-        "string_height"
-    };
-    foreach (string function in functions)
-    {
-        patched = Regex.Replace(patched,
-            @"(?<![A-Za-z0-9_])" + Regex.Escape(function) + @"\s*\(",
-            "bf_" + function + "(");
-    }
+        "string_height");
     if (patched != source) measurePatched++;
     return patched;
 }
 
-importGroup.Import(true);
-
+// Compiler compatibility for the three reviewed AI roots only.
 string PatchUntilMembers(string source)
 {
     // These game roots use side-effect-free member/index chains and simple

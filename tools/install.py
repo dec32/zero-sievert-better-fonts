@@ -5,14 +5,21 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
+from pathlib import Path
 
 from game_paths import game_directory
 from gmloader import preflight_gmloader, run_gmloader
-from uninstall import (ENTRY, PRIVATE, checked_path,
-                       previous_files, uninstall, validate_files, write_manifest)
+from uninstall import (
+    ENTRY,
+    PRIVATE,
+    checked_path,
+    previous_files,
+    uninstall,
+    validate_files,
+    write_manifest,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dist/better-fonts"

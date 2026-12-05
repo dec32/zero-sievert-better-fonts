@@ -1,6 +1,6 @@
 # 项目状态
 
-更新于 2026-12-05。这里统一记录当前实现、验收范围和已知限制；算法细节与原始证据从下方链接查阅。
+更新于 2026-12-06。这里统一记录当前实现、验收范围和已知限制；算法细节与原始证据从下方链接查阅。
 
 ## 适用输入
 
@@ -15,7 +15,7 @@
 
 ## 当前实现与决策
 
-- 简体中文使用 Noto Sans SC，英文使用 Inter，以 `font_sizes` 六档理想字号直接创建布局字体，不量化；绘制字号与倍率由 mod 内部决定；同步处理宽高测量、默认行框和显式行距。
+- 简中使用狮尾 / Titillium Web SC，日文使用 JP，其余使用 TC；CJK 使用 cjk 度量，其他使用 lgc，以 `font_sizes` 六档理想字号直接创建布局字体，不量化；绘制字号与倍率由 mod 内部决定；同步处理宽高测量、默认行框和显式行距。
 - 从字体数据选择 hhea 或 OS/2 typo 度量，计算与原版对齐的基线补偿。字段、公式与控制实验见 [字体度量](font-metrics.md)。
 - 普通正文使用原生字号抗锯齿 bitmap，按公共目标像素尺度选择字号与过滤，原生 1:1 字形及 surface 合成保留 AA 点采样，surface 原点对齐像素网格，不使用 bitmap shader 或新增文字 surface；基础、制作人员、地图三种滚动框经同一个适配器修正透明写入/合成；仅描边文字使用独立 SDF 字体，覆盖两个公共 helper、NPC 对白淡出、撤离倒计时及两个 UI 描边类。SDF 描边保留四倍源，GUI/HUD 按输出建字形，世界 bitmap 保留稳定四倍源，布局基线与行框继续补偿，drop shadow 使用 bitmap。普通绘制入口不创建或使用 SDF 字体，覆盖与边界见 [绘制实现](font-patching-and-rendering.md#bitmap-正文与-sdf-描边)。
 - 在两个语言构建入口应用配置，由游戏原有构建器创建、删除动态字体句柄；已知直接字体选择也接入语言解析。
@@ -28,32 +28,26 @@
 
 构建、安装与卸载共用 Steam 自动定位；`--game-dir` 或 `ZS_GAME_DIR` 为可选覆盖，多安装不自动猜选。
 
-源码与配置以 [src/](../src/) 为准，构建安装见 [安装说明](build-install-and-test.md#安装)。
+运行时代码以 [src/](../src/) 为准，字体配方见根目录 [font_recipe.py](../font_recipe.py)，构建安装见 [安装说明](build-install-and-test.md#安装)。
 
-## 语言配置
+## 字体来源与语言选择
 
-`src/config.json` 的 `languages` 键支持 ASCII 正则搜索，默认识别包含简体中文或英文关键字的语言 ID；双边界固定 ID 支持精确覆盖，对实际 ID 的多规则冲突报错或在运行时回退。DFA 匹配表在构建时生成，运行时扫描已注册语言，支持 mod 晚注册的新 ID。语法范围见 [字体配置](font-configuration.md#正则匹配范围与冲突)。
+根目录 `font_recipe.py` 用普通 Python 定义默认字体构造，`tools/build_fonts.py --recipe` 可执行其他候选；只约定返回所请求的 `sc/tc/jp` 成品路径。来源、格式整理、成员选择、合并和地区复用由脚本决定，不维护字体来源 JSON。共享函数支持原样使用 TTF/OTF、集合选择、可变字体实例化和显式 CFF/UPM 转换；具体格式限制见[构建方法](font-building.md)。生成报告和缓存均是副产物。默认配方不依赖 Fontsource 或 FontForge，保留源版权和许可。
 
-字体自动从 Fontsource Registry 下载完整 TTF 并校验 SHA-256，可变源文件按字重生成静态实例，缓存在 `.cache/fonts/`；有效缓存可离线复用。按用户要求不下载或打包许可证，不提交字体资源。当前实现 `cjk` 与 `lgc` 度量策略，分别验证中文与英文；`lgc` 名称涵盖拉丁、希腊与西里尔文字的预期范围，尚未验证后两者。
+`src/config.json` 和正则状态机已移除。简中精确 ID 使用 sc/cjk，日文使用 jp/cjk，繁中与韩文使用 tc/cjk，其余非空 ID 使用 tc/lgc。不推断翻译 mod ID 的前后缀，不保证非官方命名的翻译模组适配。完整规则与原版繁中条目缺席的边界见[字体配置](font-configuration.md)。发行包自动生成四组计算结果，三份 TTF 各打包一次。
 
-| 环境 | ID 示例 |
-| --- | --- |
-| 原版简体中文及 Better Trans | `chinese_simplified`、`chinese_simplified_modded` → Noto Sans SC |
-| 原版英文及包含英文关键字的翻译 mod | `english`、`mod_english_custom` → Inter |
-
-翻译语言可能晚于初次字体构建注册；后续构建会重新扫描当前语言表。需从 `configured` 与 `built` 日志确认实际 ID、规则和字体路径，无法仅凭补丁编译成功判断当前语言已使用新字体。
-
-像素字体与多方案切换尚未实现；配置、渲染分流和设置菜单的设计依据见 [多字体方案设计](font-configuration.md#多字体方案与像素字体设计结论)。
+像素字体与多方案切换尚未实现；后续设计见[多字体方案](font-configuration.md#多字体方案与像素字体设计结论)。
 
 ## 验证范围
 
 | 项目 | 结论与边界 | 证据 |
 | --- | --- | --- |
+| 字体配方与构建 | 68 项回归通过，覆盖独立配方、共享压缩包/TTC、纯底本、OTF 复制及显式转换、可变轴、指令处理与共享成品打包。默认三地区成品的完整普通码位、variation sequence、水平度量和字形指令检查通过，27 对源字体栅格样本一致，度量与重构前一致；原始 Noto SC 配方可独立生成单字体/四组度量包和样张，真实 Inter 可变输入可实例化并保留完整 cmap。两种隔离 GMLoader 编译通过；本轮未启动游戏 | [配方验证](../research/evidence/python-font-recipes-2026-12-06.json)、[源字形与栅格验证](../research/evidence/merged-swei-titillium-2026-12-06.json)、[构建方法](font-building.md) |
+| 固定语言选择 | 官方 13 份 CSV 按固定策略均无缺字；真实 runner 完成八种 ID / 48 个句柄的路径、原生行框、基线及逻辑高度核对。繁中与非官方 ID 使用克隆原版简中数据，只证明地区和度量选择；玩家目录 22 个文件已恢复并核对，正式安装未覆盖。当前配方重构保持度量数值一致，完整页面与小字视觉仍待验收 | [地区选择实机证据](../research/evidence/fixed-language-policy-2026-12-06.json)、[字体配置](font-configuration.md) |
+| SC 缝合字体换算 | 隔离 runner 中中文 cjk、英文 lgc 共 36 组原生行框/基线与模型吻合；两种策略各六档补偿后与 Silver 基线对齐。单/多行、显式行距、surface、SDF、720p/1080p 与异比例样本通过；八组元数据控制吻合。原版 CSV 墨迹可装入原版行距；真实菜单预热后的四阶段各 60 帧无持续字体分配。两个成功探针均恢复并 SHA-256 核对 22 个玩家文件。未进入存档，未验收全部 NPC/PDA/tooltip，计时不代表完整性能评估 | [实机证据](../research/evidence/merged-sc-game-conversion-2026-12-06.json)、[模型解释](font-metrics.md#缝合字体的定标边界) |
 | AI until 字段重编译 | 显式结构体读写修复链式 accessor 的整数转换崩溃；真实搜索函数的时间边界和阻塞条件、嵌套/数组字段读写共 10 项运行时断言通过，旧实现复现同一错误；未覆盖完整战局 | [AI 回归证据](../research/evidence/windows-ai-until-2026-12-05.json)、[复现方式](build-install-and-test.md#ai-until-字段回归) |
 | 结构重构后的构建与写出 | 原样复制 CSX/GML、独立 JSON 初始化通过隔离 GMLoader 编译、数据写出与 sanity check；字号等计算结果与重构前一致 | [构建与验证](build-install-and-test.md) |
 | 字体加载与语言切换 | 中文菜单、设置页及 English/Better Trans 往返通过，六档句柄有效 | [初期日志](../research/evidence/windows-font-runtime-2026-12-03.txt)、[后续日志](../research/evidence/windows-font-baseline-runtime-2026-12-04.txt) |
-| 中英文正则规则 | 1080p 原版英文 Inter、中文 Noto 菜单与描边样本通过；启动后新增两个测试 ID，均正确命中并构建六档字体；四组逻辑行高保持原版，未匹配法语回退通过 | [语言规则验证](../research/evidence/windows-language-rules-2026-12-05.txt) |
-| 正则搜索与冲突回退 | 默认规则对前后缀部分匹配；启动后新注册的中英文 ID 构建六档字体；冲突 ID 保留 Silver 并记录日志，空 ID 与法语回退通过；39 项测试含 `re.search` 对照与显式精确覆盖 | [搜索语义验证](../research/evidence/windows-language-search-2026-12-05.json) |
 | 字形采样与地堡名称 | 完成 720p/1080p/1440p 输出检查；1440p 为引擎窗口输出检查，未代表独立显示器验收 | [字号实验记录](../research/evidence/windows-font-sizing-runtime-2026-12-04.txt) |
 | 原生正文与透明合成 | 中英文 720p/1080p 固定样本、六档局部 surface 布局一致性与 SDF 源字号/状态检查；runner 读回半覆盖、整体淡出及嵌套合成。真实菜单四阶段各 60 帧，预热后无持续字体分配。55 项自动测试、52 项运行逻辑检查及两种真实 loader 流程通过；已安装重编译并读回，六个发布文件逐字节一致，旧 bitmap shader 缺席。仅保留 `font_sizes` 后，中英六档请求均与理想值一致，runner 返回值仅有浮点精度差异，SDF 源字号也不取整。不同字号 hinting 有宽度变化；尚未完成完整 NPC 任务页或 PDA 验收 | [链路分析](text-rendering-paths.md#无衬线文字的锐利感)、[原生正文证据](../research/evidence/native-bitmap-rendering-2026-12-05.json)、[理想字号验证](../research/evidence/ideal-font-sizes-2026-12-05.json) |
 
@@ -66,19 +60,19 @@
 | 先前 SDF 描边实机证据 | 仅覆盖扩展前的两个公共入口及 NPC 淡出：720p/1080p/1440p 对照板、六档度量/状态恢复、语言往返及 1080p 地堡名称与快捷键；不代表所有新描边入口均已实机通过 | [先前描边验证](../research/evidence/windows-sdf-outline-2026-12-05.txt) |
 | 通用发布包 | ZIP 顶层为并列的 `INSTALL.md` 与 `mods/`，逐文件与发行目录一致，随包安装说明一致；压缩失败保留旧产物；实际 ZIP 在临时目录完成安装两次、卸载两次，游戏数据及其他 mod 哨兵不变；不代表管理器或 Workshop 端到端通过 | [打包测试](../tests/test_package.py)、[开发验证流程](build-install-and-test.md) |
 | 安装与卸载 | 清单记录安装文件；安装前先预检、卸载，缺失文件和重复卸载可接受；实际发行包在仓库外临时目录完成安装两次、卸载两次，其他 mod 与 data.win 哨兵保持不变 | [安装卸载测试](../tests/test_install.py) |
-| 自动回归 | Python 测试覆盖度量、字体/安装/打包/语言规则，以及 SDF 注入、颜色别名/格式/坐标验证、GMLoader 错误日志与隔离配置检查；SDF 分支检查需要 Node.js/PowerShell。统一入口 `just test` 依次执行回归、构建与真实 loader 集成检查；全程不启动游戏 | [验证流程](build-install-and-test.md) |
+| 自动回归 | Python 测试覆盖度量、字体配方、安装、打包及固定语言策略，以及 SDF 注入、颜色别名/格式/坐标验证、GMLoader 错误日志与隔离配置检查；SDF 分支检查需要 Node.js/PowerShell。统一入口 `just test` 依次执行回归、构建与真实 loader 集成检查；全程不启动游戏 | [验证流程](build-install-and-test.md) |
 
 2026-12-05 使用当前构建包重新启动隔离副本完成 SDF 运行探针；这不追认所有历史场景在结构重构后的视觉表现。
 
 历史字形实验截图包含后来撤回的细描边样本。新的 SDF 对照板保持原版逻辑距离，不与历史细描边混用；它不代表所有真实界面和世界绘制路径均已验收。
 
-Fontsource 自动取得的当前 Noto Sans SC 与历史本地文件不同，生成字号及基线配置已重新计算；新的 SDF 探针使用当前文件，其他历史视觉结论不能直接当作该新文件的验收。下载与缓存检查见 [字体下载测试](../tests/test_fonts.py)。
+历史 Noto Sans SC 探针使用的 Fontsource 输入与更早的本地文件不同；这些记录只支持各自的输入，不能作为当前狮尾 / Titillium 成品的验收。字体变更后须重新计算字号与基线，并按候选分别验证。
 
 ## 尚未完整验收
 
 - 所有 NPC 对话、tooltip、loading tips、PDA、地图及长文本布局；背包打开尝试没有形成稳定页面验收。
 - 相机运动、所有局部 surface、4K、其他字体和其他平台。
-- 英文界面中 CJK 片段的字体回退，例如语言选择页的本地语言名称；Inter 本身不包含汉字，本次未加入跨字体混排。
+- 英文界面中全部语言名称及额外文字系统的布局；当前默认成品具有汉字和假名，其他文字系统不据含有部分码位就认定完整支持。
 - mod 刷新、禁用/卸载恢复、更多翻译 mod 并用及加载顺序。
 - 覆盖全部字体与布局场景的完整实机测试驱动。描边探针已入库，其他历史完整截图和部分运行脚本仍位于仓库外。
 

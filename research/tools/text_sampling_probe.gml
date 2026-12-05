@@ -110,7 +110,8 @@ function bf_bitmap_layout_checks() {
         surface_reset_target();
         var _sdf = bf_outline_font(_slot);
         var _ok = bf_try_draw_outline(-10000, -10000, "Hxg", c_white, c_black, 1, 1, 1, 1);
-        array_push(_rows, {slot: _slot, requested_layout_size: _bf.font_sizes[_slot], layout_size: font_get_size(_font),
+        array_push(_rows, {slot: _slot, font_path: font_get_fontname(_font),
+            requested_layout_size: _bf.font_sizes[_slot], layout_size: font_get_size(_font),
             layout_width: _width, output_size: font_get_size(_output.font),
             output_width: _output_width, wrapped_height: _height,
             local_surface_layout_consistent: _surface_ok,

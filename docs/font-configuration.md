@@ -1,33 +1,19 @@
-# 字体声明与生成配置
+# 字体来源与生成配置
 
-`src/config.json` 声明语言匹配规则、字体及度量策略，不保存字号、偏移或行距：
+字体由根目录 [font_recipe.py](../font_recipe.py) 的普通 Python 配方构造，替换候选与处理方法见[字体构建](font-building.md)。默认仍为狮尾 / Titillium；构建取得 `sc/tc/jp` 三个逻辑入口，共用成品只打包一次。不维护源 JSON、语言正则或别名配置。
 
-```json
-{
-  "languages": {
-    "chinese_simplified": {
-      "family": "Noto Sans SC",
-      "metrics": "cjk"
-    },
-    "english": {
-      "family": "Inter",
-      "metrics": "lgc"
-    }
-  }
-}
-```
+语言选择在代码中固定实现：
 
-`languages` 的键使用 ASCII 正则语法，对游戏中的实际语言 ID 做区分大小写的搜索，只要部分匹配就命中。默认规则覆盖任何包含 `chinese_simplified` 或 `english` 的 ID，例如 `chinese_simplified_modded`、`mod_english_translation`。未知命名方式需显式调整规则，不根据显示名称猜测语言；空 ID 或未匹配的语言保留原版行为。
+| 实际语言 ID | 字体地区 | 度量 |
+| --- | --- | --- |
+| `chinese_simplified` | sc | cjk |
+| `japanese` | jp | cjk |
+| `chinese_traditional`、`korean` | tc | cjk |
+| 其他非空 ID | tc | lgc |
 
-每条规则声明 `family`、可选的 `weight`/`style`（默认为 `400`/`normal`），以及 `metrics`。度量策略当前支持 `cjk` 和 `lgc`（当前分别验证中文与英文），命名范围与度量区别见 [字体度量](font-metrics.md)。字体来源固定为 Fontsource，不需要 provider 或 lock 文件。
+Python 入口使用 [固定语言策略](../tools/languages.py)，运行时使用相同的精确判断。`chinese_simplified_modded`、`mod_japanese` 等不按前后缀推断语言，直接使用 tc/lgc 默认值；不提供翻译 mod ID 兼容。空 ID 在运行时不选择配置。当前原版语言表不含繁体中文条目，`chinese_traditional` 的地区选择按规则保留，不能据此宣称已有完整繁体翻译验收。
 
-### 正则匹配范围与冲突
-
-支持 ASCII 字面字符、`.`、字符类与范围、否定字符类、分组与非捕获分组、`|`、`?`、`*`、`+`，以及 ASCII `\d`/`\w`/`\s` 和对应大写反集。用 `^` 限定开头、`$` 限定结尾；例如 `^english$` 只匹配完整 ID（`$` 也遵循 Python 在末尾换行之前匹配的规则）。边界在各自分支内生效，`^a|b$` 表示以 a 开头或以 b 结尾；`\^`、`\$` 匹配字面符号。暂不支持 Unicode ID、内联标志、回溯引用、前后查找、计数重复或惰性量词；无效或不支持的语法在构建时明确报错，不静默退化为字面匹配。
-
-仅以 `^`、`$` 包围的固定 ID（ASCII 字母、数字、下划线或连字符，例如 `^english_special$`）视为精确覆盖，优先于一般正则。普通 `english_special` 仍为搜索规则。构建时检查原版语言表中的实际 ID，若多条规则命中且没有精确覆盖则报错；不拒绝仅在假想 ID 上可能发生的重叠。运行时遇到此类冲突会记录规则与 ID，并缓存未命中结果、保留原版字体。规则不以文件顺序决定优先级。
-
-[规则编译器](../tools/language_rules.py) 将表达式编译为 DFA 状态和字符范围表，随生成配置传给 GML；运行时只执行匹配表，不调用 Python 或依赖外部正则扩展。两个语言构建入口都会扫描当前已注册的语言条目，因此启动后才由 mod 注册的新 ID 也能匹配；同一 ID 的规则查询结果在运行时缓存。
+构建仅生成四组自动计算结果：`sc_cjk`、`jp_cjk`、`tc_cjk`、`tc_lgc`。它们保存在发行包 `font-config.json` 的 `profiles` 中，包含字号、偏移、行距、字体路径等副产物，不是另一个需要维护的语言规则文件。度量含义见[字体度量](font-metrics.md)，字体合并见[构建说明](font-building.md)。
 
 ## 准备依赖
 
@@ -42,34 +28,15 @@ python -m venv .venv
 
 ## 自动下载与缓存
 
-构建会自动从 Fontsource 下载缺失字体；也可以先运行不依赖游戏目录的命令：
+构建自动准备 SC、TC、JP 三份缝合字体；也可以先运行不依赖游戏目录的命令：
 
 ```powershell
-.venv/Scripts/python.exe tools/fonts.py
+.venv/Scripts/python.exe tools/build_fonts.py --region sc
 ```
 
-工具通过 [Fontsource Registry](https://api.fontsource.org/v1/registry/families/noto-sans-sc) 查找完整原始 TTF，用平台给出的 SHA-256 校验文件。不会取默认 Latin 子集，也不会下载整套 Web 字体 ZIP。可变字体由现有 FontTools 固定到指定字重，其他轴使用原始默认值，保留源文件的全部 Unicode 映射，生成供游戏加载的静态 TTF。当前仅支持 TrueType 轮廓的 TTF，OTF 不会被静默转换或替换。
+默认配方直接在 Python 中调用字体取得与处理函数；没有来源 JSON、预设内容哈希或字体锁文件。URL、本地文件、压缩包、集合成员、可变轴与地区复用由配方处理，接口及候选比较方法见[字体构建](font-building.md)。普通构建使用根目录 `.venv/`，下载与生成缓存位于 `.cache/fonts/`。
 
-自动下载不获取许可证文件，不做许可审批；发行包包含字体资源。传给字体下载器的声明仍只有 family、weight、style，匹配与度量字段由构建器处理。
-
-```text
-.cache/fonts/
-├── sources/<Fontsource SHA-256>.ttf
-└── noto-sans-sc/400-normal/
-    ├── noto-sans-sc-400-normal.ttf
-    └── fontsource.json
-```
-
-`fontsource.json` 是本地缓存元数据，记录源文件和输出文件哈希、字体版本、字重及 FontTools 版本，不提交到 Git，也不随发行包打包。有效缓存直接复用，不联网、不自动升级。损坏或缺失的缓存会重新解析、下载或生成；多种字重共享同一个经过校验的原始文件。下载或转换失败不会覆盖已有静态字体，构建在准备失败时保留上次成功的发行包。
-
-如需主动升级到 Fontsource 当前源文件：
-
-```powershell
-.venv/Scripts/python.exe tools/fonts.py --refresh
-just build
-```
-
-没有仓库锁文件，因此不同时间首次下载可能取得不同版本；更新后工具会重新计算配置，实机效果需按新文件验证。
+默认字体输出 `.cache/fonts/recipes/font_recipe/ZSBetterFonts-{sc,tc,jp}-Regular.ttf`；同名 JSON 和 `build.json` 是自动报告。使用其他 Python 脚本可指定 `--recipe`，或显式给出 `--font` 分析已构造的候选。报告不提交 Git，不随包发布；失败的发行构建保留上次成功包。
 
 ## 构建与数据来源
 
@@ -77,9 +44,9 @@ just build
 .venv/Scripts/python.exe tools/build.py
 ```
 
-游戏目录默认从 Steam 自动定位，`--game-dir` 和 `ZS_GAME_DIR` 可覆盖。工具读取游戏目录中的 `ZS_vanilla/gamedata/languages.json` 和原版字体，只读计算，不修改游戏。所有规则统一使用原版 `english` 条目的 Silver 字体、六档字号及偏移作为布局基准，不提供逐语言参考配置。当前原版各语言的字号及偏移相同，中英文 Silver 文件内容一致；俄语 Silver 文件不同，但当前采用的拉丁采样与行框度量一致。布局基准不会替换实际匹配语言的 ID、CSV 或显示名。
+游戏目录默认从 Steam 自动定位，`--game-dir` 和 `ZS_GAME_DIR` 可覆盖。工具读取游戏目录中的 `ZS_vanilla/gamedata/languages.json` 和原版字体，只读计算，不修改游戏。四组结果统一使用原版 `english` 条目的 Silver 字体、六档字号及偏移作为布局基准，不提供逐语言参考配置。当前原版各语言的字号及偏移相同，中英文 Silver 文件内容一致；俄语 Silver 文件不同，但当前采用的拉丁采样与行框度量一致。布局基准不会替换实际匹配语言的 ID、CSV 或显示名。
 
-逻辑字号、绘制字号、基线和安全行距按 [字体度量模型](font-metrics.md) 自动计算，不提供手工微调选项。生成结果位于 `dist/better-fonts/mods/BetterFonts/font-config.json`，以 `languages` 保存各目标语言配置。它与源声明不是同一个文件。
+逻辑字号、绘制字号、基线和安全行距按 [字体度量模型](font-metrics.md) 自动计算，不提供手工微调选项。生成结果位于 `dist/better-fonts/mods/BetterFonts/font-config.json`，以 `profiles` 保存四组地区/度量计算结果。它与源声明不是同一个文件。
 
 生成配置继续使用标准 JSON。构建包和单独导出共用 [排版函数](../tools/json_format.py)：外层对象保留两空格缩进，短数组和仅含标量的小对象尽量单行；长标量数组按约 120 字符行宽分组，复杂数组逐项展开。字符串和数值保持标准 JSON 编码，不拆分、不截断或降低精度；排版只改变空白。
 
@@ -97,8 +64,9 @@ dist/better-fonts/
         ├── font-config.json
         ├── outline.bin
         └── fonts/
-            ├── noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf
-            └── inter/400-normal/inter-400-normal.ttf
+            ├── ZSBetterFonts-sc-Regular.ttf
+            ├── ZSBetterFonts-tc-Regular.ttf
+            └── ZSBetterFonts-jp-Regular.ttf
 ```
 
 CSX 和 GML 原样复制。CSX 读取生成 JSON 和 GML，通过初始化调用传入配置，不使用源码占位符。安装包不携带源声明，也不包含游戏数据。
@@ -111,7 +79,7 @@ CSX 和 GML 原样复制。CSX 读取生成 JSON 和 GML，通过初始化调用
 .venv/Scripts/python.exe tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
 ```
 
-默认按 `--language-id` 匹配源规则，取得字体与度量策略。可指定 `--font` 检查本地候选，仍采用该规则的度量策略和统一 Silver 基准；另支持 `--game-dir` 和 `--output`。例如 `--language-id english_custom` 使用英文规则与 `lgc` 度量。工具拒绝向 `src/` 写入生成配置。
+默认按 `--language-id` 的固定规则选择地区与度量策略。可指定 `--font` 检查本地候选，仍采用该规则的度量策略和统一 Silver 基准；另支持 `--recipe`、`--game-dir` 和 `--output`。例如 `--language-id japanese` 使用 jp/cjk，`english` 使用 tc/lgc。工具拒绝向 `src/` 写入生成配置。
 
 ## 研究报告
 
@@ -125,11 +93,11 @@ research/.venv/Scripts/python.exe research/tools/analyze_font_metrics.py --raste
 
 用户查看混排样张后，选定[狮尾圆体（Swei Gothic）](https://github.com/max32002/swei-gothic)搭配 [Titillium Web](https://github.com/google/fonts/tree/main/ofl/titilliumweb) 作为后续字体方案。汉字由方正骨架圆角化，保留中宫开阔、方正略胖的感觉；西文则以较方的曲线结构和略窄的比例带出技术感。两者从相反方向接近相似的圆润程度，同时保留陌生感，更符合游戏战术、末日、粗粝而略带卡通的美术方向。
 
-比较样本采用狮尾 Regular / Titillium Web 400；选择针对非像素无衬线正文，仍要求小字号下笔画不过粗。后续需保留简体、繁体和日文的地区字形，匹配中西文字高、基线与标点。这是用户确认的视觉选型结论，尚未生成合并字体、替换生产配置或完成游戏内验收。
+比较样本采用狮尾 Regular / Titillium Web 400；选择针对非像素无衬线正文，仍要求小字号下笔画不过粗。[独立字体构建器](font-building.md)已用于生成 SC、TC、JP 候选，保留对应地区字形；SC 已完成隔离 runner 的中英文换算与菜单/surface 样本检查，范围见[字体度量](font-metrics.md#缝合字体的定标边界)。已接入发行构建，运行时按固定规则引用三地区成品；其他地区、完整页面和小字号视觉仍需后续确认。
 
 ## 非像素无衬线候选
 
-当前默认配置仍为 Noto Sans SC / Inter，后续视觉方案已选定狮尾圆体 / Titillium Web，理由见上节。以下保留 2026-12-05 的候选比较与覆盖证据，其他西文仅作为参照；先前的候选优先级不再代表当前选择。继续保留“中宫开阔、方正略胖、笔画不粗、适合极小字号正文”的要求。这里的“胖”来自结构与圆角，不把大字面、加粗或标题装饰性作为目标。风格评价不是实机验收，也没有将字体字面框度量当作中宫大小的量化结果。
+当前默认字体为狮尾圆体 / Titillium Web 的三地区成品，Noto Sans SC / Inter 作为旧方案对照，理由见上节。以下保留 2026-12-05 的候选比较与覆盖证据，其他西文仅作为参照；先前的候选优先级不再代表当前选择。继续保留“中宫开阔、方正略胖、笔画不粗、适合极小字号正文”的要求。这里的“胖”来自结构与圆角，不把大字面、加粗或标题装饰性作为目标。风格评价不是实机验收，也没有将字体字面框度量当作中宫大小的量化结果。
 
 | 英文候选与试用字重 | 选型判断 |
 | --- | --- |
@@ -145,17 +113,17 @@ research/.venv/Scripts/python.exe research/tools/analyze_font_metrics.py --raste
 
 [混排证据](../research/evidence/rounded-square-latin-2026-12-05.json)记录八个西文输入（包括 Inter 对照）、狮尾汉字文件标识和许可元数据。所有候选以 Fontsource 的完整 TrueType TTF 取得；本次比较采用 400 字重。同样的 400 数值不保证视觉粗细相等，同 em 也不保证可见字高相等。
 
-混排样张采用狮尾 SC 汉字与候选西文分段绘制，使用共同基线和 30/18/14/12 em 像素字号，尚未调整各字体大小和粗细，也没有生成缝合字体。若后续合并，需分别确定拉丁字母、数字、标点和扩展文字的来源，并检查中西比例、基线、字幅及布局特性；SC/TC/JP 的汉字地区字形应分别保留，可替换同一套西文。所查候选和狮尾均为 OFL 1.1；发布衍生字体时应按 [OFL 修改说明](https://openfontlicense.org/ofl-faq/#3-modifying-ofl-licensed-fonts)保留来源版权和许可，并处理保留名称。当前没有执行合并或改动生产字体资源。
+此前的候选混排样张采用狮尾 SC 汉字与候选西文分段绘制，使用共同基线和 30/18/14/12 em 像素字号，未调整各字体大小和粗细，本身不是缝合字体。实际成品的字符归属、地区保留、验证与运行方法以[独立字体构建说明](font-building.md)为准。所查候选和狮尾均为 OFL 1.1；发布衍生字体时应按 [OFL 修改说明](https://openfontlicense.org/ofl-faq/#3-modifying-ofl-licensed-fonts)保留来源版权和许可，并处理保留名称。发行构建已改为生成并引用缝合成品。
 
 | 中文候选与样本 | 选型判断 | 原版中文 CSV 缺字 | 资源接入边界 |
 | --- | --- | --- | --- |
 | [昭源环方 / Chiron GoRound TC](https://github.com/chiron-fonts/chiron-go-round-tc)，400 | 已认可的风格基准；思源黑体香港版 → 昭源黑体 → 圆角化，并搭配 Nunito 西文 | 无，GB2312 汉字 6763/6763 | 已通过 Fontsource 完整 TrueType TTF 下载和静态化，含所查假名范围及 11172 个现代韩文音节；地区笔形仍需审视 |
-| [文渊圆体 / WenYuan Rounded SC](https://github.com/takushun-wu/WenYuanFonts)，400 | 简体正文优先比较项；思源系骨架与圆角，简体地区字形和符号习惯 | 无，GB2312 汉字 6763/6763 | 官方 v1.110 TrueType 可变 TTF 固定到 400；所查假名齐全，无现代韩文音节；外部资源未接入生产下载器 |
-| [霞鹜 975 圆体 / LXGW 975 Yuan SC](https://github.com/lxgw/975Yuan)，400W | 2026 年重制以昭源环方为主、文渊圆体为辅；字面缩到 97.5%、略加粗，西文搭配 Baloo 2；血缘很近，但需检查小字密度及数字风格 | 无，GB2312 汉字 6763/6763 | 官方固定提交静态 TTF，2026-07-26 发布文件（字体内版本 26.207）；只有 SC 版本，所查假名齐全，无现代韩文音节；未接入生产下载器 |
-| [源泉圆体 / GenSen Rounded 2 TW](https://github.com/ButTaiwan/gensen-font)，Regular | 思源黑体 → 源起黑体 → 圆角化；TW 为现代台湾习惯，TC 为传统印刷笔形，另有 JP/PJP | 无，GB2312 汉字 6763/6763 | 本次取官方 TW Regular 的 CFF OTF，不能直接进入当前 TTF 下载链；所查假名齐全，韩文音节 2350 个，非全部现代韩文 |
-| [狮尾圆体 / Swei Gothic CJK SC](https://github.com/max32002/swei-gothic)，Regular | 已认可的汉字目标底本；思源黑体加圆并“拔脚”，移除字角伸出的短笔画；更圆，但作者记录部分字可能出现不平衡 | 无；GB2312 汉字 6762/6763，缺 `巽` | 官方固定提交静态 TTF；所查假名齐全，含 11172 个现代韩文音节；有 SC/TC/JP 地区字形；未接入生产下载器 |
-| [狮尾腿圆体 / Swei Gothic Leg CJK SC](https://github.com/max32002/swei-gothic-leg)，Regular | 同属思源系圆角化，保留伸脚，减少拔脚造成的悬空问题；适合和狮尾圆体并排看“口、国”等字 | 无；GB2312 汉字 6762/6763，缺 `巽` | 官方固定提交静态 TTF；所查假名齐全，含 11172 个现代韩文音节；未接入生产下载器 |
-| [资源圆体 / Resource Han Rounded SC](https://github.com/CyanoHao/Resource-Han-Rounded)，Normal 350 | 思源系骨架及程序化圆角，较细字重；中日韩覆盖及小字密度的备选 | 无，GB2312 汉字 6763/6763 | 官方 v0.990 的完整 TTF 包内静态字体，所查假名齐全，含 11172 个现代韩文音节；未接入生产下载器 |
+| [文渊圆体 / WenYuan Rounded SC](https://github.com/takushun-wu/WenYuanFonts)，400 | 简体正文优先比较项；思源系骨架与圆角，简体地区字形和符号习惯 | 无，GB2312 汉字 6763/6763 | 官方 v1.110 TrueType 可变 TTF 固定到 400；所查假名齐全，无现代韩文音节；未配置为当前生产配方输入 |
+| [霞鹜 975 圆体 / LXGW 975 Yuan SC](https://github.com/lxgw/975Yuan)，400W | 2026 年重制以昭源环方为主、文渊圆体为辅；字面缩到 97.5%、略加粗，西文搭配 Baloo 2；血缘很近，但需检查小字密度及数字风格 | 无，GB2312 汉字 6763/6763 | 官方固定提交静态 TTF，2026-07-26 发布文件（字体内版本 26.207）；只有 SC 版本，所查假名齐全，无现代韩文音节；未配置为当前生产配方输入 |
+| [源泉圆体 / GenSen Rounded 2 TW](https://github.com/ButTaiwan/gensen-font)，Regular | 思源黑体 → 源起黑体 → 圆角化；TW 为现代台湾习惯，TC 为传统印刷笔形，另有 JP/PJP | 无，GB2312 汉字 6763/6763 | 本次取官方 TW Regular 的 CFF OTF，进入当前 glyf 合并函数前需显式转换；所查假名齐全，韩文音节 2350 个，非全部现代韩文 |
+| [狮尾圆体 / Swei Gothic CJK SC](https://github.com/max32002/swei-gothic)，Regular | 已认可的汉字目标底本；思源黑体加圆并“拔脚”，移除字角伸出的短笔画；更圆，但作者记录部分字可能出现不平衡 | 无；GB2312 汉字 6762/6763，缺 `巽` | 官方固定提交静态 TTF；所查假名齐全，含 11172 个现代韩文音节；有 SC/TC/JP 地区字形；已通过来源配置接入生产合并配方 |
+| [狮尾腿圆体 / Swei Gothic Leg CJK SC](https://github.com/max32002/swei-gothic-leg)，Regular | 同属思源系圆角化，保留伸脚，减少拔脚造成的悬空问题；适合和狮尾圆体并排看“口、国”等字 | 无；GB2312 汉字 6762/6763，缺 `巽` | 官方固定提交静态 TTF；所查假名齐全，含 11172 个现代韩文音节；未配置为当前生产配方输入 |
+| [资源圆体 / Resource Han Rounded SC](https://github.com/CyanoHao/Resource-Han-Rounded)，Normal 350 | 思源系骨架及程序化圆角，较细字重；中日韩覆盖及小字密度的备选 | 无，GB2312 汉字 6763/6763 | 官方 v0.990 的完整 TTF 包内静态字体，所查假名齐全，含 11172 个现代韩文音节；未配置为当前生产配方输入 |
 
 这些项目都以 OFL 1.1 开源发布。狮尾与腿圆的差别主要是是否拔脚，不代表两种完全不同的骨架。975 圆体则直接使用昭源环方与文渊圆体的字形，是这一组中与当前偏好关系特别近的项目，但作者说明其西文源字体只有较粗字重。上述四款新增样本与复用的三个对照输入，其标识、文字系统覆盖及六档计算见[思源系圆体证据](../research/evidence/source-han-rounded-2026-12-05.json)。
 
@@ -185,9 +153,9 @@ research/.venv/Scripts/python.exe research/tools/analyze_font_metrics.py --raste
 
 原版英文 `npc.serge_nt_desya_popo` 的 `Sergeаnt Desya Popo` 混入西里尔字母 `а`（U+0430），不是拉丁字母 `a`。本轮 Inter、Play、Exo 2 覆盖原版英文 CSV 的全部非空白字符；Saira、Aldrich、Monda、Titillium Web 和 Michroma 缺该 `а`。这只是 CSV 范围检查，不代表完整拉丁、希腊、西里尔文字或翻译 mod 覆盖。旧比较中 Electrolize 还缺四条文本使用的 `…`，如重新选用需处理。
 
-上述已检查输入通过现有 `calculate_profile` 的六档计算，并不意味着字符覆盖合格或游戏视觉通过。外部 TTF 的离线计算与静态化复用了现有函数，尚未增加配置中的本地字体入口或改动生产下载器。与幼圆的造型比较只读取本机 `SIMYOU.TTF`，保留文件标识，不分发该字体资源。
+上述已检查输入通过现有 `calculate_profile` 的六档计算，并不意味着字符覆盖合格或游戏视觉通过。上述候选的离线计算复用了原有函数；当前来源配置和成品接入以[字体构建](font-building.md)为准。与幼圆的造型比较只读取本机 `SIMYOU.TTF`，保留文件标识，不分发该字体资源。
 
-其他方向的[原始比较证据](../research/evidence/sans-style-candidates-2026-12-05.json)与[窄方比较证据](../research/evidence/squared-sans-candidates-2026-12-05.json)保留字体标识、覆盖和计算结果，后者也支持上表英文候选的离线结论。黄油体的 Fontsource 响应曾与声明 SHA-256 不符，研究样本改从固定 Google Fonts 提交取得并通过同一哈希校验，生产校验没有放宽。[得意黑](https://github.com/atelier-anchor/smiley-sans)作者不推荐正文和手机界面，本次 Fontsource 查询也未找到，未纳入度量样本。
+其他方向的[原始比较证据](../research/evidence/sans-style-candidates-2026-12-05.json)与[窄方比较证据](../research/evidence/squared-sans-candidates-2026-12-05.json)保留字体标识、覆盖和计算结果，后者也支持上表英文候选的离线结论。黄油体的 Fontsource 响应曾与声明 SHA-256 不符，研究样本改从固定 Google Fonts 提交取得并通过同一哈希校验，当时的 Fontsource 比较工具未放宽校验。[得意黑](https://github.com/atelier-anchor/smiley-sans)作者不推荐正文和手机界面，本次 Fontsource 查询也未找到，未纳入度量样本。
 
 复现比较：
 
@@ -207,11 +175,11 @@ research/.venv/Scripts/python.exe research/tools/compare_font_styles.py --font-l
 
 英文窄方对照使用[窄方候选清单](../research/font-candidates/squared-sans.json)、`--output-dir .cache/font-style-study/squared --rows-per-sheet 5`，省略 `--font-list` 则使用原始候选。默认 `shape` 模式按中文的字面框或英文的大写高度归一化；它与小字号同 em 模式用于回答不同问题，不能混称为同一尺寸的游戏画质对比。
 
-这些结果支持“能计算候选布局”，不证明已通过游戏字体加载、任务长文本、最小字号或描边测试。当前按语言配置单一字体：中文界面中的英文和数字也使用所选中文字体，不会自动改用英文规则的字体。
+这些结果支持“能计算候选布局”，不证明已通过游戏字体加载、任务长文本、最小字号或描边测试。当前按语言配置单一成品字体：中文界面中的英文和数字由成品内部的 Titillium 字形提供，不需要在运行时切换另一份字体。
 
 ## 多字体方案与像素字体：设计结论
 
-本节记录像素字体与用户选择功能的后续设计。当前每条语言规则仍只有一个平滑字体，生产方案使用原生字号抗锯齿 bitmap，描边独立使用四倍 SDF；尚未提供像素字体方案、字体选择菜单或选择持久化。未选定或实机验收新的像素字体。
+本节记录像素字体与用户选择功能的后续设计。当前每种语言按固定策略选择一个平滑成品字体，生产方案使用原生字号抗锯齿 bitmap，描边独立使用四倍 SDF；尚未提供像素字体方案、字体选择菜单或选择持久化。未选定或实机验收新的像素字体。
 
 ### 配置与渲染策略
 
@@ -229,7 +197,7 @@ research/.venv/Scripts/python.exe research/tools/compare_font_styles.py --font-l
 | --- | --- | --- |
 | 字体角色解析、六档映射、绘制与测量同步 | 共用现有入口 | 共用现有入口 |
 | 基线、默认行框、显式行距与换行补偿 | 按本方案字体计算 | 同样按本方案字体计算 |
-| 栅格字号与绘制缩放 | 保留当前高分辨率策略 | 按原生像素网格选择离散尺寸与缩放 |
+| 栅格字号与绘制缩放 | 原生 bitmap 与独立四倍 SDF 描边 | 按原生像素网格选择离散尺寸与缩放 |
 | 建字形抗锯齿 | 开启 | 关闭 |
 | 纹理过滤 | SDF 绘制时临时开启线性过滤 | 采用最近邻采样，并恢复调用者状态 |
 | 描边 | 当前 SDF 连续描边 | 原版八方向描边，保留调用者的逻辑距离 |
@@ -238,7 +206,7 @@ research/.venv/Scripts/python.exe research/tools/compare_font_styles.py --font-l
 
 ### 像素字体的尺寸与网格
 
-[配置生成器](../tools/generate_font_config.py) 当前按连续标准度量拟合字号，再乘四量化。像素字体应先确认原生网格与适用尺寸，再从可用离散尺寸中选择接近原版布局的一档；连续拟合结果可帮助选择候选，不能作为任意缩放字形的依据。
+[配置生成器](../tools/generate_font_config.py) 当前按连续标准度量拟合理想字号，bitmap 布局字号不量化；四倍 SDF 属于独立的描边绘制策略。像素字体应先确认原生网格与适用尺寸，再从可用离散尺寸中选择接近原版布局的一档；连续拟合结果可帮助选择候选，不能作为任意缩放字形的依据。
 
 不能统一规定像素模式使用绘制倍率 1，也不能直接沿用所有档位四倍字号加 `0.25` 缩放。最终网格同时取决于字体栅格化、局部文字缩放、GUI/相机变换和实际渲染目标，需按 [文本路径](text-rendering-paths.md) 分别验证 270p GUI、1080p UI 与世界文本。本机 TTF 字号还受已校准的 `96/72` 换算影响，字号数值不等于可见字高，见 [字体度量](font-metrics.md)。
 
@@ -271,7 +239,7 @@ research/.venv/Scripts/python.exe research/tools/compare_font_styles.py --font-l
 - 原生设置系统能否注册并持久化新增键；如不适合，使用本 mod 的独立配置文件，保持加载时机与默认值明确。
 - 将切换回调接入 UI 脚本的可调用接口；新增 GML helper 本身不证明 `.ui` 已能调用它。
 - 菜单注入位置、设置键注册入口、手柄导航、返回与 UI 刷新方式，以及与其他菜单 mod 的兼容边界。
-- 像素字体候选的字符覆盖、原生网格及取得方式。当前下载器仅支持 Fontsource TrueType TTF；若候选需要本地字体或位图 atlas，应另行设计资源接入，不能假定现有下载器支持。
+- 像素字体候选的字符覆盖、原生网格及取得方式。当前生产配方读取固定 URL 的静态 TrueType TTF；位图 atlas 或其他轮廓格式需要单独的构建方式，不能假定现有配方支持。
 
 ### 实施与验证顺序
 

@@ -1,21 +1,26 @@
-"""Fetch full-coverage fonts from Fontsource and cache static TTF instances."""
+"""Cache fonts by URL, with Fontsource helpers for research comparisons."""
 from __future__ import annotations
 
-import argparse
 import hashlib
 import io
 import json
+import lzma
 import os
 import re
+import struct
+import tarfile
 import tempfile
 import time
+import zlib
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from zipfile import BadZipFile, ZipFile, is_zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache/fonts"
 API = "https://api.fontsource.org/v1/registry"
+FONT_LIMIT = 128 * 1024 * 1024
 
 
 def _sha256(data: bytes) -> str:
@@ -29,14 +34,14 @@ def _request(url: str, limit: int = 128 * 1024 * 1024) -> bytes:
             with urlopen(request, timeout=30) as response:
                 data = response.read(limit + 1)
             if len(data) > limit:
-                raise ValueError("Fontsource response exceeds the download size limit")
+                raise ValueError("Font response exceeds the download size limit")
             return data
         except HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
-                raise ValueError(f"Fontsource HTTP {error.code}: {url}") from error
+                raise ValueError(f"Font download HTTP {error.code}: {url}") from error
         except (URLError, TimeoutError, OSError) as error:
             if attempt == 2:
-                raise ValueError(f"Fontsource download failed: {url}: {error}") from error
+                raise ValueError(f"Font download failed: {url}: {error}") from error
         time.sleep(attempt + 1)
     raise AssertionError("unreachable")
 
@@ -119,6 +124,102 @@ def _atomic_write(path: Path, data: bytes) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def fetch(url: str, *, refresh: bool = False, cache_dir: Path | None = None,
+          limit: int = FONT_LIMIT) -> Path:
+    """Fetch an arbitrary recipe input, including archives and font collections."""
+    directory = cache_dir if cache_dir is not None else CACHE / "downloads"
+    path = directory / f"{_sha256(url.encode('utf-8'))}.source"
+    if refresh or not path.is_file():
+        print(f"Downloading recipe input: {url}", flush=True)
+        _atomic_write(path, _request(url, limit))
+    return path
+
+
+def _archive_font(data: bytes, member: str) -> bytes:
+    """Read one exact archive member in memory, never extract paths to disk."""
+    stream = io.BytesIO(data)
+    try:
+        if is_zipfile(stream):
+            with ZipFile(stream) as archive:
+                entries = [entry for entry in archive.infolist() if entry.filename == member]
+                if len(entries) != 1 or entries[0].is_dir():
+                    raise ValueError(f"Archive needs exactly one file named {member!r}")
+                if entries[0].file_size > FONT_LIMIT:
+                    raise ValueError("Archived font exceeds the size limit")
+                with archive.open(entries[0]) as source:
+                    result = source.read(FONT_LIMIT + 1)
+        else:
+            stream.seek(0)
+            with tarfile.open(fileobj=stream, mode="r:*") as archive:
+                entries = [entry for entry in archive.getmembers() if entry.name == member]
+                if len(entries) != 1 or not entries[0].isfile():
+                    raise ValueError(f"Archive needs exactly one regular file named {member!r}")
+                if entries[0].size > FONT_LIMIT:
+                    raise ValueError("Archived font exceeds the size limit")
+                with archive.extractfile(entries[0]) as source:
+                    result = source.read(FONT_LIMIT + 1)
+        if len(result) > FONT_LIMIT:
+            raise ValueError("Archived font exceeds the size limit")
+        return result
+    except (BadZipFile, tarfile.TarError, RuntimeError, NotImplementedError,
+            EOFError, OSError, lzma.LZMAError, zlib.error) as error:
+        raise ValueError(f"Cannot read font archive member {member!r}: {error}") from error
+
+
+def download_font(url: str, *, member: str | None = None,
+                  cache_dir: Path | None = None, refresh: bool = False) -> Path:
+    """Cache a direct font or one member of a ZIP/tar archive; no expected digest."""
+    from fontTools.ttLib import TTFont, TTLibError
+
+    def usable(data: bytes) -> bool:
+        try:
+            with TTFont(io.BytesIO(data), lazy=True) as font:
+                return "head" in font and bool(font.getBestCmap())
+        except (TTLibError, KeyError, ValueError, EOFError, AssertionError, struct.error):
+            return False
+
+    if member is not None and (not isinstance(member, str) or not member):
+        raise ValueError("Archive member must be a nonempty string")
+    def cached(path: Path) -> bool:
+        try:
+            return usable(path.read_bytes())
+        except FileNotFoundError:
+            return False
+
+    # Digests name cache entries, not externally maintained content checksums.
+    url_key = _sha256(url.encode("utf-8"))
+    directory = cache_dir if cache_dir is not None else CACHE / "downloads"
+    path = directory / f"{url_key}.ttf"
+    if member is None and not refresh and cached(path):
+        return path
+    archive_path = directory / f"{url_key}.archive"
+    payload = None
+    if member is not None and not refresh:
+        try:
+            payload = archive_path.read_bytes()
+        except FileNotFoundError:
+            pass
+    downloaded = payload is None
+    if downloaded:
+        print(f"Downloading font source: {url}")
+        payload = _request(url)
+    if member is not None:
+        # A refreshed archive invalidates every extracted member, including ones
+        # not selected by this call. Different members never share a TTF entry.
+        key = _sha256(json.dumps([url, member, _sha256(payload)]).encode("utf-8"))
+        path = directory / f"{key}.ttf"
+        if not downloaded and cached(path):
+            return path
+    data = payload if member is None else _archive_font(payload, member)
+    if not usable(data):
+        raise ValueError(f"Download is not a readable font: {url}" +
+                         (f" member {member!r}" if member is not None else ""))
+    if member is not None and downloaded:
+        _atomic_write(archive_path, payload)
+    _atomic_write(path, data)
+    return path
+
+
 def cached_font(declaration: dict, *, refresh: bool = False) -> tuple[Path, str]:
     """Reuse a verified local instance, or fetch its full source from Fontsource.
 
@@ -178,26 +279,3 @@ def cached_font(declaration: dict, *, refresh: bool = False) -> tuple[Path, str]
     _atomic_write(font_file, result)
     _atomic_write(state_file, (json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     return font_file, asset_id
-
-
-def main() -> None:
-    from language_rules import font_declaration
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh", action="store_true", help="resolve the latest Fontsource sources again")
-    args = parser.parse_args()
-    try:
-        declaration = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))
-        seen = set()
-        for font in declaration["languages"].values():
-            font = font_declaration(font)
-            identity = _identity(font)
-            if identity not in seen:
-                path, _ = cached_font(font, refresh=args.refresh)
-                print(path)
-                seen.add(identity)
-    except (OSError, ValueError, KeyError) as error:
-        parser.exit(1, f"Font download failed: {error}\n")
-
-
-if __name__ == "__main__":
-    main()

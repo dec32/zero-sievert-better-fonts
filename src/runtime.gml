@@ -1,7 +1,6 @@
 // The CSX reads generated JSON and calls this initializer during script setup.
 function bf_initialize(_profiles) {
     global.better_fonts_profiles = _profiles;
-    global.better_fonts_matches = {};
     global.better_fonts_outline_fonts = array_create(6, -1);
     global.better_fonts_bitmap_banks = [];
 }
@@ -12,45 +11,14 @@ function bf_settings() {
     return bf_profile_for(global.language_current);
 }
 
-// Generated DFA tables support language IDs registered after the mod starts.
-function bf_rule_matches(_matcher, _language) {
-    var _state = 0;
-    for (var _i = 1; _i <= string_length(_language); _i++) {
-        var _ch = ord(string_char_at(_language, _i));
-        var _row = _matcher.transitions[_state];
-        var _next = -1;
-        for (var _j = 0; _j < array_length(_row); _j++) {
-            var _edge = _row[_j];
-            if (_ch >= _edge[0] && _ch <= _edge[1]) { _next = _edge[2]; break; }
-        }
-        if (_next < 0) return false;
-        _state = _next;
-    }
-    return _matcher.accept[_state];
-}
-
+// Exact game language IDs only. Other IDs take the TC/Latin default.
 function bf_profile_for(_language) {
     if (_language == "") return undefined;
-    if (variable_struct_exists(global.better_fonts_matches, _language))
-        return variable_struct_get(global.better_fonts_matches, _language);
-    var _profiles = global.better_fonts_profiles;
-    var _rules = variable_struct_get_names(_profiles);
-    var _found = undefined;
-    var _hits = [];
-    for (var _i = 0; _i < array_length(_rules); _i++) {
-        var _profile = variable_struct_get(_profiles, _rules[_i]);
-        if (_profile.matcher.exact != "" && _profile.matcher.exact == _language) { _found = _profile; break; }
-        if (bf_rule_matches(_profile.matcher, _language)) {
-            _found = _profile;
-            array_push(_hits, _rules[_i]);
-        }
-    }
-    if (array_length(_hits) > 1 && (is_undefined(_found) || _found.matcher.exact != _language)) {
-        bf_log("ambiguous language rules: " + json_stringify({language: _language, rules: _hits}));
-        _found = undefined;
-    }
-    variable_struct_set(global.better_fonts_matches, _language, _found);
-    return _found;
+    var _key = "tc_lgc";
+    if (_language == "chinese_simplified") _key = "sc_cjk";
+    else if (_language == "japanese") _key = "jp_cjk";
+    else if (_language == "chinese_traditional" || _language == "korean") _key = "tc_cjk";
+    return variable_struct_get(global.better_fonts_profiles, _key);
 }
 
 // Font construction and runtime diagnostics.

@@ -1,7 +1,7 @@
 """Report standard font metrics and size estimates.
 
 The report reads the game's default language font and a candidate font. It does
-not edit src/config.json or any game files.
+not edit source declarations or any game files.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from language_rules import font_declaration, resolve_rule
+from languages import font_policy
 try:
     import fontTools
     from font_metrics import (
@@ -30,7 +30,7 @@ except ImportError as error:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
-    parser.add_argument("--font", type=Path, help="local candidate; defaults to the matched language rule")
+    parser.add_argument("--font", type=Path, help="local candidate; defaults to the language's regional font")
     parser.add_argument("--language-id", default="chinese_simplified")
     parser.add_argument("--raster-scale", type=float, default=4.0)
     parser.add_argument("--embedded", type=Path, help="Optional GMLoader metadata export")
@@ -49,12 +49,10 @@ def main() -> None:
     )["data"]["languages"]
     reference_config = languages["english"]
     reference_path = game / reference_config["font"]
-    declarations = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))["languages"]
-    _, rule = resolve_rule(declarations, args.language_id)
-    script = rule.get("metrics", "cjk")
+    region, script = font_policy(args.language_id)
     if args.font is None:
-        from fonts import cached_font
-        args.font, _ = cached_font(font_declaration(rule))
+        from build_fonts import build_fonts
+        args.font = build_fonts(regions=(region,))[region]
     reference_metrics = load_font_metrics(reference_path, script)
     custom_metrics = load_font_metrics(args.font.resolve(), script)
     profile_path = ROOT / "dist/better-fonts/mods/BetterFonts/font-config.json"

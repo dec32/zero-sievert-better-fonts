@@ -10,7 +10,7 @@ from pathlib import Path
 
 from game_paths import game_directory
 from json_format import format_json
-from language_rules import font_declaration, resolve_rule
+from languages import font_policy, profile_key
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -78,8 +78,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"),
                         help="ZERO Sievert directory containing ZS_vanilla")
-    parser.add_argument("--font", type=Path, help="local candidate; otherwise resolve the source declaration")
-    parser.add_argument("--language-id", default="chinese_simplified_modded")
+    parser.add_argument("--font", type=Path, help="local candidate; otherwise build the Python recipe")
+    parser.add_argument("--recipe", type=Path, help="alternative Python recipe")
+    parser.add_argument("--language-id", default="chinese_simplified")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
@@ -102,17 +103,13 @@ def main() -> None:
     game_dir = Path(args.game_dir).resolve()
     languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]
-    declarations = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))["languages"]
-    _, rule = resolve_rule(declarations, args.language_id)
-    script = rule.get("metrics", "cjk")
+    region, script = font_policy(args.language_id)
     if args.font is None:
-        from fonts import cached_font
-        args.font, asset_id = cached_font(font_declaration(rule))
-        font_path = "mods/BetterFonts/fonts/" + asset_id + "/" + args.font.name
-    else:
-        font_path = "mods/BetterFonts/fonts/" + args.font.name
+        from build_fonts import DEFAULT_RECIPE, build_fonts
+        args.font = build_fonts(args.recipe or DEFAULT_RECIPE, regions=(region,))[region]
+    font_path = "mods/BetterFonts/fonts/" + args.font.name
     config = calculate_profile(game_dir, languages["english"], args.font,
-                               args.language_id, font_path, script)
+                               profile_key(args.language_id), font_path, script)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(format_json(config), encoding="utf-8")
     print(f"Wrote {args.output}")

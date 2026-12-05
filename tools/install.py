@@ -44,7 +44,7 @@ def install(game: Path, package: Path = PACKAGE) -> int:
                 PRIVATE + "/outline.bin"}
     if not required.issubset(sources):
         raise ValueError("Release package is incomplete; rebuild before installing")
-    profiles = json.loads(sources[PRIVATE + "/font-config.json"].read_text(encoding="utf-8"))["languages"]
+    profiles = json.loads(sources[PRIVATE + "/font-config.json"].read_text(encoding="utf-8"))["profiles"]
     if not isinstance(profiles, dict) or not profiles:
         raise ValueError("Release package has no language profiles")
     for profile in profiles.values():

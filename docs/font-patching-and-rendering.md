@@ -1,11 +1,11 @@
 # 补丁实现
 
-实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体声明](../src/config.json) 为准。适用输入及验收范围见 [状态](project-status.md)。
+实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体来源](../font_recipe.py) 与[固定语言策略](../tools/languages.py) 为准。适用输入及验收范围见 [状态](project-status.md)。
 
 ## 构建与加载
 
 ```text
-src/config.json + Fontsource 下载/缓存字体 + 本机原版语言/字体度量
+font_recipe.py + 固定语言策略 + 下载/合并三地区字体 + 本机原版语言/字体度量
   → tools/build.py 计算配置、原样复制 CSX/GML、编译 HLSL、打包资源与安装说明，并生成 ZIP
   → dist/better-fonts/mods/csx/post/better_fonts.csx
   → dist/better-fonts/mods/BetterFonts/{runtime.gml,font-config.json,outline.bin,fonts/}
@@ -13,7 +13,7 @@ src/config.json + Fontsource 下载/缓存字体 + 本机原版语言/字体度�
   → 写回本机 data.win
 ```
 
-TTF 复制到 `mods/BetterFonts/fonts/<字体>/<字重>-<样式>/`。字体由游戏运行时的 `font_add` 加载，loader 不会自动把这个目录导入为 FONT 资源。
+TTF 复制到 `mods/BetterFonts/fonts/`。字体由游戏运行时的 `font_add` 加载，loader 不会自动把这个目录导入为 FONT 资源。
 
 所检查的 GMLoader 默认读取匹配备份，执行 pre / builtin / post CSX，写出数据，再执行 after CSX；受版本 hash 检查约束。它直接写磁盘，有备份不等于事务式写入。关闭或修改 hash 检查不能证明兼容新版本。
 
@@ -44,11 +44,11 @@ AI 根中包含调试文字，因此字体接入会重新编译同一根中的�
 
 ## 运行时行为
 
-源配置按语言 ID 的正则搜索规则声明字体；构建为每条规则生成布局配置和 DFA 匹配表，规则语法与冲突处理见 [字体配置](font-configuration.md#正则匹配范围与冲突)。CSX 在补丁阶段读取生成 JSON，追加 `bf_initialize(json_parse(...))` 初始化调用，GML 主体保持合法且与源码一致。helper 按当前实际语言 ID 选择配置，两个构建入口扫描已注册条目并应用匹配规则；因此无需在构建发行包时预先列出翻译 mod 的全部 ID。
+构建按固定语言策略生成四组地区/度量结果，见[字体来源与生成配置](font-configuration.md)。CSX 读取生成 JSON 的 `profiles`，追加 `bf_initialize(json_parse(...))` 调用，GML 主体保持合法且与源码一致。运行时对简中、日文、繁中、韩文的精确 ID 做固定判断，其余非空 ID 使用 tc/lgc；没有正则状态机、冲突处理或翻译 mod 别名推断。
 
-修改仅涉及匹配条目的字体路径、字号和偏移，保留其 CSV、ID 和显示名。布局参数统一以原版 `english` 条目的 Silver 字体及布局为基准；字体使用该规则的 `cjk` 或 `lgc` 度量策略。字段改变时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。晚注册的条目会在后续语言构建入口被处理，需从日志确认其实际 ID、命中规则和最终字体路径。
+两个语言构建入口扫描已注册条目并应用对应的字体路径、字号和偏移，保留 CSV、ID 和显示名。参数统一以原版 `english` 的 Silver 与布局为基准，字段变化时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。
 
-绘制前确认当前语言和字体句柄属于目标配置，再应用对应档位参数。未知字体、`__uiDefaultFont` 和其他语言保留原生行为。未设置字体的 helper 继承调用者状态，不能凭函数名推断字体档位。
+绘制前确认当前字体句柄属于语言字体，再应用对应档位参数。未知字体和 `__uiDefaultFont` 保留原生绘制行为。未设置字体的 helper 继承调用者状态，不能凭函数名推断字体档位。
 
 ## 高分辨率字形与布局
 

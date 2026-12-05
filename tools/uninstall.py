@@ -112,9 +112,10 @@ def legacy_files(game: Path, private: str = PRIVATE) -> list[str]:
     config_path = checked_path(game, private + "/font-config.json", legacy=True)
     if config_path.is_file():
         config = json.loads(config_path.read_text(encoding="utf-8"))
-        if not isinstance(config, dict) or not isinstance(config.get("languages"), dict):
+        profiles = config.get("profiles", config.get("languages")) if isinstance(config, dict) else None
+        if not isinstance(profiles, dict):
             raise ValueError("Cannot migrate damaged legacy font-config.json")
-        for profile in config["languages"].values():
+        for profile in profiles.values():
             relative = profile["font"]
             checked_path(game, relative, legacy=True)
             files.append(relative)

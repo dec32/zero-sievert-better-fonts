@@ -34,10 +34,10 @@ from game_paths import game_directory
 from generate_font_config import calculate_profile
 
 CANDIDATES = [
-    ("Noto Sans SC", 400, "cjk", "当前方案 / 阅读基准"),
+    ("Noto Sans SC", 400, "cjk", "旧方案 / 阅读基准"),
     ("LXGW Marker Gothic", 400, "cjk", "霞鹜漫黑 / 马克笔、手绘、略不规则"),
     ("ZCOOL QingKe HuangYou", 400, "cjk", "站酷庆科黄油体 / 窄身、圆角、切口"),
-    ("Inter", 400, "lgc", "当前方案 / 阅读基准"),
+    ("Inter", 400, "lgc", "旧方案 / 阅读基准"),
     ("Chakra Petch", 500, "lgc", "方形骨架、切角 / 工业仪表方向"),
     ("Barlow Semi Condensed", 500, "lgc", "略圆、低对比 / 标识牌方向"),
     ("Rajdhani", 500, "lgc", "窄身、方形 / 更紧凑的仪表方向"),
@@ -130,7 +130,8 @@ def acquire(candidate: tuple, resource: dict | None = None) -> tuple:
 
 def specimen(rows: list[dict], output: Path, label_font: Path, script: str,
              mode: str = "shape") -> None:
-    scale, width, row_height = 4, 1400, (252 if mode == "small-text" else 228)
+    scale, width = 4, 1400
+    row_height = {"shape": 228, "small-text": 252, "multilingual": 312}[mode]
     image = Image.new("RGB", (width * scale, (120 + row_height * len(rows)) * scale), "#1c211d")
     draw = ImageDraw.Draw(image)
 
@@ -139,7 +140,9 @@ def specimen(rows: list[dict], output: Path, label_font: Path, script: str,
         draw.text((x * scale, y * scale), value, font=font, fill=color, anchor="lt")
 
     text(32, 22, "ZERO SIEVERT / 非像素无衬线字体比较", label_font, 26, "#d2c494")
-    subtitle = ("相同 em 像素字号：24 / 16 / 14 / 12；四倍抗锯齿后缩小，非游戏截图。"
+    subtitle = ("实际字体文件的简繁日与西文；相同 em，四倍抗锯齿后缩小，非游戏截图。"
+                if mode == "multilingual" else
+                "相同 em 像素字号：24 / 16 / 14 / 12；四倍抗锯齿后缩小，非游戏截图。"
                 if mode == "small-text" else "等可见字高，四倍抗锯齿后缩小；仅比较字形，非游戏截图。")
     text(32, 66, subtitle, label_font, 18, "#a5aa9c")
     for index, row in enumerate(rows):
@@ -149,7 +152,17 @@ def specimen(rows: list[dict], output: Path, label_font: Path, script: str,
         unit = norm["cjk_face_height" if script == "cjk" else "cap_height"]
         draw.rectangle((24 * scale, y * scale, (width - 24) * scale, (y + row_height - 14) * scale), fill="#282e27")
         text(42, y + 14, f'{index + 1:02}  {row["family"]} / {row["weight"]}  |  {row["note"]}', label_font, 18, "#d2c494")
-        if mode == "small-text":
+        if mode == "multilingual":
+            unit = 1
+            samples = [
+                (26, "骨直令返雨言青  O0 o c e a s  Il1  0123456789"),
+                (18, "地堡商人 Bunker trader  |  武器改装 Weapon modding"),
+                (16, "撤離區域：檢查背包中的繃帶，在天黑之前返回地堡。醫療包 Medkit ×3"),
+                (16, "脱出地点：装備と放射線を確認。日没までにバンカーに戻れ。耐久 75/100"),
+                (14, "弹药不足 Ammo is running low.  止血绷带 Bandage  ·  7.62×39 mm"),
+                (12, "弹药不足。天黑之前返回地堡。Ammo is running low. Return before nightfall."),
+            ]
+        elif mode == "small-text":
             unit = 1
             samples = [
                 (24, "国回田目  器警撤藏  背包装备  辐射区域  撤离地堡"),
@@ -169,7 +182,8 @@ def specimen(rows: list[dict], output: Path, label_font: Path, script: str,
                 (17, "Ammo is running low. Find medical supplies and return to the bunker."),
                 (12, "HP 75/100   RAD 0.8   7.62x39 mm   AK-74   Il1 O0  0123456789"),
             ]
-        offsets = (54, 110, 154, 196) if mode == "small-text" else (52, 114, 164)
+        offsets = ((54, 104, 148, 188, 230, 272) if mode == "multilingual" else
+                   (54, 110, 154, 196) if mode == "small-text" else (52, 114, 164))
         for offset, (height, value) in zip(offsets, samples):
             text(42, y + offset, value, path, height / unit, "#e4e3d4")
     image.resize((width, image.height // scale), Image.Resampling.LANCZOS).save(output)
@@ -219,7 +233,7 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=ROOT / ".cache/font-style-study")
     parser.add_argument("--font-list", type=Path, help="JSON candidate list; optional pinned external resources")
     parser.add_argument("--rows-per-sheet", type=int, default=0, help="split large specimen sheets; 0 keeps one sheet")
-    parser.add_argument("--specimen-mode", choices=("shape", "small-text"), default="shape")
+    parser.add_argument("--specimen-mode", choices=("shape", "small-text", "multilingual"), default="shape")
     parser.add_argument("--exclude-specimen", action="append", default=[], help="still check coverage but omit this family from specimen sheets")
     parser.add_argument("--pair-cjk", type=Path, help="also draw Latin candidates beside this local CJK font")
     args = parser.parse_args()
@@ -256,7 +270,9 @@ def main() -> None:
         "fonts": [],
         "specimen_mode": args.specimen_mode,
         "specimen_sizing": ("Equal em pixel sizes 24, 16, 14, 12; no visible-height normalization."
-                            if args.specimen_mode == "small-text" else "Normalized by visible CJK face/cap height."),
+                            if args.specimen_mode == "small-text" else
+                            "Equal em pixel sizes 26, 18, 16, 16, 14, 12; multilingual actual font files."
+                            if args.specimen_mode == "multilingual" else "Normalized by visible CJK face/cap height."),
     }
     for family, weight, script, note, path, acquisition in sources:
         language = "chinese_simplified" if script == "cjk" else "english"

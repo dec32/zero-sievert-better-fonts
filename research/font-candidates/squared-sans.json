@@ -1,0 +1,38 @@
+[
+  {"family": "Noto Sans SC", "weight": 400, "script": "cjk", "note": "当前方案 / 阅读基准"},
+  {"family": "WDXL Lubrifont SC", "weight": 400, "script": "cjk", "note": "WD-XL 滑油字 / 窄身、圆角、切口"},
+  {
+    "family": "Kingsoft Cloud", "weight": 400, "script": "cjk", "note": "金山云技术体 / 窄身、斜切、较粗",
+    "resource": {
+      "url": "https://damife.ks3-cn-beijing.ksyuncs.com/kpc/Kingsoft_Cloud_Font_v1.0.1.ttf",
+      "cache": ".cache/font-style-study/squared/kingsoft.ttf",
+      "sha256": "11d4d4be44d5f8ef98ff67fe0fe24bbcf08ac10d5e860a6e97a8cc73c1c8a3b1"
+    }
+  },
+  {
+    "family": "Glow Sans SC Condensed", "weight": 400, "script": "cjk", "note": "未来荧黑窄体 / 平直、紧凑、装饰较少",
+    "resource": {
+      "url": "https://github.com/welai/glow-sans/releases/download/v0.93/GlowSansSC-Condensed-v0.93.zip",
+      "cache": ".cache/font-style-study/squared/glow.zip",
+      "sha256": "9eb59505b8b6a863f8b61b9941fd2ac4b748e501d5c272987c3408052b0765aa",
+      "member": "GlowSansSC-Condensed-Regular.otf"
+    }
+  },
+  {
+    "family": "ChillDuanSans Condensed", "weight": 400, "script": "cjk", "note": "寒蝉端黑窄体 / 收窄黑体、正文备选",
+    "resource": {
+      "url": "https://github.com/Warren2060/ChillDuanSans/releases/download/v1.30/ChillDuanSans.v1.30.zip",
+      "cache": ".cache/font-style-study/squared/chill.zip",
+      "sha256": "68471063e71f1ffa4d676bfc283ae2e60e328aa29c2bcb52f7da78f52f2adddd",
+      "member": "ChillDuanSans v1.3/Expand/ChillDuanSans_CondensedRegular.otf"
+    }
+  },
+  {"family": "Chakra Petch", "weight": 500, "script": "lgc", "note": "已选方向 / 方形、切角"},
+  {"family": "Rajdhani", "weight": 500, "script": "lgc", "note": "已选方向 / 窄身、方形"},
+  {"family": "Saira Semi Condensed", "weight": 500, "script": "lgc", "note": "方形窄身 / 正文与仪表的折中"},
+  {"family": "Tomorrow", "weight": 500, "script": "lgc", "note": "棱角与斜切 / 更鲜明的技术感"},
+  {"family": "Electrolize", "weight": 400, "script": "lgc", "note": "方形模块 / 铁路设备标识感"},
+  {"family": "Quantico", "weight": 400, "script": "lgc", "note": "直线、三十度角 / 军用标记方向"},
+  {"family": "Oxanium", "weight": 500, "script": "lgc", "note": "方形、切口 / 更强的游戏 HUD 感"},
+  {"family": "Changa", "weight": 500, "script": "lgc", "note": "方形小写、大字面 / 更厚实的正文方向"}
+]

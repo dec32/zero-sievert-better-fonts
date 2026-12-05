@@ -1,0 +1,31 @@
+[
+  {"family": "Noto Sans SC", "weight": 400, "script": "cjk", "note": "当前方案 / 阅读基准"},
+  {
+    "family": "ChillRoundF", "weight": 400, "script": "cjk", "note": "寒蝉全圆体 / 常规字重、幼圆方向",
+    "resource": {
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip",
+      "cache": ".cache/font-style-study/youyuan/chill-f.zip",
+      "sha256": "7a061e39cc8f377ce122f0ae68d1fe3ef43d78431388362c61ea8d695722d267",
+      "member": "ChillRoundF_v3.200/ChillRoundFRegular.ttf"
+    }
+  },
+  {
+    "family": "ChillRoundM", "weight": 400, "script": "cjk", "note": "寒蝉半圆体 / 常规字重、样本笔画较厚",
+    "resource": {
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.805/ChillRoundM_v1.805.zip",
+      "cache": ".cache/font-style-study/youyuan/chill-m.zip",
+      "sha256": "197018fdce5436fc99d8874d32c5b4702b2cc595006d2d341fb3542b6b5779bd",
+      "member": "ChillRoundM_v1.805/ChillRoundM.ttf"
+    }
+  },
+  {
+    "family": "Resource Han Rounded SC", "weight": 350, "script": "cjk", "note": "资源圆体 Normal / 较细字重、泛 CJK 候选",
+    "resource": {
+      "url": "https://github.com/CyanoHao/Resource-Han-Rounded/releases/download/v0.990/RHR-TTF-0.990.7z",
+      "cache": ".cache/font-style-study/open-counters/resource.7z",
+      "sha256": "7bff6f66daf1501e8eca73fb347d99defac771d876aabe5db3552c00a0d0d86c",
+      "archive_format": "7z",
+      "member": "ResourceHanRoundedSC-Normal.ttf"
+    }
+  }
+]

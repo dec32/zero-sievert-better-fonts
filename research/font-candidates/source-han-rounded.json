@@ -1,0 +1,35 @@
+[
+  {"family": "Noto Sans SC", "weight": 400, "script": "cjk", "note": "当前方案 / 阅读基准"},
+  {
+    "family": "LXGW 975 Yuan SC", "weight": 400, "script": "cjk", "note": "霞鹜 975 圆体 / 昭源环方与文渊衍生",
+    "resource": {
+      "url": "https://raw.githubusercontent.com/lxgw/975Yuan/37b753f408b25d3ab3d25cbddb5dd9dacca0289a/TTF/LXGW975YuanSC-400W.ttf",
+      "cache": ".cache/font-style-study/source-han-rounded/975.ttf",
+      "sha256": "d14f5a453a221525f0db4887412712cbc03a84d0dc44ce2d22d51d1c136ed9a1"
+    }
+  },
+  {
+    "family": "GenSen Rounded 2 TW", "weight": 400, "script": "cjk", "note": "源泉圆体 TW / 源起黑体圆角化、现代台湾笔形",
+    "resource": {
+      "url": "https://raw.githubusercontent.com/ButTaiwan/gensen-font/d347d3fffcb45e08857052433a0b432ed4f7ace8/otf/TW/GenSenRounded2TW-R.otf",
+      "cache": ".cache/font-style-study/source-han-rounded/gensen.otf",
+      "sha256": "092285878f1d9441c790e5d6a98e806bd508602ad0a8a55511b6fb0a71a25fed"
+    }
+  },
+  {
+    "family": "Swei Gothic CJK SC", "weight": 400, "script": "cjk", "note": "狮尾圆体 SC / 拔脚、圆角化",
+    "resource": {
+      "url": "https://raw.githubusercontent.com/max32002/swei-gothic/c363a1d845aa782a71b7a068b5db0aff3f83ee86/CJK%20SC/SweiGothicCJKsc-Regular.ttf",
+      "cache": ".cache/font-style-study/source-han-rounded/swei.ttf",
+      "sha256": "c2a7116ac53c3921f8656e8ede999d41802e2e0406a184a1924f0ef4f47279fc"
+    }
+  },
+  {
+    "family": "Swei Gothic Leg CJK SC", "weight": 400, "script": "cjk", "note": "狮尾腿圆体 SC / 保留伸脚的圆角化",
+    "resource": {
+      "url": "https://raw.githubusercontent.com/max32002/swei-gothic-leg/3f5f8e27d4d7a621a1479658e3275efbcf58f9a7/CJK%20SC/SweiGothicLegCJKsc-Regular.ttf",
+      "cache": ".cache/font-style-study/source-han-rounded/swei-leg.ttf",
+      "sha256": "9e3f2348a220cd1ac5aff226c858290b21fa6a5a843ff365e211e2d6b58096f7"
+    }
+  }
+]

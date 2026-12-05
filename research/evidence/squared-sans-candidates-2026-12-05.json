@@ -1,0 +1,721 @@
+{
+  "checked_on": "2026-12-05",
+  "game_version": "1.4.13",
+  "candidate_list": "research/font-candidates/squared-sans.json",
+  "method": "Fontsource verified full TTF or pinned external research input; fontTools cmap vs non-whitespace CSV Text field; unchanged production calculate_profile; Pillow BASIC specimens normalized by visible CJK face/cap height.",
+  "limits": "Offline only; no GameMaker loading, in-game visual acceptance, translation-mod coverage, glyph fallback or GSUB/GPOS behavior verified. Missing symbols are reported separately from CJK ideographs.",
+  "fonts": [
+    {
+      "family": "Noto Sans SC",
+      "weight": 400,
+      "script": "cjk",
+      "sha256": "4c21abe355a8174ef6370e979357c081f4f09714de6cd13b0cd10443517d732a",
+      "font_version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "existing production cache"
+      },
+      "csv_sha256": "76adf3de0e869ca36b8de141aae5f69b8a7e93167fd50abe4a3ceba26fb1b4a5",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 1901,
+      "missing_characters": [],
+      "missing_cjk_ideographs": [],
+      "normalized_metrics": {
+        "cap_height": 0.733,
+        "x_height": 0.543,
+        "digit_advance": 0.555,
+        "descender": 0.25,
+        "cjk_face_height": 0.916,
+        "cjk_advance": 1.0
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          8.1711151653032,
+          9.428209806119074,
+          11.313851767342891,
+          16.970777651014327,
+          22.627703534685786,
+          42.74121778773983
+        ],
+        "font_raster_sizes": [
+          33,
+          38,
+          45,
+          68,
+          91,
+          171
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "WDXL Lubrifont SC",
+      "weight": 400,
+      "script": "cjk",
+      "sha256": "0134ed261d56aab8fa1860df677858c5d0d3ca899b2aa5430581c458a752e914",
+      "font_version": "Version 2.001;hotconv 1.1.1;makeotfexe 2.6.0",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "76adf3de0e869ca36b8de141aae5f69b8a7e93167fd50abe4a3ceba26fb1b4a5",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 1901,
+      "missing_characters": [],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/wdxl-lubrifont-sc",
+      "normalized_metrics": {
+        "cap_height": 0.711,
+        "x_height": 0.485,
+        "digit_advance": 0.508,
+        "descender": 0.22,
+        "cjk_face_height": 0.918,
+        "cjk_advance": 0.765
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          9.006254368436444,
+          10.391831963580513,
+          12.470198356296613,
+          18.705297534444934,
+          24.94039671259324,
+          47.10963823489832
+        ],
+        "font_raster_sizes": [
+          36,
+          42,
+          50,
+          75,
+          100,
+          188
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Kingsoft Cloud",
+      "weight": 400,
+      "script": "cjk",
+      "sha256": "11d4d4be44d5f8ef98ff67fe0fe24bbcf08ac10d5e860a6e97a8cc73c1c8a3b1",
+      "font_version": "Version 1.000",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "external research input; not tested",
+        "resource": {
+          "url": "https://damife.ks3-cn-beijing.ksyuncs.com/kpc/Kingsoft_Cloud_Font_v1.0.1.ttf",
+          "cache": ".cache/font-style-study/squared/kingsoft.ttf",
+          "sha256": "11d4d4be44d5f8ef98ff67fe0fe24bbcf08ac10d5e860a6e97a8cc73c1c8a3b1"
+        }
+      },
+      "csv_sha256": "76adf3de0e869ca36b8de141aae5f69b8a7e93167fd50abe4a3ceba26fb1b4a5",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 1901,
+      "missing_characters": [
+        "啰"
+      ],
+      "missing_cjk_ideographs": [
+        "啰"
+      ],
+      "normalized_metrics": {
+        "cap_height": 0.78,
+        "x_height": 0.559,
+        "digit_advance": 0.565,
+        "descender": 0.325,
+        "cjk_face_height": 0.898,
+        "cjk_advance": 0.9
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          8.22157259794052,
+          9.486429920700605,
+          11.383715904840724,
+          17.075573857261077,
+          22.76743180968144,
+          43.00514897384276
+        ],
+        "font_raster_sizes": [
+          33,
+          38,
+          46,
+          68,
+          91,
+          172
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Glow Sans SC Condensed",
+      "weight": 400,
+      "script": "cjk",
+      "sha256": "57d96095bd8879324a8f212e4ea7f45f6a46df46453d28e1b417f6687144b097",
+      "font_version": "Version 0.93",
+      "outline": "CFF",
+      "acquisition": {
+        "production_downloader": "external research input; not tested",
+        "resource": {
+          "url": "https://github.com/welai/glow-sans/releases/download/v0.93/GlowSansSC-Condensed-v0.93.zip",
+          "cache": ".cache/font-style-study/squared/glow.zip",
+          "sha256": "9eb59505b8b6a863f8b61b9941fd2ac4b748e501d5c272987c3408052b0765aa",
+          "member": "GlowSansSC-Condensed-Regular.otf"
+        }
+      },
+      "csv_sha256": "76adf3de0e869ca36b8de141aae5f69b8a7e93167fd50abe4a3ceba26fb1b4a5",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 1901,
+      "missing_characters": [],
+      "missing_cjk_ideographs": [],
+      "normalized_metrics": {
+        "cap_height": 0.74,
+        "x_height": 0.565,
+        "digit_advance": 0.545,
+        "descender": 0.221,
+        "cjk_face_height": 0.908,
+        "cjk_advance": 0.9
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          8.436786989636673,
+          9.734754218811554,
+          11.681705062573853,
+          17.522557593860785,
+          23.36341012514771,
+          44.13088579194569
+        ],
+        "font_raster_sizes": [
+          34,
+          39,
+          47,
+          70,
+          93,
+          177
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "ChillDuanSans Condensed",
+      "weight": 400,
+      "script": "cjk",
+      "sha256": "e5059efa887eeda0606e3eae9b91e3e4ce09382b43f286efb0ac467383009a47",
+      "font_version": "Version 1.300;Glyphs 3.3 (3306)",
+      "outline": "CFF",
+      "acquisition": {
+        "production_downloader": "external research input; not tested",
+        "resource": {
+          "url": "https://github.com/Warren2060/ChillDuanSans/releases/download/v1.30/ChillDuanSans.v1.30.zip",
+          "cache": ".cache/font-style-study/squared/chill.zip",
+          "sha256": "68471063e71f1ffa4d676bfc283ae2e60e328aa29c2bcb52f7da78f52f2adddd",
+          "member": "ChillDuanSans v1.3/Expand/ChillDuanSans_CondensedRegular.otf"
+        }
+      },
+      "csv_sha256": "76adf3de0e869ca36b8de141aae5f69b8a7e93167fd50abe4a3ceba26fb1b4a5",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 1901,
+      "missing_characters": [],
+      "missing_cjk_ideographs": [],
+      "normalized_metrics": {
+        "cap_height": 0.721,
+        "x_height": 0.515,
+        "digit_advance": 0.461,
+        "descender": 0.219,
+        "cjk_face_height": 0.923,
+        "cjk_advance": 0.7
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          9.20784943126035,
+          10.624441651454253,
+          12.749329981745102,
+          19.12399497261765,
+          25.498659963490205,
+          48.164135486592606
+        ],
+        "font_raster_sizes": [
+          37,
+          42,
+          51,
+          76,
+          102,
+          193
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Chakra Petch",
+      "weight": 500,
+      "script": "lgc",
+      "sha256": "d480f4f97405fac3600652e2e14fd0b14339031c0af4da11582994878f04d919",
+      "font_version": "Version 1.000; ttfautohint (v1.6)",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/chakra-petch",
+      "normalized_metrics": {
+        "cap_height": 0.7,
+        "x_height": 0.498,
+        "digit_advance": 0.636,
+        "descender": 0.219
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          7.703597738700398,
+          8.888766621577382,
+          10.666519945892862,
+          15.999779918839296,
+          21.333039891785727,
+          40.29574201781746
+        ],
+        "font_raster_sizes": [
+          31,
+          36,
+          43,
+          64,
+          85,
+          161
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Rajdhani",
+      "weight": 500,
+      "script": "lgc",
+      "sha256": "12ff7dcfe4c206e3875ac53b1762eab57de6a2fa7f5a86c26b97b88d6591eac2",
+      "font_version": "Version 1.201;PS 1.0;hotconv 1.0.78;makeotf.lib2.5.61930; ttfautohint (v1.1) -l 7 -r 28 -G 50 -x 13 -D latn -f deva -w G",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/rajdhani",
+      "normalized_metrics": {
+        "cap_height": 0.643,
+        "x_height": 0.51,
+        "digit_advance": 0.52,
+        "descender": 0.148
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          8.700013666005548,
+          10.03847730692948,
+          12.046172768315373,
+          18.069259152473055,
+          24.092345536630738,
+          45.50776379141363
+        ],
+        "font_raster_sizes": [
+          35,
+          40,
+          48,
+          72,
+          96,
+          182
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Saira Semi Condensed",
+      "weight": 500,
+      "script": "lgc",
+      "sha256": "bd886bd6f632b4906a4f469c81ccb37b1f0d68d4c175bef7277c8addb86cff2d",
+      "font_version": "Version 0.072",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/saira-semi-condensed",
+      "normalized_metrics": {
+        "cap_height": 0.688,
+        "x_height": 0.51,
+        "digit_advance": 0.578,
+        "descender": 0.203
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          7.933553862840499,
+          9.154100610969808,
+          10.984920733163767,
+          16.477381099745653,
+          21.969841466327537,
+          41.49858943639647
+        ],
+        "font_raster_sizes": [
+          32,
+          37,
+          44,
+          66,
+          88,
+          166
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Tomorrow",
+      "weight": 500,
+      "script": "lgc",
+      "sha256": "ed82147f4fdefa4a89cefdbeff0d6d0fc6af5a3fac073884918bfba846e5b88b",
+      "font_version": "Version 2.002",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/tomorrow",
+      "normalized_metrics": {
+        "cap_height": 0.737,
+        "x_height": 0.523,
+        "digit_advance": 0.672,
+        "descender": 0.187
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          7.550757647771623,
+          8.712412670505719,
+          10.454895204606862,
+          15.682342806910295,
+          20.909790409213713,
+          39.49627077295925
+        ],
+        "font_raster_sizes": [
+          30,
+          35,
+          42,
+          63,
+          84,
+          158
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Electrolize",
+      "weight": 400,
+      "script": "lgc",
+      "sha256": "aa81ab9015fc0190bb5e68c50290565c7a4a723ddf32b88774aaff05cdd66bca",
+      "font_version": "Version 1.002",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а",
+        "…"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/electrolize",
+      "normalized_metrics": {
+        "cap_height": 0.7,
+        "x_height": 0.5,
+        "digit_advance": 0.78,
+        "descender": 0.26
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          7.198873069609812,
+          8.30639200339594,
+          9.96767040407513,
+          14.951505606112693,
+          19.935340808150254,
+          37.65564374872826
+        ],
+        "font_raster_sizes": [
+          29,
+          33,
+          40,
+          60,
+          80,
+          151
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Quantico",
+      "weight": 400,
+      "script": "lgc",
+      "sha256": "7f27dfb0658914ac570bf1da36a2527f10eefd41d25a8f9603d52957d61c075d",
+      "font_version": "Version 2.002",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/quantico",
+      "normalized_metrics": {
+        "cap_height": 0.7,
+        "x_height": 0.5,
+        "digit_advance": 0.665,
+        "descender": 0.205
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          7.701973688907177,
+          8.88689271796982,
+          10.664271261563782,
+          15.99640689234567,
+          21.328542523127567,
+          40.287246988129844
+        ],
+        "font_raster_sizes": [
+          31,
+          36,
+          43,
+          64,
+          85,
+          161
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Oxanium",
+      "weight": 500,
+      "script": "lgc",
+      "sha256": "ede01a8ba2a505ffbba51cf8c642796670e51d0aa19110c1282b994a497f7369",
+      "font_version": "Version 2.000",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/oxanium",
+      "normalized_metrics": {
+        "cap_height": 0.69,
+        "x_height": 0.522,
+        "digit_advance": 0.578,
+        "descender": 0.2
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          7.887990057215127,
+          9.101526989094381,
+          10.921832386913252,
+          16.38274858036988,
+          21.843664773826504,
+          41.26025568389453
+        ],
+        "font_raster_sizes": [
+          32,
+          36,
+          44,
+          66,
+          87,
+          165
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    },
+    {
+      "family": "Changa",
+      "weight": 500,
+      "script": "lgc",
+      "sha256": "afcde8c12979237d3768d14979741a6bbeafaa5e229d4886fccac62e4fada79f",
+      "font_version": "Version 3.003",
+      "outline": "TrueType/glyf",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_rows": 4383,
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "missing_cjk_ideographs": [],
+      "registry_url": "https://api.fontsource.org/v1/registry/families/changa",
+      "normalized_metrics": {
+        "cap_height": 0.625,
+        "x_height": 0.5,
+        "digit_advance": 0.635,
+        "descender": 0.167
+      },
+      "calculated_profile": {
+        "font_sizes": [
+          8.340527739343983,
+          9.623685853089212,
+          11.548423023707057,
+          17.32263453556059,
+          23.096846047414108,
+          43.627375867337776
+        ],
+        "font_raster_sizes": [
+          33,
+          38,
+          46,
+          69,
+          92,
+          175
+        ],
+        "font_scale": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ]
+      }
+    }
+  ],
+  "coverage_context": [
+    {
+      "language": "chinese_simplified",
+      "character": "啰",
+      "codepoint": "U+5570",
+      "affected_rows": 1,
+      "example_descriptor": "chest.novice_bandit",
+      "example_text": "匪帮喽啰"
+    },
+    {
+      "language": "english",
+      "character": "а",
+      "codepoint": "U+0430",
+      "affected_rows": 1,
+      "example_descriptor": "npc.serge_nt_desya_popo",
+      "example_text": "Sergeаnt Desya Popo"
+    },
+    {
+      "language": "english",
+      "character": "…",
+      "codepoint": "U+2026",
+      "affected_rows": 4,
+      "example_descriptor": "tutorial.ftue.if_you_want_to_live_you_should_equip_a",
+      "example_text": "If you want to live… you should equip a gun."
+    }
+  ],
+  "kingsoft_resource_discovery": {
+    "page": "https://design.ksyun.com/font",
+    "frontend": "https://damife.ks3-cn-beijing.ksyuncs.com/kpc/static/client.b495b8e684c927ee3081.js",
+    "observation": "handleDownLoad assigns location.href to the exact TTF URL retained in candidate list; external font not added to production cache."
+  }
+}

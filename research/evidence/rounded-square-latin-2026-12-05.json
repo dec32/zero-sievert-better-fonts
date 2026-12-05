@@ -1,0 +1,288 @@
+{
+  "checked_on": "2026-12-05",
+  "candidate_list": "research/font-candidates/rounded-square-latin.json",
+  "selection_criteria": "Squared rounds and rounded rectangular counters in Latin alongside rounded Source Han-derived CJK. Inspect lowercase o/c/e/a/s as well as caps and digits.",
+  "method": "Fontsource verified full TTF or explicitly pinned external research input; fontTools cmap vs non-whitespace CSV Text field; unchanged production calculate_profile; Pillow BASIC layout with 4x rasterization and LANCZOS downsampling.",
+  "paired_specimen": {
+    "cjk_path": ".cache\\font-style-study\\source-han-rounded\\swei.ttf",
+    "cjk_sha256": "c2a7116ac53c3921f8656e8ede999d41802e2e0406a184a1924f0ef4f47279fc",
+    "sizes_em_px": [
+      30,
+      18,
+      14,
+      12
+    ],
+    "method": "Equal em and baseline. U+0000-024F uses candidate; other characters use CJK input. Separate Pillow BASIC runs, no font merge, shaping or per-font size/stroke tuning."
+  },
+  "limits": "Separate font runs, not a merged font. No per-font size/weight matching, OpenType feature transfer, regional glyph preservation or in-game validation. English CSV coverage is not full Latin/Greek/Cyrillic support.",
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": 400,
+      "sha256": "0b59f6b6fc9e8a9ad8032802d1797c4237d9288a3e7b7661517070627b577060",
+      "font_version": "Version 4.001;git-66647c0bb",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/inter",
+      "acquisition": {
+        "production_downloader": "existing production cache"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [],
+      "normalized_metrics": {
+        "cap_height": 0.7275390625,
+        "x_height": 0.5458984375,
+        "digit_advance": 0.630859375,
+        "descender": 0.2158203125
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+      "font_copyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        7.422003047906387,
+        8.563849670661217,
+        10.276619604793456,
+        15.41492940719019,
+        20.553239209586927,
+        38.82278517366419
+      ]
+    },
+    {
+      "family": "Play",
+      "weight": 400,
+      "sha256": "eed0da79005cab35d6ed0eacab594ed67cc643be0b2632fa9e440b3bc5078dc4",
+      "font_version": "Version 2.101; ttfautohint (v1.6)",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/play",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [],
+      "normalized_metrics": {
+        "cap_height": 0.649,
+        "x_height": 0.484,
+        "digit_advance": 0.58,
+        "descender": 0.22
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+      "font_copyright": "Copyright (c) 2011, Jonas Hecksher, Playtypes, e-types AS (lasse@e-types.com), with Reserved Font Name 'Play', 'Playtype', 'Playtype Sans'.",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        8.121130718456989,
+        9.370535444373452,
+        11.244642533248141,
+        16.86696379987221,
+        22.489285066496272,
+        42.479760681159625
+      ]
+    },
+    {
+      "family": "Exo 2",
+      "weight": 400,
+      "sha256": "1d4ec3bc90f367025f6a70697e4df53b26b44977f8d8e4f2813282ce2e27362f",
+      "font_version": "Version 2.010",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/exo-2",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [],
+      "normalized_metrics": {
+        "cap_height": 0.69,
+        "x_height": 0.487,
+        "digit_advance": 0.603,
+        "descender": 0.202
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+      "font_copyright": "Copyright 2013 The Exo 2 Project Authors (https://github.com/googlefonts/Exo-2.0)",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        7.974119069027083,
+        9.200906618108172,
+        11.04108794172981,
+        16.561631912594713,
+        22.082175883459612,
+        41.71077666875704
+      ]
+    },
+    {
+      "family": "Saira",
+      "weight": 400,
+      "sha256": "10562a0b3cded5a8f00096b6dc6856c4fc39a49f66f60f6dc563e15b7a3a0925",
+      "font_version": "Version 1.101",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/saira",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "normalized_metrics": {
+        "cap_height": 0.688,
+        "x_height": 0.51,
+        "digit_advance": 0.671,
+        "descender": 0.206
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+      "font_copyright": "Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        7.683395004343165,
+        8.865455774242113,
+        10.638546929090534,
+        15.957820393635805,
+        21.27709385818107,
+        40.19006617656426
+      ]
+    },
+    {
+      "family": "Aldrich",
+      "weight": 400,
+      "sha256": "bcabd8e6db3e8cb59242e8dbdef30bfd9b25be600e2e8f506618008f99138d47",
+      "font_version": "Version 1.002 2011",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/aldrich",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "normalized_metrics": {
+        "cap_height": 0.7001953125,
+        "x_height": 0.52001953125,
+        "digit_advance": 0.72998046875,
+        "descender": 0.2099609375
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+      "font_copyright": "Copyright (c) Matthew Desmond, 2011. All rights reserved.",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        7.443704331108976,
+        8.58888961281805,
+        10.306667535381658,
+        15.460001303072483,
+        20.613335070763316,
+        38.93629957810848
+      ]
+    },
+    {
+      "family": "Monda",
+      "weight": 400,
+      "sha256": "688012c944507e930e0f80dd79fb6fb1906d8730c7a0b974314654575534a93b",
+      "font_version": "Version 2.200",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/monda",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "normalized_metrics": {
+        "cap_height": 0.7060546875,
+        "x_height": 0.517578125,
+        "digit_advance": 0.6103515625,
+        "descender": 0.19921875
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+      "font_copyright": "Copyright 2021 The Monda Project Authors (https://github.com/googlefonts/mondaFont)",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        7.76431269060576,
+        8.958822335314343,
+        10.750586802377208,
+        16.12588020356581,
+        21.50117360475442,
+        40.6133279200917
+      ]
+    },
+    {
+      "family": "Titillium Web",
+      "weight": 400,
+      "sha256": "7b6b4452c65cc8b8522e92e7d4d4c2e6d7675341ceafd041bb6bd30297517ea5",
+      "font_version": "Version 1.002;PS 57.000;hotconv 1.0.70;makeotf.lib2.5.55311",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/titillium-web",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "normalized_metrics": {
+        "cap_height": 0.692,
+        "x_height": 0.5,
+        "digit_advance": 0.56,
+        "descender": 0.235
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+      "font_copyright": "Copyright (c) 2009-2011 by Accademia di Belle Arti di Urbino and students of MA course of Visual design. Some rights reserved.",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        7.841133266249727,
+        9.047461461057381,
+        10.856953753268856,
+        16.28543062990328,
+        21.713907506537705,
+        41.015158623460124
+      ]
+    },
+    {
+      "family": "Michroma",
+      "weight": 400,
+      "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87",
+      "font_version": "Version 1.100; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.29]",
+      "outline": "TrueType/glyf",
+      "registry_url": "https://api.fontsource.org/v1/registry/families/michroma",
+      "acquisition": {
+        "production_downloader": "passed"
+      },
+      "csv_sha256": "32ea6facd831b5ce10264d97cbf69ae00549edbfbe14a8e7bb84180d3fe6ff12",
+      "csv_unique_nonspace_characters": 89,
+      "missing_characters": [
+        "а"
+      ],
+      "normalized_metrics": {
+        "cap_height": 0.75,
+        "x_height": 0.5625,
+        "digit_advance": 0.951171875,
+        "descender": 0.21435546875
+      },
+      "font_license_description": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+      "font_copyright": "Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)",
+      "preview_symbols_missing": [],
+      "calculated_font_sizes": [
+        6.710804216597573,
+        7.7432356345356625,
+        9.291882761442798,
+        13.937824142164194,
+        18.5837655228856,
+        35.102668209895015
+      ]
+    }
+  ],
+  "design_sources": {
+    "Play": "https://github.com/google/fonts/tree/main/ofl/play",
+    "Exo 2": "https://github.com/googlefonts/Exo-2.0",
+    "Saira": "https://github.com/Omnibus-Type/Saira",
+    "Aldrich": "https://github.com/google/fonts/tree/main/ofl/aldrich",
+    "Michroma": "https://github.com/googlefonts/Michroma-font",
+    "Monda": "https://github.com/googlefonts/mondaFont",
+    "Titillium Web": "https://github.com/google/fonts/tree/main/ofl/titilliumweb"
+  },
+  "upstream_merge_guidance": "https://openfontlicense.org/ofl-faq/#3-modifying-ofl-licensed-fonts"
+}

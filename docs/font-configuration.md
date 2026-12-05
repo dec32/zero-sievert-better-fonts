@@ -127,6 +127,88 @@ research/.venv/Scripts/python.exe research/tools/analyze_font_metrics.py --raste
 
 比较样本采用狮尾 Regular / Titillium Web 400；选择针对非像素无衬线正文，仍要求小字号下笔画不过粗。后续需保留简体、繁体和日文的地区字形，匹配中西文字高、基线与标点。这是用户确认的视觉选型结论，尚未生成合并字体、替换生产配置或完成游戏内验收。
 
+## 非像素无衬线候选
+
+当前默认配置仍为 Noto Sans SC / Inter，后续视觉方案已选定狮尾圆体 / Titillium Web，理由见上节。以下保留 2026-12-05 的候选比较与覆盖证据，其他西文仅作为参照；先前的候选优先级不再代表当前选择。继续保留“中宫开阔、方正略胖、笔画不粗、适合极小字号正文”的要求。这里的“胖”来自结构与圆角，不把大字面、加粗或标题装饰性作为目标。风格评价不是实机验收，也没有将字体字面框度量当作中宫大小的量化结果。
+
+| 英文候选与试用字重 | 选型判断 |
+| --- | --- |
+| [Play](https://github.com/google/fonts/tree/main/ofl/play)，400 | 比较参照；作者明确以同时具有方和圆特征的 O 构造整套字母；开阔内白和较大 x-height，实际混排较均衡 |
+| [Saira](https://github.com/Omnibus-Type/Saira)，400、常规宽度 | 比较参照；方形内白和圆弧连接更明显。常规宽度较早期 Semi Condensed 样本更适合观察与方块汉字的共同轮廓 |
+| [Exo 2](https://github.com/googlefonts/Exo-2.0)，400 | 比较参照；方形轮廓较柔和，偏正文设计；异质感较克制 |
+| [Aldrich](https://github.com/google/fonts/tree/main/ofl/aldrich)，400 | 方化更明显，小写和数字也有圆角矩形特征；样本更宽、更有个性，需检查正文节奏 |
+| [Monda](https://github.com/googlefonts/mondaFont)，400 | 正文备选；方化较弱、风格更克制 |
+| [Titillium Web](https://github.com/google/fonts/tree/main/ofl/titilliumweb)，400 | 已选定的西文；用户确认与狮尾圆体的混排组合，较窄、有技术感，后续仍需匹配中西比例 |
+| [Michroma](https://github.com/googlefonts/Michroma-font)，400 | rounded-square / Eurostile 方向的造型参照；轮廓明确但较宽，暂不作为小字号整段正文首选 |
+
+本轮关注 `o/c/e/a/s` 的圆弧是否出现平直段、圆角与内白是否和狮尾汉字协调，不只比较笔画端头是否圆润。Michroma 的上游说明明确把自身归入 Microgramma/Eurostile 的 rounded-square 路线。早期已认可的 Chakra Petch、Rajdhani 以及其他技术风候选仍可参考[窄方证据](../research/evidence/squared-sans-candidates-2026-12-05.json)，但切角的硬朗感与圆角矩形并非同一形态。
+
+[混排证据](../research/evidence/rounded-square-latin-2026-12-05.json)记录八个西文输入（包括 Inter 对照）、狮尾汉字文件标识和许可元数据。所有候选以 Fontsource 的完整 TrueType TTF 取得；本次比较采用 400 字重。同样的 400 数值不保证视觉粗细相等，同 em 也不保证可见字高相等。
+
+混排样张采用狮尾 SC 汉字与候选西文分段绘制，使用共同基线和 30/18/14/12 em 像素字号，尚未调整各字体大小和粗细，也没有生成缝合字体。若后续合并，需分别确定拉丁字母、数字、标点和扩展文字的来源，并检查中西比例、基线、字幅及布局特性；SC/TC/JP 的汉字地区字形应分别保留，可替换同一套西文。所查候选和狮尾均为 OFL 1.1；发布衍生字体时应按 [OFL 修改说明](https://openfontlicense.org/ofl-faq/#3-modifying-ofl-licensed-fonts)保留来源版权和许可，并处理保留名称。当前没有执行合并或改动生产字体资源。
+
+| 中文候选与样本 | 选型判断 | 原版中文 CSV 缺字 | 资源接入边界 |
+| --- | --- | --- | --- |
+| [昭源环方 / Chiron GoRound TC](https://github.com/chiron-fonts/chiron-go-round-tc)，400 | 已认可的风格基准；思源黑体香港版 → 昭源黑体 → 圆角化，并搭配 Nunito 西文 | 无，GB2312 汉字 6763/6763 | 已通过 Fontsource 完整 TrueType TTF 下载和静态化，含所查假名范围及 11172 个现代韩文音节；地区笔形仍需审视 |
+| [文渊圆体 / WenYuan Rounded SC](https://github.com/takushun-wu/WenYuanFonts)，400 | 简体正文优先比较项；思源系骨架与圆角，简体地区字形和符号习惯 | 无，GB2312 汉字 6763/6763 | 官方 v1.110 TrueType 可变 TTF 固定到 400；所查假名齐全，无现代韩文音节；外部资源未接入生产下载器 |
+| [霞鹜 975 圆体 / LXGW 975 Yuan SC](https://github.com/lxgw/975Yuan)，400W | 2026 年重制以昭源环方为主、文渊圆体为辅；字面缩到 97.5%、略加粗，西文搭配 Baloo 2；血缘很近，但需检查小字密度及数字风格 | 无，GB2312 汉字 6763/6763 | 官方固定提交静态 TTF，2026-07-26 发布文件（字体内版本 26.207）；只有 SC 版本，所查假名齐全，无现代韩文音节；未接入生产下载器 |
+| [源泉圆体 / GenSen Rounded 2 TW](https://github.com/ButTaiwan/gensen-font)，Regular | 思源黑体 → 源起黑体 → 圆角化；TW 为现代台湾习惯，TC 为传统印刷笔形，另有 JP/PJP | 无，GB2312 汉字 6763/6763 | 本次取官方 TW Regular 的 CFF OTF，不能直接进入当前 TTF 下载链；所查假名齐全，韩文音节 2350 个，非全部现代韩文 |
+| [狮尾圆体 / Swei Gothic CJK SC](https://github.com/max32002/swei-gothic)，Regular | 已认可的汉字目标底本；思源黑体加圆并“拔脚”，移除字角伸出的短笔画；更圆，但作者记录部分字可能出现不平衡 | 无；GB2312 汉字 6762/6763，缺 `巽` | 官方固定提交静态 TTF；所查假名齐全，含 11172 个现代韩文音节；有 SC/TC/JP 地区字形；未接入生产下载器 |
+| [狮尾腿圆体 / Swei Gothic Leg CJK SC](https://github.com/max32002/swei-gothic-leg)，Regular | 同属思源系圆角化，保留伸脚，减少拔脚造成的悬空问题；适合和狮尾圆体并排看“口、国”等字 | 无；GB2312 汉字 6762/6763，缺 `巽` | 官方固定提交静态 TTF；所查假名齐全，含 11172 个现代韩文音节；未接入生产下载器 |
+| [资源圆体 / Resource Han Rounded SC](https://github.com/CyanoHao/Resource-Han-Rounded)，Normal 350 | 思源系骨架及程序化圆角，较细字重；中日韩覆盖及小字密度的备选 | 无，GB2312 汉字 6763/6763 | 官方 v0.990 的完整 TTF 包内静态字体，所查假名齐全，含 11172 个现代韩文音节；未接入生产下载器 |
+
+这些项目都以 OFL 1.1 开源发布。狮尾与腿圆的差别主要是是否拔脚，不代表两种完全不同的骨架。975 圆体则直接使用昭源环方与文渊圆体的字形，是这一组中与当前偏好关系特别近的项目，但作者说明其西文源字体只有较粗字重。上述四款新增样本与复用的三个对照输入，其标识、文字系统覆盖及六档计算见[思源系圆体证据](../research/evidence/source-han-rounded-2026-12-05.json)。
+
+### 简、繁、日三套地区字形
+
+打包格式、GameMaker 选择变体的接口边界及原始字体体积实测见[地区字形的存储与加载](font-regional-storage.md)。
+
+如果要求同一字体家族分别提供大陆简体、繁体与日文习惯字形，当前已核实满足的是：
+
+| 家族 | 简体地区版 | 繁体地区版 | 日文地区版 |
+| --- | --- | --- | --- |
+| 资源圆体 v0.990 完整 TTF 包 | `ResourceHanRoundedSC-*` | `ResourceHanRoundedTC-*`（另有 HC） | `ResourceHanRoundedJ-*` |
+| 狮尾圆体 | `CJK SC/SweiGothicCJKsc-*` | `CJK TC/SweiGothicCJKtc-*` | `CJK JP/SweiGothicCJKjp-*` |
+| 狮尾腿圆体 | `CJK SC/SweiGothicLegCJKsc-*` | `CJK TC/SweiGothicLegCJKtc-*` | `CJK JP/SweiGothicLegCJKjp-*` |
+
+这是作者地区字形说明与实际发布文件清单的核对，不是三个地区文件均已完成游戏验证。前述狮尾 SC 文件的 `巽` 缺字结论也不能直接推广到未检查的 TC/JP 文件。
+
+昭源環方只提供 TC 家族，文渊圆体与 975 圆体提供 SC；源泉圆体有 TW、TC、JP/PJP，但没有独立大陆 SC 地区版。它们可以含其他地区语言所需字符，仍不等于提供三套地区字形。若统一简繁日的视觉家族，优先比较资源圆体及狮尾腿圆体，并按语言分别选对应地区文件；不能依靠一份 SC 字体包含多种字符就自动获得日文、繁体习惯笔形。
+
+“包含汉字”不等于“完整支持中日韩”。[幼圆方向覆盖证据](../research/evidence/youyuan-like-cjk-2026-12-05.json)分别检查 GB2312 的 6763 个汉字、平假名 `U+3041–3096`、片假名 `U+30A1–30FA` 和现代韩文音节 `U+AC00–D7A3`。这些范围的 cmap 映射不代表覆盖全部 Unicode CJK、日语全部常用汉字标准或正确地区字形。资源圆体应区分完整 TTF 与地区子集：上游明确说明 v0.990 的 TTF 各地区版包含全部字形，`CN` 子集不含韩文，不能混用结论。
+
+寒蝉全圆体与半圆体属于小杉圆体、粉圆等路线，不属于当前优先的思源系圆角化路线。[幼圆方向证据](../research/evidence/youyuan-like-cjk-2026-12-05.json)仍保留两者的检查：原版中文无缺字且 GB2312 汉字完整，均无韩文音节，全圆体所查假名缺 `ゔゕゖヴヷヸヹヺ`，半圆体缺 `ゕゖ`。仓耳舒圆体 W02 也只作为造型参考：缺 `啰！（）：；？`，不是当前优先的开源方案。
+
+这些思源系圆角字体与 Noto 的共同骨架很多，风格变化会比较细微。小字号下应重点检查圆角是否仍可见、复杂字内部空间、暗背景下的笔画连续性，以及现有描边是否令字显得过粗。中宫开阔不能代替实际阅读检查，也不能保证复杂字在任意小尺寸仍清楚。
+
+已排除直接替换的样本：[粉圆 Huninn](https://github.com/justfont/Huninn)的饱满感符合部分风格要求，但面向繁体中文，本次原版简体文本缺 512 个字符；[仓耳渔阳体](https://www.zcool.com.cn/special/zcoolfonts/) W02 的视觉效果偏纤细，且缺 `啰`，不作为这轮首选。二者仍保留覆盖和度量证据。此前的滑油字、金山云技术体及窄体中文候选不再是当前中文选型重点。
+
+原版英文 `npc.serge_nt_desya_popo` 的 `Sergeаnt Desya Popo` 混入西里尔字母 `а`（U+0430），不是拉丁字母 `a`。本轮 Inter、Play、Exo 2 覆盖原版英文 CSV 的全部非空白字符；Saira、Aldrich、Monda、Titillium Web 和 Michroma 缺该 `а`。这只是 CSV 范围检查，不代表完整拉丁、希腊、西里尔文字或翻译 mod 覆盖。旧比较中 Electrolize 还缺四条文本使用的 `…`，如重新选用需处理。
+
+上述已检查输入通过现有 `calculate_profile` 的六档计算，并不意味着字符覆盖合格或游戏视觉通过。外部 TTF 的离线计算与静态化复用了现有函数，尚未增加配置中的本地字体入口或改动生产下载器。与幼圆的造型比较只读取本机 `SIMYOU.TTF`，保留文件标识，不分发该字体资源。
+
+其他方向的[原始比较证据](../research/evidence/sans-style-candidates-2026-12-05.json)与[窄方比较证据](../research/evidence/squared-sans-candidates-2026-12-05.json)保留字体标识、覆盖和计算结果，后者也支持上表英文候选的离线结论。黄油体的 Fontsource 响应曾与声明 SHA-256 不符，研究样本改从固定 Google Fonts 提交取得并通过同一哈希校验，生产校验没有放宽。[得意黑](https://github.com/atelier-anchor/smiley-sans)作者不推荐正文和手机界面，本次 Fontsource 查询也未找到，未纳入度量样本。
+
+复现比较：
+
+```powershell
+research/.venv/Scripts/python.exe -m pip install -r research/requirements.txt
+research/.venv/Scripts/python.exe research/tools/compare_font_styles.py --font-list research/font-candidates/source-han-rounded.json --output-dir .cache/font-style-study/source-han-rounded --specimen-mode small-text
+research/.venv/Scripts/python.exe research/tools/compare_font_styles.py --font-list research/font-candidates/rounded-square-latin.json --output-dir .cache/font-style-study/rounded-square-latin --rows-per-sheet 4 --pair-cjk .cache/font-style-study/source-han-rounded/swei.ttf
+```
+
+[比较工具](../research/tools/compare_font_styles.py)复用当前下载器和度量函数；[思源系新增候选清单](../research/font-candidates/source-han-rounded.json)声明四款字体及 Noto 对照、官方固定提交和哈希。上述命令输出 `.cache/font-style-study/source-han-rounded/report.json` 与 `cjk-comparison.png`，报告记录明确范围的文字系统覆盖。与昭源、文渊、资源的组合样张复用此前文件，标识见思源系证据。`small-text` 模式采用相同 em 像素字号 24/16/14/12，四倍栅格化后缩小，不按字面高度归一化，避免隐藏字号下的外形比例。它不模拟 GameMaker、SDF 或实际 GUI 缩放，也没有把 em 像素字号当成游戏 `font_add` 参数。下载资源与生成图片不入库。
+
+第二条命令使用[方化西文候选](../research/font-candidates/rounded-square-latin.json)，先复用第一条命令取得的狮尾 SC TTF，再输出 `.cache/font-style-study/rounded-square-latin/report.json`、西文字形表及 `paired-comparison-1.png` / `paired-comparison-2.png`。`--pair-cjk` 的样张在 `U+0000–024F` 采用西文候选，其他字符采用指定汉字字体，使用 Pillow BASIC 独立文本段，不证明实际排版引擎、字距特性或合并 cmap 的行为。
+
+[幼圆方向候选清单](../research/font-candidates/youyuan-like.json)使用 `--output-dir .cache/font-style-study/youyuan --specimen-mode small-text`，其中资源圆体的 7z 包还需要 `7z` 或 `7zz` 命令。
+
+[宽松中宫候选清单](../research/font-candidates/open-counters-cjk.json)与[对应证据](../research/evidence/open-counters-cjk-2026-12-05.json)保留 400 字重文渊、资源、昭源，以及仓耳和粉圆排除项的检查。复现时使用 `--output-dir .cache/font-style-study/open-counters --specimen-mode small-text --exclude-specimen Huninn`。
+
+英文窄方对照使用[窄方候选清单](../research/font-candidates/squared-sans.json)、`--output-dir .cache/font-style-study/squared --rows-per-sheet 5`，省略 `--font-list` 则使用原始候选。默认 `shape` 模式按中文的字面框或英文的大写高度归一化；它与小字号同 em 模式用于回答不同问题，不能混称为同一尺寸的游戏画质对比。
+
+这些结果支持“能计算候选布局”，不证明已通过游戏字体加载、任务长文本、最小字号或描边测试。当前按语言配置单一字体：中文界面中的英文和数字也使用所选中文字体，不会自动改用英文规则的字体。
+
 ## 多字体方案与像素字体：设计结论
 
 本节记录像素字体与用户选择功能的后续设计。当前每条语言规则仍只有一个平滑字体，生产方案使用原生字号抗锯齿 bitmap，描边独立使用四倍 SDF；尚未提供像素字体方案、字体选择菜单或选择持久化。未选定或实机验收新的像素字体。

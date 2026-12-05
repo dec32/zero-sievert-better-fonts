@@ -25,6 +25,8 @@ const ctx = {
     surface_get_height: () => state.windowHeight,
     camera_get_view_height: () => 270,
     window_get_height: () => state.windowHeight,
+    application_get_position: () => state.applicationArea ?? [0, 0, state.windowHeight * 16 / 9, state.windowHeight],
+    display_get_gui_width: () => state.guiWidth ?? state.guiHeight * 16 / 9,
     display_get_gui_height: () => state.guiHeight,
     font_add_get_enable_aa: () => state.aa,
     font_add_enable_aa: x => { state.aa = x; },
@@ -67,6 +69,7 @@ vm.createContext(ctx);
 vm.runInContext(source.replace(/\bstatic\s+/g, 'var '), ctx);
 ctx.bf_settings = () => profile;
 function reset() {
+    ctx.event_type = 8; ctx.event_number = 64;
     state = { font: 100, color: 0x123456, alpha: 0.6, valign: 2, filter: false,
         shader: -1, aa: false, compiled: true, page: 1024,
         target: -1, windowHeight: 1080, guiHeight: 1080,
@@ -110,7 +113,7 @@ for (const [name, args] of wrappers) {
         else assert.equal(draws[0].state.font, before.font);
         assert.equal(fonts.get(draws[0].state.font).sdf, undefined);
         assert.equal(draws[0].state.shader, -1);
-        assert.equal(draws[0].state.filter, true);
+        assert.equal(draws[0].state.filter, name.includes('transformed'));
         assert.equal(fonts.size, name.includes('transformed') ? 7 : 6);
         assert.deepEqual(uniforms, {});
         assert.deepEqual(state, before);
@@ -134,7 +137,7 @@ check('bitmap drawing restores an already linear caller', () => {
     state.filter = true;
     const before = { ...state };
     ctx.bf_draw_text(0, 0, 'linear');
-    assert.equal(draws[0].state.filter, true);
+    assert.equal(draws[0].state.filter, false);
     assert.deepEqual(state, before);
 });
 check('native fonts follow GUI pixels and reuse a warmed size', () => {
@@ -169,6 +172,27 @@ check('270p GUI uses a high-resolution bitmap and custom surfaces reuse local pi
     ctx.bf_draw_text(0, 0, 'surface');
     assert.equal(draws[1].state.font, 100);
     assert.equal(draws[1].args[5], 1);
+    assert.equal(draws[1].state.filter, false);
+});
+check('native local text preserves glyph AA without interpolating it a second time', () => {
+    state.target = 600;
+    state.filter = true;
+    const before = { ...state };
+    ctx.bf_draw_text(10.5, 20.25, 'fractional scroll position');
+    assert.equal(draws[0].state.filter, false);
+    assert.equal(draws[0].state.font, 100);
+    assert.equal(draws[0].args[0], 10.5);
+    assert.equal(profile.antialias, true);
+    assert.deepEqual(state, before);
+});
+check('anisotropic and rotated local text still receives linear filtering', () => {
+    state.target = 600;
+    const before = { ...state };
+    ctx.bf_draw_text_transformed(0, 0, 'scaled', 0.5, 1, 0);
+    ctx.bf_draw_text_transformed(0, 0, 'rotated', 1, 1, 15);
+    assert.equal(draws[0].state.filter, true);
+    assert.equal(draws[1].state.filter, true);
+    assert.deepEqual(state, before);
 });
 check('native font cache stays bounded and releases only its owned handles', () => {
     const owned = [];
@@ -184,7 +208,78 @@ check('native font cache stays bounded and releases only its owned handles', () 
     assert.equal(fonts.size, 6);
     assert.equal(ctx.global.language_fonts.every(f => fonts.has(f)), true);
 });
+check('GUI density uses its output rectangle rather than a mismatched client height', () => {
+    state.windowHeight = 1061;
+    state.applicationArea = [0, 0, 1920, 1080];
+    const before = { ...state };
+    ctx.bf_draw_text(10.5, 20.5, 'native GUI');
+    assert.equal(draws[0].state.font, 100);
+    assert.equal(draws[0].state.filter, false);
+    assert.equal(fonts.size, 6);
+    assert.deepEqual(state, before);
+});
+check('letterboxed GUI fonts and composites share the application output scale', () => {
+    state.windowHeight = 900;
+    state.applicationArea = [0, 45, 1440, 855];
+    ctx.bf_draw_text(0, 0, 'letterbox');
+    assert.equal(fonts.get(draws[0].state.font).args[1], 6);
+    assert.equal(draws[0].state.filter, false);
+    const saved = ctx.bf_ui_surface_begin();
+    ctx.bf_ui_surface_draw(42, 10.5, 20.5, saved);
+    assert.equal(draws[1].state.filter, true);
+});
+check('native UI composites avoid another interpolation at fractional positions', () => {
+    state.filter = true;
+    const before = { ...state };
+    const saved = ctx.bf_ui_surface_begin();
+    ctx.bf_ui_surface_draw(42, 10.5, 20.25, saved);
+    assert.equal(draws[0].state.filter, false);
+    assert.equal(Number.isInteger(draws[0].args[1]), true);
+    assert.equal(Number.isInteger(draws[0].args[2]), true);
+    assert.ok(Math.abs(draws[0].args[1] - 10.5) <= 0.5);
+    assert.ok(Math.abs(draws[0].args[2] - 20.25) <= 0.5);
+    assert.deepEqual(state, before);
+});
+check('a uniform local transform rasterizes once at the native target size', () => {
+    state.target = 600;
+    ctx.bf_draw_text_transformed(0, 0, 'small native', 0.5, 0.5, 0);
+    assert.equal(fonts.get(draws[0].state.font).args[1], 4);
+    assert.equal(draws[0].state.filter, false);
+});
+check('270p HUD text follows a smaller output without minifying a fixed 4x glyph', () => {
+    state.guiHeight = 270;
+    state.windowHeight = 720;
+    ctx.bf_draw_text(0, 0, 'HUD');
+    assert.equal(fonts.get(draws[0].state.font).args[1], 8 * (720 / 270));
+    assert.equal(draws[0].state.filter, false);
+});
+check('camera-dependent world text keeps stable source size and interpolation', () => {
+    ctx.event_number = 0;
+    state.target = ctx.application_surface;
+    ctx.bf_draw_text(0.5, 0.25, 'world');
+    assert.equal(fonts.get(draws[0].state.font).args[1], 32);
+    assert.equal(draws[0].state.filter, true);
+});
+check('raster size and sampler use the same per-axis transform', () => {
+    state.applicationArea = [0, 0, 2160, 1080];
+    ctx.bf_draw_text_transformed(0, 0, 'native despite GUI stretch', 8 / 9, 1, 0);
+    assert.equal(draws[0].state.font, 100);
+    assert.equal(draws[0].state.filter, false);
+});
+check('GUI delegated through another event still uses its actual render target', () => {
+    ctx.event_type = 7; ctx.event_number = 10;
+    ctx.bf_draw_text(10.5, 20.5, 'delegated UI');
+    assert.equal(draws[0].state.font, 100);
+    assert.equal(draws[0].state.filter, false);
+});
+check('application-surface drawing stays camera-dependent regardless of event label', () => {
+    state.target = ctx.application_surface;
+    ctx.bf_draw_text(10, 20, 'application target');
+    assert.equal(fonts.get(draws[0].state.font).args[1], 32);
+    assert.equal(draws[0].state.filter, true);
+});
 check('native bitmap allocation failure preserves the caller and falls back', () => {
+    state.windowHeight = 720;
     const before = { ...state }, original = ctx.font_add;
     ctx.font_add = () => -1;
     try { ctx.bf_draw_text(0, 0, 'fallback'); }
@@ -225,7 +320,7 @@ check('scroll surface preserves edge coverage and applies composite opacity once
     ctx.bf_ui_surface_draw(42, 10, 20, saved);
     const draw = draws[0];
     assert.equal(draw.name, 'draw_surface_ext');
-    assert.equal(draw.state.filter, true);
+    assert.equal(draw.state.filter, false);
     assert.deepEqual(draw.state.blend, [2, 6, 2, 6]);
     assert.deepEqual(draw.args, [42, 10, 20, 1, 1, 0, 0x7f7f7f, 0.5]);
     assert.deepEqual(state, before);

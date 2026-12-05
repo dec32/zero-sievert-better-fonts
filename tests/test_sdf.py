@@ -85,6 +85,15 @@ class SdfTests(unittest.TestCase):
             {"name": "countdown_geometry_missing", "root": "gml_Object_obj_extraction_point_Draw_64",
              "source": countdown.replace("_x - 2, _y - 2", "_x - 3, _y - 2")},
         ])
+        surface_fixture = ("surface_set_target(__surface); draw_clear_alpha(0, 0); children(); "
+                           "surface_reset_target(); draw_surface(__surface, __drawLeft, __drawTop); cleanup();")
+        for kind in ("Credits", "Map"):
+            root = "gml_GlobalScript_uiClassScrollBox" + kind
+            cases.extend([
+                {"name": "scroll_" + kind, "root": root, "source": surface_fixture},
+                {"name": "scroll_" + kind + "_missing", "root": root,
+                 "source": surface_fixture.replace("draw_clear_alpha(0, 0);", "")},
+            ])
         with tempfile.TemporaryDirectory(prefix="bf-sdf-contract-") as temp:
             request = Path(temp) / "cases.json"
             request.write_text(json.dumps(cases), encoding="utf-8")

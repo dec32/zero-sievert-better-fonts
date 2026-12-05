@@ -82,8 +82,8 @@ foreach (var code in Data.Code)
     importGroup.QueueReplace(code, patched);
 }
 
-if (builderPatched != 2 || outlinePatched != 6 || surfacePatched != 1 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
-    throw new InvalidOperationException("[better-fonts] expected 2 language roots, 6 outline roots, 1 scroll surface root, draw paths, text paths and measurement paths");
+if (builderPatched != 2 || outlinePatched != 6 || surfacePatched != 3 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
+    throw new InvalidOperationException("[better-fonts] expected 2 language roots, 6 outline roots, 3 scroll surface roots, draw paths, text paths and measurement paths");
 
 importGroup.QueueReplace("gml_GlobalScript_better_fonts", helperSource);
 
@@ -115,9 +115,11 @@ string PatchRoot(string name, string source)
 
 string PatchUiSurface(string name, string source)
 {
-    if (name != "gml_GlobalScript_uiClassScrollBox") return source;
-    // Validate the complete target/clear and reset/composite pairs. No other
-    // surface classes or arbitrary surface draws are rewritten.
+    if (name != "gml_GlobalScript_uiClassScrollBox"
+        && name != "gml_GlobalScript_uiClassScrollBoxCredits"
+        && name != "gml_GlobalScript_uiClassScrollBoxMap") return source;
+    // The three UI surface containers share one validated target/clear and
+    // reset/composite adapter. Text, icons and nested children keep their Draw.
     const string begin = @"surface_set_target\s*\(\s*__surface\s*\)\s*;\s*draw_clear_alpha\s*\(\s*(?:0|c_black|0[xX]0+|\$0+|\#000000)\s*,\s*0\s*\)\s*;";
     const string end = @"surface_reset_target\s*\(\s*\)\s*;\s*draw_surface\s*\(\s*__surface\s*,\s*__drawLeft\s*,\s*__drawTop\s*\)\s*;";
     if (Regex.Matches(source, begin).Count != 1 || Regex.Matches(source, end).Count != 1)

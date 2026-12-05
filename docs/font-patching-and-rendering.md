@@ -29,7 +29,7 @@ post 阶段默认扫描 `mods/csx/post` 第一层，并按文件名排序。`mod
 | 八种文字绘制调用 | 使用语言构建器的 bitmap 字体，保留缩放、旋转、四角颜色、透明度、基线与逻辑行框 |
 | 宽高测量调用 | 继续用语言构建器拥有的字体句柄测量，应用相同的缩放、行距与行框补偿 |
 | 六个描边根入口 | 两个公共 helper、NPC 淡出、撤离倒计时、`class_ui_text` 与 `class_ui_text_action` |
-| `uiClassScrollBox` 的 surface 绘制组 | 成对接入预乘 alpha 写入/合成；包括继承该 Draw 的任务滚动框 |
+| 三种 UI 滚动 surface 的绘制组 | 基础、Credits、Map 共用一个成对的预乘 alpha/采样适配器；基础类的继承者随之生效 |
 | 三个 AI 调试根的 `.until` | 简单赋值改为 `variable_struct_set`，读取改为 `variable_struct_get`，保留原字段名与 AI 计时语义 |
 
 CSX 只向根 CODE 导入，按名称与局部结构检查、排队，满足匹配条件后统一导入。发布包不包含旧版整段游戏对象源码，也不依赖固定字体 ID 或字节偏移。
@@ -66,23 +66,25 @@ AI 根中包含调试文字，因此字体接入会重新编译同一根中的�
 
 ### 原生字号正文
 
-不再要求所有正文先以四倍字号栅格化。高分辨率 UI 直接用接近最终目标像素尺寸的字体，让 GameMaker 自身生成边缘覆盖率；wrapper 只临时开启线性过滤，不切换 shader，也不增加文字 surface。发布包只携带描边需要的 `outline.bin`，不再包含 `bitmap.bin`。
+不再要求所有正文先以四倍字号栅格化。高分辨率 UI 直接用接近最终目标像素尺寸的字体，让 GameMaker 自身生成边缘覆盖率；wrapper 按绘制比例临时选择过滤，不切换 shader，也不增加文字 surface。发布包只携带描边需要的 `outline.bin`，不再包含 `bitmap.bin`。
 
-`bf_bitmap_density` 区分已有绘制路径：局部 UI surface 使用密度 1；GUI 高度大于 270 时，以窗口高度与 GUI 高度之比估计输出密度；270p GUI 与世界文字使用稳定的四倍字形，避免相机缩放时连续重新建字体。局部 x/y 变换取绝对值的较大者参与字号选择，绘制仍保留原 x/y 比例与旋转。该规则不是通用投影矩阵分析，窗口边框、viewport、其他 mod 的矩阵以及世界 resolution scaling 仍需专项验证。
+`bf_target_scale` 是普通文字与 surface 合成共用的目标像素尺度：局部 UI surface 为 1:1，GUI 输出到 backbuffer 时使用 `application_get_position()` 输出区域的宽高除以 GUI 宽高；窗口 client 高度不参与字号估算。16:9 与 16:10 窗口的定位色块验证了该规则。`bf_bitmap_density` 按目标和调用者的 x/y 比例分别计算，再取较大者创建字体，兼顾非等比变换；270p HUD 也按实际输出建字形。application surface 上的世界文字保留稳定四倍源，避免随缩放不断建字体。判定读取实际 render target，GUI 委托给 User Event 后仍沿用相同规则。其他 mod 的自定义投影/viewport 仍需专项验证。
 
 配置只保留六档 `font_sizes`；布局字体直接使用这些理想字号，不再有 `font_raster_sizes` 或 `font_scale`。密度接近 1 时直接使用布局句柄；否则按需建立对应字号的 bitmap 副本，绘制时缩放回相同逻辑尺寸。密度以 `round(density*1024)` 作整数键，缓存最多四组倍率，每组最多六档，淘汰最早建立的一组。语言构建完成时释放全部自有副本；不删除游戏拥有的布局句柄。创建失败时回退布局字体；已有自定义 shader 或未开启 AA 时保留原采样路径。
 
 实测文件字体的 `font_add` 支持小数请求字号，`font_get_size` 可能有浮点舍入，因此用返回字号计算最终缩放。`font_get_info` 的运行时 ascender/ascenderOffset 在本机为零，不能据此作基线校正；继续用离线校准的 ascent 系数求原生基线。原生小字号的 hinting 与大字号缩小可能产生不同字宽；局部滚动框使用同一布局字体测量和绘制，输出倍率副本及 SDF 与布局测量仍可能存在少量宽度差，完整页面需检查换行、裁剪。
 
+`bf_texfilter` 为字形与 UI surface 提供同一采样规则：无旋转且源纹素到目标像素为 1:1 时使用点采样，保留原生 AA 灰阶；缩放、非等比变换、旋转或相机相关绘制继续使用线性过滤。判定允许 `font_get_size` 的浮点舍入，不把真正的缩放当成 1:1。绘制结束后恢复调用者设置。surface 的 1:1 合成还把栅格原点对齐目标像素，避免半纹素 tie 舍入导致重复/遗漏像素；布局、滚动值和命中区域保持逻辑坐标。实现与中英文对照见 [统一采样验证](../research/evidence/consistent-text-sampling-2026-12-05.json)。
+
 理想小数字号的中英六档请求、实际字号、surface/SDF 检查及菜单复测见 [理想字号验证](../research/evidence/ideal-font-sizes-2026-12-05.json)。原生字号初版的 720p/1080p 对照、六档布局/surface/SDF 检查及真实菜单计时见 [原生正文证据](../research/evidence/native-bitmap-rendering-2026-12-05.json)。[中文](../research/evidence/native-bitmap-chinese-1080-2026-12-05.png)与[英文](../research/evidence/native-bitmap-english-1080-2026-12-05.png)对照图右列是原生字号初版样张，左/中列为旧四倍字形的最近邻/线性缩小。先前多点采样和分级 surface 实验仅证明“大字号缩小”的采样问题可以改善，不再作为生产前提。纯 GML 分级减半仍是可行备选，计算与限制保留在 [研究证据](../research/evidence/gml-native-downsampling-2026-12-05.json)；当前正文不需要这个中间画布架构。
 
 ### 滚动框的透明合成
 
-CSX 检查 `uiClassScrollBox` 中唯一的 target/透明黑 clear、reset/合成两组结构，成对接入 `bf_ui_surface_begin` / `bf_ui_surface_draw`。继承该 Draw 的 `UiScrollBoxQuests` 随之生效；独立覆写 Draw 的地图、credits 等 surface 类不在此补丁范围。
+CSX 用同一个 `PatchUiSurface` 适配 `uiClassScrollBox`、`uiClassScrollBoxCredits`、`uiClassScrollBoxMap`：验证每个根唯一的 target/透明黑 clear、reset/合成对，统一接入 `bf_ui_surface_begin` / `bf_ui_surface_draw`。继承基础 Draw 的 Quests / Settings 随之生效。该适配不识别页面名、不复制各类 Draw，也不重写 children 的绘制实现；三个根必须全部匹配后才导入。
 
 目标语言开启 AA、默认 shader、开启混合且使用标准 RGB 混合因素时，子控件以 `src_alpha / inv_src_alpha` 混合 RGB，以 `one / inv_src_alpha` 累积 alpha；合成时采用预乘 RGB 的 `one / inv_src_alpha`。支持同样写入模式的嵌套滚动框。已有自定义 shader、非标准混合或非目标语言保留整条原始 surface 路径。
 
-本机验证 `draw_surface` 忽略绘制颜色，但应用当前绘制 alpha。因此预乘合成使用 `draw_surface_ext`，将整体 alpha 同时乘到 RGB tint 与 alpha，保留淡出语义；结束后恢复进入滚动框前的混合因素和过滤设置。半覆盖、半透明合成、嵌套与自定义状态回退有 runner 像素读回；真实 NPC 完整任务页和其他 mod 的自定义子控件尚未穷举验收。
+本机验证 `draw_surface` 忽略绘制颜色，但应用当前绘制 alpha。因此预乘合成使用 `draw_surface_ext`，将整体 alpha 同时乘到 RGB tint 与 alpha，保留淡出语义；结束后恢复进入滚动框前的混合因素和过滤设置。采样和原点对齐均使用公共目标像素规则。真实构造的基础/制作人员/地图容器已完成同文 RGBA 逐像素对照，三个容器都保留 AA 覆盖率并恢复混合、过滤、shader 状态。半透明、嵌套与自定义状态回退也有 runner 验证；这不代替全部真实页面和其他 mod 子控件的验收。
 
 ### 字形缓存预算
 

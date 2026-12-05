@@ -71,7 +71,9 @@ git diff --check
 
 [SDF 回归](../tests/test_sdf.py)使用 Node.js 执行生产 GML 渲染函数的兼容语法子集，mock 原生绘制函数，检查八种入口、换行/行距、旋转/缩放、四角颜色、透明度、缓存和状态恢复；这不是真实 runner 或 GPU 执行。PowerShell 直接编译/执行生产 CSX 中的纯 C# 描边改写函数，检查完整绘制组接入、结构不匹配拒绝、成功时跳过原绘制及 dropShadow 优先级。缺少 Node.js/PowerShell 时对应测试明确跳过。
 
-普通正文的同一回归还检查原生 bitmap 的字号/基线补偿、GUI 与局部 surface 分流、倍率缓存复用/淘汰/释放、过滤恢复、非目标字体与自定义 shader 回退、字体页预算，以及滚动框预乘写入/合成、嵌套和整体透明度。CSX 夹具检查基础滚动框必须成对接入，透明黑颜色的具名/十六进制写法可接受，结构改变时拒绝。
+普通正文的同一回归还检查原生 bitmap 的字号/基线补偿、GUI 与局部 surface 分流、倍率缓存复用/淘汰/释放、过滤恢复、非目标字体与自定义 shader 回退、字体页预算，以及滚动框预乘写入/合成、嵌套和整体透明度。CSX 夹具检查基础、Credits、Map 三种滚动框均须通过同一个适配器成对接入，透明黑颜色的具名/十六进制写法可接受，结构改变时拒绝。
+
+公共像素策略另检查 GUI 输出区域/client 高度不一致、带黑边的输出尺度、原生 AA 点采样、surface 栅格原点对齐和状态恢复；实际缩放及旋转仍为线性过滤。采样探针还输出 `bf-bitmap-sharpness.png`：左右分别为原生 AA 字形的线性/点采样，八行对应局部 0/0.25/0.5/0.75 像素位置，前四行整数合成、后四行半像素合成。`bf-bitmap-phase-*-{linear,point,production}.png` 保存中间目标；分析工具要求生产输出与点采样参考逐像素相同，且保留半透明 alpha。梯度能量只是固定像素对照的边缘变化指标，不是可读性评分。完整任务页仍需玩家验收。
 
 ### 普通正文采样探针
 
@@ -85,6 +87,20 @@ research/.venv/Scripts/python.exe research/tools/analyze_text_sampling.py .cache
 英文将语言 ID 改为 `english` 并使用独立输出目录。探针在副本启动 runner，完成 720p/1080p 固定样本、六档布局与 SDF 检查、原生 surface 像素读回，以及真实菜单中各 60 帧的逻辑字号/输出密度字号/逻辑字号/输出密度字号对照（均为原生 bitmap）；截图位于计时窗口之外。它不读取存档场景，结束后按 SHA256 恢复本地玩家文件；副本的 `data.win` 仍为测试数据，不能用于正常游玩或复制回安装目录。输出包括原始结果、编译日志、参考 PNG、画面对照和分析 JSON。
 
 对照板左/中列为四倍字形的最近邻/双线性缩小，右列为当前原生字号方案。面积参考只用于分析旧大字号缩小，不应用于给不同字号 hinting 的字形作画质排名。输出中记录窗口/GUI 高度、缓存及六档局部 surface 布局一致性、SDF 源字号与绘制状态。完整 NPC 任务页或 PDA 仍需现场验收，证据见 [原生正文结果](../research/evidence/native-bitmap-rendering-2026-12-05.json)。
+
+### 全量文字采样链路审计
+
+静态工具只读输入，不启动 loader 或 runner，不写游戏数据。导出的完整游戏源码仅放在忽略的缓存目录：
+
+```powershell
+pwsh -NoProfile -File research/tools/inspect_text_sampling.ps1 -OriginalData "$gameDir/backup.win" -LibraryDirectory "$gameDir/mods/lib" -OutputFile .cache/resampling-audit/original.json -ExportDirectory .cache/resampling-audit/original
+pwsh -NoProfile -File research/tools/inspect_text_sampling.ps1 -PatchedData "$gameDir/data.win" -LibraryDirectory "$gameDir/mods/lib" -OutputFile .cache/resampling-audit/installed.json -ExportDirectory .cache/resampling-audit/installed
+research/.venv/Scripts/python.exe research/tools/audit_text_resampling.py --audit .cache/resampling-audit/original.json --sources .cache/resampling-audit/original --ui-dir "$gameDir/ZS_vanilla/ui" --output .cache/resampling-audit/review
+```
+
+原版模式要求输入 hash 匹配 `research/inputs.json`；已安装模式记录实际输入 hash。工具扫描全部根的直接调用和函数引用，导出绘制相关根、调用图及 shader 源；UI 分析另读取构造器继承、重复注册和 build 祖先，不能以直接调用图替代动态 UI 关系。输出包括逐控件 TSV、类型/文件 manifest、19 个 surface 声明、跨文件调用及未解析变量目标。出现反编译失败、未知类型或不平衡 UI 结构时须先检查，不以部分清单当全量结果。
+
+运行采样探针还会生成 `bf-bitmap-chain-*`：bitmap/SDF 各自做整数或半像素偏移的 0–3 次 PMA 合成，分析工具根据探针记录的策略检查结果：历史线性策略的半像素复制应复现边缘扩散；公共像素策略在整数和半像素位置都应保留覆盖率及梯度能量。探针也实际构造三种 UI 容器，分析工具检查内部 RGBA 一致、PMA 覆盖率及状态恢复。`bf-bitmap-direct-gui.png` 比较直接 GUI 的生产 wrapper / 同字形点采样 / SDF 正文；`bf-bitmap-gui-mapping.png` 与 JSON 的 `gui_mapping` 独立记录定位色块、GUI、窗口和 application 输出区域。它们是受控样本，不替代所有真实页面、输出模式和 mod 的运行验证。当前结论见 [链路审计](text-rendering-paths.md#重复采样与软化排查)。
 
 ### 内存编译检查
 
@@ -136,7 +152,7 @@ just test
 
 驱动分别运行标准流程及 `draw_set_colour` → `draw_set_color` 等价别名夹具，保留真实 builtin、post、写出与 sanity check 阶段。每次都要求补丁明确执行完成、六个描边根匹配、没有提前的错误/警告；即使出现 `All good` 或 loader 返回 0，任何脚本错误仍会失败。唯一容许的非零退出是全部成功阶段之后、重定向控制台引起的已知 `Console.ReadKey` 错误，其他错误仍拒绝。
 
-写出后，复用 [检查工具](../research/tools/check_font_patch.ps1)的 `-PatchedData` 模式重新读取 `data.win`，确认仅有描边 shader、原生 bitmap 与 surface helper 存在，普通正文没有 shader 切换，六个描边根各有一次接入调用，基础滚动框各有一次 begin/draw 接入，且运行时只有两个描边适配器调用 SDF 绘制核心，普通正文没有接入；不以日志代替序列化结果验证。需要 Windows、本机 loader 及可加载其依赖的 PowerShell，无研究 Python 环境依赖。结果与日志保存在 `.cache/gmloader-tests/`，成功时清理临时游戏数据，失败时保留隔离目录；`--keep-sandbox` 可保留成功副本。
+写出后，复用 [检查工具](../research/tools/check_font_patch.ps1)的 `-PatchedData` 模式重新读取 `data.win`，确认仅有描边 shader、原生 bitmap 与目标像素/合成 helper 存在，普通正文没有 shader 切换，六个描边根各有一次接入调用，三种 UI surface 根各有一次 begin/draw 接入，且运行时只有两个描边适配器调用 SDF 绘制核心，普通正文没有接入；不以日志代替序列化结果验证。需要 Windows、本机 loader 及可加载其依赖的 PowerShell，无研究 Python 环境依赖。结果与日志保存在 `.cache/gmloader-tests/`，成功时清理临时游戏数据，失败时保留隔离目录；`--keep-sandbox` 可保留成功副本。
 
 这项检查不会运行安装器或启动游戏，能在玩家游戏运行时检查仓库构建包，但不证明字体实际画面或完整游戏流程通过。输入、旧版失败和修复结果见 [GMLoader 集成证据](../research/evidence/gmloader-integration-2026-12-05.json)。
 

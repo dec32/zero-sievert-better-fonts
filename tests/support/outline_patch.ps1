@@ -14,8 +14,7 @@ public class FontOutlinePatcher {
     public string Apply(string name, string source) {
         outlinePatched = 0;
         surfacePatched = 0;
-        if (name == "gml_GlobalScript_uiClassScrollBox") return PatchUiSurface(name, source);
-        return PatchOutline(name, source);
+        return PatchOutline(name, PatchUiSurface(name, source));
     }
     $methods
 }

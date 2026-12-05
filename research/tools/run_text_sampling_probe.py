@@ -51,6 +51,9 @@ def validate(result: dict) -> None:
                 and abs(row["sdf_size"] - row["expected_sdf_size"])
                     <= max(1, row["expected_sdf_size"]) * 0.000001 for row in checks):
             raise RuntimeError("Native layout or SDF compatibility check failed")
+    if "container_checks" in result and not all(row["blend_restored"] and row["filter_restored"]
+            and row["shader_restored"] for row in result["container_checks"]):
+        raise RuntimeError("UI container state restoration failed")
 
 
 def run(isolated: Path, output: Path, language: str) -> None:
@@ -104,8 +107,10 @@ def run(isolated: Path, output: Path, language: str) -> None:
                     path.write_text("// Disabled during the sampling probe.\n")
             hook.write_bytes(Path(__file__).with_name("text_sampling_probe.csx").read_bytes())
             probe = output / "probe.gml"
+            policy = "target_pixels" if "function bf_texfilter(" in source else "legacy"
             probe.write_text(Path(__file__).with_name("text_sampling_probe.gml").read_text()
-                + "\nglobal.bf_bitmap_probe_language = " + json.dumps(language) + ";\n", encoding="utf-8")
+                + "\nglobal.bf_bitmap_probe_language = " + json.dumps(language) + ";\n"
+                + "global.bf_bitmap_probe_policy = " + json.dumps(policy) + ";\n", encoding="utf-8")
             os.environ["ZS_OUTLINE_PROBE_GML"] = str(probe)
             os.environ.pop("ZS_OUTLINE_PROBE_BUNKER", None)
             try:

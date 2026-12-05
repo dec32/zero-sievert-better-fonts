@@ -1,0 +1,485 @@
+file	line	type	declared_surface_depth	surface_chain	constructor	declared_font	declared_outline	declared_shadow
+choose_map.ui	17	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	28	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	98	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	112	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	126	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	143	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	213	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	227	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	241	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	258	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	328	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	342	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	356	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	373	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	443	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	457	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	471	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	488	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	558	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	572	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	586	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	603	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	673	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	687	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	701	UiText	0		class_ui_text,uiClassText	"""font_credits_32px"""	1	
+choose_map.ui	722	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+choose_map.ui	734	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+context_menu.ui	44	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+context_menu_confirm_heal.ui	47	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+context_menu_confirm_heal.ui	59	UiToggleButton	0		class_ui_toggle_button			
+context_menu_confirm_heal.ui	75	UiToggleButton	0		class_ui_toggle_button			
+context_menu_confirm_module_uninstall.ui	30	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+context_menu_confirm_module_uninstall.ui	42	UiToggleButton	0		class_ui_toggle_button			
+context_menu_confirm_module_uninstall.ui	57	UiToggleButton	0		class_ui_toggle_button			
+context_menu_confirm_repair.ui	37	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+context_menu_confirm_repair.ui	49	UiToggleButton	0		class_ui_toggle_button			
+context_menu_confirm_repair.ui	65	UiToggleButton	0		class_ui_toggle_button			
+context_menu_confirm_scrap.ui	35	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+context_menu_confirm_scrap.ui	47	UiToggleButton	0		class_ui_toggle_button			
+context_menu_confirm_scrap.ui	62	UiToggleButton	0		class_ui_toggle_button			
+context_minimap_add_marker.ui	22	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+context_minimap_remove_marker.ui	22	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+crafting.ui	25	UiToggleButton	0		class_ui_toggle_button			
+crafting.ui	59	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+crafting.ui	70	UiToggleButton	0		class_ui_toggle_button			
+crafting.ui	111	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+crafting.ui	127	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+crafting.ui	157	UiToggleButton	0		class_ui_toggle_button			
+debug_menu.ui	39	UiText	0		class_ui_text,uiClassText			
+debug_menu.ui	48	UiText	0		class_ui_text,uiClassText			
+debug_menu.ui	57	UiText	0		class_ui_text,uiClassText			
+debug_menu.ui	66	UiText	0		class_ui_text,uiClassText			
+debug_menu.ui	108	UiText	1	UiScrollBoxSettings:77	class_ui_text,uiClassText			
+debug_menu.ui	117	UiText	1	UiScrollBoxSettings:77	class_ui_text,uiClassText			
+debug_menu.ui	164	UiText	1	UiScrollBoxSettings:145	class_ui_text,uiClassText			
+debug_menu.ui	173	UiText	1	UiScrollBoxSettings:145	class_ui_text,uiClassText			
+debug_menu.ui	206	UiText	1	UiScrollBoxSettings:200	class_ui_text,uiClassText			
+debug_menu.ui	215	UiText	1	UiScrollBoxSettings:200	class_ui_text,uiClassText			
+debug_spawner.ui	34	UiToggleButton	0		class_ui_toggle_button			
+debug_spawner.ui	50	UiToggleButton	0		class_ui_toggle_button			
+debug_spawner.ui	61	UiToggleButton	0		class_ui_toggle_button			
+debug_spawner.ui	72	UiToggleButton	0		class_ui_toggle_button			
+debug_spawner.ui	83	UiToggleButton	0		class_ui_toggle_button			
+dropdown_inventory_sort_player.ui	13	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+dropdown_inventory_sort_player.ui	39	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+dropdown_inventory_sort_player.ui	54	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+dropdown_inventory_sort_player.ui	68	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+dropdown_inventory_sort_stash.ui	13	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+dropdown_inventory_sort_stash.ui	39	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+dropdown_inventory_sort_stash.ui	55	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+dropdown_inventory_sort_stash.ui	69	UiContextMenuButton	0		class_ui_context_menu_button	"""font_munro_32px"""		
+inventory_chest.ui	34	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		true
+inventory_exec_player_gear.ui	46	UiTextAction	0		class_ui_text_action	"""font_munro_32px"""		true
+inventory_exec_player_gear.ui	57	UiTextAction	0		class_ui_text_action	"""font_munro_32px"""		true
+inventory_exec_player_gear.ui	68	UiTextAction	0		class_ui_text_action	"""font_munro_32px"""		true
+inventory_exec_player_gear.ui	84	UiTextAction	0		class_ui_text_action	"""font_munro_32px"""		true
+inventory_exec_shared.ui	6	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		true
+inventory_exec_shared.ui	29	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+inventory_exec_shared.ui	48	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+inventory_player.ui	58	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		true
+inventory_stash.ui	36	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		true
+inventory_stash.ui	50	UiIconToggleButton	0		class_ui_icon_toggle_button			
+inventory_trader.ui	21	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		true
+inventory_trader.ui	32	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+inventory_trader.ui	126	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+inventory_trader.ui	133	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+inventory_trader.ui	140	UiToggleButton	0		class_ui_toggle_button	"""font_munro_32px"""		
+mm_credits.ui	354	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_credits.ui	429	UiText	1	UiScrollBoxCredits:379	class_ui_text,uiClassText	"""font_credits_64px"""		
+mm_credits.ui	439	UiText	1	UiScrollBoxCredits:379	class_ui_text,uiClassText	"""font_credits_32px"""		
+mm_difficulty.ui	7	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_difficulty.ui	34	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	45	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	89	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	134	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	194	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	242	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	298	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	362	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	407	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	419	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	428	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty.ui	440	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty_presets.ui	7	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty_presets.ui	38	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty_presets.ui	67	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty_presets.ui	97	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty_settings.ui	24	UiText	1	UiScrollBoxSettings:11	class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_difficulty_settings.ui	62	UiText	1	UiScrollBoxSettings:11	class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_difficulty_settings.ui	79	UiToggleButton	1	UiScrollBoxSettings:11	class_ui_toggle_button			
+mm_difficulty_settings.ui	103	UiToggleButton	1	UiScrollBoxSettings:11	class_ui_toggle_button			
+mm_difficulty_simple.ui	101	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_difficulty_simple.ui	162	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_difficulty_simple.ui	172	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	178	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	199	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	220	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	244	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	256	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	259	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	260	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	315	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_difficulty_simple.ui	324	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_difficulty_simple.ui	343	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_difficulty_simple.ui	370	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_mods.ui	9	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_mods.ui	39	UiText	1	UiScrollBox:16	class_ui_text,uiClassText			
+mm_mods.ui	60	UiText	1	UiScrollBox:16	class_ui_text,uiClassText			
+mm_mods.ui	68	UiText	1	UiScrollBox:16	class_ui_text,uiClassText			
+mm_mods.ui	105	UiText	1	UiScrollBox:16	class_ui_text,uiClassText			
+mm_mods.ui	138	UiText	1	UiScrollBox:16	class_ui_text,uiClassText			
+mm_mods.ui	166	UiText	1	UiScrollBox:16	class_ui_text,uiClassText			
+mm_mods.ui	293	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_mods.ui	306	UiVersionText	0		class_ui_version_text	"""font_munro_24"""		
+mm_mods.ui	316	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	11	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_new_game_items.ui	35	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	59	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	82	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	105	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	128	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	151	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	183	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	193	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_new_game_items.ui	203	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_news.ui	141	UiText	0		class_ui_text,uiClassText			
+mm_news.ui	150	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+mm_news.ui	162	UiText	0		class_ui_text,uiClassText	"""font_munro_12px"""		
+mm_settings.ui	18	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_settings.ui	38	UiTextButton	0		class_ui_text_button,uiClassTextButton	"""font_munro_32px"""		
+mm_settings.ui	61	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_settings.ui	93	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings.ui	132	UiToggleButton	0		class_ui_toggle_button			
+mm_settings.ui	171	UiToggleButton	0		class_ui_toggle_button			
+mm_settings.ui	261	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_settings.ui	278	UiToggleButton	0		class_ui_toggle_button			
+mm_settings.ui	311	UiToggleButton	0		class_ui_toggle_button			
+mm_settings_controls.ui	175	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_settings_controls.ui	196	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+mm_settings_controls.ui	222	UiToggleButton	0		class_ui_toggle_button			
+mm_settings_controls.ui	244	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+mm_settings_controls.ui	265	UiToggleButton	0		class_ui_toggle_button			
+mm_settings_controls.ui	278	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_controls.ui	297	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_gamepadmapping.ui	11	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_languages.ui	7	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_settings_languages.ui	33	UiTextButton	1	UiScrollBox:17	class_ui_text_button,uiClassTextButton			
+mm_settings_languages.ui	66	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_resolution.ui	7	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_settings_resolution.ui	19	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_resolution.ui	29	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_resolution.ui	39	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_resolution.ui	49	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_resolution.ui	59	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_settings_resolution.ui	76	UiText	0		class_ui_text,uiClassText			
+mm_settings_scrollable.ui	14	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_settings_scrollable.ui	36	UiTextButton	1	UiScrollBoxSettings:21	class_ui_text_button,uiClassTextButton	"""font_munro_32px"""		
+mm_settings_scrollable.ui	58	UiText	1	UiScrollBoxSettings:21	class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_settings_scrollable.ui	114	UiText	1	UiScrollBoxSettings:21	class_ui_text,uiClassText	"""font_munro_32px"""		
+mm_settings_scrollable.ui	128	UiToggleButton	1	UiScrollBoxSettings:21	class_ui_toggle_button			
+mm_settings_scrollable.ui	157	UiToggleButton	1	UiScrollBoxSettings:21	class_ui_toggle_button			
+mm_settings_scrollable.ui	211	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	5	UiVersionText	0		class_ui_version_text			
+mm_sidebar_main.ui	23	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	45	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	66	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	81	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	101	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	110	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	119	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	129	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	138	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	148	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_main.ui	161	UiVersionText	0		class_ui_version_text	"""font_munro_24"""		
+mm_sidebar_main.ui	173	UiVersionText	0		class_ui_version_text	"""font_munro_24"""		
+mm_sidebar_pause.ui	9	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_pause.ui	29	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_pause.ui	38	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_pause.ui	47	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_saveslots.ui	7	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_saveslots.ui	38	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	4	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	28	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	88	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	147	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	160	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	187	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	204	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	243	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	314	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	336	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_settings.ui	367	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_tutorial.ui	6	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_tutorial.ui	31	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_sidebar_tutorial.ui	46	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+mm_tutorial.ui	13	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_tutorial.ui	38	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_tutorial.ui	50	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_tutorial.ui	57	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+mm_tutorial.ui	82	UiToggleButton	0		class_ui_toggle_button	"""font_munro_64px"""		
+mm_tutorial_crosshairs.ui	18	UiTextBoxed	0		uiClassTextBoxed			
+mm_tutorial_crosshairs.ui	28	UiTextBoxed	0		uiClassTextBoxed			
+mm_tutorial_crosshairs.ui	38	UiTextBoxed	0		uiClassTextBoxed			
+mm_tutorial_crosshairs.ui	49	UiToggleButton	0		class_ui_toggle_button	"""font_munro_64px"""		
+mm_tutorial_enemiesandarmor.ui	18	UiTextBoxed	0		uiClassTextBoxed			
+mm_tutorial_enemiesandarmor.ui	28	UiTextBoxed	0		uiClassTextBoxed			
+mm_tutorial_enemiesandarmor.ui	38	UiTextBoxed	0		uiClassTextBoxed			
+mm_tutorial_enemiesandarmor.ui	48	UiTextBoxed	0		uiClassTextBoxed			
+mm_tutorial_enemiesandarmor.ui	59	UiToggleButton	0		class_ui_toggle_button	"""font_munro_64px"""		
+modal_cloud_conflict.ui	39	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_cloud_conflict.ui	50	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_cloud_conflict.ui	64	UiToggleButton	0		class_ui_toggle_button			
+modal_cloud_conflict.ui	82	UiToggleButton	0		class_ui_toggle_button			
+modal_delete_cloud_saves.ui	17	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_delete_cloud_saves.ui	29	UiToggleButton	0		class_ui_toggle_button			
+modal_delete_cloud_saves.ui	45	UiToggleButton	0		class_ui_toggle_button			
+modal_exit_survey.ui	22	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_exit_survey.ui	34	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_exit_survey.ui	48	UiToggleButton	0		class_ui_toggle_button			
+modal_exit_survey.ui	64	UiToggleButton	0		class_ui_toggle_button			
+modal_game_analytics.ui	19	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_game_analytics.ui	31	UiToggleButton	0		class_ui_toggle_button			
+modal_game_analytics.ui	49	UiToggleButton	0		class_ui_toggle_button			
+modal_game_analytics.ui	66	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+modal_game_analytics.ui	83	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+modal_letter_zs2.ui	16	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+modal_letter_zs2.ui	26	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+modal_minimap_marker.ui	34	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+modal_prologue_complete.ui	28	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_prologue_complete.ui	40	UiToggleButton	0		class_ui_toggle_button			
+modal_return_to_main_menu.ui	44	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_return_to_main_menu.ui	56	UiToggleButton	0		class_ui_toggle_button			
+modal_return_to_main_menu.ui	71	UiToggleButton	0		class_ui_toggle_button			
+modal_startup_hang.ui	16	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+modal_startup_hang.ui	26	UiTextButton	0		class_ui_text_button,uiClassTextButton	"""font_quest_32px"""		
+modal_teleport.ui	50	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+modal_teleport.ui	65	UiToggleButton	0		class_ui_toggle_button			
+modal_ugc_upload.ui	66	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		true
+modal_ugc_upload.ui	77	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	89	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	100	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	112	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	123	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	135	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	146	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	158	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	169	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	181	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	205	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	217	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+modal_ugc_upload.ui	234	UiToggleButton	0		class_ui_toggle_button			
+modal_ugc_upload.ui	251	UiToggleButton	0		class_ui_toggle_button			
+modal_update.ui	16	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+modal_update.ui	26	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+modding.ui	38	UiToggleButton	0		class_ui_toggle_button			
+modding_exec_mod_position_list.ui	12	UiToggleButton	0		class_ui_toggle_button			
+modding_exec_stats.ui	16	UiTooltipMeter	0		class_ui_tooltip_meter			
+modding_exec_stats.ui	23	UiTooltipMeter	0		class_ui_tooltip_meter			
+modding_exec_stats.ui	31	UiTooltipMeter	0		class_ui_tooltip_meter			
+modding_exec_stats.ui	38	UiTooltipMeter	0		class_ui_tooltip_meter			
+modding_exec_stats.ui	45	UiTooltipText	0		class_ui_tooltip_text			
+npc.ui	19	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+npc_join_cc.ui	17	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_join_cc.ui	29	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_join_cc.ui	46	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_join_ga.ui	17	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_join_ga.ui	29	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_join_ga.ui	46	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_heal.ui	6	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_heal.ui	19	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_heal.ui	40	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_heal.ui	60	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_hunger_thirst.ui	6	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_hunger_thirst.ui	19	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_hunger_thirst.ui	31	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_qna.ui	6	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_qna.ui	21	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_quest.ui	15	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_quest.ui	33	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_quest.ui	57	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_quest.ui	83	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_left_quest.ui	106	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_left_quest.ui	130	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_left_quest_selection.ui	6	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_quest_selection.ui	23	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_repair.ui	6	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_repair.ui	19	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_talk.ui	97	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	8	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	22	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	36	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	51	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	66	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	81	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	96	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_train_skin.ui	111	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_left_unique_dialogue.ui	6	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+npc_right_qna.ui	8	UiText	1	UiScrollBox:4	class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_right_quest.ui	4	UiToggleButton	0		class_ui_toggle_button	"""font_munro_32px"""		
+npc_right_quest.ui	21	UiToggleButton	0		class_ui_toggle_button	"""font_munro_32px"""		
+npc_right_quest.ui	42	UiText	1	UiScrollBoxQuests:38	class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_right_repair.ui	8	UiText	1	UiScrollBox:4	class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_right_talk.ui	8	UiText	1	UiScrollBox:4	class_ui_text,uiClassText	"""font_quest_32px"""		
+npc_right_unique_dialogue.ui	8	UiText	1	UiScrollBox:4	class_ui_text,uiClassText	"""font_quest_32px"""		
+pda.ui	64	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_base.ui	23	UiToggleButton	0		class_ui_toggle_button			
+pda_base.ui	48	UiToggleButton	0		class_ui_toggle_button			
+pda_base_description.ui	10	UiText	1	UiScrollBox:6	class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_base_description.ui	22	UiText	1	UiScrollBox:6	class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_base_preview.ui	11	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_base_preview.ui	23	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_faction.ui	14	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_faction.ui	31	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_faction.ui	61	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_hunter_skills_select.ui	8	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_hunter_skills_select.ui	37	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_hunter_skills_select.ui	45	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_hunter_skills_select.ui	66	UiToggleButton	0		class_ui_toggle_button	"""font_munro_64px"""		
+pda_hunter_skills_select.ui	150	UiToggleButton	0		class_ui_toggle_button	"""font_munro_64px"""		
+pda_hunter_skills_select.ui	199	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_hunter_skills_select.ui	222	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_hunter_skills_select_skill.ui	84	UiToggleButton	0		class_ui_toggle_button			
+pda_hunter_skills_select_skill.ui	94	UiToggleButton	0		class_ui_toggle_button			
+pda_hunter_skills_select_skill.ui	125	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_hunter_skills_select_skill.ui	148	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	6	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_main.ui	35	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	48	UiPDAHpBar	0		class_ui_pda_hp_bar			
+pda_main.ui	53	UiPDAHpBar	0		class_ui_pda_hp_bar			
+pda_main.ui	70	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+pda_main.ui	90	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+pda_main.ui	110	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+pda_main.ui	130	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+pda_main.ui	141	UiText	0		class_ui_text,uiClassText	"""font_munro_24"""		
+pda_main.ui	181	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	221	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	256	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	292	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	324	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	350	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_main.ui	375	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_map.ui	12	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_map.ui	69	UiMinimapInterestingMarker	1	UiScrollBoxMap:18	class_ui_minimap_interesting_marker			
+pda_map.ui	93	UiMinimapQuestMarker	1	UiScrollBoxMap:18	class_ui_minimap_quest_marker			
+pda_map.ui	127	UiMinimapExtractionMarker	1	UiScrollBoxMap:18	class_ui_minimap_extraction_marker			
+pda_quest.ui	15	UiToggleButton	0		class_ui_toggle_button	"""font_quest_32px"""		
+pda_quest_right.ui	4	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_quest_right.ui	11	UiToggleButton	0		class_ui_toggle_button	"""font_munro_32px"""		
+pda_quest_right.ui	27	UiToggleButton	0		class_ui_toggle_button	"""font_munro_32px"""		
+pda_quest_right.ui	43	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_quest_right.ui	51	UiToggleButton	0		class_ui_toggle_button	"""font_munro_32px"""		
+pda_quest_right.ui	66	UiText	1	UiScrollBox:63	class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_skill_description_OLD.ui	4	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_skill_description_OLD.ui	10	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_skill_description_OLD.ui	20	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+pda_skill_display_OLD.ui	21	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_skill_display_OLD.ui	47	UiTextButton	0		class_ui_text_button,uiClassTextButton			
+pda_skill_display_OLD.ui	61	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_skill_display_OLD.ui	81	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_skill_select.ui	87	UiToggleButton	0		class_ui_toggle_button			
+pda_skill_select.ui	106	UiText	1	UiScrollBox:100	class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_skill_select.ui	129	UiText	1	UiScrollBox:100	class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_skill_select.ui	155	UiText	1	UiScrollBox:100	class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_skill_specialize_OLD.ui	14	UiPDASkillSpecialize	0		class_ui_pda_skill_specialize			
+pda_skill_specialize_OLD.ui	51	UiTextAction	0		class_ui_text_action	"""font_munro_32px"""		true
+pda_skill_specialize_OLD.ui	62	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_skills.ui	160	UiText	1	UiScrollBox:148	class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_skills.ui	184	UiText	1	UiScrollBox:148	class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_skills.ui	213	UiText	1	UiScrollBox:148	class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_skills.ui	235	UiText	1	UiScrollBox:148	class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_skills_OLD.ui	30	UiPDASkillBar	0		class_ui_pda_skill_bar			
+pda_stats.ui	4	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+pda_stats.ui	29	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_stats.ui	37	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_stats.ui	65	UiText	1	UiScrollBox:52	class_ui_text,uiClassText	"""font_munro_32px"""		
+pda_stats.ui	78	UiText	1	UiScrollBox:52	class_ui_text,uiClassText	"""font_munro_32px"""		
+sleep.ui	18	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		true
+sleep.ui	47	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+sleep.ui	65	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+sleep.ui	75	UiToggleButton	0		class_ui_toggle_button			
+sleep.ui	92	UiToggleButton	0		class_ui_toggle_button			
+tooltip_difficulty_preset.ui	12	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+tooltip_follow_pointer.ui	25	UiText	0		class_ui_text,uiClassText	"""font_quest_32px"""		
+tooltip_item.ui	62	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item.ui	84	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		true
+tooltip_item.ui	92	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item.ui	106	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item.ui	120	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item.ui	144	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item_ammo.ui	9	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_ammo.ui	15	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_ammo.ui	24	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_ammo.ui	33	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_ammo.ui	43	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_armor.ui	9	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_armor.ui	15	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_armor.ui	22	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_armor.ui	29	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_armor.ui	36	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_armor.ui	43	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_backpack.ui	9	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_backpack.ui	15	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_backpack.ui	24	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_consumable.ui	9	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_consumable.ui	19	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_consumable.ui	29	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_consumable.ui	39	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_grenade.ui	9	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_grenade.ui	21	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_grenade.ui	36	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_grenade.ui	43	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	9	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	15	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	24	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	34	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	42	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	49	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	58	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	67	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	76	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	85	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	94	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	103	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	112	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_injector.ui	121	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_medication.ui	9	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_medication.ui	15	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_medication.ui	28	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_medication.ui	39	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_medication.ui	48	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_medication.ui	57	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_medication.ui	66	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_repair_armor.ui	9	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_repair_armor.ui	16	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_repair_armor.ui	23	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_repair_armor.ui	30	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_repair_weapon.ui	12	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_repair_weapon.ui	19	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_repair_weapon.ui	26	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_repair_weapon.ui	41	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item_w_mod.ui	9	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	19	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	28	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	37	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	46	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	57	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	66	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	82	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	88	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	99	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	107	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_w_mod.ui	118	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item_w_mod.ui	123	UiText	0		class_ui_text,uiClassText	"""font_munro_32px"""		
+tooltip_item_weapon.ui	9	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_weapon.ui	15	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_weapon.ui	22	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_weapon.ui	30	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_weapon.ui	37	UiTooltipMeter	0		class_ui_tooltip_meter			
+tooltip_item_weapon.ui	44	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_weapon.ui	49	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_weapon.ui	54	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_item_weapon.ui	59	UiTooltipText	0		class_ui_tooltip_text			
+tooltip_skill_specialization.ui	11	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		
+tooltip_skill_specialization.ui	17	UiText	0		class_ui_text,uiClassText	"""font_munro_64px"""		

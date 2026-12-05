@@ -260,6 +260,192 @@ function bf_bitmap_panel() {
     }
 }
 
+// Native AA already stores gray edge coverage. Compare whether a second
+// bilinear interpolation at fractional local coordinates softens that edge.
+function bf_bitmap_sharpness_checks() {
+    var _oldfont = draw_get_font(), _filter = gpu_get_texfilter();
+    var _blend = gpu_get_blendmode_ext_sepalpha();
+    var _font = global.language_fonts[4], _bf = bf_settings();
+    var _text = "任务列表 返回地堡 与博士交谈 Hello Hunters!";
+    if (global.bf_bitmap_probe_language == "english")
+        _text = "Mission list: return to the bunker. Hello Hunters!";
+    var _board = surface_create(1800, 900);
+    surface_set_target(_board);
+    draw_clear_alpha(c_black, 1);
+    draw_set_font(_font); draw_set_color(c_white); draw_set_alpha(1);
+    draw_set_halign(fa_left); draw_set_valign(fa_top);
+    gpu_set_texfilter(false);
+    draw_text(20, 5, "Native AA + bilinear");
+    draw_text(920, 5, "Native AA + point sampling");
+    surface_reset_target();
+    for (var _row = 0; _row < 8; _row++) {
+        var _phase = (_row mod 4) * 0.25;
+        var _composite_phase = (_row >= 4) ? 0.5 : 0;
+        for (var _column = 0; _column < 2; _column++) {
+            var _s = surface_create(860, 65);
+            surface_set_target(_s);
+            draw_clear_alpha(c_black, 0);
+            gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
+            gpu_set_texfilter(_column == 0);
+            draw_text_ext_transformed_color(2 + _phase, 2 + _phase + _bf.font_vertical[4].baseline_shift,
+                _text, _bf.font_vertical[4].line_height, -1, 1, 1, 0,
+                c_white, c_white, c_white, c_white, 1);
+            surface_reset_target();
+            if (_row < 4) {
+                surface_save(_s, "bf-bitmap-phase-" + string(_row)
+                    + ((_column == 0) ? "-linear.png" : "-point.png"));
+                if (_column == 1) {
+                    var _production = surface_create(860, 65);
+                    surface_set_target(_production);
+                    draw_clear_alpha(c_black, 0);
+                    bf_draw_text(2 + _phase, 2 + _phase, _text);
+                    surface_reset_target();
+                    surface_save(_production, "bf-bitmap-phase-" + string(_row) + "-production.png");
+                    surface_free(_production);
+                }
+            }
+            surface_set_target(_board);
+            gpu_set_blendmode_ext_sepalpha(bm_one, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
+            gpu_set_texfilter(true);
+            draw_surface(_s, 20 + _column * 900 + _composite_phase, 70 + _row * 85 + _composite_phase);
+            surface_reset_target();
+            surface_free(_s);
+        }
+    }
+    surface_save(_board, "bf-bitmap-sharpness.png");
+    global.bf_bitmap_report.sharpness_phases = [0, 0.25, 0.5, 0.75];
+    surface_free(_board);
+    draw_set_font(_oldfont); gpu_set_texfilter(_filter);
+    gpu_set_blendmode_ext_sepalpha(_blend);
+}
+
+// Audit complete bitmap/SDF -> surface -> nested surface chains independently
+// of any particular quest page. Aligned copies are an identity control.
+function bf_bitmap_chain_checks() {
+    var _font = draw_get_font(), _filter = gpu_get_texfilter();
+    var _blend = gpu_get_blendmode_ext_sepalpha();
+    draw_set_font(global.language_fonts[4]);
+    draw_set_halign(fa_left); draw_set_valign(fa_top);
+    draw_set_color(c_white); draw_set_alpha(1);
+    var _probe_text = (global.bf_bitmap_probe_language == "english")
+        ? "Hxg mission list: return to the bunker. Hello Hunters!"
+        : "Hxg 任务列表 返回地堡 Hello Hunters!";
+    for (var _kind = 0; _kind < 2; _kind++) {
+        var _name = (_kind == 0) ? "bitmap" : "sdf";
+        var _source = surface_create(860, 80);
+        var _state = bf_ui_surface_begin();
+        surface_set_target(_source);
+        draw_clear_alpha(c_black, 0);
+        if (_kind == 0) bf_draw_text(12.5, 12.5, _probe_text);
+        else bf_try_draw_outline(12.5, 12.5, _probe_text, c_white, c_black, 1, 1, 1, 1);
+        surface_reset_target();
+        gpu_set_blendmode_ext_sepalpha(_state.blend);
+        for (var _phase = 0; _phase < 2; _phase++) {
+            var _offset = (_phase == 0) ? 0 : 0.5;
+            var _prefix = "bf-bitmap-chain-" + _name + "-" + string(_phase) + "-";
+            surface_save(_source, _prefix + "0.png");
+            var _previous = _source;
+            for (var _pass = 1; _pass <= 3; _pass++) {
+                var _next = surface_create(860, 80);
+                _state = bf_ui_surface_begin();
+                surface_set_target(_next);
+                draw_clear_alpha(c_black, 0);
+                bf_ui_surface_draw(_previous, _offset, _offset, _state);
+                surface_reset_target();
+                surface_save(_next, _prefix + string(_pass) + ".png");
+                if (_previous != _source) surface_free(_previous);
+                _previous = _next;
+            }
+            surface_free(_previous);
+        }
+        surface_free(_source);
+    }
+    draw_set_font(_font); gpu_set_texfilter(_filter);
+    gpu_set_blendmode_ext_sepalpha(_blend);
+}
+
+function bf_bitmap_container_label(_x, _y, _dragging) {
+    draw_set_font(global.language_fonts[4]);
+    var _text = (global.bf_bitmap_probe_language == "english")
+        ? "Mission list: return to the bunker. Hello Hunters!"
+        : "任务列表 返回地堡 与博士交谈 Hello Hunters!";
+    bf_draw_text(12.5 + _x, 12.5 + _y, _text);
+}
+
+// Exercise the three real compiled Draw implementations, not just the helper.
+function bf_bitmap_container_checks() {
+    var _blend = gpu_get_blendmode_ext_sepalpha(), _filter = gpu_get_texfilter();
+    draw_set_color(c_white); draw_set_alpha(1);
+    draw_set_halign(fa_left); draw_set_valign(fa_top);
+    var _root = uiOpen(__uiClassRoot);
+    var _constructors = [uiClassScrollBox, uiClassScrollBoxCredits, uiClassScrollBoxMap];
+    var _names = ["base", "credits", "map"];
+    var _boxes = [], _rows = [];
+    for (var _i = 0; _i < 3; _i++) {
+        var _box = uiOpen(_constructors[_i]);
+        _box.__localRight = 860;
+        _box.__localBottom = 80;
+        _box.__visible = false;
+        uiClose();
+        array_push(_boxes, _box);
+    }
+    uiClose();
+    for (var _i = 0; _i < 3; _i++) {
+        var _box = _boxes[_i];
+        _box.__children = [{__destroyed: false, __Draw: bf_bitmap_container_label}];
+        _box.__Draw(0.5, 0.5, false);
+        surface_save(_box.__surface, "bf-bitmap-container-" + _names[_i] + ".png");
+        array_push(_rows, {kind: _names[_i], blend_restored: json_stringify(gpu_get_blendmode_ext_sepalpha()) == json_stringify(_blend),
+            filter_restored: gpu_get_texfilter() == _filter, shader_restored: shader_current() == -1});
+        _box.__children = [];
+    }
+    _root.Destroy();
+    global.bf_bitmap_report.container_checks = _rows;
+}
+
+// Same output-size bitmap and geometry on the actual GUI target; only the
+// texture sampler differs in the first two columns. SDF is a separate reference.
+function bf_bitmap_direct_gui_checks(_suffix = "") {
+    var _font = draw_get_font(), _filter = gpu_get_texfilter();
+    display_set_gui_size(1920, 1080);
+    draw_clear(c_black);
+    draw_set_font(global.language_fonts[4]);
+    draw_set_halign(fa_left); draw_set_valign(fa_top);
+    draw_set_color(c_white); draw_set_alpha(1);
+    bf_bitmap_native(30, 20, "GUI wrapper", true);
+    bf_bitmap_native(660, 20, "Same font, point sampling", true);
+    bf_bitmap_native(1290, 20, "SDF core (no outline)", true);
+    var _render = bf_bitmap_font(4, 1, 1);
+    for (var _phase = 0; _phase < 4; _phase++) {
+        var _x = _phase * 0.25, _y = 100 + _phase * 230 + _x;
+        bf_draw_text(30 + _x, _y, bf_bitmap_text());
+        draw_set_font(_render.font); gpu_set_texfilter(false);
+        draw_text_ext_transformed_color(660 + _x, _y + _render.baseline_shift,
+            bf_bitmap_text(), bf_settings().font_vertical[4].line_height / _render.scale,
+            -1, _render.scale, _render.scale, 0, c_white, c_white, c_white, c_white, 1);
+        draw_set_font(global.language_fonts[4]);
+        bf_try_draw_outline(1290 + _x, _y, bf_bitmap_text(), c_white, c_black, 1, 0, 1, 1);
+    }
+    screen_save("bf-bitmap-direct-gui" + _suffix + ".png");
+    // Measure actual GUI-to-backbuffer mapping independently of window_get_height.
+    global.bf_bitmap_report.gui_mapping = {window_width: window_get_width(), window_height: window_get_height(),
+        gui_width: display_get_gui_width(), gui_height: display_get_gui_height(),
+        application_position: application_get_position(), target: surface_get_target()};
+    if (_suffix == "") global.bf_bitmap_report.gui_mapping_1080 = global.bf_bitmap_report.gui_mapping;
+    else global.bf_bitmap_report.gui_mapping_aspect = global.bf_bitmap_report.gui_mapping;
+    draw_clear(c_black);
+    var _xs = [100, 100, 600, 1200, 1800, 100];
+    var _ys = [100, 600, 100, 100, 100, 1000];
+    var _colors = [c_red, c_lime, c_blue, c_aqua, c_yellow, c_fuchsia];
+    for (var _i = 0; _i < 6; _i++) {
+        draw_set_color(_colors[_i]);
+        draw_rectangle(_xs[_i], _ys[_i], _xs[_i] + 2, _ys[_i] + 2, false);
+    }
+    screen_save("bf-bitmap-gui-mapping" + _suffix + ".png");
+    draw_set_color(c_white);
+    draw_set_font(_font); gpu_set_texfilter(_filter);
+}
+
 function bf_outline_probe_tick() {
     try { bf_bitmap_tick(); }
     catch (_error) { bf_bitmap_write({error: _error}); game_end(); }
@@ -270,6 +456,7 @@ function bf_bitmap_tick() {
         global.bf_bitmap_frame = 0;
         global.bf_bitmap_report = {samples: [], menu: [], language: global.bf_bitmap_probe_language};
         global.bf_bitmap_report.renderer = variable_global_exists("better_fonts_bitmap_banks") ? "native" : "coverage";
+        global.bf_bitmap_report.filter_policy = global.bf_bitmap_probe_policy;
     }
     global.bf_bitmap_frame++;
     var _frame = global.bf_bitmap_frame;
@@ -280,6 +467,9 @@ function bf_bitmap_tick() {
     }
     if (_frame < 30) return;
     if (_frame > 110) {
+        if (_frame == 111) window_set_size(1440, 900);
+        if (_frame == 125) bf_bitmap_direct_gui_checks("-aspect");
+        if (_frame == 126) window_set_size(1920, 1080);
         var _phase = -1;
         if (_frame >= 140 && _frame < 200) _phase = 0;
         if (_frame >= 240 && _frame < 300) _phase = 1;
@@ -318,7 +508,13 @@ function bf_bitmap_tick() {
         global.bf_bitmap_report.sdf_fonts = [];
         for (var _slot = 0; _slot < 6; _slot++)
             array_push(global.bf_bitmap_report.sdf_fonts, global.better_fonts_outline_fonts[_slot]);
-        if (global.bf_bitmap_report.renderer == "native") bf_bitmap_layout_checks();
+        if (global.bf_bitmap_report.renderer == "native") {
+            bf_bitmap_layout_checks();
+            bf_bitmap_sharpness_checks();
+            bf_bitmap_chain_checks();
+            bf_bitmap_container_checks();
+            bf_bitmap_direct_gui_checks();
+        }
         bf_bitmap_write(global.bf_bitmap_report);
         global.bf_bitmap_probe_area = false;
     }

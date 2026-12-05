@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-05",
+  "game": "ZERO Sievert 1.4.13",
+  "runner": "2026.0.0.23",
+  "baseline_commit": "d5e737e",
+  "change": "Point sample native-size AA glyphs only on local non-application surfaces, at unit local x/y magnitude and angle zero. Preserve glyph AA, layout, PMA composition and state restoration. Scaled/rotated, direct GUI/world and SDF paths keep linear filtering.",
+  "method": "Same native slot-4 font and text; local phase 0, .25, .5, .75 on transparent PMA target. Save linear, point and production wrapper images independently. Compare all RGBA pixels. Composite board uses integer and half-pixel origins to expose the remaining second-pass interpolation.",
+  "source_sha256": {
+    "src/runtime.gml": "5cdc9bc56e18a49ae8af5d110741ac84e8d99a194a9dc3aae75237f95aaa195e",
+    "research/tools/text_sampling_probe.gml": "94ff745a127a88c5640ab44bd9dcbb226ee23c5a46ad8103d17c5d4dc9065517",
+    "research/tools/analyze_text_sampling.py": "8d9fcfb712407a2abec7d52634688adeae0fe5d132d0b0ac4eef094019e15b98",
+    "tests/support/sdf_runtime.js": "db5035812e22ac23d677653d6f8b4913203230a9d51ed6adc41bfc6aaed62b27"
+  },
+  "runs": {
+    "chinese": {
+      "result_sha256": "4cd9f65272e06c297c382180ba9c4f8ee3dfb5ad72e9587f9322b1d8e7096a45",
+      "phases": [
+        {
+          "local_phase": 0.0,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        },
+        {
+          "local_phase": 0.25,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 8721,
+              "red_gradient_energy": 117295384
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        },
+        {
+          "local_phase": 0.5,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 8744,
+              "red_gradient_energy": 98341280
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        },
+        {
+          "local_phase": 0.75,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 8713,
+              "red_gradient_energy": 117297292
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        }
+      ],
+      "surface_checks": {
+        "native_surface": [
+          127.0,
+          127.0,
+          127.0,
+          63
+        ],
+        "explicit_tint": [
+          127.0,
+          0.0,
+          0.0,
+          63
+        ],
+        "explicit_white": [
+          255.0,
+          255.0,
+          255.0,
+          255
+        ],
+        "premultiplied_edge": [
+          127.0,
+          127.0,
+          127.0,
+          127
+        ],
+        "composited_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "faded_edge": [
+          63.0,
+          63.0,
+          63.0,
+          255
+        ],
+        "restored_blend": [
+          5.0,
+          6.0,
+          5.0,
+          6.0
+        ],
+        "nested_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "custom_blend_fallback": true,
+        "custom_shader_fallback": true
+      },
+      "menu": [
+        {
+          "phase": 0,
+          "samples": 60,
+          "median_frame_us": 16730.5,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "phase": 1,
+          "samples": 60,
+          "median_frame_us": 16659.5,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "phase": 2,
+          "samples": 60,
+          "median_frame_us": 16627.0,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "phase": 3,
+          "samples": 60,
+          "median_frame_us": 16797.5,
+          "font_allocations_during_samples": 0.0
+        }
+      ],
+      "phase_images_sha256": {
+        "bf-bitmap-phase-0-linear.png": "37f744bf48afc913c956ee592abb2cfe167e2cfe4ab7b358ad7d240fd90f51df",
+        "bf-bitmap-phase-0-point.png": "37f744bf48afc913c956ee592abb2cfe167e2cfe4ab7b358ad7d240fd90f51df",
+        "bf-bitmap-phase-0-production.png": "37f744bf48afc913c956ee592abb2cfe167e2cfe4ab7b358ad7d240fd90f51df",
+        "bf-bitmap-phase-1-linear.png": "06735f3ed3d1c479c016ddad8aa960d3383ee162fec66f1d0155cb0254864e5d",
+        "bf-bitmap-phase-1-point.png": "37f744bf48afc913c956ee592abb2cfe167e2cfe4ab7b358ad7d240fd90f51df",
+        "bf-bitmap-phase-1-production.png": "37f744bf48afc913c956ee592abb2cfe167e2cfe4ab7b358ad7d240fd90f51df",
+        "bf-bitmap-phase-2-linear.png": "29158e57dd797925fe1b3a13dd0f78abf73602ced11ab2f9a1a2dcb7d4b11dd2",
+        "bf-bitmap-phase-2-point.png": "1e1c23b688c1252531fb0872f34e9364611b05a1c8dea95496877135a681e568",
+        "bf-bitmap-phase-2-production.png": "1e1c23b688c1252531fb0872f34e9364611b05a1c8dea95496877135a681e568",
+        "bf-bitmap-phase-3-linear.png": "1a63233385dba9a1153b26104db45c9f14fa23896b9bca8231536366a44c3b86",
+        "bf-bitmap-phase-3-point.png": "2d6b5261f08e95828032ff2af810144a1554eb62406e429545bccc3ffc7d06c5",
+        "bf-bitmap-phase-3-production.png": "2d6b5261f08e95828032ff2af810144a1554eb62406e429545bccc3ffc7d06c5"
+      },
+      "player_restore": "22 files restored with SHA256 verification; no player save resumed"
+    },
+    "english": {
+      "result_sha256": "750d6068c0fd75ceb16c763c8986c32ad5da56b8f57a6863581577685710387a",
+      "phases": [
+        {
+          "local_phase": 0.0,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        },
+        {
+          "local_phase": 0.25,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 6248,
+              "red_gradient_energy": 89331670
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        },
+        {
+          "local_phase": 0.5,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 6259,
+              "red_gradient_energy": 75298692
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        },
+        {
+          "local_phase": 0.75,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 6235,
+              "red_gradient_energy": 89325964
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        }
+      ],
+      "surface_checks": {
+        "native_surface": [
+          127.0,
+          127.0,
+          127.0,
+          63
+        ],
+        "explicit_tint": [
+          127.0,
+          0.0,
+          0.0,
+          63
+        ],
+        "explicit_white": [
+          255.0,
+          255.0,
+          255.0,
+          255
+        ],
+        "premultiplied_edge": [
+          127.0,
+          127.0,
+          127.0,
+          127
+        ],
+        "composited_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "faded_edge": [
+          63.0,
+          63.0,
+          63.0,
+          255
+        ],
+        "restored_blend": [
+          5.0,
+          6.0,
+          5.0,
+          6.0
+        ],
+        "nested_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "custom_blend_fallback": true,
+        "custom_shader_fallback": true
+      },
+      "menu": [
+        {
+          "phase": 0,
+          "samples": 60,
+          "median_frame_us": 16547.0,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "phase": 1,
+          "samples": 60,
+          "median_frame_us": 16664.5,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "phase": 2,
+          "samples": 60,
+          "median_frame_us": 16661.0,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "phase": 3,
+          "samples": 60,
+          "median_frame_us": 16686.0,
+          "font_allocations_during_samples": 0.0
+        }
+      ],
+      "phase_images_sha256": {
+        "bf-bitmap-phase-0-linear.png": "5a9c5d5cfe5c730eba96793ce0a3b21dc87ff6735221b17ca42056036ad282fc",
+        "bf-bitmap-phase-0-point.png": "5a9c5d5cfe5c730eba96793ce0a3b21dc87ff6735221b17ca42056036ad282fc",
+        "bf-bitmap-phase-0-production.png": "5a9c5d5cfe5c730eba96793ce0a3b21dc87ff6735221b17ca42056036ad282fc",
+        "bf-bitmap-phase-1-linear.png": "6df6a13e41253d0f0c98d8843209548e1c9ab051fcc3ee63f0f2c1ca9a67e235",
+        "bf-bitmap-phase-1-point.png": "5a9c5d5cfe5c730eba96793ce0a3b21dc87ff6735221b17ca42056036ad282fc",
+        "bf-bitmap-phase-1-production.png": "5a9c5d5cfe5c730eba96793ce0a3b21dc87ff6735221b17ca42056036ad282fc",
+        "bf-bitmap-phase-2-linear.png": "2d41e16be5bab1e13c08580ac332f9759b64878a3ba866bfd03798fde64ee750",
+        "bf-bitmap-phase-2-point.png": "fbdd0838996970f7a6ab504f6f02f7746f89d287fd15a962332ede47fa7668ea",
+        "bf-bitmap-phase-2-production.png": "fbdd0838996970f7a6ab504f6f02f7746f89d287fd15a962332ede47fa7668ea",
+        "bf-bitmap-phase-3-linear.png": "6ed0a8598bdb1a96af37468f71a3d9e57e9e1e9c56059427858dff65aa4f7979",
+        "bf-bitmap-phase-3-point.png": "a917edce8e439b88afff5dd8862822e4523fe2248c7b9bed7559d93c3f3ad626",
+        "bf-bitmap-phase-3-production.png": "a917edce8e439b88afff5dd8862822e4523fe2248c7b9bed7559d93c3f3ad626"
+      },
+      "player_restore": "22 files restored with SHA256 verification; no player save resumed"
+    }
+  },
+  "limits": [
+    "The player identified outlined bunker NPC names as the preferred sharpness reference; this experiment does not prove subjective equality with those names.",
+    "Real NPC quest-list/PDA page has not been loaded for this correction; local text and menu probes do not constitute full page acceptance.",
+    "Final scrollbox composition still uses linear filtering for resizing, so fractional composition and nested surfaces can still soften edges.",
+    "Point sampling at unit size can move glyph coverage in pixel increments during fractional scrolling. Layout coordinates and measurements are unchanged.",
+    "Gradient energy describes fixed-sample edge contrast only and is not a readability or overall quality score."
+  ],
+  "verification": {
+    "python_tests": 55,
+    "runtime_mock_checks": 43,
+    "gmloader_passed": true,
+    "gmloader_cases": [
+      "standard",
+      "color-alias"
+    ],
+    "installed_readback": {
+      "verified": true,
+      "mode": "serialized_output",
+      "required_helpers": [
+        "gml_Script_bf_try_draw_sdf",
+        "gml_Script_bf_try_draw_ui_outline",
+        "gml_Script_bf_draw_text_ext_transformed_color",
+        "gml_Script_bf_ui_surface_begin",
+        "gml_Script_bf_ui_surface_draw",
+        "gml_Script_bf_font_add",
+        "gml_Script_bf_bitmap_font",
+        "gml_Script_bf_release_bitmap_fonts"
+      ],
+      "sdf_dispatches": 2,
+      "outline_roots": [
+        "gml_GlobalScript_scr_draw_text_outlined",
+        "gml_GlobalScript_scr_draw_text_outlined_ext",
+        "gml_Object_obj_npc_draw_text_Draw_0",
+        "gml_Object_obj_extraction_point_Draw_64",
+        "gml_GlobalScript_class_ui_text",
+        "gml_GlobalScript_class_ui_text_action"
+      ],
+      "scroll_surface_root": "gml_GlobalScript_uiClassScrollBox",
+      "bitmap_font_builders": [
+        "gml_GlobalScript_gamedata_build_languages",
+        "gml_GlobalScript_scr_languages"
+      ],
+      "font_shaders": [
+        "shd_better_fonts_outline"
+      ],
+      "wrote_game_data": false
+    },
+    "outline_code_unchanged": true,
+    "outline_bin_sha256": "74f3e1ba818844d47f90468ff3c764dce453916accce184ae48337ce77da37cc"
+  },
+  "comparison_image_sha256": "58ba56c540f3fb9c744c100f08719658b23bc56504e4cc64052d85249e5e2af0"
+}

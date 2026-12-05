@@ -82,7 +82,7 @@ public static class FontPatchCheck {
         string[] required = { "gml_Script_bf_try_draw_sdf", "gml_Script_bf_try_draw_ui_outline",
             "gml_Script_bf_draw_text_ext_transformed_color", "gml_Script_bf_ui_surface_begin",
             "gml_Script_bf_ui_surface_draw", "gml_Script_bf_font_add", "gml_Script_bf_bitmap_font",
-            "gml_Script_bf_release_bitmap_fonts" };
+            "gml_Script_bf_release_bitmap_fonts", "gml_Script_bf_target_scale", "gml_Script_bf_texfilter" };
         if (required.Any(n => !names.Contains(n)))
             throw new Exception("Missing compiled SDF helper");
         var runtime = data.Code.Single(c => c.ParentEntry == null
@@ -97,12 +97,15 @@ public static class FontPatchCheck {
         if (runtime.Instructions.Count(i => i.Kind == UndertaleModLib.Models.UndertaleInstruction.Opcode.Call
             && i.ValueFunction != null && i.ValueFunction.Name.Content == "shader_set") != 1)
             throw new Exception("Only the SDF renderer may set a font shader");
-        var scroll = data.Code.Single(c => c.ParentEntry == null
-            && c.Name.Content == "gml_GlobalScript_uiClassScrollBox");
-        foreach (string helper in new[] { "gml_Script_bf_ui_surface_begin", "gml_Script_bf_ui_surface_draw" }) {
-            if (scroll.Instructions.Count(i => i.Kind == UndertaleModLib.Models.UndertaleInstruction.Opcode.Call
-                && i.ValueFunction != null && i.ValueFunction.Name.Content == helper) != 1)
-                throw new Exception("Missing/duplicate scroll surface hook: " + helper);
+        string[] scrollRoots = { "gml_GlobalScript_uiClassScrollBox",
+            "gml_GlobalScript_uiClassScrollBoxCredits", "gml_GlobalScript_uiClassScrollBoxMap" };
+        foreach (string root in scrollRoots) {
+            var scroll = data.Code.Single(c => c.ParentEntry == null && c.Name.Content == root);
+            foreach (string helper in new[] { "gml_Script_bf_ui_surface_begin", "gml_Script_bf_ui_surface_draw" }) {
+                if (scroll.Instructions.Count(i => i.Kind == UndertaleModLib.Models.UndertaleInstruction.Opcode.Call
+                    && i.ValueFunction != null && i.ValueFunction.Name.Content == helper) != 1)
+                    throw new Exception("Missing/duplicate scroll surface hook: " + root + ": " + helper);
+            }
         }
         foreach (string shader in new[] { "shd_better_fonts_outline" }) {
             if (data.Shaders.Single(s => s.Name.Content == shader).HLSL11_PixelData.Data.Length == 0)
@@ -132,7 +135,7 @@ public static class FontPatchCheck {
         }
         return JsonConvert.SerializeObject(new { verified = true, mode,
             required_helpers = required, sdf_dispatches = sdfDispatches, outline_roots = outlineRoots,
-            scroll_surface_root = scroll.Name.Content, bitmap_font_builders = builders,
+            scroll_surface_roots = scrollRoots, bitmap_font_builders = builders,
             font_shaders = new[] { "shd_better_fonts_outline" }, wrote_game_data = false });
     }
 }

@@ -17,7 +17,7 @@
 
 - 简体中文使用 Noto Sans SC，英文使用 Inter，以 `font_sizes` 六档理想字号直接创建布局字体，不量化；绘制字号与倍率由 mod 内部决定；同步处理宽高测量、默认行框和显式行距。
 - 从字体数据选择 hhea 或 OS/2 typo 度量，计算与原版对齐的基线补偿。字段、公式与控制实验见 [字体度量](font-metrics.md)。
-- 普通正文使用原生字号抗锯齿 bitmap 和线性过滤，不使用 bitmap shader 或新增文字 surface；基础滚动框成对修正透明写入/合成；仅描边文字使用独立 SDF 字体，覆盖两个公共 helper、NPC 对白淡出、撤离倒计时及两个 UI 描边类。仅 SDF 描边和稳定的 270p/HUD/世界字形保留高分辨率源，布局基线与行框继续补偿，drop shadow 使用 bitmap。普通绘制入口不创建或使用 SDF 字体，覆盖与边界见 [绘制实现](font-patching-and-rendering.md#bitmap-正文与-sdf-描边)。
+- 普通正文使用原生字号抗锯齿 bitmap，按公共目标像素尺度选择字号与过滤，原生 1:1 字形及 surface 合成保留 AA 点采样，surface 原点对齐像素网格，不使用 bitmap shader 或新增文字 surface；基础、制作人员、地图三种滚动框经同一个适配器修正透明写入/合成；仅描边文字使用独立 SDF 字体，覆盖两个公共 helper、NPC 对白淡出、撤离倒计时及两个 UI 描边类。SDF 描边保留四倍源，GUI/HUD 按输出建字形，世界 bitmap 保留稳定四倍源，布局基线与行框继续补偿，drop shadow 使用 bitmap。普通绘制入口不创建或使用 SDF 字体，覆盖与边界见 [绘制实现](font-patching-and-rendering.md#bitmap-正文与-sdf-描边)。
 - 在两个语言构建入口应用配置，由游戏原有构建器创建、删除动态字体句柄；已知直接字体选择也接入语言解析。
 - GML helper 由 CSX 创建为独立全局脚本。按 CODE 名称和局部结构改写，避免固定资源 ID 与旧版偏移。
 - 保留翻译语言的 CSV、ID 和显示名；不创建翻译、不重建整套内嵌字体 atlas。
@@ -55,8 +55,10 @@
 | 中英文正则规则 | 1080p 原版英文 Inter、中文 Noto 菜单与描边样本通过；启动后新增两个测试 ID，均正确命中并构建六档字体；四组逻辑行高保持原版，未匹配法语回退通过 | [语言规则验证](../research/evidence/windows-language-rules-2026-12-05.txt) |
 | 正则搜索与冲突回退 | 默认规则对前后缀部分匹配；启动后新注册的中英文 ID 构建六档字体；冲突 ID 保留 Silver 并记录日志，空 ID 与法语回退通过；39 项测试含 `re.search` 对照与显式精确覆盖 | [搜索语义验证](../research/evidence/windows-language-search-2026-12-05.json) |
 | 字形采样与地堡名称 | 完成 720p/1080p/1440p 输出检查；1440p 为引擎窗口输出检查，未代表独立显示器验收 | [字号实验记录](../research/evidence/windows-font-sizing-runtime-2026-12-04.txt) |
-| 原生正文与透明合成 | 中英文 720p/1080p 固定样本、六档局部 surface 布局一致性与 SDF 源字号/状态检查；runner 读回半覆盖、整体淡出及嵌套合成。真实菜单四阶段各 60 帧，预热后无持续字体分配。55 项自动测试、41 项运行逻辑检查及两种真实 loader 流程通过；已安装重编译并读回，六个发布文件逐字节一致，旧 bitmap shader 缺席。仅保留 `font_sizes` 后，中英六档请求均与理想值一致，runner 返回值仅有浮点精度差异，SDF 源字号也不取整。不同字号 hinting 有宽度变化；尚未完成完整 NPC 任务页或 PDA 验收 | [链路分析](text-rendering-paths.md#无衬线文字的锐利感)、[原生正文证据](../research/evidence/native-bitmap-rendering-2026-12-05.json)、[理想字号验证](../research/evidence/ideal-font-sizes-2026-12-05.json) |
+| 原生正文与透明合成 | 中英文 720p/1080p 固定样本、六档局部 surface 布局一致性与 SDF 源字号/状态检查；runner 读回半覆盖、整体淡出及嵌套合成。真实菜单四阶段各 60 帧，预热后无持续字体分配。55 项自动测试、52 项运行逻辑检查及两种真实 loader 流程通过；已安装重编译并读回，六个发布文件逐字节一致，旧 bitmap shader 缺席。仅保留 `font_sizes` 后，中英六档请求均与理想值一致，runner 返回值仅有浮点精度差异，SDF 源字号也不取整。不同字号 hinting 有宽度变化；尚未完成完整 NPC 任务页或 PDA 验收 | [链路分析](text-rendering-paths.md#无衬线文字的锐利感)、[原生正文证据](../research/evidence/native-bitmap-rendering-2026-12-05.json)、[理想字号验证](../research/evidence/ideal-font-sizes-2026-12-05.json) |
 
+| 公共采样与合成 | 中英文 720p/1080p、1440×900 窗口对照；直接 GUI 与原生 AA 参考一致。bitmap/SDF 的 0–3 次原生 1:1 合成含半像素调用位置，覆盖率/梯度能量不再继续变化。实际构造基础、Credits、Map 容器，三个 surface 的 RGBA 一致，PMA 覆盖率与状态恢复通过。55 项自动测试、52 项运行逻辑及两种真实 loader 流程通过；完整页面仍需试玩确认 | [公共实现](font-patching-and-rendering.md#原生字号正文)、[统一采样验证](../research/evidence/consistent-text-sampling-2026-12-05.json) |
+| 全量重复采样审计 | 读取原版 3,284 / 已安装 3,285 个代码根，复核 239 / 250 个绘制相关根，零反编译失败；117 个 UI 文件映射 484 处可能绘字声明，24 个 surface 生产/消费根均分类。实测确认直接 GUI 插值与半像素连续合成会软化边缘，整数复制为恒等；本机 GUI 1:1 缓冲与窗口高度读数存在 1080/1061 差异，诊断阶段发现旧密度估算增加字形缩放，现已由公共输出区域计算替代。保留独立滚动框混合、世界特效、7 个变量加载目标和动态 mod 的证据边界 | [审计结论](text-rendering-paths.md#重复采样与软化排查)、[原始证据](../research/evidence/text-resampling-audit-2026-12-05.json)、[逐声明清单](../research/evidence/text-resampling-ui-sites-2026-12-05.tsv) |
 | 基线与行框 | 两种字体六档原生度量、三种控制字体的表选择验证通过；18 处单行基线差为 0 像素，24 组多行/变换样本最大差为 1 像素 | [结构化数据](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | 高度测量 | 六档单行、默认两行、指定行距两行均与参考字体一致 | [基线实验](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | 正文与描边分流 | 八种普通入口不创建 SDF；建立描边缓存后反复绘制 500 个不同汉字仍为 bitmap。编译输出仅有两个描边适配器调用 SDF 核心，旧全量 SDF 输出会被检查器拒绝。已安装重编译，NPC 任务页性能尚未复测 | [分流验证](../research/evidence/outline-only-sdf-2026-12-05.json) |

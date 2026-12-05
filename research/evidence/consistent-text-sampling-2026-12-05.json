@@ -1,0 +1,1193 @@
+{
+  "date": "2026-12-05",
+  "game": "ZERO Sievert 1.4.13",
+  "runner": "2026.0.0.23",
+  "implementation": {
+    "target_scale": "bf_target_scale: local surfaces 1:1, GUI application output extent / logical GUI extent, world undefined.",
+    "bitmap_density": "Max of per-axis target scale times caller scale. GUI/HUD rasterize at output density; camera-dependent world text retains stable 4x source.",
+    "sampler": "bf_texfilter shared by ordinary text and UI composites; native 1:1 unrotated point sampling retains native glyph AA, other scales/rotation/world use linear filtering.",
+    "surface": "Snap native 1:1 raster origin to the target pixel grid to avoid half-texel point-sampling tie artifacts. Logical layout and hit tests are unchanged.",
+    "adaptation": "One structural PatchUiSurface implementation applies paired PMA/sampling hooks to the three engine UI surface classes; no per-page UI edits.",
+    "sdf": "Existing SDF font creation/render functions and outline.bin unchanged; ordinary text remains bitmap."
+  },
+  "source_sha256": {
+    "src/runtime.gml": "a4ae86cefa3a0681028a4e7f74bf4341eb8a223e91eb456757f20d78a05df403",
+    "src/better_fonts.csx": "f85ec492a071121ba2e029b519f213ef9b419cd4515b84af44ab6cbdc17eb89b",
+    "src/outline.hlsl": "cfd73298e3870b3ac3b3b3430e38b8ab0ee81793b927466ca8eb294e354c75a1",
+    "research/tools/text_sampling_probe.gml": "1b6bfef28e6b84222d880cac269e210d9fd0652c2b6cf16d82e5e0ae2e961de3",
+    "research/tools/analyze_text_sampling.py": "8581ea3fad43b96ea2ea07801b38b391d0c82b989c8276a477448c672420a4e9",
+    "research/tools/run_text_sampling_probe.py": "c5bf51ba0730508984dfea08726a0e31f6f7d72ea985d03ebb63e696414ba5ba",
+    "research/tools/check_font_patch.ps1": "b0cf90f20197d57bdba100c3ddb302e1a9719c7b3dfb40f80a7fbcf25a04dedb",
+    "tests/support/sdf_runtime.js": "b6bc733b79ef31023820510ada1dc64027a80c915d167e20a06901669a45a9aa",
+    "tests/test_sdf.py": "82f70039b49fa19db4686f4aa72de0a718104530030a89c50b3ab67591af190a"
+  },
+  "runs": {
+    "chinese": {
+      "result_sha256": "e3cfa44ba5227a299a48bf66f1b9f302db934d4747d8af161cd8728abbe3821e",
+      "probe_sha256": "b2dc3d28c034ec8a2f17d1dbb8967adc81ae1f5762b9690a204d3e4bc7f3468c",
+      "policy": "target_pixels",
+      "layout_checks": [
+        {
+          "requested_layout_size": 8.1711151653032,
+          "layout_size": 8.171114921569824,
+          "layout_width": 136.0,
+          "output_size": 8.171114921569824,
+          "output_width": 136.0,
+          "wrapped_height": 57.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 32.6844596862793,
+          "slot": 0.0,
+          "expected_sdf_size": 32.6844606612128,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 9.428209806119074,
+          "layout_size": 9.428210258483887,
+          "layout_width": 160.0,
+          "output_size": 9.428210258483887,
+          "output_width": 160.0,
+          "wrapped_height": 66.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 37.71284103393555,
+          "slot": 1.0,
+          "expected_sdf_size": 37.7128392244763,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 11.313851767342891,
+          "layout_size": 11.313851356506348,
+          "layout_width": 183.0,
+          "output_size": 11.313851356506348,
+          "output_width": 183.0,
+          "wrapped_height": 81.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 45.25540542602539,
+          "slot": 2.0,
+          "expected_sdf_size": 45.255407069371564,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 16.970777651014327,
+          "layout_size": 16.97077751159668,
+          "layout_width": 288.0,
+          "output_size": 16.97077751159668,
+          "output_width": 288.0,
+          "wrapped_height": 120.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 67.88311004638672,
+          "slot": 3.0,
+          "expected_sdf_size": 67.88311060405731,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 22.627703534685786,
+          "layout_size": 22.627702713012695,
+          "layout_width": 381.0,
+          "output_size": 22.627702713012695,
+          "output_width": 381.0,
+          "wrapped_height": 265.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 90.51081085205078,
+          "slot": 4.0,
+          "expected_sdf_size": 90.51081413874314,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 42.74121778773983,
+          "layout_size": 42.74121856689453,
+          "layout_width": 717.0,
+          "output_size": 42.74121856689453,
+          "output_width": 717.0,
+          "wrapped_height": 700.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 170.96487426757812,
+          "slot": 5.0,
+          "expected_sdf_size": 170.9648711509593,
+          "sdf_rendered": true,
+          "state_restored": true
+        }
+      ],
+      "surface_checks": {
+        "native_surface": [
+          127.0,
+          127.0,
+          127.0,
+          63
+        ],
+        "explicit_tint": [
+          127.0,
+          0.0,
+          0.0,
+          63
+        ],
+        "explicit_white": [
+          255.0,
+          255.0,
+          255.0,
+          255
+        ],
+        "premultiplied_edge": [
+          127.0,
+          127.0,
+          127.0,
+          127
+        ],
+        "composited_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "faded_edge": [
+          63.0,
+          63.0,
+          63.0,
+          255
+        ],
+        "restored_blend": [
+          5.0,
+          6.0,
+          5.0,
+          6.0
+        ],
+        "nested_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "custom_blend_fallback": true,
+        "custom_shader_fallback": true
+      },
+      "native_local_glyph_checks": [
+        {
+          "local_phase": 0.0,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        },
+        {
+          "local_phase": 0.25,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 8721,
+              "red_gradient_energy": 117295384
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        },
+        {
+          "local_phase": 0.5,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 8744,
+              "red_gradient_energy": 98341280
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        },
+        {
+          "local_phase": 0.75,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 8713,
+              "red_gradient_energy": 117297292
+            },
+            "point": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            },
+            "production": {
+              "partial_alpha_pixels": 4504,
+              "red_gradient_energy": 180338210
+            }
+          }
+        }
+      ],
+      "surface_chains": [
+        {
+          "font": "bitmap",
+          "copy_offset_xy": 0.0,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            }
+          ]
+        },
+        {
+          "font": "bitmap",
+          "copy_offset_xy": 0.5,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3642,
+              "red_gradient_energy": 147718452
+            }
+          ]
+        },
+        {
+          "font": "sdf",
+          "copy_offset_xy": 0.0,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            }
+          ]
+        },
+        {
+          "font": "sdf",
+          "copy_offset_xy": 0.5,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3104,
+              "red_gradient_energy": 164452248
+            }
+          ]
+        }
+      ],
+      "ui_containers": {
+        "containers": [
+          {
+            "kind": "base",
+            "matches_base_rgba": true,
+            "pma_white_rgb_equals_alpha": true,
+            "partial_alpha_pixels": 4504
+          },
+          {
+            "kind": "credits",
+            "matches_base_rgba": true,
+            "pma_white_rgb_equals_alpha": true,
+            "partial_alpha_pixels": 4504
+          },
+          {
+            "kind": "map",
+            "matches_base_rgba": true,
+            "pma_white_rgb_equals_alpha": true,
+            "partial_alpha_pixels": 4504
+          }
+        ],
+        "state_checks": [
+          {
+            "kind": "base",
+            "blend_restored": true,
+            "filter_restored": true,
+            "shader_restored": true
+          },
+          {
+            "kind": "credits",
+            "blend_restored": true,
+            "filter_restored": true,
+            "shader_restored": true
+          },
+          {
+            "kind": "map",
+            "blend_restored": true,
+            "filter_restored": true,
+            "shader_restored": true
+          }
+        ]
+      },
+      "direct_gui_matches_native_point_reference": true,
+      "direct_gui_comparison_sha256": "cd605efb4e605949dbaf934d29d51dd5219cc6f7ff7b5c44a4c921d45cbd59cb",
+      "gui_mappings": [
+        {
+          "api": {
+            "target": -1.0,
+            "window_width": 1920.0,
+            "gui_width": 1920.0,
+            "window_height": 1061.0,
+            "application_position": [
+              0.0,
+              0.0,
+              1920.0,
+              1080.0
+            ],
+            "gui_height": 1080.0
+          },
+          "saved_image_size": [
+            1920,
+            1080
+          ],
+          "measured_gui_scale_xy": [
+            1.0,
+            1.0
+          ],
+          "colored_marker_minima": {
+            "red": [
+              100,
+              100
+            ],
+            "green": [
+              100,
+              600
+            ],
+            "blue": [
+              600,
+              100
+            ],
+            "aqua": [
+              1200,
+              100
+            ],
+            "yellow": [
+              1800,
+              100
+            ],
+            "fuchsia": [
+              100,
+              1000
+            ]
+          }
+        },
+        {
+          "api": {
+            "target": -1.0,
+            "window_width": 1440.0,
+            "gui_width": 1920.0,
+            "window_height": 900.0,
+            "application_position": [
+              0.0,
+              45.0,
+              1440.0,
+              855.0
+            ],
+            "gui_height": 1080.0
+          },
+          "saved_image_size": [
+            1440,
+            810
+          ],
+          "measured_gui_scale_xy": [
+            0.75,
+            0.75
+          ],
+          "colored_marker_minima": {
+            "red": [
+              75,
+              75
+            ],
+            "green": [
+              75,
+              450
+            ],
+            "blue": [
+              450,
+              75
+            ],
+            "aqua": [
+              900,
+              75
+            ],
+            "yellow": [
+              1350,
+              75
+            ],
+            "fuchsia": [
+              75,
+              750
+            ]
+          }
+        }
+      ],
+      "cache_densities": [
+        0.6666666666666666,
+        0.75
+      ],
+      "menu": [
+        {
+          "phase": 0,
+          "samples": 60,
+          "median_frame_us": 16696.5,
+          "font_allocations_during_samples": 0
+        },
+        {
+          "phase": 1,
+          "samples": 60,
+          "median_frame_us": 16663.0,
+          "font_allocations_during_samples": 0
+        },
+        {
+          "phase": 2,
+          "samples": 60,
+          "median_frame_us": 16702.0,
+          "font_allocations_during_samples": 0
+        },
+        {
+          "phase": 3,
+          "samples": 60,
+          "median_frame_us": 16671.0,
+          "font_allocations_during_samples": 0
+        }
+      ],
+      "player_restore": "22 player files restored and SHA256-verified; no save resumed"
+    },
+    "english": {
+      "result_sha256": "b210f5b11c818d2a67f8aa9261058b2282965a1803375a7b4855442c5227a093",
+      "probe_sha256": "01ff92d97fb9b5b8986530fb017c6cbce8e23984ddc17654bcc7521b10fa8629",
+      "policy": "target_pixels",
+      "layout_checks": [
+        {
+          "requested_layout_size": 7.422003047906387,
+          "layout_size": 7.422003269195557,
+          "layout_width": 127.0,
+          "output_size": 7.422003269195557,
+          "output_width": 127.0,
+          "wrapped_height": 57.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 29.688013076782227,
+          "slot": 0.0,
+          "expected_sdf_size": 29.68801219162555,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 8.563849670661217,
+          "layout_size": 8.563849449157715,
+          "layout_width": 147.0,
+          "output_size": 8.563849449157715,
+          "output_width": 147.0,
+          "wrapped_height": 66.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 34.25539779663086,
+          "slot": 1.0,
+          "expected_sdf_size": 34.255398682644866,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 10.276619604793456,
+          "layout_size": 10.276619911193848,
+          "layout_width": 174.0,
+          "output_size": 10.276619911193848,
+          "output_width": 174.0,
+          "wrapped_height": 81.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 41.10647964477539,
+          "slot": 2.0,
+          "expected_sdf_size": 41.106478419173826,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 15.41492940719019,
+          "layout_size": 15.414929389953613,
+          "layout_width": 267.0,
+          "output_size": 15.414929389953613,
+          "output_width": 267.0,
+          "wrapped_height": 160.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 61.65971755981445,
+          "slot": 3.0,
+          "expected_sdf_size": 61.65971762876076,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 20.553239209586927,
+          "layout_size": 20.553239822387695,
+          "layout_width": 354.0,
+          "output_size": 20.553239822387695,
+          "output_width": 354.0,
+          "wrapped_height": 318.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 82.21295928955078,
+          "slot": 4.0,
+          "expected_sdf_size": 82.21295683834771,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "requested_layout_size": 38.82278517366419,
+          "layout_size": 38.822784423828125,
+          "layout_width": 670.0,
+          "output_size": 38.822784423828125,
+          "output_width": 670.0,
+          "wrapped_height": 1000.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 155.2911376953125,
+          "slot": 5.0,
+          "expected_sdf_size": 155.29114069465675,
+          "sdf_rendered": true,
+          "state_restored": true
+        }
+      ],
+      "surface_checks": {
+        "native_surface": [
+          127.0,
+          127.0,
+          127.0,
+          63
+        ],
+        "explicit_tint": [
+          127.0,
+          0.0,
+          0.0,
+          63
+        ],
+        "explicit_white": [
+          255.0,
+          255.0,
+          255.0,
+          255
+        ],
+        "premultiplied_edge": [
+          127.0,
+          127.0,
+          127.0,
+          127
+        ],
+        "composited_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "faded_edge": [
+          63.0,
+          63.0,
+          63.0,
+          255
+        ],
+        "restored_blend": [
+          5.0,
+          6.0,
+          5.0,
+          6.0
+        ],
+        "nested_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "custom_blend_fallback": true,
+        "custom_shader_fallback": true
+      },
+      "native_local_glyph_checks": [
+        {
+          "local_phase": 0.0,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        },
+        {
+          "local_phase": 0.25,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 6248,
+              "red_gradient_energy": 89331670
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        },
+        {
+          "local_phase": 0.5,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 6259,
+              "red_gradient_energy": 75298692
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        },
+        {
+          "local_phase": 0.75,
+          "production_matches_point": true,
+          "samples": {
+            "linear": {
+              "partial_alpha_pixels": 6235,
+              "red_gradient_energy": 89325964
+            },
+            "point": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            },
+            "production": {
+              "partial_alpha_pixels": 3146,
+              "red_gradient_energy": 136614380
+            }
+          }
+        }
+      ],
+      "surface_chains": [
+        {
+          "font": "bitmap",
+          "copy_offset_xy": 0.0,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            }
+          ]
+        },
+        {
+          "font": "bitmap",
+          "copy_offset_xy": 0.5,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3415,
+              "red_gradient_energy": 149028946
+            }
+          ]
+        },
+        {
+          "font": "sdf",
+          "copy_offset_xy": 0.0,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            }
+          ]
+        },
+        {
+          "font": "sdf",
+          "copy_offset_xy": 0.5,
+          "passes": [
+            {
+              "copies": 0,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            },
+            {
+              "copies": 1,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            },
+            {
+              "copies": 2,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            },
+            {
+              "copies": 3,
+              "matches_source": true,
+              "partial_alpha_pixels": 3357,
+              "red_gradient_energy": 148711198
+            }
+          ]
+        }
+      ],
+      "ui_containers": {
+        "containers": [
+          {
+            "kind": "base",
+            "matches_base_rgba": true,
+            "pma_white_rgb_equals_alpha": true,
+            "partial_alpha_pixels": 3146
+          },
+          {
+            "kind": "credits",
+            "matches_base_rgba": true,
+            "pma_white_rgb_equals_alpha": true,
+            "partial_alpha_pixels": 3146
+          },
+          {
+            "kind": "map",
+            "matches_base_rgba": true,
+            "pma_white_rgb_equals_alpha": true,
+            "partial_alpha_pixels": 3146
+          }
+        ],
+        "state_checks": [
+          {
+            "kind": "base",
+            "blend_restored": true,
+            "filter_restored": true,
+            "shader_restored": true
+          },
+          {
+            "kind": "credits",
+            "blend_restored": true,
+            "filter_restored": true,
+            "shader_restored": true
+          },
+          {
+            "kind": "map",
+            "blend_restored": true,
+            "filter_restored": true,
+            "shader_restored": true
+          }
+        ]
+      },
+      "direct_gui_matches_native_point_reference": true,
+      "direct_gui_comparison_sha256": "d4fc0bc123f655907ca02e8546957273ed0a21cfe5a16e9aaf4aede51c40dd67",
+      "gui_mappings": [
+        {
+          "api": {
+            "target": -1.0,
+            "window_width": 1920.0,
+            "gui_width": 1920.0,
+            "window_height": 1061.0,
+            "application_position": [
+              0.0,
+              0.0,
+              1920.0,
+              1080.0
+            ],
+            "gui_height": 1080.0
+          },
+          "saved_image_size": [
+            1920,
+            1080
+          ],
+          "measured_gui_scale_xy": [
+            1.0,
+            1.0
+          ],
+          "colored_marker_minima": {
+            "red": [
+              100,
+              100
+            ],
+            "green": [
+              100,
+              600
+            ],
+            "blue": [
+              600,
+              100
+            ],
+            "aqua": [
+              1200,
+              100
+            ],
+            "yellow": [
+              1800,
+              100
+            ],
+            "fuchsia": [
+              100,
+              1000
+            ]
+          }
+        },
+        {
+          "api": {
+            "target": -1.0,
+            "window_width": 1440.0,
+            "gui_width": 1920.0,
+            "window_height": 900.0,
+            "application_position": [
+              0.0,
+              45.0,
+              1440.0,
+              855.0
+            ],
+            "gui_height": 1080.0
+          },
+          "saved_image_size": [
+            1440,
+            810
+          ],
+          "measured_gui_scale_xy": [
+            0.75,
+            0.75
+          ],
+          "colored_marker_minima": {
+            "red": [
+              75,
+              75
+            ],
+            "green": [
+              75,
+              450
+            ],
+            "blue": [
+              450,
+              75
+            ],
+            "aqua": [
+              900,
+              75
+            ],
+            "yellow": [
+              1350,
+              75
+            ],
+            "fuchsia": [
+              75,
+              750
+            ]
+          }
+        }
+      ],
+      "cache_densities": [
+        0.6666666666666666,
+        0.75
+      ],
+      "menu": [
+        {
+          "phase": 0,
+          "samples": 60,
+          "median_frame_us": 16692.5,
+          "font_allocations_during_samples": 0
+        },
+        {
+          "phase": 1,
+          "samples": 60,
+          "median_frame_us": 16696.0,
+          "font_allocations_during_samples": 0
+        },
+        {
+          "phase": 2,
+          "samples": 60,
+          "median_frame_us": 16677.0,
+          "font_allocations_during_samples": 0
+        },
+        {
+          "phase": 3,
+          "samples": 60,
+          "median_frame_us": 16672.5,
+          "font_allocations_during_samples": 0
+        }
+      ],
+      "player_restore": "22 player files restored and SHA256-verified; no save resumed"
+    }
+  },
+  "limits": [
+    "Fixed panels, the real main menu and three constructed real UI containers, not an exhaustive NPC/PDA/map page walkthrough.",
+    "Real resizing still requires resampling. Native bitmap hinting and SDF edge reconstruction can differ; the unified contract is sampling/coverage preservation, not pixel identity between different rasterizations.",
+    "1:1 surface origins are raster-aligned by at most half a target pixel per axis. Scaled/rotated rendering retains interpolation.",
+    "Custom mod projection matrices/viewports, all display modes and 4K have not been exhaustively exercised.",
+    "Menu timings include frame synchronization and news content; not GPU-only benchmarks."
+  ],
+  "verification": {
+    "python_tests": 55,
+    "runtime_mock_checks": 52,
+    "gmloader_passed": true,
+    "gmloader_cases": [
+      {
+        "name": "standard",
+        "verified": {
+          "verified": true,
+          "mode": "serialized_output",
+          "required_helpers": [
+            "gml_Script_bf_try_draw_sdf",
+            "gml_Script_bf_try_draw_ui_outline",
+            "gml_Script_bf_draw_text_ext_transformed_color",
+            "gml_Script_bf_ui_surface_begin",
+            "gml_Script_bf_ui_surface_draw",
+            "gml_Script_bf_font_add",
+            "gml_Script_bf_bitmap_font",
+            "gml_Script_bf_release_bitmap_fonts",
+            "gml_Script_bf_target_scale",
+            "gml_Script_bf_texfilter"
+          ],
+          "sdf_dispatches": 2,
+          "outline_roots": [
+            "gml_GlobalScript_scr_draw_text_outlined",
+            "gml_GlobalScript_scr_draw_text_outlined_ext",
+            "gml_Object_obj_npc_draw_text_Draw_0",
+            "gml_Object_obj_extraction_point_Draw_64",
+            "gml_GlobalScript_class_ui_text",
+            "gml_GlobalScript_class_ui_text_action"
+          ],
+          "scroll_surface_roots": [
+            "gml_GlobalScript_uiClassScrollBox",
+            "gml_GlobalScript_uiClassScrollBoxCredits",
+            "gml_GlobalScript_uiClassScrollBoxMap"
+          ],
+          "bitmap_font_builders": [
+            "gml_GlobalScript_gamedata_build_languages",
+            "gml_GlobalScript_scr_languages"
+          ],
+          "font_shaders": [
+            "shd_better_fonts_outline"
+          ],
+          "wrote_game_data": false
+        },
+        "output_sha256": "7bac42fa21cae10a759ae214697d9482eea4c0cf9097968c272a0d3217266656"
+      },
+      {
+        "name": "color-alias",
+        "verified": {
+          "verified": true,
+          "mode": "serialized_output",
+          "required_helpers": [
+            "gml_Script_bf_try_draw_sdf",
+            "gml_Script_bf_try_draw_ui_outline",
+            "gml_Script_bf_draw_text_ext_transformed_color",
+            "gml_Script_bf_ui_surface_begin",
+            "gml_Script_bf_ui_surface_draw",
+            "gml_Script_bf_font_add",
+            "gml_Script_bf_bitmap_font",
+            "gml_Script_bf_release_bitmap_fonts",
+            "gml_Script_bf_target_scale",
+            "gml_Script_bf_texfilter"
+          ],
+          "sdf_dispatches": 2,
+          "outline_roots": [
+            "gml_GlobalScript_scr_draw_text_outlined",
+            "gml_GlobalScript_scr_draw_text_outlined_ext",
+            "gml_Object_obj_npc_draw_text_Draw_0",
+            "gml_Object_obj_extraction_point_Draw_64",
+            "gml_GlobalScript_class_ui_text",
+            "gml_GlobalScript_class_ui_text_action"
+          ],
+          "scroll_surface_roots": [
+            "gml_GlobalScript_uiClassScrollBox",
+            "gml_GlobalScript_uiClassScrollBoxCredits",
+            "gml_GlobalScript_uiClassScrollBoxMap"
+          ],
+          "bitmap_font_builders": [
+            "gml_GlobalScript_gamedata_build_languages",
+            "gml_GlobalScript_scr_languages"
+          ],
+          "font_shaders": [
+            "shd_better_fonts_outline"
+          ],
+          "wrote_game_data": false
+        },
+        "output_sha256": "55e103b0540ee86bcefebc33142ab46f5360c6cdb6aed34d26045ee17f414544"
+      }
+    ],
+    "installed_readback": {
+      "verified": true,
+      "mode": "serialized_output",
+      "required_helpers": [
+        "gml_Script_bf_try_draw_sdf",
+        "gml_Script_bf_try_draw_ui_outline",
+        "gml_Script_bf_draw_text_ext_transformed_color",
+        "gml_Script_bf_ui_surface_begin",
+        "gml_Script_bf_ui_surface_draw",
+        "gml_Script_bf_font_add",
+        "gml_Script_bf_bitmap_font",
+        "gml_Script_bf_release_bitmap_fonts",
+        "gml_Script_bf_target_scale",
+        "gml_Script_bf_texfilter"
+      ],
+      "sdf_dispatches": 2,
+      "outline_roots": [
+        "gml_GlobalScript_scr_draw_text_outlined",
+        "gml_GlobalScript_scr_draw_text_outlined_ext",
+        "gml_Object_obj_npc_draw_text_Draw_0",
+        "gml_Object_obj_extraction_point_Draw_64",
+        "gml_GlobalScript_class_ui_text",
+        "gml_GlobalScript_class_ui_text_action"
+      ],
+      "scroll_surface_roots": [
+        "gml_GlobalScript_uiClassScrollBox",
+        "gml_GlobalScript_uiClassScrollBoxCredits",
+        "gml_GlobalScript_uiClassScrollBoxMap"
+      ],
+      "bitmap_font_builders": [
+        "gml_GlobalScript_gamedata_build_languages",
+        "gml_GlobalScript_scr_languages"
+      ],
+      "font_shaders": [
+        "shd_better_fonts_outline"
+      ],
+      "wrote_game_data": false
+    },
+    "installed_payload_files_match": 6,
+    "sdf_code_unchanged_from_d5e737e": true,
+    "outline_bin_sha256": "74f3e1ba818844d47f90468ff3c764dce453916accce184ae48337ce77da37cc"
+  }
+}

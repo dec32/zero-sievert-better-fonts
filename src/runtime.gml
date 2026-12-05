@@ -93,22 +93,43 @@ function bf_release_bitmap_fonts() {
     global.better_fonts_bitmap_banks = [];
 }
 
-// Native-sized fonts for high-resolution GUI and local UI surfaces. Stable 4x
-// rasterization for 270p HUD/world text avoids rebuilding fonts during zooms.
-function bf_bitmap_density() {
+// Pixel scale of the current UI target. GUI follows the application output
+// region, which can differ from the window's client height or include bars.
+// World drawing has a camera transform and deliberately stays outside this rule.
+function bf_target_scale() {
     var _target = surface_get_target();
-    if (_target != -1 && _target != application_surface) return 1;
-    if (event_type == ev_draw && (event_number == 64 || event_number == 74 || event_number == 75)) {
-        var _gui_height = display_get_gui_height();
-        if (_gui_height > 270) return window_get_height() / _gui_height;
-    }
-    return 4;
+    if (_target == application_surface) return undefined;
+    if (_target != -1) return [1, 1];
+    // Use the actual target, so UI delegated through a User Event still follows
+    // the same pixel grid as its Draw GUI caller.
+    var _area = application_get_position();
+    return [(_area[2] - _area[0]) / display_get_gui_width(),
+        (_area[3] - _area[1]) / display_get_gui_height()];
+}
+
+// One sampler policy for glyphs and UI composites. Point sampling retains the
+// rasterizer's AA at native pixel size, including fractional UI positions.
+// Keep interpolation for resizes, rotation and camera-dependent world drawing.
+function bf_texfilter(_xscale, _yscale, _angle) {
+    var _target = bf_target_scale();
+    if (is_undefined(_target) || _angle != 0) return true;
+    // Accommodate font_get_size's float precision, not a real target resize.
+    return round(abs(_xscale) * _target[0] * 65536) != 65536
+        || round(abs(_yscale) * _target[1] * 65536) != 65536;
+}
+
+// GUI and local targets rasterize at their output density. Camera-dependent
+// world text keeps a stable 4x source instead of rebuilding during zooms.
+function bf_bitmap_density(_xscale = 1, _yscale = 1) {
+    var _scale = bf_target_scale();
+    if (is_undefined(_scale)) return 4 * max(abs(_xscale), abs(_yscale));
+    return max(_scale[0] * abs(_xscale), _scale[1] * abs(_yscale));
 }
 
 function bf_bitmap_font(_slot, _xscale, _yscale) {
     var _bf = bf_settings();
     var _layout = _bf.font_vertical[_slot];
-    var _density = bf_bitmap_density() * max(abs(_xscale), abs(_yscale));
+    var _density = bf_bitmap_density(_xscale, _yscale);
     var _key = round(_density * 1024);
     var _fallback = {font: draw_get_font(), scale: 1,
         baseline_shift: _layout.baseline_shift};
@@ -221,7 +242,15 @@ function bf_ui_surface_draw(_surface, _x, _y, _state) {
         return;
     }
     gpu_set_blendmode_ext_sepalpha(bm_one, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
-    gpu_set_texfilter(true);
+    var _filter = bf_texfilter(1, 1, 0);
+    gpu_set_texfilter(_filter);
+    if (!_filter) {
+        // Avoid half-texel tie rounding across a non-power-of-two surface.
+        // Snap the raster's origin, without changing layout or hit-test bounds.
+        var _scale = bf_target_scale();
+        _x = round(_x * _scale[0]) / _scale[0];
+        _y = round(_y * _scale[1]) / _scale[1];
+    }
     // Native draw_surface ignores draw colour but applies draw alpha. For PMA,
     // apply that opacity to both RGB and alpha, including nested/animated content.
     var _alpha = draw_get_alpha();
@@ -422,7 +451,7 @@ function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,
         : {font: _oldfont, scale: 1, baseline_shift: _layout.baseline_shift};
     var _scale = _render.scale;
     var _shift = _render.baseline_shift * _yscale;
-    if (_sample) gpu_set_texfilter(true);
+    if (_sample) gpu_set_texfilter(bf_texfilter(_xscale * _scale, _yscale * _scale, _angle));
     draw_set_font(_render.font);
     draw_text_ext_transformed_color(_x + _shift * dsin(_angle), _y + _shift * dcos(_angle),
         _text, ((_sep < 0) ? _layout.line_height : _sep) / _scale, bf_text_extent(_width, _scale),

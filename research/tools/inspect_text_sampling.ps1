@@ -1,23 +1,27 @@
-# Read-only sampling audit. Requires PowerShell 7 and the game's GMLoader libraries.
+# Read-only original/patched sampling audit. Requires PowerShell 7 and GMLoader libraries.
 # Example (from the repository root):
 # pwsh -NoProfile -File research/tools/inspect_text_sampling.ps1 `
 #   -OriginalData "$env:ZS_GAME_DIR/backup.win" `
 #   -LibraryDirectory "$env:ZS_GAME_DIR/mods/lib" `
 #   -OutputFile '.cache/text-sampling.json'
 # No runner, loader, data write, installation or player-file access.
-[CmdletBinding()]
+[CmdletBinding(DefaultParameterSetName='Original')]
 param(
-    [Parameter(Mandatory=$true)][string]$OriginalData,
+    [Parameter(Mandatory=$true, ParameterSetName='Original')][string]$OriginalData,
+    [Parameter(Mandatory=$true, ParameterSetName='Patched')][string]$PatchedData,
     [Parameter(Mandatory=$true)][string]$LibraryDirectory,
-    [Parameter(Mandatory=$true)][string]$OutputFile
+    [Parameter(Mandatory=$true)][string]$OutputFile,
+    # Optional complete rendering-route export; use an ignored cache directory.
+    [string]$ExportDirectory
 )
 $ErrorActionPreference = 'Stop'
+$inputData = if ($PSCmdlet.ParameterSetName -eq 'Patched') { $PatchedData } else { $OriginalData }
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $expected = (Get-Content -Raw -LiteralPath (Join-Path $root 'research/inputs.json') | ConvertFrom-Json).data_win.sha256
-$actual = (Get-FileHash -LiteralPath $OriginalData -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($actual -ne $expected) { throw 'OriginalData must match research/inputs.json' }
+$actual = (Get-FileHash -LiteralPath $inputData -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($PSCmdlet.ParameterSetName -eq 'Original' -and $actual -ne $expected) { throw 'OriginalData must match research/inputs.json' }
 $output = [IO.Path]::GetFullPath($OutputFile)
-if ($output -eq [IO.Path]::GetFullPath($OriginalData)) { throw 'OutputFile must differ from OriginalData' }
+if ($output -eq [IO.Path]::GetFullPath($inputData)) { throw 'OutputFile must differ from input data' }
 foreach ($file in @('Underanalyzer.dll', 'UndertaleModLib.dll', 'Newtonsoft.Json.dll', 'Serilog.dll')) {
     [void][Reflection.Assembly]::LoadFrom((Join-Path $LibraryDirectory $file))
 }
@@ -37,6 +41,7 @@ using UndertaleModLib;
 using UndertaleModLib.Models;
 
 public static class TextSamplingAudit {
+    static bool IsText(string name) { return name == "draw_text" || name.StartsWith("draw_text_"); }
     static bool Flag(Enum flags, string name) {
         return flags.HasFlag((Enum)Enum.Parse(flags.GetType(), name));
     }
@@ -50,7 +55,7 @@ public static class TextSamplingAudit {
         }
         return selected.Select(i => new { line = i + 1, text = lines[i] }).ToArray();
     }
-    public static string Run(string input, string sha256) {
+    public static string Run(string input, string sha256, string exportDirectory, string mode) {
         using var stream = File.OpenRead(input);
         var data = UndertaleIO.Read(stream);
         var roots = data.Code.Where(c => c.ParentEntry == null).ToArray();
@@ -72,6 +77,61 @@ public static class TextSamplingAudit {
                 .Select(i => i.ValueFunction.Name.Content).Where(stateNames.Contains).Distinct().OrderBy(n => n).ToArray();
             if (calls.Length > 0) direct.Add(new { root = code.Name.Content, calls });
             if (refs.Length > 0) references.Add(new { root = code.Name.Content, references = refs });
+        }
+        var owners = data.Code.ToDictionary(c => c.Name.Content,
+            c => (c.ParentEntry ?? c).Name.Content);
+        var graph = new Dictionary<string, string[]>();
+        var nativeTextRoots = new HashSet<string>();
+        var renderRoots = new List<object>();
+        var failures = new List<object>();
+        if (!String.IsNullOrWhiteSpace(exportDirectory)) Directory.CreateDirectory(exportDirectory);
+        foreach (var code in roots) {
+            string name = code.Name.Content;
+            var calls = code.Instructions.Where(i => i.Kind == UndertaleInstruction.Opcode.Call && i.ValueFunction != null)
+                .Select(i => i.ValueFunction.Name.Content).Distinct().OrderBy(n => n).ToArray();
+            graph[name] = calls.Where(owners.ContainsKey).Select(n => owners[n]).Distinct().ToArray();
+            if (calls.Any(IsText)) nativeTextRoots.Add(name);
+            var relevant = calls.Where(n => IsText(n) || n.StartsWith("draw_surface")
+                || n.StartsWith("surface_") || n.StartsWith("application_surface_")
+                || n.StartsWith("sprite_create_from_surface") || n.StartsWith("sprite_add_from_surface")
+                || n.StartsWith("texture_") || n.StartsWith("gpu_") || n.StartsWith("shader_")
+                || n.StartsWith("matrix_") || n.StartsWith("camera_") || n.StartsWith("display_set_gui")
+                || n.StartsWith("draw_primitive") || n.StartsWith("draw_vertex")
+                || n == "font_get_texture" || n == "font_get_info" || n == "font_get_uvs"
+                || n.StartsWith("window_")).ToArray();
+            var renderReferences = code.Instructions.Where(i => i.Kind != UndertaleInstruction.Opcode.Call
+                && i.ValueFunction != null).Select(i => i.ValueFunction.Name.Content).Distinct()
+                .Where(n => IsText(n) || n.StartsWith("draw_surface") || n.StartsWith("surface_")).ToArray();
+            bool uiRoot = name.Contains("uiClass") || name.Contains("class_ui") || name.Contains("uiDraw")
+                || name.Contains("uiOnion") || name.Contains("uiRoot") || name.Contains("uiSurface")
+                || name.Contains("uiAddBoxType") || calls.Any(n => n.EndsWith("uiAddBoxType") || n.StartsWith("gml_Script_bf_"));
+            if (relevant.Length == 0 && renderReferences.Length == 0 && !uiRoot) continue;
+            string source = null;
+            try {
+                source = new DecompileContext(context, code, settings).DecompileToString();
+                if (!String.IsNullOrWhiteSpace(exportDirectory))
+                    File.WriteAllText(Path.Combine(exportDirectory, name + ".gml"), source);
+            } catch (Exception error) { failures.Add(new { root = name, error = error.Message }); }
+            renderRoots.Add(new { root = name, calls = relevant, function_references = renderReferences, script_calls = graph[name],
+                native_text_call_count = code.Instructions.Count(i => i.Kind == UndertaleInstruction.Opcode.Call
+                    && i.ValueFunction != null && IsText(i.ValueFunction.Name.Content)),
+                dynamic_call_count = code.Instructions.Count(i => i.Kind.ToString() == "CallV"),
+                decompiled = source != null,
+                excerpts = source == null ? null : Excerpts(source, new[] { "surface_", "draw_surface",
+                    "draw_text", "texfilter", "shader_set", "matrix_set", "display_set_gui", "__Draw(" }) });
+        }
+        var textReachable = new HashSet<string>(nativeTextRoots);
+        bool changed;
+        do {
+            changed = false;
+            foreach (var pair in graph)
+                if (!textReachable.Contains(pair.Key) && pair.Value.Any(textReachable.Contains))
+                    changed |= textReachable.Add(pair.Key);
+        } while (changed);
+        if (!String.IsNullOrWhiteSpace(exportDirectory)) {
+            File.WriteAllText(Path.Combine(exportDirectory, "call-graph.json"), JsonConvert.SerializeObject(graph, Formatting.Indented));
+            File.WriteAllText(Path.Combine(exportDirectory, "shader-sources.json"), JsonConvert.SerializeObject(
+                data.Shaders.Select(s => new { name = s.Name.Content, fragment = s.GLSL_ES_Fragment.Content }), Formatting.Indented));
         }
         var excerpts = new Dictionary<string, object>();
         var requests = new Dictionary<string, string[]> {
@@ -106,7 +166,8 @@ public static class TextSamplingAudit {
         }
         return JsonConvert.SerializeObject(new {
             input_sha256 = sha256,
-            method = "Read-only original bytecode scan and selected decompilation; no runner or live GPU-state capture",
+            input_mode = mode,
+            method = "Read-only bytecode scan and selected decompilation; no runner or live GPU-state capture",
             root_count = roots.Length,
             general_flags = data.GeneralInfo.Info.ToString(),
             options_flags = data.Options.Info.ToString(),
@@ -117,6 +178,9 @@ public static class TextSamplingAudit {
             root_excerpts = excerpts,
             ui_files = ui,
             shader_names = data.Shaders.Select(s => s.Name.Content).ToArray(),
+            render_routes = renderRoots,
+            direct_text_reachable_roots = textReachable.OrderBy(n => n).ToArray(),
+            decompile_failures = failures,
             limits = new[] {
                 "Function references are not direct calls; dynamic dispatch and mods can change state.",
                 "Project flags establish configuration, not every live draw's sampler/blend state.",
@@ -126,7 +190,7 @@ public static class TextSamplingAudit {
     }
 }
 '@
-$report = [TextSamplingAudit]::Run($OriginalData, $actual)
+$report = [TextSamplingAudit]::Run($inputData, $actual, $ExportDirectory, $PSCmdlet.ParameterSetName)
 [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($output))
 [IO.File]::WriteAllText($output, $report)
 Write-Output "Sampling audit: $output"

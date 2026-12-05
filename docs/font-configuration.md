@@ -121,6 +121,12 @@ research/.venv/Scripts/python.exe research/tools/analyze_font_metrics.py --raste
 
 报告包含标准字符轮廓、CJK 字面框、字号估计、偏移候选与当前已构建配置。研究命令可比较不同栅格倍率和对齐方式，不会修改生产声明或游戏。验证方法见 [开发验证流程](build-install-and-test.md)，已完成范围见 [项目状态](project-status.md)。
 
+## 已选定的无衬线组合
+
+用户查看混排样张后，选定[狮尾圆体（Swei Gothic）](https://github.com/max32002/swei-gothic)搭配 [Titillium Web](https://github.com/google/fonts/tree/main/ofl/titilliumweb) 作为后续字体方案。汉字由方正骨架圆角化，保留中宫开阔、方正略胖的感觉；西文则以较方的曲线结构和略窄的比例带出技术感。两者从相反方向接近相似的圆润程度，同时保留陌生感，更符合游戏战术、末日、粗粝而略带卡通的美术方向。
+
+比较样本采用狮尾 Regular / Titillium Web 400；选择针对非像素无衬线正文，仍要求小字号下笔画不过粗。后续需保留简体、繁体和日文的地区字形，匹配中西文字高、基线与标点。这是用户确认的视觉选型结论，尚未生成合并字体、替换生产配置或完成游戏内验收。
+
 ## 多字体方案与像素字体：设计结论
 
 本节记录像素字体与用户选择功能的后续设计。当前每条语言规则仍只有一个平滑字体，生产方案使用原生字号抗锯齿 bitmap，描边独立使用四倍 SDF；尚未提供像素字体方案、字体选择菜单或选择持久化。未选定或实机验收新的像素字体。

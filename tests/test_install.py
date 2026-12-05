@@ -36,6 +36,7 @@ class InstallTests(unittest.TestCase):
         self.put(self.package, uninstall.ENTRY,
                  '// [better-fonts] gml_GlobalScript_better_fonts')
         self.put(self.package, uninstall.PRIVATE + "/runtime.gml")
+        self.put(self.package, uninstall.PRIVATE + "/outline.bin")
         self.put(self.package, uninstall.PRIVATE + "/font-config.json",
                  json.dumps({"languages": {"test": {"font": font}}}))
         self.put(self.package, font)
@@ -53,7 +54,7 @@ class InstallTests(unittest.TestCase):
         self.assertFalse((self.game / self.font).exists())
         self.assertTrue((self.game / replacement).exists())
         (self.game / replacement).unlink()  # Missing installed files are normal.
-        self.assertEqual(uninstall.uninstall(self.game), 3)
+        self.assertEqual(uninstall.uninstall(self.game), 4)
         self.assertEqual(uninstall.uninstall(self.game), 0)
         self.assertEqual(other.read_text(), "other mod")
         self.assertEqual(untracked.read_text(), "keep")
@@ -67,6 +68,14 @@ class InstallTests(unittest.TestCase):
             install.install(self.game, self.package)
         self.assertTrue((self.game / self.font).is_file())
         self.assertTrue((self.game / uninstall.MANIFEST).is_file())
+
+    def test_missing_shader_does_not_remove_previous_installation(self):
+        install.install(self.game, self.package)
+        (self.package / uninstall.PRIVATE / "outline.bin").unlink()
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            install.install(self.game, self.package)
+        self.assertTrue((self.game / self.font).is_file())
+        self.assertTrue((self.game / uninstall.PRIVATE / "outline.bin").is_file())
 
     def test_untracked_collision_is_not_overwritten(self):
         target = self.put(self.game, self.font, "unowned")
@@ -176,7 +185,7 @@ class InstallTests(unittest.TestCase):
 
     def test_legacy_layout_migration_preserves_unrelated_files(self):
         for source in self.package.rglob("*"):
-            if source.is_file():
+            if source.is_file() and source.name != "outline.bin":
                 self.put(self.game, source.relative_to(self.package), source.read_text())
         other = self.put(self.game, uninstall.PRIVATE + "/fonts/unrelated.ttf", "keep")
         license_file = self.put(self.game, uninstall.PRIVATE + "/fonts/OFL.txt")
@@ -187,7 +196,8 @@ class InstallTests(unittest.TestCase):
 
     def test_legacy_layout_with_missing_entry_can_still_be_recognized(self):
         for source in self.package.rglob("*"):
-            if source.is_file() and source.relative_to(self.package).as_posix() != uninstall.ENTRY:
+            if (source.is_file() and source.name != "outline.bin"
+                    and source.relative_to(self.package).as_posix() != uninstall.ENTRY):
                 self.put(self.game, source.relative_to(self.package), source.read_text())
         self.put(self.game, uninstall.PRIVATE + "/runtime.gml",
                  "function bf_settings() {}\nfunction bf_apply_font_config() {}")

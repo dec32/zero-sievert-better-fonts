@@ -38,14 +38,22 @@ class PackageTests(unittest.TestCase):
             font.write_bytes(b"test asset")
             output = base / "package"
             with patch("build.cached_font", return_value=(font, "test/400-normal")), \
+                 patch("build.compile_outline", return_value=b"test shader"), \
                  patch("build.calculate_profile", return_value={"language_id": "chinese_simplified_modded"}), \
                  patch("build.validate"):
                 build.build(game, output)
+                first_generated = (output / "mods/better-fonts/font-config.json").read_bytes()
+                with patch("build.compile_outline", side_effect=ValueError("shader compile failed")):
+                    with self.assertRaisesRegex(ValueError, "shader compile failed"):
+                        build.build(game, output)
+                self.assertEqual((output / "mods/better-fonts/font-config.json").read_bytes(), first_generated)
+                self.assertEqual((output / "mods/better-fonts/outline.bin").read_bytes(), b"test shader")
             self.assertEqual((output / "mods/csx/post/better_fonts.csx").read_bytes(),
                              source_before["better_fonts.csx"])
             self.assertEqual((output / "mods/better-fonts/runtime.gml").read_bytes(),
                              source_before["runtime.gml"])
             self.assertFalse((output / "mods/better-fonts/config.json").exists())
+            self.assertEqual((output / "mods/better-fonts/outline.bin").read_bytes(), b"test shader")
             generated = output / "mods/better-fonts/font-config.json"
             previous = generated.read_bytes()
             with patch("build.cached_font", side_effect=ValueError("missing font")):

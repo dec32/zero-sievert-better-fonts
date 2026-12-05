@@ -21,6 +21,34 @@ int drawPatched = 0;
 int textPatched = 0;
 int measurePatched = 0;
 int builderPatched = 0;
+int outlinePatched = 0;
+
+// Reuse the input game's standard passthrough vertex stage, without shipping
+// game shader bytecode. The new pixel stage is built from our own HLSL source.
+var vertexTemplate = Data.Shaders.ByName("shd_full_alpha");
+if (vertexTemplate == null || vertexTemplate.HLSL11_VertexData.Data == null
+    || !vertexTemplate.GLSL_ES_Vertex.Content.Contains("v_vColour = in_Colour")
+    || !vertexTemplate.GLSL_ES_Vertex.Content.Contains("v_vTexcoord = in_TextureCoord"))
+    throw new InvalidOperationException("[better-fonts] passthrough vertex shader not found");
+if (Data.Shaders.ByName("shd_better_fonts_outline") != null)
+    throw new InvalidOperationException("[better-fonts] outline shader already exists");
+var outlineShader = new UndertaleShader {
+    Name = Data.Strings.MakeString("shd_better_fonts_outline"),
+    // Keep the GLSL-origin matrix convention of this translated vertex stage.
+    Type = vertexTemplate.Type,
+    Version = vertexTemplate.Version,
+    GLSL_ES_Vertex = vertexTemplate.GLSL_ES_Vertex,
+    GLSL_ES_Fragment = Data.Strings.MakeString(""),
+    GLSL_Vertex = Data.Strings.MakeString(""), GLSL_Fragment = Data.Strings.MakeString(""),
+    HLSL9_Vertex = Data.Strings.MakeString(""), HLSL9_Fragment = Data.Strings.MakeString(""),
+    HLSL11_VertexData = new UndertaleShader.UndertaleRawShaderData {
+        Data = vertexTemplate.HLSL11_VertexData.Data, IsNull = false },
+    HLSL11_PixelData = new UndertaleShader.UndertaleRawShaderData {
+        Data = File.ReadAllBytes(Path.Combine(packagePath, "outline.bin")), IsNull = false }
+};
+foreach (var attribute in vertexTemplate.VertexShaderAttributes)
+    outlineShader.VertexShaderAttributes.Add(new UndertaleShader.VertexShaderAttribute { Name = attribute.Name });
+Data.Shaders.Add(outlineShader);
 
 foreach (var code in Data.Code)
 {
@@ -54,17 +82,19 @@ foreach (var code in Data.Code)
     importGroup.QueueReplace(code, patched);
 }
 
-if (builderPatched != 2 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
-    throw new InvalidOperationException("[better-fonts] expected language roots, draw paths, text paths and measurement paths");
+if (builderPatched != 2 || outlinePatched != 3 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
+    throw new InvalidOperationException("[better-fonts] expected 2 language roots, 3 outline roots, draw paths, text paths and measurement paths");
 
 importGroup.QueueReplace("gml_GlobalScript_better_fonts", helperSource);
 
 Log.Information("[better-fonts] queued {DrawCount} draw roots, {TextCount} text roots, {MeasureCount} measurement roots and {BuilderCount} language roots",
     drawPatched, textPatched, measurePatched, builderPatched);
+Log.Information("[better-fonts] patched {OutlineCount} SDF outline roots", outlinePatched);
 
 string PatchRoot(string name, string source)
 {
-    string patched = PatchFontSelection(name, source);
+    string patched = PatchOutline(name, source);
+    patched = PatchFontSelection(name, patched);
     patched = PatchTextDrawing(patched);
     patched = PatchTextMeasurement(patched);
 
@@ -79,6 +109,37 @@ string PatchRoot(string name, string source)
         builderPatched++;
     }
     return patched;
+}
+
+string PatchOutline(string name, string source)
+{
+    if (name == "gml_GlobalScript_scr_draw_text_outlined"
+        || name == "gml_GlobalScript_scr_draw_text_outlined_ext")
+    {
+        bool extended = name.EndsWith("_ext");
+        string functionName = extended ? "scr_draw_text_outlined_ext" : "scr_draw_text_outlined";
+        Match function = Regex.Match(source, @"function\s+" + functionName + @"\s*\([^)]*\)\s*\{");
+        if (!function.Success || Regex.Matches(source, @"\bdraw_text_transformed_color\s*\(").Count != 9)
+            throw new InvalidOperationException("[better-fonts] unexpected outline helper: " + name);
+        string alpha = extended ? "arg7" : "1";
+        string guard = "\n    if (bf_try_draw_outline(arg0 + global.language_font_offset.x, "
+            + "arg1 + global.language_font_offset.y, arg2, arg3, arg4, arg5, arg6, "
+            + alpha + ", " + alpha + ")) return;\n";
+        outlinePatched++;
+        return source.Insert(function.Index + function.Length, guard);
+    }
+    if (name == "gml_Object_obj_npc_draw_text_Draw_0")
+    {
+        // Preserve the original fade branch's coordinates and half-alpha border.
+        const string fadePattern = @"for\s*\(var\s+_outline_x\s*=\s*-1;[\s\S]*?draw_text_transformed_color\(_text_x,\s*_text_y,\s*sub_t,\s*1,\s*1,\s*0,\s*c1,\s*c1,\s*c1,\s*c1,\s*bark_alpha\);";
+        if (Regex.Matches(source, fadePattern).Count != 1)
+            throw new InvalidOperationException("[better-fonts] NPC outline fade branch not found");
+        outlinePatched++;
+        return Regex.Replace(source, fadePattern, match =>
+            "if (!bf_try_draw_outline(_text_x, _text_y, sub_t, c1, c2, 1, 1, bark_alpha, bark_alpha * 0.5))\n{\n"
+            + match.Value + "\n}");
+    }
+    return source;
 }
 
 string PatchFontSelection(string name, string source)

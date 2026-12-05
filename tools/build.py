@@ -13,6 +13,7 @@ from pathlib import Path
 from fonts import cached_font
 from generate_font_config import calculate_profile
 from game_paths import game_directory
+from shader import compile_outline
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "gmloader"
@@ -100,6 +101,7 @@ def build(game_dir: Path, output: Path = OUTPUT) -> Path:
         package = staging / "mods/better-fonts"
         copy(ROOT / "src/better_fonts.csx", staging / "mods/csx/post/better_fonts.csx")
         copy(ROOT / "src/runtime.gml", package / "runtime.gml")
+        (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
         write_text(package / "font-config.json", json.dumps(
             {"languages": profiles}, ensure_ascii=False, indent=2) + "\n")
         for asset_id, font_file in assets.items():

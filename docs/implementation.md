@@ -6,9 +6,9 @@
 
 ```text
 src/config.json + Fontsource 下载/缓存字体 + 本机原版语言/字体度量
-  → tools/build.py 计算配置、原样复制 CSX/GML、打包资源
+  → tools/build.py 计算配置、原样复制 CSX/GML、编译 HLSL、打包资源
   → dist/gmloader/mods/csx/post/better_fonts.csx
-  → dist/gmloader/mods/better-fonts/{runtime.gml,font-config.json,fonts/}
+  → dist/gmloader/mods/better-fonts/{runtime.gml,font-config.json,outline.bin,fonts/}
   → GMLoader 执行 CSX、读取 GML/JSON、局部改写并统一导入
   → 写回本机 data.win
 ```
@@ -51,4 +51,28 @@ CSX 只向根 CODE 导入，按名称与局部结构检查、排队，满足匹�
 
 基线补偿随局部纵向缩放和旋转变换。默认行距使用参考字体的逻辑行框，显式行距和最后一行 cell 的差异分别处理；绘制与测量必须一致，公式见 [基线与行距](font-metrics.md#基线与行距)。
 
-描边继续使用游戏原版 helper、颜色、距离和局部比例。增加字形采样不会缩小描边；地堡原版 1 GUI 单位描边在 1080p 输出下约为 4 像素。
+## SDF 描边
+
+`scr_draw_text_outlined`、`scr_draw_text_outlined_ext` 的入口先尝试 SDF 绘制；NPC 逐字对白的淡出分支接入同一 helper。保留调用者颜色、透明度、位置和逻辑描边距离，不按输出像素缩小。地堡原版 1 GUI 单位描边在 1080p 输出下仍约为 4 像素；轮廓从八方向副本改为连续距离场的等距外扩。
+
+描边专用字体按档位惰性创建，路径、栅格字号与普通字体相同，独立启用 SDF；普通文字继续使用原来的 bitmap 句柄。原版语言构建完成时删除这些专用句柄，下一次需要描边再创建，避免切语言或重建后的缓存失效。
+
+设原版文字局部缩放为 `s`、描边偏移为 `o`，配置中的字形缩放为 `font_scale`：
+
+```text
+SDF 纹理中的外扩距离 = abs(o / (s × font_scale))
+```
+
+因此 `o` 不会被重复乘以 `s`。默认 SDF spread 为 8，需要更大半径时增至 `ceil(distance+1)`，保留抗锯齿余量；超过 31 的纹理半径回退原版。
+
+### 内置效果异常与暂行方案
+
+本机游戏中的 `font_enable_sdf` 能生成距离场，六档字体的宽高测量也与 bitmap 字体一致；但 `font_enable_effects` 未产生要求的轮廓和颜色，画面呈现为模糊的距离场纹理。在默认 shader 状态（`shader_current() == -1`）及保持效果启用时仍能复现，见 [实机记录](../research/evidence/windows-sdf-outline-2026-12-05.txt)。
+
+**具体原因尚未定位，当前不能据此认定为 GameMaker 引擎缺陷。** 暂且使用 [自定义 HLSL 像素着色器](../src/outline.hlsl) 解决此问题：继续由 GameMaker 生成 SDF 字体，自定义着色器负责读取距离场，以屏幕导数控制边缘抗锯齿，分别合成正文和描边的颜色与 alpha。后续定位原因并验证内置效果正常后，再评估是否恢复内置方案。
+
+NPC 淡出仍保留正文 `bark_alpha`、描边 `bark_alpha*0.5` 的关系。描边只绘制一次，不再重复叠加半透明黑字。
+
+[构建器](../tools/shader.py) 在 Windows 调用系统 `d3dcompiler_47.dll` 编译像素阶段，并写入 GameMaker HLSL11 参数绑定表。CSX 从匹配游戏的 `shd_full_alpha` 复用标准透传顶点阶段及其语言/矩阵约定，追加独立 shader；发行包不包含游戏 shader 字节码。
+
+绘制前暂时开启线性过滤，结束后恢复字体、过滤和默认 shader，颜色、alpha、对齐及语言偏移不变。非目标语言、未知字体、零缩放、过大半径、shader 不可用或调用者已有自定义 shader 时，继续执行原版描边。`class_ui_text` 的独立四方向描边不在本次接入范围。

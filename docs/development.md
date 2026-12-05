@@ -4,7 +4,7 @@
 
 ## 安装
 
-构建和安装工具需要 Python 3.12+、FontTools、网络或有效字体缓存，以及本机游戏目录中的原版语言/字体输入，运行需要与游戏输入匹配的 ZERO Sievert 专用 GMLoader。安装前保留匹配的原版数据和备份；GMLoader 默认备份后写回磁盘 `data.win`，受版本 hash 检查约束。
+构建和安装工具需要 Python 3.12+、FontTools、网络或有效字体缓存，以及本机游戏目录中的原版语言/字体输入。描边 shader 构建需要 Windows 系统的 `d3dcompiler_47.dll`，不另需 SDK 或 `fxc.exe`；当前 shader 仅提供 Windows Direct3D 11 实现。运行需要与游戏输入匹配的 ZERO Sievert 专用 GMLoader。安装前保留匹配的原版数据和备份；GMLoader 默认备份后写回磁盘 `data.win`，受版本 hash 检查约束。
 
 在仓库根目录运行：
 
@@ -105,7 +105,17 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 | 坐标与目标 | GUI 尺寸、相机、实际输出区域、局部 surface 与合成 |
 | 生命周期 | 启动、语言往返、晚注册、刷新、重启及恢复 |
 
-按实际改动选择必要场景，不把一次菜单截图推广为全部文本通过。原版描边保持不变；风格实验需要单独明确范围和验收目标。
+按实际改动选择必要场景，不把一次菜单截图推广为全部文本通过。当前 SDF 描边保留原版逻辑宽度；验证时对照同宽度的八方向版本，检查不同局部比例、颜色和透明度。
+
+### 描边运行探针
+
+按前述步骤准备隔离副本、备份玩家目录并安装构建包后，复制 [outline_probe.csx](../research/tools/outline_probe.csx) 为测试副本的 `mods/csx/post/zz_outline_probe.csx`，设置 `ZS_OUTLINE_PROBE_GML` 为 [outline_probe.gml](../research/tools/outline_probe.gml) 的绝对路径，再运行 GMLoader。确认 `[outline-probe] test-only boot and drawing hooks installed` 后才能启动；任何导入错误都需先修复。
+
+启动隔离可执行文件时为该进程设置 `SteamAppId=1782120` 和 `SteamGameId=1782120`，并核对进程绝对路径，避免 Steam 转回安装目录。探针跳过启动视频，选择配置的第一个目标语言，在主菜单绘制对照板，生成 720p/1080p/1440p 截图、六档度量和绘制状态 JSON，执行 English/目标语言往返，再自动退出。不进入存档；仍需按前述流程备份、恢复玩家目录。
+
+产物在游戏保存目录，文件名前缀为 `bf-outline-`。左右分别是原八方向与 SDF；六行分别为 `s/o=0.5/0.5、1/1、2/1、3/3`、红字绿边、正文 alpha 0.5/描边 alpha 0.25。度量 JSON 检查宽高、字体/颜色/alpha/对齐/过滤/shader 恢复和自定义 shader 回退；语言 JSON 检查专用句柄释放和非目标语言回退。删除测试 CSX 后重新编译，核对发行包和最终数据不含探针。对照板不代替真实世界文本与 surface 的验收。
+
+可选设置 `ZS_OUTLINE_PROBE_BUNKER=1` 后再编译探针，会在对照板完成后恢复当前存档，生成地堡截图及实际使用的 SDF 档位，再自动退出。该模式会进入游戏的正常自动保存路径，必须先备份玩家目录，结束后恢复并核对全部文件 hash。
 
 测试结束后核对正常退出和玩家文件恢复，归档必要日志/度量，移除发布包中的临时 helper、启动跳过和截图钩子。完整运行产物留在仓库外，仓库只保存必要的输入标识、文本证据和小型度量数据。
 

@@ -29,7 +29,8 @@ def install(game: Path, package: Path = PACKAGE) -> int:
         if source.is_file():
             sources[relative] = source
     files = validate_files(game, list(sources))
-    required = {ENTRY, PRIVATE + "/runtime.gml", PRIVATE + "/font-config.json"}
+    required = {ENTRY, PRIVATE + "/runtime.gml", PRIVATE + "/font-config.json",
+                PRIVATE + "/outline.bin"}
     if not required.issubset(sources):
         raise ValueError("Release package is incomplete; rebuild before installing")
     profiles = json.loads(sources[PRIVATE + "/font-config.json"].read_text(encoding="utf-8"))["languages"]

@@ -1,0 +1,60 @@
+Windows SDF outline validation / 2026-12-05
+Game input: ZERO Sievert 1.4.13 / Mod API 3
+Original data SHA256: 169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092
+Environment: project's previously identified Windows runner 2026.0.0.23 / GMLoader 1.1.0.0.
+Isolated directory: C:\Users\Administrator\AppData\Local\Temp\better-fonts-sdf-vilod391
+Full runtime outputs and screenshots: runtime-results/ under that directory.
+Structured measurements, current font/config identifiers and screenshot hashes:
+font-sdf-outline-2026-12-05.json (same directory as this evidence file).
+
+Implementation and scope:
+- Both public outlined-text helpers attempt SDF first and retain their original nine-draw fallback.
+- NPC bark fade branch uses the same SDF renderer, retaining alpha and half-alpha border.
+- Logical distance o is retained; SDF texture radius is abs(o / (s * font_scale)).
+- Separate lazy SDF font handles preserve ordinary bitmap text. Language rebuild releases them.
+- Native font_enable_sdf produced valid SDF glyphs, but native font_enable_effects rendered
+  blurred distance-field alpha without the requested colors/outline. Reproduced with
+  shader_current() == -1 and with effects left enabled. Exact native failure cause unconfirmed.
+- Production uses the custom HLSL pixel shader with the input game's passthrough vertex stage.
+  The shader retains the template's GLSL-origin matrix convention. No game shader binary ships.
+- Existing custom caller shader, unsupported radius, unknown font/language, zero scale or
+  unavailable shader retains original outline drawing.
+
+Runtime checks:
+- Test process executable path was checked against the isolated directory.
+- 1280x720, 1920x1080 and 2560x1440 window outputs captured and visually inspected.
+  1440p is a runner window output check, not independent monitor validation.
+- Same current Noto Sans SC bitmap font with original eight-direction algorithm on the left,
+  SDF on the right. Local s/o pairs: 0.5/0.5, 1/1, 2/1 and 3/3.
+- Red core/green border verifies independent colors; core alpha 0.5 / border alpha 0.25
+  verifies fade inputs. SDF produces rounded continuous contours at the retained logical radii.
+- Sample core top/bottom threshold bounds differ by at most 1 output pixel across the three
+  output sizes; horizontal threshold edges can differ by 2 pixels at enlarged scales due to
+  the different sampling/antialiasing. This is not a claim of pixel-identical geometry.
+- All six SDF fonts have exactly the same measured width and height as their bitmap sources.
+- All six draw attempts succeeded and preserved font, color, alpha, alignment, filtering and
+  default shader. Active custom shader fallback preserved the caller shader in all six cases.
+  The runner quantizes draw_set_alpha(0.7) to approximately 0.69803923; state comparisons use
+  the actual pre-draw value.
+- English round trip: prior SDF handles released; non-target draw attempt fell back;
+  target language rebuilt six valid handles and repeated all measurement/state checks.
+- Real bunker r_hub at 1920x1080 captured: location/NPC labels and quickbar key labels visible.
+  After clearing probe-created SDF handles before resuming the save, real drawing lazily created
+  slot 0 only. Other five SDF slots remained unallocated. No claim of full NPC dialogue/fade,
+  inventory, scroll surface, camera movement or every helper caller being exercised.
+
+Final production compile (probe disabled):
+2026-12-05 11:36:36 [better-fonts] queued 5 draw roots, 58 text roots, 33 measurement roots and 2 language roots
+2026-12-05 11:36:36 [better-fonts] patched 3 SDF outline roots
+2026-12-05 11:36:39 All good.
+2026-12-05 11:36:39 [outline-verify] final production data verified; no test hooks
+Final decompile verified both guards, nine-draw fallbacks, NPC fade guard and runtime helper.
+Embedded pixel shader equals the release package; runtime probe CODE entries are absent.
+The redirected Console.ReadKey exit-prompt error occurred only after successful data write.
+
+33 Python regression tests passed, including incomplete shader package and compiler failure
+preserving the previous installation/build. git diff --check passed.
+Release generated at dist/gmloader; installation/compilation for this task used the isolated copy.
+All 22 original local player files restored and individually SHA256-verified; 18 archived probe
+outputs removed from the save directory. No game process left running. Cloud history not rolled back.
+README.md, docs/README.md and docs/note.md unchanged.

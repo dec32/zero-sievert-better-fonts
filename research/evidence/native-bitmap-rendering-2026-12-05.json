@@ -1,0 +1,913 @@
+{
+  "date": "2026-12-05",
+  "game": "ZERO Sievert 1.4.13",
+  "runner": "2026.0.0.23",
+  "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "implementation": {
+    "ordinary_text": "Native AA bitmap at logical/output density size; native default shader and temporary linear filtering. No bitmap shader or extra text surfaces.",
+    "layout": "Language-owned fonts use quarter-step logical sizes at scale 1. Local UI surfaces reuse these handles. Output copies use the actual font_get_size result and calibrated ascent for baseline compensation.",
+    "cache": "At most four density banks, six lazy slots each; integer round(density*1024) keys; owned copies released on eviction and language rebuild.",
+    "density": "Local surfaces: 1. High-resolution Draw GUI: window_height/gui_height estimate. 270p GUI and world: stable 4. Local transforms select the larger absolute scale.",
+    "outline": "Separate SDF at four times the layout request and one-quarter the layout scale. Source sizes, nominal baseline, logical radius and outline.bin preserved.",
+    "surfaces": "Paired PMA writes/composites for uiClassScrollBox, including inherited quest scrollboxes; independent map/credits Draw implementations excluded."
+  },
+  "source_sha256": {
+    "src/runtime.gml": "4e55392bf0dbd804f1d0112b52e0f8393e86036e4dce31a1fd76fb6e7c52e801",
+    "src/better_fonts.csx": "0922d89c01cf23b42dd0ab5a3378e90d6c1571c1582ecdda56977961bc4e902f",
+    "src/outline.hlsl": "cfd73298e3870b3ac3b3b3430e38b8ab0ee81793b927466ca8eb294e354c75a1",
+    "tools/build.py": "e56412dbe54c09b8d4ac43aa188e1bfe0b839bf7d45492e3822889976e178f64",
+    "tools/generate_font_config.py": "8d1c8346a204528d7beda98e9c11639fab20337345ef79f926c15e831b4fa215",
+    "research/tools/text_sampling_probe.gml": "9aad1cb9f1cfcd3dc5a2142fb5eeb0cc3f40a18e50bc9858f497ecfee42dc921",
+    "research/tools/text_sampling_probe.csx": "8070916b7c97d189e92a40baead147409183e094532224ac7d8f685845a8c7c3",
+    "research/tools/run_text_sampling_probe.py": "e2e344f85d4096fde39f22f1d6d31e507226c10d2f81d90d11417eb881f4fa85",
+    "research/tools/analyze_text_sampling.py": "cb085aef3a79e7cce9b80abe9a3dfb0825ff13df72e69f91628a7d447a748a79"
+  },
+  "package_sha256": {
+    "INSTALL.md": "3eb568083b2e0c14ed16fe72283d8ac401924e01c6908a84c573c26538487703",
+    "mods/BetterFonts/font-config.json": "33c5b21fb12b251a42d80a36a5019689be17b58f8817250584e2b3aba8a94614",
+    "mods/BetterFonts/outline.bin": "74f3e1ba818844d47f90468ff3c764dce453916accce184ae48337ce77da37cc",
+    "mods/BetterFonts/runtime.gml": "4e55392bf0dbd804f1d0112b52e0f8393e86036e4dce31a1fd76fb6e7c52e801",
+    "mods/BetterFonts/fonts/inter/400-normal/inter-400-normal.ttf": "0b59f6b6fc9e8a9ad8032802d1797c4237d9288a3e7b7661517070627b577060",
+    "mods/BetterFonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf": "4c21abe355a8174ef6370e979357c081f4f09714de6cd13b0cd10443517d732a",
+    "mods/csx/post/better_fonts.csx": "0922d89c01cf23b42dd0ab5a3378e90d6c1571c1582ecdda56977961bc4e902f"
+  },
+  "runs": {
+    "chinese": {
+      "language": "chinese_simplified",
+      "result_sha256": "bf67ade6e84349b6e276c4a265032845063addf6f07773d593cb7e8db1c1923a",
+      "probe_sha256": "8949d16a1635c2cf740d52dfd950bf80a5c7308ce96e053d793dfd5ade82b02b",
+      "compile_log_sha256": "3a19083a6bad8f134231c03ee4547479e41a650d530d07cd34fe3fe4910574f6",
+      "output": {
+        "density": 0.9824074074074074,
+        "window_height": 1061.0,
+        "gui_height": 1080.0
+      },
+      "sdf_fonts_before_explicit_outline_checks": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "bitmap_shader_compiled": false,
+      "layout_checks": [
+        {
+          "layout_size": 8.25,
+          "layout_width": 136.0,
+          "output_size": 8.10486125946045,
+          "slot": 0.0,
+          "output_width": 137.41752811622388,
+          "wrapped_height": 57.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 33.0,
+          "expected_sdf_size": 33.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 9.5,
+          "layout_width": 160.0,
+          "output_size": 9.332870483398438,
+          "slot": 1.0,
+          "output_width": 162.86521951674106,
+          "wrapped_height": 66.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 38.0,
+          "expected_sdf_size": 38.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 11.25,
+          "layout_width": 183.0,
+          "output_size": 11.052083015441895,
+          "slot": 2.0,
+          "output_width": 186.27710243612256,
+          "wrapped_height": 81.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 45.0,
+          "expected_sdf_size": 45.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 17.0,
+          "layout_width": 290.0,
+          "output_size": 16.700925827026367,
+          "slot": 3.0,
+          "output_width": 277.88878581148333,
+          "wrapped_height": 120.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 68.0,
+          "expected_sdf_size": 68.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 22.75,
+          "layout_width": 382.0,
+          "output_size": 22.349767684936523,
+          "slot": 4.0,
+          "output_width": 385.78700779119475,
+          "wrapped_height": 265.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 91.0,
+          "expected_sdf_size": 91.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 42.75,
+          "layout_width": 719.0,
+          "output_size": 41.99791717529297,
+          "slot": 5.0,
+          "output_width": 713.5532430077218,
+          "wrapped_height": 700.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 171.0,
+          "expected_sdf_size": 171.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        }
+      ],
+      "surface_checks": {
+        "native_surface": [
+          127.0,
+          127.0,
+          127.0,
+          63
+        ],
+        "explicit_tint": [
+          127.0,
+          0.0,
+          0.0,
+          63
+        ],
+        "explicit_white": [
+          255.0,
+          255.0,
+          255.0,
+          255
+        ],
+        "premultiplied_edge": [
+          127.0,
+          127.0,
+          127.0,
+          127
+        ],
+        "composited_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "faded_edge": [
+          63.0,
+          63.0,
+          63.0,
+          255
+        ],
+        "restored_blend": [
+          5.0,
+          6.0,
+          5.0,
+          6.0
+        ],
+        "nested_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "custom_blend_fallback": true,
+        "custom_shader_fallback": true
+      },
+      "density_banks_after_panel": [
+        {
+          "density": 0.6666666666666666,
+          "fonts": [
+            null,
+            null,
+            {
+              "font": "@ref font(__newfont43)",
+              "scale": 1.5,
+              "baseline_shift": -2.0
+            },
+            {
+              "font": "@ref font(__newfont42)",
+              "scale": 1.5000000420738682,
+              "baseline_shift": -4.000000757329627
+            },
+            {
+              "font": "@ref font(__newfont40)",
+              "scale": 1.4999999685601881,
+              "baseline_shift": -4.9999992454445135
+            },
+            {
+              "font": "@ref font(__newfont41)",
+              "scale": 1.5,
+              "baseline_shift": -9.5
+            }
+          ],
+          "key": 683.0
+        },
+        {
+          "density": 0.9824074074074074,
+          "fonts": [
+            {
+              "font": "@ref font(__newfont46)",
+              "scale": 1.0179076156757325,
+              "baseline_shift": -2.232799003784523
+            },
+            {
+              "font": "@ref font(__newfont48)",
+              "scale": 1.0179076219796317,
+              "baseline_shift": -2.2686143296944756
+            },
+            {
+              "font": "@ref font(__newfont50)",
+              "scale": 1.0179076635853692,
+              "baseline_shift": -2.3223379445366454
+            },
+            {
+              "font": "@ref font(__newfont52)",
+              "scale": 1.0179076403351037,
+              "baseline_shift": -3.465598648712696
+            },
+            {
+              "font": "@ref font(__newfont45)",
+              "scale": 1.0179076722722817,
+              "baseline_shift": -4.626768529529862
+            },
+            {
+              "font": "@ref font(__newfont55)",
+              "scale": 1.0179076219796317,
+              "baseline_shift": -8.16399542867606
+            }
+          ],
+          "key": 1006.0
+        }
+      ],
+      "panel_median_draw_us": {
+        "720": 399.5,
+        "1080": 475.0
+      },
+      "menu_ab": [
+        {
+          "sampling": "logical_size_font",
+          "samples": 60,
+          "median_frame_us": 16682.0,
+          "mean_frame_us": 16633.066666666666,
+          "median_draw_us": 9497.5,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "sampling": "output_size_font",
+          "samples": 60,
+          "median_frame_us": 16677.5,
+          "mean_frame_us": 16648.516666666666,
+          "median_draw_us": 9500.5,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "sampling": "logical_size_repeat",
+          "samples": 60,
+          "median_frame_us": 16702.5,
+          "mean_frame_us": 16724.616666666665,
+          "median_draw_us": 9526.5,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "sampling": "output_size_repeat",
+          "samples": 60,
+          "median_frame_us": 16651.5,
+          "mean_frame_us": 16649.583333333332,
+          "median_draw_us": 9446.0,
+          "font_allocations_during_samples": 0.0
+        }
+      ],
+      "player_restore": "22 player files restored and SHA256-verified; no save resumed",
+      "screenshots": {
+        "720": "7efb3b01c510b38b07bf057827f6aa78459f2466d27becaf361cd81b1728decc",
+        "1080": "40315d577473a30fb1b1836ec03c60f7b791322b9f7c327870b6255c0766545a"
+      }
+    },
+    "english": {
+      "language": "english",
+      "result_sha256": "159a2238f854701e94d456622bd74fec6f8368709473a2d7b5c92f6d1b836956",
+      "probe_sha256": "82713c3edadc7b371318601578068c8900895e132fdd6b4c89ef68f5bec0709a",
+      "compile_log_sha256": "78e08a1ff40d6f57299173821243bb514ba41a409ec564b86c52c1a3d07bf605",
+      "output": {
+        "density": 0.9824074074074074,
+        "window_height": 1061.0,
+        "gui_height": 1080.0
+      },
+      "sdf_fonts_before_explicit_outline_checks": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "bitmap_shader_compiled": false,
+      "layout_checks": [
+        {
+          "layout_size": 7.5,
+          "layout_width": 127.0,
+          "output_size": 7.36805534362793,
+          "slot": 0.0,
+          "output_width": 129.2742732753419,
+          "wrapped_height": 57.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 30.0,
+          "expected_sdf_size": 30.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 8.5,
+          "layout_width": 147.0,
+          "output_size": 8.350462913513184,
+          "slot": 1.0,
+          "output_width": 147.59660784859005,
+          "wrapped_height": 66.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 34.0,
+          "expected_sdf_size": 34.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 10.25,
+          "layout_width": 174.0,
+          "output_size": 10.069676399230957,
+          "slot": 2.0,
+          "output_width": 175.08010487155715,
+          "wrapped_height": 81.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 41.0,
+          "expected_sdf_size": 41.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 15.5,
+          "layout_width": 267.0,
+          "output_size": 15.227314949035645,
+          "slot": 3.0,
+          "output_width": 269.7455207137573,
+          "wrapped_height": 160.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 62.0,
+          "expected_sdf_size": 62.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 20.5,
+          "layout_width": 353.0,
+          "output_size": 20.139352798461914,
+          "slot": 4.0,
+          "output_width": 357.2855628483521,
+          "wrapped_height": 318.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 82.0,
+          "expected_sdf_size": 82.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        },
+        {
+          "layout_size": 38.75,
+          "layout_width": 670.0,
+          "output_size": 38.06828689575195,
+          "slot": 5.0,
+          "output_width": 667.7474105838112,
+          "wrapped_height": 1000.0,
+          "local_surface_layout_consistent": true,
+          "sdf_size": 155.0,
+          "expected_sdf_size": 155.0,
+          "sdf_rendered": true,
+          "state_restored": true
+        }
+      ],
+      "surface_checks": {
+        "native_surface": [
+          127.0,
+          127.0,
+          127.0,
+          63
+        ],
+        "explicit_tint": [
+          127.0,
+          0.0,
+          0.0,
+          63
+        ],
+        "explicit_white": [
+          255.0,
+          255.0,
+          255.0,
+          255
+        ],
+        "premultiplied_edge": [
+          127.0,
+          127.0,
+          127.0,
+          127
+        ],
+        "composited_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "faded_edge": [
+          63.0,
+          63.0,
+          63.0,
+          255
+        ],
+        "restored_blend": [
+          5.0,
+          6.0,
+          5.0,
+          6.0
+        ],
+        "nested_edge": [
+          127.0,
+          127.0,
+          127.0,
+          255
+        ],
+        "custom_blend_fallback": true,
+        "custom_shader_fallback": true
+      },
+      "density_banks_after_panel": [
+        {
+          "density": 0.6666666666666666,
+          "fonts": [
+            null,
+            null,
+            {
+              "font": "@ref font(__newfont43)",
+              "scale": 1.499999965109477,
+              "baseline_shift": 2.500000314014706
+            },
+            {
+              "font": "@ref font(__newfont42)",
+              "scale": 1.500000046145533,
+              "baseline_shift": 1.99999935396254
+            },
+            {
+              "font": "@ref font(__newfont40)",
+              "scale": 1.499999965109477,
+              "baseline_shift": 4.000000628029412
+            },
+            {
+              "font": "@ref font(__newfont41)",
+              "scale": 1.4999999630835759,
+              "baseline_shift": 7.000001255158423
+            }
+          ],
+          "key": 683.0
+        },
+        {
+          "density": 0.9824074074074074,
+          "fonts": [
+            {
+              "font": "@ref font(__newfont46)",
+              "scale": 1.0179076635853692,
+              "baseline_shift": 0.8209233641463083
+            },
+            {
+              "font": "@ref font(__newfont48)",
+              "scale": 1.0179076403351037,
+              "baseline_shift": 1.8030159563138586
+            },
+            {
+              "font": "@ref font(__newfont50)",
+              "scale": 1.0179075864625415,
+              "baseline_shift": 1.749293789524419
+            },
+            {
+              "font": "@ref font(__newfont52)",
+              "scale": 1.017907625334933,
+              "baseline_shift": 2.641847493301338
+            },
+            {
+              "font": "@ref font(__newfont45)",
+              "scale": 1.0179075864625415,
+              "baseline_shift": 3.5164951655113796
+            },
+            {
+              "font": "@ref font(__newfont55)",
+              "scale": 1.017907638085078,
+              "baseline_shift": 7.104618095746098
+            }
+          ],
+          "key": 1006.0
+        }
+      ],
+      "panel_median_draw_us": {
+        "720": 336.0,
+        "1080": 346.5
+      },
+      "menu_ab": [
+        {
+          "sampling": "logical_size_font",
+          "samples": 60,
+          "median_frame_us": 16681.5,
+          "mean_frame_us": 16666.933333333334,
+          "median_draw_us": 8470.0,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "sampling": "output_size_font",
+          "samples": 60,
+          "median_frame_us": 16619.5,
+          "mean_frame_us": 16663.783333333333,
+          "median_draw_us": 8969.0,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "sampling": "logical_size_repeat",
+          "samples": 60,
+          "median_frame_us": 16703.0,
+          "mean_frame_us": 16667.283333333333,
+          "median_draw_us": 8819.5,
+          "font_allocations_during_samples": 0.0
+        },
+        {
+          "sampling": "output_size_repeat",
+          "samples": 60,
+          "median_frame_us": 16662.5,
+          "mean_frame_us": 16672.433333333334,
+          "median_draw_us": 8738.5,
+          "font_allocations_during_samples": 0.0
+        }
+      ],
+      "player_restore": "22 player files restored and SHA256-verified; no save resumed",
+      "screenshots": {
+        "720": "b6a064d616e8371b341615a5d01cd1f145f34b0d77e8dd58298536d39bc3aebe",
+        "1080": "d9f9ba2ea326f959e33d62444dff810504a39fa4deb1a082c11246d0e05f287a"
+      }
+    }
+  },
+  "limits": [
+    "No player save or NPC/PDA page was loaded. Fixed panels and the real menu do not constitute full game acceptance.",
+    "Small-size hinting changes advances; output/SDF copies can differ in width from layout fonts. All six local-surface samples reuse the same layout font for draw and measurement.",
+    "Window height is an estimate of GUI output density, not a general transform/viewport measurement. Screenshot dimensions and window client height differed in the 1080p window on this desktop.",
+    "Menu timing includes frame synchronization/news content and is not a GPU-only benchmark or evidence of universal speedup.",
+    "Glyph sizes differ between historical large-font samples and native-font output. Area-reference errors are not a quality ranking of different hinting grids.",
+    "World resolution scaling, all custom matrices, surfaces, languages, local animations and other mods are not exhaustively tested."
+  ],
+  "native_file_font_parameters": {
+    "source_result_sha256": "6e92bfbe30a247d922cda0f0bdbd50be7ee8a58825a1b1c3f139f1d48db60a7d",
+    "rows": [
+      {
+        "slot": 0.0,
+        "requested": 8.25,
+        "actual": 8.25,
+        "width": 136.0,
+        "height": 16.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 0.0,
+        "requested": 8.0,
+        "actual": 8.0,
+        "width": 133.0,
+        "height": 15.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 0.0,
+        "requested": 9.0,
+        "actual": 9.0,
+        "width": 155.0,
+        "height": 17.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 0.0,
+        "requested": 5.5,
+        "actual": 5.5,
+        "width": 89.0,
+        "height": 11.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 1.0,
+        "requested": 9.5,
+        "actual": 9.5,
+        "width": 160.0,
+        "height": 18.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 1.0,
+        "requested": 9.0,
+        "actual": 9.0,
+        "width": 155.0,
+        "height": 17.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 1.0,
+        "requested": 10.0,
+        "actual": 10.0,
+        "width": 162.0,
+        "height": 19.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 1.0,
+        "requested": 6.333333333333333,
+        "actual": 6.333333492279053,
+        "width": 108.0,
+        "height": 12.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 2.0,
+        "requested": 11.25,
+        "actual": 11.25,
+        "width": 183.0,
+        "height": 22.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 2.0,
+        "requested": 11.0,
+        "actual": 11.0,
+        "width": 183.0,
+        "height": 21.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 2.0,
+        "requested": 12.0,
+        "actual": 12.0,
+        "width": 204.0,
+        "height": 23.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 2.0,
+        "requested": 7.5,
+        "actual": 7.5,
+        "width": 130.0,
+        "height": 14.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 3.0,
+        "requested": 17.0,
+        "actual": 17.0,
+        "width": 290.0,
+        "height": 33.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 3.0,
+        "requested": 17.0,
+        "actual": 17.0,
+        "width": 290.0,
+        "height": 33.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 3.0,
+        "requested": 17.0,
+        "actual": 17.0,
+        "width": 290.0,
+        "height": 33.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 3.0,
+        "requested": 11.333333333333334,
+        "actual": 11.333333015441895,
+        "width": 183.0,
+        "height": 22.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 4.0,
+        "requested": 22.75,
+        "actual": 22.75,
+        "width": 382.0,
+        "height": 44.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 4.0,
+        "requested": 22.0,
+        "actual": 22.0,
+        "width": 363.0,
+        "height": 42.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 4.0,
+        "requested": 23.0,
+        "actual": 23.0,
+        "width": 385.0,
+        "height": 44.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 4.0,
+        "requested": 15.166666666666666,
+        "actual": 15.166666984558105,
+        "width": 252.0,
+        "height": 29.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 5.0,
+        "requested": 42.75,
+        "actual": 42.75,
+        "width": 719.0,
+        "height": 83.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 5.0,
+        "requested": 42.0,
+        "actual": 42.0,
+        "width": 701.0,
+        "height": 81.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 5.0,
+        "requested": 43.0,
+        "actual": 43.0,
+        "width": 721.0,
+        "height": 83.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      },
+      {
+        "slot": 5.0,
+        "requested": 28.5,
+        "actual": 28.5,
+        "width": 476.0,
+        "height": 55.0,
+        "ascender": 0.0,
+        "ascenderOffset": 0.0
+      }
+    ]
+  },
+  "verification": {
+    "python_tests": {
+      "passed": true,
+      "count": 55
+    },
+    "runtime_mock_checks": {
+      "passed": true,
+      "count": 40
+    },
+    "gmloader": {
+      "passed": true,
+      "cases": [
+        {
+          "name": "standard",
+          "verified": {
+            "verified": true,
+            "mode": "serialized_output",
+            "required_helpers": [
+              "gml_Script_bf_try_draw_sdf",
+              "gml_Script_bf_try_draw_ui_outline",
+              "gml_Script_bf_draw_text_ext_transformed_color",
+              "gml_Script_bf_ui_surface_begin",
+              "gml_Script_bf_ui_surface_draw",
+              "gml_Script_bf_font_add",
+              "gml_Script_bf_bitmap_font",
+              "gml_Script_bf_release_bitmap_fonts"
+            ],
+            "sdf_dispatches": 2,
+            "outline_roots": [
+              "gml_GlobalScript_scr_draw_text_outlined",
+              "gml_GlobalScript_scr_draw_text_outlined_ext",
+              "gml_Object_obj_npc_draw_text_Draw_0",
+              "gml_Object_obj_extraction_point_Draw_64",
+              "gml_GlobalScript_class_ui_text",
+              "gml_GlobalScript_class_ui_text_action"
+            ],
+            "scroll_surface_root": "gml_GlobalScript_uiClassScrollBox",
+            "bitmap_font_builders": [
+              "gml_GlobalScript_gamedata_build_languages",
+              "gml_GlobalScript_scr_languages"
+            ],
+            "font_shaders": [
+              "shd_better_fonts_outline"
+            ],
+            "wrote_game_data": false
+          },
+          "output_sha256": "d2f8b0def34958e2690bcbfc778eb13cd72dc4041f731796ec285390ee10e550"
+        },
+        {
+          "name": "color-alias",
+          "verified": {
+            "verified": true,
+            "mode": "serialized_output",
+            "required_helpers": [
+              "gml_Script_bf_try_draw_sdf",
+              "gml_Script_bf_try_draw_ui_outline",
+              "gml_Script_bf_draw_text_ext_transformed_color",
+              "gml_Script_bf_ui_surface_begin",
+              "gml_Script_bf_ui_surface_draw",
+              "gml_Script_bf_font_add",
+              "gml_Script_bf_bitmap_font",
+              "gml_Script_bf_release_bitmap_fonts"
+            ],
+            "sdf_dispatches": 2,
+            "outline_roots": [
+              "gml_GlobalScript_scr_draw_text_outlined",
+              "gml_GlobalScript_scr_draw_text_outlined_ext",
+              "gml_Object_obj_npc_draw_text_Draw_0",
+              "gml_Object_obj_extraction_point_Draw_64",
+              "gml_GlobalScript_class_ui_text",
+              "gml_GlobalScript_class_ui_text_action"
+            ],
+            "scroll_surface_root": "gml_GlobalScript_uiClassScrollBox",
+            "bitmap_font_builders": [
+              "gml_GlobalScript_gamedata_build_languages",
+              "gml_GlobalScript_scr_languages"
+            ],
+            "font_shaders": [
+              "shd_better_fonts_outline"
+            ],
+            "wrote_game_data": false
+          },
+          "output_sha256": "e2614d06d0728b7797219a41d64e496abd9782378bc61198f4a2df929ad189e2"
+        }
+      ]
+    },
+    "installed": {
+      "files": 6,
+      "recompiled": true,
+      "game_launched": false,
+      "readback": {
+        "verified": true,
+        "mode": "serialized_output",
+        "required_helpers": [
+          "gml_Script_bf_try_draw_sdf",
+          "gml_Script_bf_try_draw_ui_outline",
+          "gml_Script_bf_draw_text_ext_transformed_color",
+          "gml_Script_bf_ui_surface_begin",
+          "gml_Script_bf_ui_surface_draw",
+          "gml_Script_bf_font_add",
+          "gml_Script_bf_bitmap_font",
+          "gml_Script_bf_release_bitmap_fonts"
+        ],
+        "sdf_dispatches": 2,
+        "outline_roots": [
+          "gml_GlobalScript_scr_draw_text_outlined",
+          "gml_GlobalScript_scr_draw_text_outlined_ext",
+          "gml_Object_obj_npc_draw_text_Draw_0",
+          "gml_Object_obj_extraction_point_Draw_64",
+          "gml_GlobalScript_class_ui_text",
+          "gml_GlobalScript_class_ui_text_action"
+        ],
+        "scroll_surface_root": "gml_GlobalScript_uiClassScrollBox",
+        "bitmap_font_builders": [
+          "gml_GlobalScript_gamedata_build_languages",
+          "gml_GlobalScript_scr_languages"
+        ],
+        "font_shaders": [
+          "shd_better_fonts_outline"
+        ],
+        "wrote_game_data": false
+      }
+    },
+    "outline_bin_sha256": "74f3e1ba818844d47f90468ff3c764dce453916accce184ae48337ce77da37cc",
+    "no_bitmap_bin": true
+  }
+}

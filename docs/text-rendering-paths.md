@@ -81,17 +81,17 @@ surface_height = round(height × settings_get("resolution scaling"))
 
 ## 无衬线文字的锐利感
 
-用户观察到地堡 NPC 名称改用 SDF 后明显柔和，而主菜单和 NPC 接任务正文在全量 SDF 实验中仍显锐利。以下区分静态事实、公式推导和待实测原因；**没有在用户测试中的游戏上采集 GPU 状态或做画质 A/B，也没有将 PDA 任务详情视为已复现页面。** 当前普通文字已经恢复 bitmap，不能拿当前主菜单截图作为历史全量 SDF 的对照。
+用户观察到地堡 NPC 名称改用 SDF 后明显柔和，而主菜单和 NPC 接任务正文在全量 SDF 实验中仍显锐利。普通正文目前按目标密度选择原生字号 bitmap，基础滚动框成对修正透明合成。下述原版静态事实、公式和受控运行验证分别标注来源；没有在用户试玩中的游戏上取证，也未将 PDA 任务详情视为已复现页面。当前 bitmap 截图不能作为历史全量 SDF 的对照。
 
 ### 建字形抗锯齿与缩放过滤是两回事
 
 对固定原版的 3,284 个根 CODE 和项目标志做了只读检查：`GEN8.Interpolate` 与 `OPTN.InterpolatePixels` 均关闭。直接调用扫描没有找到开启线性过滤的游戏代码；`uiClassVideo` 唯一的直接过滤设置是未启用的 YUV 分支中的 `gpu_set_texfilter(false)`。脚本接口表中保存的 API 引用不是执行这些 API 的证据。详见 [静态采样审计](../research/evidence/text-sampling-static-2026-12-05.json)。其他 mod、动态调用和 runner 状态仍可能改变具体绘制时的设置。
 
-原版建字体还关闭了字形 AA。BetterFonts 已开启字形 AA，但普通 [bitmap wrapper](../src/runtime.gml) 没有临时开启线性过滤；SDF wrapper 则在绘制时开启、结束后恢复。两者必须分别检查：[建字形 AA](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_add_enable_aa.htm) 决定字体纹理中的边缘灰阶，[纹理过滤](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/GPU_Control/gpu_set_texfilter.htm) 决定缩放时如何取样。
+原版建字体还关闭了字形 AA。修复前 BetterFonts 已开启字形 AA，但普通 bitmap wrapper 继承原过滤状态；SDF wrapper 则在绘制时开启线性过滤、结束后恢复。两者必须分别检查：[建字形 AA](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_add_enable_aa.htm) 决定字体纹理中的边缘灰阶，[纹理过滤](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/GPU_Control/gpu_set_texfilter.htm) 决定缩放时如何取样。
 
-因此“四倍字号 + 0.25 缩放”只保证提供更细的字形纹理，**并不自动执行超采样平均**。最近邻缩小会跳过源纹素，已有的 AA 边缘也可能被跳过。线性过滤改善相邻纹素间的插值，但一次双线性采样同样不等于对整个缩小 footprint 求面积平均。这是当前 bitmap 正文的明确风险，不能用于解释已经在线性过滤下直接绘制的历史 SDF 主菜单。
+因此“四倍字号 + 0.25 缩放”只保证提供更细的字形纹理，**并不自动执行超采样平均**。最近邻缩小会跳过源纹素，已有的 AA 边缘也可能被跳过。线性过滤改善相邻纹素间的插值，但一次双线性采样同样不等于对整个缩小 footprint 求面积平均。这解释修复前 bitmap 正文的采样风险，不能用于解释已经在线性过滤下直接绘制的历史 SDF 主菜单。
 
-假定 16:9 GUI 铺满同尺寸输出、文字局部缩放为 1，当前 `font_scale=0.25`：
+以下解释先前四倍方案的风险：假定 16:9 GUI 铺满同尺寸输出、文字局部缩放为 1，旧版 `font_scale=0.25`：
 
 | 路径 | 720p 字形纹素到输出的倍率 | 1080p 倍率 | 含义 |
 | --- | ---: | ---: | --- |
@@ -109,7 +109,7 @@ SDF 改为等距离阈值外扩，保留横纵逻辑半径，同时改变了转�
 
 ### 任务滚动框会再次损伤半透明边缘
 
-`npc_right_quest.ui` 的正文由 `UiScrollBoxQuests` 承载。该类只覆写 Step，继承 `uiClassScrollBox` 的 Draw：
+`npc_right_quest.ui` 的正文由 `UiScrollBoxQuests` 承载。原版该类只覆写 Step，继承 `uiClassScrollBox` 的 Draw：
 
 ```gml
 surface_set_target(__surface);
@@ -119,7 +119,7 @@ surface_reset_target();
 draw_surface(__surface, __drawLeft, __drawTop);
 ```
 
-这一段没有设置分别处理 RGB/alpha 的混合方式，也没有为最终 `draw_surface` 开启过滤。SDF wrapper 自己恢复过滤后，后续合成仍使用进入它之前的状态。
+原版这一段没有设置分别处理 RGB/alpha 的混合方式，也没有为最终 `draw_surface` 开启过滤。SDF wrapper 自己恢复过滤后，后续合成仍使用进入它之前的状态。
 
 按 GameMaker 默认 `bm_normal`，一枚不与其他图元重叠、颜色为白色且覆盖率为 `a` 的边缘像素，写入透明黑 surface 后得到 `RGB=a、alpha=a²`，再以默认方式画到黑色背景，白色贡献变为 `a³`。例如 `a=0.5`，直接画应贡献 0.5，经过这条路径只贡献 0.125；不透明内部 `a=1` 不变。边缘灰阶被压暗，外观会更细、更硬。此处是默认状态下的公式推导，不是对真实任务页像素的测量；重叠、背景和透明度会改变具体数值。[官方 surface 文档](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/Surfaces.htm)明确说明了 alpha 平方，完整推导与预乘方案见 [混合指南](https://manual.gamemaker.io/monthly/en/Additional_Information/Guide_To_Using_Blendmodes.htm)。
 
@@ -133,13 +133,17 @@ draw_surface(__surface, __drawLeft, __drawTop);
 
 因此目前可以确认描边几何、缩小倍率与任务 surface 混合的差异，**尚不能把历史主菜单 SDF 的观感归结为单一故障**。小字的实际输出尺寸、取样相位和当前 AA 曲线需要同字号对照；SDF 并不保证所有 UI 正文都比已有的 AA bitmap 更柔和。增大 SDF 字形缓存页只处理持续重建的性能问题，不改变这些采样或混合步骤。
 
-### 下一次受控实验
+### 当前修复与受控验证
 
-优先比较同一字体、同一屏幕墨迹尺寸、同一位置的 bitmap 最近邻 / bitmap 线性 / SDF，不混入不同描边、字号或布局变化。分别测主菜单直接绘制与 NPC 任务滚动框，记录有效字体、SDF 成功/回退、sampler、RGB/alpha blend factors、目标 surface/viewport、GUI 和输出尺寸，在 720p 与 1080p 做像素对照。
+普通正文取消默认四倍建字形：布局字体使用原生逻辑字号，绘制时根据高分辨率 GUI 输出或局部 surface 选择字号，并开启线性过滤。这样让原生栅格化产生所需边缘覆盖率，避免先制造强缩小再补偿采样。没有额外的 bitmap shader 或文字画布。270p/HUD 与世界路径保留稳定高分辨率字形，SDF 描边单独使用理想字号的四倍源和 0.25 缩放。算法与缓存边界见 [原生字号正文](font-patching-and-rendering.md#原生字号正文)。
 
-任务框再单独比较原合成与成对的预乘 alpha 流程：写入时 `gpu_set_blendmode_ext_sepalpha(bm_src_alpha,bm_inv_src_alpha,bm_one,bm_inv_src_alpha)`，合成时 `gpu_set_blendmode_ext(bm_one,bm_inv_src_alpha)`，并恢复所有调用者状态。仅改写入的 alpha 或仅改合成一端都不是完整修复；嵌套 surface、子控件自定义 shader/混合、父层透明度也要纳入验证。需要缩放时，再独立测试文字 surface 的线性过滤。直接主菜单则独立对照 AA ramp，不能靠修滚动框解决。
+基础滚动框成对采用预乘 alpha 写入/合成，包括整体透明度和嵌套状态恢复。runner 像素读回确认半覆盖边缘在中间目标保留 alpha `127/255`，合成到黑底仍贡献 `127/255`，半透明整体淡出贡献 `63/255`，嵌套仍为 `127/255`。自定义 shader 和非标准混合保留原路径。
 
-这些是研究实验方向，尚未写入生产渲染器。不应开启全局纹理过滤而影响像素美术，也不应为验证画质重新全面启用 SDF。静态审计的复现命令见 [只读工具](../research/tools/inspect_text_sampling.ps1)；它不启动游戏，不读写玩家文件。
+当前中英文探针完成 720p/1080p 固定正文、六档局部 surface 的布局一致性及 SDF 原生调用/状态检查。真实菜单各作四阶段共 240 帧对照，预热后没有持续字体分配。A/B 分别为逻辑字号字体与输出密度字号字体，都使用原生默认 shader；不再是 bitmap shader 与线性过滤之间的比较。记录见 [原生正文证据](../research/evidence/native-bitmap-rendering-2026-12-05.json)。
+
+小字号 hinting 会改变字宽；同一文本不同源字号的像素差不是画质评分。任务滚动框在本机规则下使用同一布局字体测量和绘制，其他倍率和描边可能有轻微宽度差。真实 NPC 完整任务页、PDA、所有 surface 子类和其他 mod 的矩阵/绘制仍需现场验收，不能把固定对照板当作这些页面已通过。
+
+复现先构建当前包，运行 [采样探针](../research/tools/run_text_sampling_probe.py)，指定仓库外游戏副本与独立输出目录；它不加载存档，结束后按 SHA256 恢复玩家文件，再由 [分析工具](../research/tools/analyze_text_sampling.py)读取输出。对照板左/中列为旧四倍字形的最近邻/线性采样，右列为当前原生字号方案；原版静态审计由 [只读工具](../research/tools/inspect_text_sampling.ps1)完成。
 
 ## 扫描范围
 

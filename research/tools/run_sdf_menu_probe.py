@@ -28,14 +28,15 @@ def instrument(source: str, language: str, all_text_sdf: bool = False) -> str:
     global.bf_perf = { frame: 0, page: 0, rows: [], creates: [], draws: 0, draw_us: 0,
         counts: array_create(6, 0), times: array_create(6, 0), gui1920: 0, gui480: 0,
         start: 0, language: """ + json.dumps(language) + " };")
-    replace("font_texture_page_size = max(_old_page_size, _page_size);", """font_texture_page_size = max(_old_page_size,
+    replace("font_texture_page_size = max(_old_page_size, _page_size);\n    _font = font_add", """font_texture_page_size = max(_old_page_size,
         (global.bf_perf.page < 0) ? _page_size : global.bf_perf.page);
     var _effective_page = font_texture_page_size;
-    var _create_start = get_timer();""")
+    var _create_start = get_timer();
+    _font = font_add""")
     replace("global.better_fonts_outline_fonts[_slot] = _font;", """array_push(global.bf_perf.creates, {
         frame: global.bf_perf.frame, slot: _slot, original_limit: _old_page_size,
         page: _effective_page, creation_us: get_timer() - _create_start,
-        size: _bf.font_raster_sizes[_slot]});
+        size: _raster_size});
     global.better_fonts_outline_fonts[_slot] = _font;""")
     replace("var _slot = bf_text_slot();\n    if (_slot < 0 || _xscale", """var _perf_start = get_timer();
     var _slot = bf_text_slot();

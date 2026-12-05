@@ -22,9 +22,15 @@ class PackageTests(unittest.TestCase):
         with patch("generate_font_config.load_font_metrics",
                    side_effect=[evidence["reference"], evidence["custom"]]):
             result = calculate_profile(Path("."), reference, Path("font.ttf"), "test", "font.ttf")
-        self.assertEqual(result["font_raster_sizes"], [33, 38, 46, 68, 91, 172])
+        expected = [8.240937411840427, 9.508773936738955, 11.410528724086747,
+                    17.115793086130118, 22.821057448173498, 43.106441846549956]
+        for actual, ideal in zip(result["font_sizes"], expected):
+            self.assertAlmostEqual(actual, ideal, places=12)
+        self.assertNotIn("font_raster_sizes", result)
+        self.assertNotIn("font_scale", result)
+        build.validate(result)
         self.assertEqual([v["baseline_shift"] for v in result["font_vertical"]],
-                         [-2, -1.75, -2, -3.5, -4.25, -8.75])
+                         [-2, -2, -2, -4, -5, -9])
         self.assertEqual([v["line_height"] for v in result["font_vertical"]], [19, 22, 27, 40, 53, 100])
 
     def test_sources_are_copied_and_missing_assets_preserve_previous_build(self):
@@ -62,9 +68,11 @@ class PackageTests(unittest.TestCase):
                         build.build(game, output)
                 self.assertEqual(archive.read_bytes(), first_archive)
                 self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
-                with patch("build.compile_outline", side_effect=ValueError("shader compile failed")):
-                    with self.assertRaisesRegex(ValueError, "shader compile failed"):
-                        build.build(game, output)
+                for compiler in ("compile_outline",):
+                    with self.subTest(compiler=compiler), patch("build." + compiler,
+                            side_effect=ValueError("shader compile failed")):
+                        with self.assertRaisesRegex(ValueError, "shader compile failed"):
+                            build.build(game, output)
                 self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
                 self.assertEqual((output / "mods/BetterFonts/outline.bin").read_bytes(), b"test shader")
                 self.assertEqual(archive.read_bytes(), first_archive)
@@ -75,6 +83,7 @@ class PackageTests(unittest.TestCase):
                              source_before["runtime.gml"])
             self.assertFalse((output / "mods/BetterFonts/config.json").exists())
             self.assertEqual((output / "mods/BetterFonts/outline.bin").read_bytes(), b"test shader")
+            self.assertFalse((output / "mods/BetterFonts/bitmap.bin").exists())
             generated = output / "mods/BetterFonts/font-config.json"
             previous = generated.read_bytes()
             with patch("build.cached_font", side_effect=ValueError("missing font")):

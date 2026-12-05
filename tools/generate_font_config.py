@@ -19,7 +19,6 @@ try:
         estimate_size,
         estimate_vertical_layout,
         load_font_metrics,
-        quantize_raster_size,
     )
 except ImportError as error:
     raise SystemExit(
@@ -39,12 +38,6 @@ def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
         for size in reference_config["font_sizes"]
     ]
     logical_sizes = [estimate["continuous_size"] for estimate in estimates]
-    raster_sizes = [
-        quantize_raster_size(size, 4.0)
-        for size in logical_sizes
-    ]
-    rendered_sizes = [size / 4.0 for size in raster_sizes]
-    scales = [0.25] * len(logical_sizes)
     offsets = [
         estimate_offset(
             reference_metrics,
@@ -55,15 +48,15 @@ def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
             "reference",
         )
         for reference_size, logical_size, old_offset in zip(
-            reference_config["font_sizes"], rendered_sizes, reference_config["font_offset"]
+            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"]
         )
     ]
 
     vertical = [
         estimate_vertical_layout(reference_metrics, custom_metrics, reference_size,
-                                 raster_size, scale, offset, 96.0)
-        for reference_size, raster_size, scale, offset in zip(
-            reference_config["font_sizes"], raster_sizes, scales, reference_config["font_offset"])
+                                 logical_size, 1.0, offset, 96.0)
+        for reference_size, logical_size, offset in zip(
+            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"])
     ]
     for offset, layout in zip(offsets, vertical):
         offset["linebreak_height"] = layout.pop("linebreak_height")
@@ -72,10 +65,9 @@ def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
         "language_id": language_id,
         "font": font_path,
         "font_sizes": logical_sizes,
-        "font_raster_sizes": raster_sizes,
-        "font_scale": scales,
         "font_offset": offsets,
         "font_vertical": vertical,
+        "font_ascent": custom_metrics["vertical"]["ascent"] * 96 / 72 / custom_metrics["units_per_em"],
         "antialias": True,
         "metrics": script,
     }
@@ -124,8 +116,6 @@ def main() -> None:
     args.output.write_text(format_json(config), encoding="utf-8")
     print(f"Wrote {args.output}")
     print(f"Logical sizes: {config['font_sizes']}")
-    print(f"Raster sizes:  {config['font_raster_sizes']}")
-    print(f"Scale:         {config['font_scale']}")
 
 
 if __name__ == "__main__":

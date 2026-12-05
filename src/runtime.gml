@@ -3,6 +3,7 @@ function bf_initialize(_profiles) {
     global.better_fonts_profiles = _profiles;
     global.better_fonts_matches = {};
     global.better_fonts_outline_fonts = array_create(6, -1);
+    global.better_fonts_bitmap_banks = [];
 }
 
 function bf_settings() {
@@ -62,6 +63,7 @@ function bf_log(_message) {
 }
 
 function bf_report_fonts() {
+    bf_release_bitmap_fonts();
     bf_release_outline_fonts();
     var _bf = bf_settings();
     if (is_undefined(_bf)) return;
@@ -75,8 +77,74 @@ function bf_report_fonts() {
     }
     bf_log("built " + json_stringify({language: _language, target: _bf.language_id,
         path: _entry.font, file_exists: file_exists(_entry.font),
-        logical_sizes: _bf.font_sizes, raster_sizes: _bf.font_raster_sizes,
-        scales: _bf.font_scale, vertical: _bf.font_vertical, fonts: _fonts}));
+        sizes: _bf.font_sizes, vertical: _bf.font_vertical, fonts: _fonts}));
+}
+
+function bf_release_bitmap_bank(_bank) {
+    for (var _i = 0; _i < array_length(_bank.fonts); _i++) {
+        var _entry = _bank.fonts[_i];
+        if (!is_undefined(_entry) && font_exists(_entry.font)) font_delete(_entry.font);
+    }
+}
+
+function bf_release_bitmap_fonts() {
+    var _banks = global.better_fonts_bitmap_banks;
+    for (var _i = 0; _i < array_length(_banks); _i++) bf_release_bitmap_bank(_banks[_i]);
+    global.better_fonts_bitmap_banks = [];
+}
+
+// Native-sized fonts for high-resolution GUI and local UI surfaces. Stable 4x
+// rasterization for 270p HUD/world text avoids rebuilding fonts during zooms.
+function bf_bitmap_density() {
+    var _target = surface_get_target();
+    if (_target != -1 && _target != application_surface) return 1;
+    if (event_type == ev_draw && (event_number == 64 || event_number == 74 || event_number == 75)) {
+        var _gui_height = display_get_gui_height();
+        if (_gui_height > 270) return window_get_height() / _gui_height;
+    }
+    return 4;
+}
+
+function bf_bitmap_font(_slot, _xscale, _yscale) {
+    var _bf = bf_settings();
+    var _layout = _bf.font_vertical[_slot];
+    var _density = bf_bitmap_density() * max(abs(_xscale), abs(_yscale));
+    var _key = round(_density * 1024);
+    var _fallback = {font: draw_get_font(), scale: 1,
+        baseline_shift: _layout.baseline_shift};
+    if (_density <= 0 || _key == 1024) return _fallback;
+    var _banks = global.better_fonts_bitmap_banks;
+    var _bank = undefined;
+    for (var _i = 0; _i < array_length(_banks); _i++) {
+        var _candidate = _banks[_i];
+        if (_candidate.key == _key) { _bank = _candidate; break; }
+    }
+    if (is_undefined(_bank)) {
+        if (array_length(_banks) >= 4) {
+            bf_release_bitmap_bank(_banks[0]);
+            array_delete(_banks, 0, 1);
+        }
+        _bank = {key: _key, density: _density, fonts: array_create(6, undefined)};
+        array_push(_banks, _bank);
+        global.better_fonts_bitmap_banks = _banks;
+    }
+    var _entry = _bank.fonts[_slot];
+    if (!is_undefined(_entry) && font_exists(_entry.font)) return _entry;
+    var _size = _bf.font_sizes[_slot] * _density;
+    var _aa = font_add_get_enable_aa();
+    font_add_enable_aa(true);
+    var _font = bf_font_add(_bf.font, _size, false, false, 32, 9467);
+    font_add_enable_aa(_aa);
+    if (_font == -1 || !font_exists(_font)) return _fallback;
+    // Use the runner's actual (float) size when compensating the native baseline.
+    var _actual = font_get_size(_font);
+    var _scale = _bf.font_sizes[_slot] / _actual;
+    var _baseline = _layout.baseline_shift
+        + ceil(_bf.font_ascent * _bf.font_sizes[_slot]);
+    _entry = {font: _font, scale: _scale,
+        baseline_shift: _baseline - ceil(_bf.font_ascent * _actual) * _scale};
+    _bank.fonts[_slot] = _entry;
+    return _entry;
 }
 
 function bf_apply_font_config() {
@@ -102,11 +170,11 @@ function bf_apply_language_config(_languages, _language, _bf) {
     // Compare values, not struct/array identity. Invalidate the build cache only
     // when this entry changes; the original builder owns font_delete/font_add.
     var _changed = (_entry.font != _bf.font)
-        || (json_stringify(_entry.font_sizes) != json_stringify(_bf.font_raster_sizes))
+        || (json_stringify(_entry.font_sizes) != json_stringify(_bf.font_sizes))
         || (json_stringify(_entry.font_offset) != json_stringify(_bf.font_offset));
     if (_changed) {
         _entry.font = _bf.font;
-        _entry.font_sizes = _bf.font_raster_sizes;
+        _entry.font_sizes = _bf.font_sizes;
         _entry.font_offset = _bf.font_offset;
         global.languages_last_compiled = "";
         bf_log("configured " + _language + " via " + _bf.language_id + " -> " + _bf.font);
@@ -116,6 +184,51 @@ function bf_apply_language_config(_languages, _language, _bf) {
 function bf_antialias() {
     var _bf = bf_settings();
     return !is_undefined(_bf) && _bf.antialias;
+}
+
+function bf_font_add(_name, _size, _bold, _italic, _first, _last) {
+    var _old_page_size = font_texture_page_size;
+    var _bf = bf_settings();
+    if (!is_undefined(_bf) && _bf.antialias && _name == _bf.font) {
+        // Large bitmap glyphs also need room for a UI page's CJK working set.
+        // Avoid regenerating the page's glyph working set on every draw.
+        var _page_size = 1024;
+        while (_page_size < _size * 16 && _page_size < 4096) _page_size *= 2;
+        font_texture_page_size = max(_old_page_size, _page_size);
+    }
+    var _font = font_add(_name, _size, _bold, _italic, _first, _last);
+    font_texture_page_size = _old_page_size;
+    return _font;
+}
+
+// Scrollbox children output straight alpha. Accumulate them into a premultiplied
+// surface, then composite without multiplying their RGB by coverage a second time.
+// The same write mode is accepted for nested scrollboxes.
+function bf_ui_surface_begin() {
+    if (!bf_antialias() || shader_current() != -1 || !gpu_get_blendenable()) return undefined;
+    var _blend = gpu_get_blendmode_ext_sepalpha();
+    if (_blend[0] != bm_src_alpha || _blend[1] != bm_inv_src_alpha
+        || (_blend[2] != bm_src_alpha && _blend[2] != bm_one)
+        || _blend[3] != bm_inv_src_alpha) return undefined;
+    var _state = {blend: _blend, filter: gpu_get_texfilter()};
+    gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
+    return _state;
+}
+
+function bf_ui_surface_draw(_surface, _x, _y, _state) {
+    if (is_undefined(_state)) {
+        draw_surface(_surface, _x, _y);
+        return;
+    }
+    gpu_set_blendmode_ext_sepalpha(bm_one, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
+    gpu_set_texfilter(true);
+    // Native draw_surface ignores draw colour but applies draw alpha. For PMA,
+    // apply that opacity to both RGB and alpha, including nested/animated content.
+    var _alpha = draw_get_alpha();
+    var _tint = make_color_rgb(255 * _alpha, 255 * _alpha, 255 * _alpha);
+    draw_surface_ext(_surface, _x, _y, 1, 1, 0, _tint, _alpha);
+    gpu_set_texfilter(_state.filter);
+    gpu_set_blendmode_ext_sepalpha(_state.blend);
 }
 
 // Resolve direct font selections and restore language font offsets.
@@ -180,23 +293,18 @@ function bf_text_slot() {
     return bf_font_index(draw_get_font());
 }
 
-function bf_text_scale() {
-    var _slot = bf_text_slot();
-    return (_slot < 0) ? 1 : bf_settings().font_scale[_slot];
-}
-
 function bf_text_extent(_value, _scale) {
     return (_value < 0) ? _value : _value / _scale;
 }
 
 function bf_text_sep(_sep, _slot) {
     var _bf = bf_settings();
-    return ((_sep < 0) ? _bf.font_vertical[_slot].line_height : _sep)
-        / _bf.font_scale[_slot];
+    return (_sep < 0) ? _bf.font_vertical[_slot].line_height : _sep;
 }
 
 // Only outlined text uses these SDF handles. Language-owned bitmap fonts
-// draw ordinary text, measure layout and provide unsupported-shader fallback.
+// measure layout and provide unsupported-shader fallback. Ordinary text may
+// select a native-sized bitmap copy for the current output density.
 // Discard lazy copies whenever the language builder completes.
 function bf_release_outline_fonts() {
     for (var _i = 0; _i < array_length(global.better_fonts_outline_fonts); _i++) {
@@ -210,6 +318,7 @@ function bf_outline_font(_slot) {
     var _font = global.better_fonts_outline_fonts[_slot];
     if (_font != -1 && font_exists(_font)) return _font;
     var _bf = bf_settings();
+    var _raster_size = _bf.font_sizes[_slot] * 4;
     var _aa = font_add_get_enable_aa();
     font_add_enable_aa(_bf.antialias);
     // SDF cache misses regenerate expensive distance fields. The default 1024
@@ -217,10 +326,10 @@ function bf_outline_font(_slot) {
     // Budget a power-of-two page by raster size, without changing GUI/layout.
     var _old_page_size = font_texture_page_size;
     var _page_size = 1024;
-    while (_page_size < _bf.font_raster_sizes[_slot] * 16 && _page_size < 4096)
+    while (_page_size < _raster_size * 16 && _page_size < 4096)
         _page_size *= 2;
     font_texture_page_size = max(_old_page_size, _page_size);
-    _font = font_add(_bf.font, _bf.font_raster_sizes[_slot], false, false, 32, 9467);
+    _font = font_add(_bf.font, _raster_size, false, false, 32, 9467);
     font_texture_page_size = _old_page_size;
     font_add_enable_aa(_aa);
     if (_font == -1 || !font_exists(_font)) return -1;
@@ -240,7 +349,7 @@ function bf_try_draw_sdf(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
     // Preserve custom caller shaders (including their clipping/color behavior).
     if (shader_current() != -1) return false;
     var _bf = bf_settings();
-    var _scale = _bf.font_scale[_slot];
+    var _scale = 0.25;
     var _distance = abs(_radius / (_xscale * _scale));
     // Leave space for the antialiased edge; unsupported radii use the original.
     if (_distance > 31) return false;
@@ -264,9 +373,11 @@ function bf_try_draw_sdf(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
     shader_set_uniform_f(_u_distance,
         _distance, font_get_sdf_spread(_font), 0, 0);
     draw_set_font(_font);
-    var _shift = _bf.font_vertical[_slot].baseline_shift * _yscale;
+    var _baseline = _bf.font_vertical[_slot].baseline_shift
+        + ceil(_bf.font_ascent * _bf.font_sizes[_slot]);
+    var _shift = (_baseline - ceil(_bf.font_ascent * _bf.font_sizes[_slot] * 4) * _scale) * _yscale;
     draw_text_ext_transformed_color(_x + _shift * dsin(_angle), _y + _shift * dcos(_angle),
-        _text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale),
+        _text, bf_text_sep(_sep, _slot) * 4, bf_text_extent(_width, _scale),
         _xscale * _scale, _yscale * _scale, _angle, _c1, _c2, _c3, _c4, _alpha);
     draw_set_font(_oldfont);
     shader_reset();
@@ -303,12 +414,21 @@ function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,
         return;
     }
     var _bf = bf_settings();
-    var _scale = _bf.font_scale[_slot];
     var _layout = _bf.font_vertical[_slot];
-    var _shift = _layout.baseline_shift * _yscale;
+    var _filter = gpu_get_texfilter();
+    var _sample = _bf.antialias && shader_current() == -1;
+    var _oldfont = draw_get_font();
+    var _render = _sample ? bf_bitmap_font(_slot, _xscale, _yscale)
+        : {font: _oldfont, scale: 1, baseline_shift: _layout.baseline_shift};
+    var _scale = _render.scale;
+    var _shift = _render.baseline_shift * _yscale;
+    if (_sample) gpu_set_texfilter(true);
+    draw_set_font(_render.font);
     draw_text_ext_transformed_color(_x + _shift * dsin(_angle), _y + _shift * dcos(_angle),
-        _text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale),
+        _text, ((_sep < 0) ? _layout.line_height : _sep) / _scale, bf_text_extent(_width, _scale),
         _xscale * _scale, _yscale * _scale, _angle, _c1, _c2, _c3, _c4, _alpha);
+    draw_set_font(_oldfont);
+    gpu_set_texfilter(_filter);
 }
 
 function bf_draw_text(_x, _y, _text) {
@@ -373,14 +493,13 @@ function bf_draw_text_ext_transformed(_x, _y, _text, _sep, _width,
 }
 
 function bf_string_width(_text) {
-    return string_width(_text) * bf_text_scale();
+    return string_width(_text);
 }
 
 function bf_string_width_ext(_text, _sep, _width) {
     var _slot = bf_text_slot();
     if (_slot < 0) return string_width_ext(_text, _sep, _width);
-    var _scale = bf_settings().font_scale[_slot];
-    return string_width_ext(_text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale)) * _scale;
+    return string_width_ext(_text, bf_text_sep(_sep, _slot), _width);
 }
 
 function bf_string_height(_text) {
@@ -392,10 +511,9 @@ function bf_string_height_ext(_text, _sep, _width) {
     var _slot = bf_text_slot();
     if (_slot < 0) return string_height_ext(_text, _sep, _width);
     var _bf = bf_settings();
-    var _scale = _bf.font_scale[_slot];
-    var _height = string_height_ext(_text, bf_text_sep(_sep, _slot), bf_text_extent(_width, _scale));
+    var _height = string_height_ext(_text, bf_text_sep(_sep, _slot), _width);
     if (_height <= 0) return _height;
     // Explicit sep controls baseline advance; the final line contributes one
     // padded native cell. Replace that last cell in measurement as well as valign.
-    return _height * _scale + _bf.font_vertical[_slot].line_height - string_height("M") * _scale;
+    return _height + _bf.font_vertical[_slot].line_height - string_height("M");
 }

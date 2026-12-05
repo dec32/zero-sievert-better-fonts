@@ -73,29 +73,31 @@ candidate_size = reference_size × reference_metric_em / custom_metric_em
 
 CJK 字面框高度和 `水` 的 advance 占主要权重，Latin 度量用于保持混合文本的比例和基线关系。`lgc` 模式独立使用 cap height 0.35、x-height 0.30、数字 advance 0.20、下伸部 0.15，不把 CJK 度量带入英文拟合。该权重是当前英文适配策略，不能直接推广为日语、韩语或其他文字系统的方案。
 
-六档参考字号统一来自原版 `languages.json` 的 `english` 条目，参考字体也使用该条目的 Silver，不随匹配语言变化。每档独立计算一个连续字号。这个连续结果就是 `font_sizes` 中的理想逻辑字号记录，不参与字体创建。生成器另行将连续字号乘以栅格化倍率，再以正数四舍五入得到实际传给 `font_add` 的整数建字形字号。
+六档参考字号统一来自原版 `languages.json` 的 `english` 条目，参考字体也使用该条目的 Silver，不随匹配语言变化。每档独立计算一个连续字号。这个连续结果直接保存到 `font_sizes`，作为传给原生 `font_add` 的请求字号，不再量化到 0.25 或整数。
 
-当前 `font_sizes` 保留标准度量计算出的连续值。`font_raster_sizes` 保存四倍建字形后的整数值，`font_scale` 负责将绘制和测量恢复到逻辑尺寸。三组数组均须有六档有效值；配置校验不要求它们之间满足反向等式。
+字号配置只保留 `font_sizes` 六档正有限数值（中英 runner 实测见 [理想字号验证](../research/evidence/ideal-font-sizes-2026-12-05.json)）；布局和绘制使用同一组理想字号。输出倍率、SDF 源字号及绘制缩放属于 mod 内部行为，不再保存为平行配置数组。
 
-## 高分辨率建字形
-
-字号估计完成后，工具应用独立的栅格化倍率，并在栅格化阶段进行量化：
+## 原生布局字号与独立绘制字号
 
 ```text
 continuous_size = standard-metric estimate
-font_size = continuous_size  # retained as the ideal logical-size record
-raster_size = round_half_up(continuous_size × raster_scale)
-font_raster_size = raster_size
-font_scale = 1 / raster_scale
+font_sizes = continuous_size  # native layout font requests, without quantization
+font_ascent = selected_ascent × 96 / 72 / unitsPerEm
 ```
 
-默认 `raster_scale` 为 4，因此 `font_raster_sizes` 是实际传给 `font_add` 的整数字号，`font_sizes` 保留标准度量得到的连续理想值，`font_scale` 负责将绘制和测量恢复到逻辑尺寸。这里的四舍五入使用 `floor(value + 0.5)`，避免 Python 内置 `round()` 在 .5 时采用银行家舍入。
+本机文件字体支持小数请求字号。生成器保留模型的计算结果，GameMaker 接收请求并进行原生栅格化；`font_get_size` 返回值有浮点舍入，不代表 mod 主动量化字号。实际可见字高仍由栅格化决定，不能把请求字号直接视为像素高度。接口参数与文件字体范围的语义见 [font_add](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_add.htm)：文件字体忽略 first/last，因此不能据 `32..9467` 判断中文覆盖。
 
-生成器主动量化栅格字号，不依赖 runner 对小数字号的内部处理方式。请求字号不等于可见字高；最终布局仍需实机检查。
+普通正文以布局字号或对应输出密度的原生字号绘制，并开启线性过滤；局部 UI surface 默认直接使用布局字体。SDF 描边独立使用 `font_sizes × 4` 创建距离场，以 0.25 绘制；源字号也不取整。它保留原版逻辑描边距离，不由普通正文的输出密度缓存驱动。实现见 [原生字号正文](font-patching-and-rendering.md#原生字号正文)。
 
-文件字体的 `font_add` first/last 参数被 [官方文档](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_add.htm) 说明为忽略，因此不能根据构建调用中的 `32..9467` 上限判断中文覆盖。覆盖范围应结合字体 cmap 和实际字形样本验证。
+`font_ascent` 是每单位请求字号对应的离线基线系数，用于计算输出倍率副本和四倍 SDF 的基线。新字号的补偿为：
 
-四倍建字形提高字体纹理中的采样分辨率。它不改变标准度量计算，也不能单独证明最终 GUI、surface、过滤或描边效果已经通过验收。
+```text
+reference_baseline = layout_baseline_shift + ceil(font_ascent × layout_size)
+draw_scale = layout_size / actual_font_size
+baseline_shift = reference_baseline - ceil(font_ascent × actual_font_size) × draw_scale
+```
+
+布局宽高仍以语言拥有的六档字体为准。小字号与大字号的 hinting 不完全相同，字宽不保证与旧版四倍缩小逐像素相同；行距和基线保留原版逻辑框，换行及裁剪必须按实际页面验收。
 
 ## 基线与行距
 
@@ -107,7 +109,7 @@ baseline_px = ceil(selected_ascent × factor)
 native_line_height = floor((selected_ascent + selected_descent + selected_lineGap)
                            × factor + 0.5)
 
-baseline_shift = reference_baseline_px - custom_baseline_px × font_scale
+baseline_shift = reference_baseline_px - custom_baseline_px
 virtual_line_height = max(reference_native_line_height, safe_ink_height)
 ```
 
@@ -117,7 +119,7 @@ virtual_line_height = max(reference_native_line_height, safe_ink_height)
 
 仅看原始字体还不足以区分 hhea 和 Windows clipping 字段，因为它们恰好数值相同。因此还在仓库外生成了三份只改元数据的 Noto 实验字体，以字号 33 在游戏里测量：只改 `usWinAscent/Descent`，高度/基线仍为 `64/52`；只改 hhea 为 `1500/-500/lineGap 200`，变为 `97/66`；设置 USE_TYPO_METRICS 并将 typo 改为 `900/-300/lineGap 100`，变为 `57/40`。这组控制实验确认了表的选择和 lineGap 的贡献。Windows clipping 度量不参与这里的行框计算；实验字体没有进入仓库或发布包。
 
-2026-12-04 的校准样例为（实际构建值以 `dist/better-fonts/mods/BetterFonts/font-config.json` 为准）：
+2026-12-04 四倍字形的基线校准样例为（当前字号直接使用理想值，基线也按自身字号重新计算；该历史表并非当前配置，实际构建值以 `dist/better-fonts/mods/BetterFonts/font-config.json` 为准）：
 
 | 档位 | 基线位移 | 原版逻辑行框 |
 | --- | ---: | ---: |
@@ -142,7 +144,7 @@ virtual_line_height = max(reference_native_line_height, safe_ink_height)
 
 ```text
 safe_ink_height = ceil((ink_top - ink_bottom) / unitsPerEm
-                       × raster_size × font_dpi / 72 × font_scale)
+                       × logical_size × font_dpi / 72)
 linebreak_height = max(reference_linebreak_height, safe_ink_height)
 ```
 
@@ -162,4 +164,4 @@ linebreak_height = max(reference_linebreak_height, safe_ink_height)
 
 `font_offset.x/y` 是游戏布局锚点，`font_vertical.baseline_shift` 是字体内部的基线差，二者分开应用。生产构建沿用参考语言的锚点；研究报告中的 `top/middle/bottom` 候选额外对齐 CJK 字面框的上沿、中心或下沿，不能代替基线校正。
 
-[配置指南](font-configuration.md) 提供生成命令。更换字体、栅格字号或缩放时，一起重算基线和行距。标准度量只是可复现的初值，不保证所有字符组合、GUI、surface 或分辨率均正确。
+[配置指南](font-configuration.md) 提供生成命令。更换字体或逻辑字号时，一起重算基线和行距。标准度量只是可复现的初值，不保证所有字符组合、GUI、surface 或分辨率均正确。

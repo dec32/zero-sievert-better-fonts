@@ -105,7 +105,8 @@ def legacy_files(game: Path, private: str = PRIVATE) -> list[str]:
         text = runtime.read_text(encoding="utf-8-sig")
         if "function bf_settings(" not in text or "function bf_apply_font_config(" not in text:
             return []
-    for relative in (private + "/runtime.gml", private + "/font-config.json", private + "/outline.bin"):
+    for relative in (private + "/runtime.gml", private + "/font-config.json",
+                     private + "/outline.bin", private + "/bitmap.bin"):
         if checked_path(game, relative, legacy=True).is_file():
             files.append(relative)
     config_path = checked_path(game, private + "/font-config.json", legacy=True)

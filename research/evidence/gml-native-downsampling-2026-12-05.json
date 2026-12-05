@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-05",
+  "question": "Can bitmap downsampling average coverage without a handwritten shader?",
+  "method": "Render slot-4 bitmap text 1:1 into 2400x720; compare one 4x bilinear reduction with 2400x720 -> 1200x360 -> 600x180 bilinear copies. Disable blending during copies, keep default shader (-1). Compare RGB to CPU 4x4 box averages of the same source. No position fitting.",
+  "sources": [
+    "https://manual.gamemaker.io/lts/en/GameMaker_Language/GML_Reference/Drawing/Mipmapping/Mipmapping.htm",
+    "https://github.com/YoYoGames/GameMaker-Bugs/issues/14570",
+    "https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/draw_surface_stretched.htm",
+    "https://learn.microsoft.com/en-us/windows/uwp/graphics-concepts/bilinear-texture-filtering",
+    "https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Drawing/Surfaces/surface_resize.htm"
+  ],
+  "runs": {
+    "chinese": {
+      "native_reduction": [
+        {
+          "method": "direct",
+          "mean_absolute_error_0_255": 2.508190972222222,
+          "root_mean_square_error_0_255": 10.043110690317167
+        },
+        {
+          "method": "cascade",
+          "mean_absolute_error_0_255": 0.02946412037037037,
+          "root_mean_square_error_0_255": 0.12076866085390052
+        }
+      ],
+      "current_shader_sample": {
+        "output_height": 1080,
+        "sampling": "coverage",
+        "mean_absolute_error_0_255": 0.033944444444444444,
+        "root_mean_square_error_0_255": 0.4714640564046017,
+        "visible_pixels": 13999,
+        "gray_edge_pixels": 9492
+      },
+      "shader_current": -1.0,
+      "copied_constant_rgba": [
+        255.0,
+        255.0,
+        255.0,
+        127
+      ],
+      "raw_result_sha256": "5869414d31a8278583c71a6286a9a1aee72e957d240bc03f03eda06ea7e7b6e5"
+    },
+    "english": {
+      "native_reduction": [
+        {
+          "method": "direct",
+          "mean_absolute_error_0_255": 1.8522957175925925,
+          "root_mean_square_error_0_255": 8.506105524819418
+        },
+        {
+          "method": "cascade",
+          "mean_absolute_error_0_255": 0.02186053240740741,
+          "root_mean_square_error_0_255": 0.10207996734813495
+        }
+      ],
+      "current_shader_sample": {
+        "output_height": 1080,
+        "sampling": "coverage",
+        "mean_absolute_error_0_255": 0.04873090277777778,
+        "root_mean_square_error_0_255": 1.0509074321008998,
+        "visible_pixels": 10952,
+        "gray_edge_pixels": 7157
+      },
+      "shader_current": -1.0,
+      "copied_constant_rgba": [
+        255.0,
+        255.0,
+        255.0,
+        127
+      ],
+      "raw_result_sha256": "9f88e7853235c9c90748d665d0329a0b5236a599d06fa709c3a81632668793f7"
+    }
+  },
+  "limits": [
+    "Only aligned exact 4x reduction with slot-4 Chinese/English fixed samples.",
+    "No end-to-end native-cascade NPC UI implementation or comparative timing was measured. Existing probe menu AB still compares linear versus handwritten bitmap shader, not the cascade.",
+    "The constant-alpha copy tests RGBA preservation, not full mixed-color transparent-scene equivalence.",
+    "Additional surfaces, fractional output scaling, clipping, caching/invalidation and extreme paragraph size need integration evaluation."
+  ],
+  "surface_storage_example": {
+    "logical_block": [
+      600,
+      180
+    ],
+    "dimensions": [
+      [
+        2400,
+        720
+      ],
+      [
+        1200,
+        360
+      ],
+      [
+        600,
+        180
+      ]
+    ],
+    "rgba8_color_bytes": 9072000,
+    "note": "8.65 MiB of color storage if all three are retained; excludes driver/depth overhead. High/intermediate surfaces can be pooled or released, so this is not a required persistent per-string allocation."
+  }
+}

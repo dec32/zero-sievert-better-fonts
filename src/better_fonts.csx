@@ -22,6 +22,7 @@ int textPatched = 0;
 int measurePatched = 0;
 int builderPatched = 0;
 int outlinePatched = 0;
+int surfacePatched = 0;
 
 // Reuse the input game's standard passthrough vertex stage, without shipping
 // game shader bytecode. The new pixel stage is built from our own HLSL source.
@@ -81,18 +82,20 @@ foreach (var code in Data.Code)
     importGroup.QueueReplace(code, patched);
 }
 
-if (builderPatched != 2 || outlinePatched != 6 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
-    throw new InvalidOperationException("[better-fonts] expected 2 language roots, 6 outline roots, draw paths, text paths and measurement paths");
+if (builderPatched != 2 || outlinePatched != 6 || surfacePatched != 1 || drawPatched == 0 || textPatched == 0 || measurePatched == 0)
+    throw new InvalidOperationException("[better-fonts] expected 2 language roots, 6 outline roots, 1 scroll surface root, draw paths, text paths and measurement paths");
 
 importGroup.QueueReplace("gml_GlobalScript_better_fonts", helperSource);
 
 Log.Information("[better-fonts] queued {DrawCount} draw roots, {TextCount} text roots, {MeasureCount} measurement roots and {BuilderCount} language roots",
     drawPatched, textPatched, measurePatched, builderPatched);
 Log.Information("[better-fonts] patched {OutlineCount} SDF outline roots", outlinePatched);
+Log.Information("[better-fonts] patched {SurfaceCount} scroll surface roots", surfacePatched);
 
 string PatchRoot(string name, string source)
 {
     string patched = PatchOutline(name, source);
+    patched = PatchUiSurface(name, patched);
     patched = PatchFontSelection(name, patched);
     patched = PatchTextDrawing(patched);
     patched = PatchTextMeasurement(patched);
@@ -107,6 +110,23 @@ string PatchRoot(string name, string source)
         patched = PatchLanguageBuilder(patched, "language_set_new_language", false);
         builderPatched++;
     }
+    return patched;
+}
+
+string PatchUiSurface(string name, string source)
+{
+    if (name != "gml_GlobalScript_uiClassScrollBox") return source;
+    // Validate the complete target/clear and reset/composite pairs. No other
+    // surface classes or arbitrary surface draws are rewritten.
+    const string begin = @"surface_set_target\s*\(\s*__surface\s*\)\s*;\s*draw_clear_alpha\s*\(\s*(?:0|c_black|0[xX]0+|\$0+|\#000000)\s*,\s*0\s*\)\s*;";
+    const string end = @"surface_reset_target\s*\(\s*\)\s*;\s*draw_surface\s*\(\s*__surface\s*,\s*__drawLeft\s*,\s*__drawTop\s*\)\s*;";
+    if (Regex.Matches(source, begin).Count != 1 || Regex.Matches(source, end).Count != 1)
+        throw new InvalidOperationException($"[better-fonts] scroll surface draw structure changed (begin={Regex.Matches(source, begin).Count}, end={Regex.Matches(source, end).Count})");
+    string patched = Regex.Replace(source, begin,
+        m => "var _bf_surface_state = bf_ui_surface_begin();\n        " + m.Value);
+    patched = Regex.Replace(patched, end,
+        "surface_reset_target();\n        bf_ui_surface_draw(__surface, __drawLeft, __drawTop, _bf_surface_state);");
+    surfacePatched++;
     return patched;
 }
 
@@ -318,6 +338,9 @@ string PatchLanguageBuilder(string source, string functionName, bool expandIniti
     }
 
     // Report after the game's own builder has created the six font handles.
+    if (Regex.Matches(patched, @"(?<![A-Za-z0-9_])font_add\s*\(").Count != 1)
+        throw new InvalidOperationException("[better-fonts] expected one language font allocation");
+    patched = Regex.Replace(patched, @"(?<![A-Za-z0-9_])font_add\s*\(", "bf_font_add(");
     const string reportPattern = @"global\.language_font_offset_array\s*=\s*[^\r\n;]+;";
     if (Regex.Matches(patched, reportPattern).Count != 1)
         throw new InvalidOperationException("[better-fonts] language build completion not found");

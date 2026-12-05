@@ -32,22 +32,16 @@ def write_text(target: Path, content: str) -> None:
 
 def validate(config: dict) -> None:
     sizes = config["font_sizes"]
-    raster_sizes = config["font_raster_sizes"]
-    scales = config["font_scale"]
     offsets = config["font_offset"]
     vertical = config["font_vertical"]
-    if any(len(values) != 6 for values in (sizes, raster_sizes, scales, offsets, vertical)):
+    if any(len(values) != 6 for values in (sizes, offsets, vertical)):
         raise ValueError(
-            "font_sizes, font_raster_sizes, font_scale, font_offset and font_vertical need six entries"
+            "font_sizes, font_offset and font_vertical need six entries"
         )
     if not all(type(size) in (int, float) and size > 0 for size in sizes):
         raise ValueError("font_sizes must contain positive numbers")
-    if not all(type(size) is int and size > 0 for size in raster_sizes):
-        raise ValueError("font_raster_sizes must contain positive integers")
-    if not all(type(scale) in (int, float) and 0 < scale <= 1 for scale in scales):
-        raise ValueError("font_scale must contain values in (0, 1]")
-    if not all(math.isfinite(float(size)) for size in sizes + raster_sizes + scales):
-        raise ValueError("font sizes and scales must be finite")
+    if not all(math.isfinite(float(size)) for size in sizes):
+        raise ValueError("font sizes must be finite")
     for offset in offsets:
         if set(offset) != {"x", "y", "linebreak_height"}:
             raise ValueError("each font_offset entry needs x, y and linebreak_height")
@@ -66,6 +60,9 @@ def validate(config: dict) -> None:
         raise ValueError("language_id is required")
     if type(config["antialias"]) is not bool:
         raise ValueError("antialias must be boolean")
+    if (type(config["font_ascent"]) not in (int, float)
+            or not math.isfinite(config["font_ascent"]) or config["font_ascent"] <= 0):
+        raise ValueError("font_ascent must be positive and finite")
 
 
 def build(game_dir: Path, output: Path = OUTPUT) -> Path:

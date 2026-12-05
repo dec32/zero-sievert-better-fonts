@@ -142,10 +142,23 @@ class InstallTests(unittest.TestCase):
 
     def test_missing_shader_does_not_remove_previous_installation(self):
         install.install(self.game, self.package)
-        (self.package / uninstall.PRIVATE / "outline.bin").unlink()
-        with self.assertRaisesRegex(ValueError, "incomplete"):
-            install.install(self.game, self.package)
-        self.assertTrue((self.game / self.font).is_file())
+        for shader in ("outline.bin",):
+            with self.subTest(shader=shader):
+                source = self.package / uninstall.PRIVATE / shader
+                content = source.read_bytes()
+                source.unlink()
+                with self.assertRaisesRegex(ValueError, "incomplete"):
+                    install.install(self.game, self.package)
+                self.assertTrue((self.game / self.font).is_file())
+                self.assertTrue((self.game / uninstall.PRIVATE / shader).is_file())
+                source.write_bytes(content)
+
+    def test_native_font_upgrade_removes_obsolete_bitmap_shader(self):
+        obsolete = self.put(self.package, uninstall.PRIVATE + "/bitmap.bin")
+        install.install(self.game, self.package)
+        obsolete.unlink()
+        install.install(self.game, self.package)
+        self.assertFalse((self.game / uninstall.PRIVATE / "bitmap.bin").exists())
         self.assertTrue((self.game / uninstall.PRIVATE / "outline.bin").is_file())
 
     def test_untracked_collision_is_not_overwritten(self):
@@ -256,7 +269,7 @@ class InstallTests(unittest.TestCase):
 
     def test_legacy_layout_migration_preserves_unrelated_files(self):
         for source in self.package.rglob("*"):
-            if source.is_file() and source.name != "outline.bin":
+            if source.is_file() and source.name not in ("outline.bin", "bitmap.bin"):
                 self.put(self.game, source.relative_to(self.package), source.read_text())
         other = self.put(self.game, uninstall.PRIVATE + "/fonts/unrelated.ttf", "keep")
         license_file = self.put(self.game, uninstall.PRIVATE + "/fonts/OFL.txt")
@@ -267,7 +280,7 @@ class InstallTests(unittest.TestCase):
 
     def test_legacy_layout_with_missing_entry_can_still_be_recognized(self):
         for source in self.package.rglob("*"):
-            if (source.is_file() and source.name != "outline.bin"
+            if (source.is_file() and source.name not in ("outline.bin", "bitmap.bin")
                     and source.relative_to(self.package).as_posix() != uninstall.ENTRY):
                 self.put(self.game, source.relative_to(self.package), source.read_text())
         self.put(self.game, uninstall.PRIVATE + "/runtime.gml",

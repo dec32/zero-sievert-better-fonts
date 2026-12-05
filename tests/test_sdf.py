@@ -58,6 +58,18 @@ class SdfTests(unittest.TestCase):
                      + "draw_set_colour(16777215);")
         cases.extend([
             {"name": "countdown", "root": "gml_Object_obj_extraction_point_Draw_64", "source": countdown},
+            {"name": "scroll_black", "root": "gml_GlobalScript_uiClassScrollBox",
+             "source": "surface_set_target(__surface); draw_clear_alpha(c_black, 0); children(); "
+                       "surface_reset_target(); draw_surface(__surface, __drawLeft, __drawTop); cleanup();"},
+            {"name": "scroll_hex", "root": "gml_GlobalScript_uiClassScrollBox",
+             "source": "surface_set_target(__surface); draw_clear_alpha(#000000, 0); children(); "
+                       "surface_reset_target(); draw_surface(__surface, __drawLeft, __drawTop); cleanup();"},
+            {"name": "scroll_clear_missing", "root": "gml_GlobalScript_uiClassScrollBox",
+             "source": "surface_set_target(__surface); draw_clear_alpha(c_red, 0); children(); "
+                       "surface_reset_target(); draw_surface(__surface, __drawLeft, __drawTop); cleanup();"},
+            {"name": "scroll_composite_missing", "root": "gml_GlobalScript_uiClassScrollBox",
+             "source": "surface_set_target(__surface); draw_clear_alpha(0, 0); children(); "
+                       "surface_reset_target(); cleanup();"},
             {"name": "countdown_missing", "root": "gml_Object_obj_extraction_point_Draw_64",
              "source": countdown.replace("draw_set_colour(1645337);", "")},
             {"name": "countdown_color", "root": "gml_Object_obj_extraction_point_Draw_64",
@@ -91,7 +103,13 @@ class SdfTests(unittest.TestCase):
                 self.assertNotIn("error", report)
                 self.assertEqual(report["count"], 1)
                 output = report["output"]
-                if case["name"].startswith("countdown"):
+                if case["name"].startswith("scroll"):
+                    self.assertEqual(output.count("bf_ui_surface_begin()"), 1)
+                    self.assertEqual(output.count("bf_ui_surface_draw("), 1)
+                    self.assertLess(output.index("bf_ui_surface_begin()"), output.index("surface_set_target("))
+                    self.assertLess(output.index("surface_reset_target()"), output.index("bf_ui_surface_draw("))
+                    self.assertTrue(output.endswith("cleanup();"))
+                elif case["name"].startswith("countdown"):
                     self.assertEqual(output.count("bf_try_draw_outline("), 1)
                     self.assertEqual(output.count("draw_text_transformed"), 9)
                     restore = case["source"][case["source"].rfind("draw_set_colo"):]

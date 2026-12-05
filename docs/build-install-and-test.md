@@ -17,7 +17,7 @@
 
 自动编译与集成测试共用 [GMLoader 执行与日志检查](../tools/gmloader.py)，要求补丁明确执行完成且没有提前错误，不能以 `All good` 代替成功。执行期间临时设置 `AutoGameStart=false`，结束或失败后按原字节恢复 INI，不自动启动游戏；保留其他配置。编译失败时命令返回非零，保留已部署文件和游戏目录中的 `GMLoader.log`，不宣称安装生效。
 
-构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、编译后的 shader、Noto Sans SC 与 Inter 字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe tools/game_paths.py`。
+构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、描边用的 `outline.bin`、Noto Sans SC 与 Inter 字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe tools/game_paths.py`。
 
 `src/config.json` 的 `languages` 将游戏语言 ID 映射到字体声明，示例见 [字体配置](font-configuration.md)。构建自动计算字号、基线与行距；修改声明后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
 
@@ -71,6 +71,23 @@ git diff --check
 
 [SDF 回归](../tests/test_sdf.py)使用 Node.js 执行生产 GML 渲染函数的兼容语法子集，mock 原生绘制函数，检查八种入口、换行/行距、旋转/缩放、四角颜色、透明度、缓存和状态恢复；这不是真实 runner 或 GPU 执行。PowerShell 直接编译/执行生产 CSX 中的纯 C# 描边改写函数，检查完整绘制组接入、结构不匹配拒绝、成功时跳过原绘制及 dropShadow 优先级。缺少 Node.js/PowerShell 时对应测试明确跳过。
 
+普通正文的同一回归还检查原生 bitmap 的字号/基线补偿、GUI 与局部 surface 分流、倍率缓存复用/淘汰/释放、过滤恢复、非目标字体与自定义 shader 回退、字体页预算，以及滚动框预乘写入/合成、嵌套和整体透明度。CSX 夹具检查基础滚动框必须成对接入，透明黑颜色的具名/十六进制写法可接受，结构改变时拒绝。
+
+### 普通正文采样探针
+
+这是单独的研究流程，不属于 `just test`。先构建当前包，准备带原始资源、匹配 `backup.win`、游戏 executable 和 GMLoader 的仓库外副本，要求 `AutoGameStart=false`、`CheckHash=true`，并关闭其他游戏进程：
+
+```powershell
+research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py --isolated-dir 'D:/experiments/zero-sievert' --output .cache/text-sampling-chinese --language-id chinese_simplified
+research/.venv/Scripts/python.exe research/tools/analyze_text_sampling.py .cache/text-sampling-chinese
+```
+
+英文将语言 ID 改为 `english` 并使用独立输出目录。探针在副本启动 runner，完成 720p/1080p 固定样本、六档布局与 SDF 检查、原生 surface 像素读回，以及真实菜单中各 60 帧的逻辑字号/输出密度字号/逻辑字号/输出密度字号对照（均为原生 bitmap）；截图位于计时窗口之外。它不读取存档场景，结束后按 SHA256 恢复本地玩家文件；副本的 `data.win` 仍为测试数据，不能用于正常游玩或复制回安装目录。输出包括原始结果、编译日志、参考 PNG、画面对照和分析 JSON。
+
+对照板左/中列为四倍字形的最近邻/双线性缩小，右列为当前原生字号方案。面积参考只用于分析旧大字号缩小，不应用于给不同字号 hinting 的字形作画质排名。输出中记录窗口/GUI 高度、缓存及六档局部 surface 布局一致性、SDF 源字号与绘制状态。完整 NPC 任务页或 PDA 仍需现场验收，证据见 [原生正文结果](../research/evidence/native-bitmap-rendering-2026-12-05.json)。
+
+### 内存编译检查
+
 在 Windows PowerShell 中，还可使用本机 GMLoader 随附的编译库，对匹配的原版输入运行完整的内存编译检查：
 
 ```powershell
@@ -119,7 +136,7 @@ just test
 
 驱动分别运行标准流程及 `draw_set_colour` → `draw_set_color` 等价别名夹具，保留真实 builtin、post、写出与 sanity check 阶段。每次都要求补丁明确执行完成、六个描边根匹配、没有提前的错误/警告；即使出现 `All good` 或 loader 返回 0，任何脚本错误仍会失败。唯一容许的非零退出是全部成功阶段之后、重定向控制台引起的已知 `Console.ReadKey` 错误，其他错误仍拒绝。
 
-写出后，复用 [检查工具](../research/tools/check_font_patch.ps1)的 `-PatchedData` 模式重新读取 `data.win`，确认 SDF helper 存在、六个描边根各有一次接入调用，且运行时只有两个描边适配器调用 SDF 绘制核心，普通正文没有接入；不以日志代替序列化结果验证。需要 Windows、本机 loader 及可加载其依赖的 PowerShell，无研究 Python 环境依赖。结果与日志保存在 `.cache/gmloader-tests/`，成功时清理临时游戏数据，失败时保留隔离目录；`--keep-sandbox` 可保留成功副本。
+写出后，复用 [检查工具](../research/tools/check_font_patch.ps1)的 `-PatchedData` 模式重新读取 `data.win`，确认仅有描边 shader、原生 bitmap 与 surface helper 存在，普通正文没有 shader 切换，六个描边根各有一次接入调用，基础滚动框各有一次 begin/draw 接入，且运行时只有两个描边适配器调用 SDF 绘制核心，普通正文没有接入；不以日志代替序列化结果验证。需要 Windows、本机 loader 及可加载其依赖的 PowerShell，无研究 Python 环境依赖。结果与日志保存在 `.cache/gmloader-tests/`，成功时清理临时游戏数据，失败时保留隔离目录；`--keep-sandbox` 可保留成功副本。
 
 这项检查不会运行安装器或启动游戏，能在玩家游戏运行时检查仓库构建包，但不证明字体实际画面或完整游戏流程通过。输入、旧版失败和修复结果见 [GMLoader 集成证据](../research/evidence/gmloader-integration-2026-12-05.json)。
 

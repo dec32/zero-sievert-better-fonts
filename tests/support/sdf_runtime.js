@@ -9,13 +9,23 @@ let checks = 0;
 let state, fonts, draws, uniforms, nextFont, profile;
 const ctx = {
     global: {}, c_black: 0, c_white: 0xffffff,
+    bm_src_alpha: 5, bm_inv_src_alpha: 6, bm_one: 2, bm_eq_add: 0,
     is_undefined: x => x === undefined,
     array_create: (n, x) => Array(n).fill(x), array_length: a => a.length,
     array_push: (a, x) => a.push(x),
-    abs: Math.abs, ceil: Math.ceil, max: Math.max,
+    array_delete: (a, index, count) => a.splice(index, count),
+    abs: Math.abs, ceil: Math.ceil, max: Math.max, round: Math.round,
     dsin: x => Math.sin(x * Math.PI / 180), dcos: x => Math.cos(x * Math.PI / 180),
     variable_global_exists: k => Object.hasOwn(ctx.global, k),
+    variable_struct_get: (s, key) => s[key],
     font_exists: f => fonts.has(f),
+    font_get_size: f => fonts.get(f).args[1],
+    application_surface: 500, view_camera: [0], ev_draw: 8, event_type: 8, event_number: 64,
+    surface_get_target: () => state.target,
+    surface_get_height: () => state.windowHeight,
+    camera_get_view_height: () => 270,
+    window_get_height: () => state.windowHeight,
+    display_get_gui_height: () => state.guiHeight,
     font_add_get_enable_aa: () => state.aa,
     font_add_enable_aa: x => { state.aa = x; },
     font_add: (...args) => { const f = nextFont++; fonts.set(f, { args, spread: 8, page: state.page }); return f; },
@@ -29,21 +39,26 @@ const ctx = {
     shader_set_uniform_f: (name, ...values) => { uniforms[name] = values; },
     shader_set: x => { state.shader = x; }, shader_reset: () => { state.shader = -1; },
     gpu_get_texfilter: () => state.filter, gpu_set_texfilter: x => { state.filter = x; },
+    gpu_get_blendenable: () => state.blending,
+    gpu_get_blendmode_ext_sepalpha: () => [...state.blend],
+    gpu_set_blendmode_ext_sepalpha: (...args) => { state.blend = Array.isArray(args[0]) ? [...args[0]] : args; },
     draw_get_font: () => state.font, draw_set_font: x => { state.font = x; },
     draw_get_color: () => state.color, draw_get_alpha: () => state.alpha,
     draw_get_valign: () => state.valign,
     color_get_red: c => c & 255, color_get_green: c => (c >>> 8) & 255,
     color_get_blue: c => (c >>> 16) & 255,
+    make_color_rgb: (r, g, b) => Math.floor(r) | Math.floor(g) << 8 | Math.floor(b) << 16,
     string_width: () => 100, string_width_ext: () => 100,
     string_height: () => 80, string_height_ext: () => 80,
     shd_better_fonts_outline: 9,
+    shd_better_fonts_bitmap: 10,
 };
 Object.defineProperty(ctx, 'font_texture_page_size', {
     get: () => state.page, set: value => { state.page = value; },
 });
 for (const name of ['draw_text', 'draw_text_ext', 'draw_text_color', 'draw_text_ext_color',
     'draw_text_transformed', 'draw_text_transformed_color', 'draw_text_ext_transformed',
-    'draw_text_ext_transformed_color']) {
+    'draw_text_ext_transformed_color', 'draw_surface', 'draw_surface_ext']) {
     ctx[name] = (...args) => draws.push({ name, args, state: { ...state } });
 }
 // GML static locals only cache uniform IDs in this rendering subset. Replacing
@@ -53,12 +68,13 @@ vm.runInContext(source.replace(/\bstatic\s+/g, 'var '), ctx);
 ctx.bf_settings = () => profile;
 function reset() {
     state = { font: 100, color: 0x123456, alpha: 0.6, valign: 2, filter: false,
-        shader: -1, aa: false, compiled: true, page: 1024 };
+        shader: -1, aa: false, compiled: true, page: 1024,
+        target: -1, windowHeight: 1080, guiHeight: 1080,
+        blending: true, equation: 0, blend: [5, 6, 5, 6] };
     fonts = new Map(Array.from({ length: 6 }, (_, i) => [100 + i, {}]));
     draws = []; uniforms = {}; nextFont = 200;
-    profile = { font: 'test.ttf', antialias: true,
-        font_raster_sizes: [32, 36, 44, 68, 92, 172],
-        font_scale: Array(6).fill(0.25),
+    profile = { font: 'test.ttf', antialias: true, font_ascent: 1.5,
+        font_sizes: [8, 9, 11, 17, 23, 43],
         font_vertical: Array.from({ length: 6 }, () => ({ baseline_shift: -1.75, line_height: 20 })) };
     ctx.bf_initialize({});
     ctx.global.language_current = 'english';
@@ -90,9 +106,12 @@ for (const [name, args] of wrappers) {
     check(name + ' uses bitmap without creating SDF fonts', () => {
         const before = { ...state }; ctx[name](...args);
         assert.equal(draws.length, 1);
-        assert.equal(draws[0].state.font, before.font);
+        if (name.includes('transformed')) assert.notEqual(draws[0].state.font, before.font);
+        else assert.equal(draws[0].state.font, before.font);
+        assert.equal(fonts.get(draws[0].state.font).sdf, undefined);
         assert.equal(draws[0].state.shader, -1);
-        assert.equal(fonts.size, 6);
+        assert.equal(draws[0].state.filter, true);
+        assert.equal(fonts.size, name.includes('transformed') ? 7 : 6);
         assert.deepEqual(uniforms, {});
         assert.deepEqual(state, before);
         if (name.endsWith('_color')) {
@@ -101,21 +120,162 @@ for (const [name, args] of wrappers) {
         }
     });
 }
+check('bitmap filtering respects custom shader and pixel-font sampling', () => {
+    state.shader = 77;
+    const before = { ...state };
+    ctx.bf_draw_text(0, 0, 'custom');
+    assert.equal(draws[0].state.filter, false);
+    assert.deepEqual(state, before);
+    state.shader = -1; profile.antialias = false;
+    ctx.bf_draw_text(0, 0, 'pixel');
+    assert.equal(draws[1].state.filter, false);
+});
+check('bitmap drawing restores an already linear caller', () => {
+    state.filter = true;
+    const before = { ...state };
+    ctx.bf_draw_text(0, 0, 'linear');
+    assert.equal(draws[0].state.filter, true);
+    assert.deepEqual(state, before);
+});
+check('native fonts follow GUI pixels and reuse a warmed size', () => {
+    state.windowHeight = 720;
+    const before = { ...state };
+    ctx.bf_draw_text(0, 0, 'native'); ctx.bf_draw_text(0, 0, 'native');
+    const font = draws[0].state.font;
+    assert.equal(fonts.get(font).args[1], 8 * 2 / 3);
+    assert.equal(draws[0].args[5], 1.5);
+    assert.equal(draws[1].state.font, font);
+    assert.equal(fonts.size, 7);
+    assert.deepEqual(state, before);
+});
+check('ideal fractional sizes reach native bitmap and SDF allocation without quantization', () => {
+    const ideal = 8.1711151653032;
+    profile.font_sizes[0] = ideal;
+    state.windowHeight = 720;
+    ctx.bf_draw_text(0, 0, 'fractional');
+    const bitmap = fonts.get(draws[0].state.font);
+    assert.equal(bitmap.args[1], ideal * (720 / 1080));
+    assert.equal(draws[0].args[5], ideal / bitmap.args[1]);
+    const outline = ctx.bf_outline_font(0);
+    assert.equal(fonts.get(outline).args[1], ideal * 4);
+    assert.equal(fonts.get(outline).sdf, true);
+});
+check('270p GUI uses a high-resolution bitmap and custom surfaces reuse local pixels', () => {
+    state.guiHeight = 270;
+    ctx.bf_draw_text(0, 0, 'hud');
+    assert.equal(fonts.get(draws[0].state.font).args[1], 32);
+    assert.equal(fonts.size, 7);
+    state.target = 600;
+    ctx.bf_draw_text(0, 0, 'surface');
+    assert.equal(draws[1].state.font, 100);
+    assert.equal(draws[1].args[5], 1);
+});
+check('native font cache stays bounded and releases only its owned handles', () => {
+    const owned = [];
+    for (const height of [720, 900, 1200, 1440, 1600]) {
+        state.windowHeight = height;
+        ctx.bf_draw_text(0, 0, 'resize');
+        owned.push(draws.at(-1).state.font);
+    }
+    assert.equal(ctx.global.better_fonts_bitmap_banks.length, 4);
+    assert.equal(fonts.has(owned[0]), false);
+    assert.equal(fonts.size, 10);
+    ctx.bf_release_bitmap_fonts();
+    assert.equal(fonts.size, 6);
+    assert.equal(ctx.global.language_fonts.every(f => fonts.has(f)), true);
+});
+check('native bitmap allocation failure preserves the caller and falls back', () => {
+    const before = { ...state }, original = ctx.font_add;
+    ctx.font_add = () => -1;
+    try { ctx.bf_draw_text(0, 0, 'fallback'); }
+    finally { ctx.font_add = original; }
+    assert.equal(draws[0].state.font, 100);
+    assert.equal(draws[0].state.shader, -1);
+    assert.deepEqual(state, before);
+});
+check('language bitmap allocation preserves arguments and scopes its cache budget', () => {
+    const before = { ...state };
+    const small = ctx.bf_font_add('test.ttf', 32, false, false, 32, 9467);
+    const large = ctx.bf_font_add('test.ttf', 92, false, false, 32, 9467);
+    assert.equal(fonts.get(small).page, 1024);
+    assert.equal(fonts.get(large).page, 2048);
+    assert.equal(fonts.get(large).sdf, undefined);
+    assert.deepEqual(fonts.get(large).args, ['test.ttf', 92, false, false, 32, 9467]);
+    assert.deepEqual(state, before);
+    state.page = 8192;
+    assert.equal(fonts.get(ctx.bf_font_add('test.ttf', 92, false, false, 0, 255)).page, 8192);
+    assert.equal(state.page, 8192);
+});
+check('other and pixel fonts keep their native bitmap cache budget', () => {
+    assert.equal(fonts.get(ctx.bf_font_add('other.ttf', 172, false, false, 0, 255)).page, 1024);
+    profile.antialias = false;
+    assert.equal(fonts.get(ctx.bf_font_add('test.ttf', 172, false, false, 0, 255)).page, 1024);
+    const before = { ...state }, original = ctx.font_add;
+    profile.antialias = true;
+    ctx.font_add = () => -1;
+    try { assert.equal(ctx.bf_font_add('test.ttf', 172, false, false, 0, 255), -1); }
+    finally { ctx.font_add = original; }
+    assert.deepEqual(state, before);
+});
+check('scroll surface preserves edge coverage and applies composite opacity once', () => {
+    state.alpha = 0.5;
+    const before = { ...state };
+    const saved = ctx.bf_ui_surface_begin();
+    assert.deepEqual(state.blend, [5, 6, 2, 6]);
+    ctx.bf_ui_surface_draw(42, 10, 20, saved);
+    const draw = draws[0];
+    assert.equal(draw.name, 'draw_surface_ext');
+    assert.equal(draw.state.filter, true);
+    assert.deepEqual(draw.state.blend, [2, 6, 2, 6]);
+    assert.deepEqual(draw.args, [42, 10, 20, 1, 1, 0, 0x7f7f7f, 0.5]);
+    assert.deepEqual(state, before);
+    // A half-covered white edge keeps alpha=0.5 in the intermediate target.
+    // With 0.5 group opacity its contribution is 0.25 (8-bit tint rounding aside).
+    const edge = 0.5;
+    assert.equal(edge * 1 + 0 * (1 - edge), 0.5);
+    assert.equal(edge * draw.args[7], 0.25);
+});
+check('nested scroll surface restores its parent write blend', () => {
+    const before = { ...state };
+    const outer = ctx.bf_ui_surface_begin();
+    const parent = { ...state };
+    const inner = ctx.bf_ui_surface_begin();
+    ctx.bf_ui_surface_draw(2, 0, 0, inner);
+    assert.deepEqual(state, parent);
+    ctx.bf_ui_surface_draw(1, 0, 0, outer);
+    assert.deepEqual(state, before);
+});
+for (const [name, setup] of [
+    ['custom shader', () => { state.shader = 77; }],
+    ['custom blend', () => { state.blend = [5, 2, 5, 2]; }],
+    ['disabled blending', () => { state.blending = false; }],
+    ['pixel font', () => { profile.antialias = false; }],
+    ['unmatched language', () => { profile = undefined; }],
+]) {
+    check(name + ' scroll surface keeps native rendering', () => {
+        setup(); const before = { ...state };
+        const saved = ctx.bf_ui_surface_begin();
+        assert.equal(saved, undefined);
+        ctx.bf_ui_surface_draw(42, 10, 20, saved);
+        assert.equal(draws[0].name, 'draw_surface');
+        assert.deepEqual(state, before);
+    });
+}
 check('explicit ext aligns last cell once', () => {
     ctx.bf_draw_text_ext(10, 20, 'two\nlines', 30, 12);
     assert.equal(draws[0].args[1], 28.25);
-    assert.equal(draws[0].args[3], 120);
-    assert.equal(draws[0].args[4], 48);
+    assert.equal(draws[0].args[3], 30);
+    assert.equal(draws[0].args[4], 12);
 });
 check('rotation and independent scales preserve baseline', () => {
     ctx.bf_draw_text_transformed(10, 20, 'rotated', 2, 3, 90);
     assert.equal(draws[0].args[0], 4.75);
     assert.equal(draws[0].args[1], 20);
-    assert.deepEqual(draws[0].args.slice(5, 8), [0.5, 0.75, 90]);
+    assert.deepEqual(draws[0].args.slice(5, 8), [2 / 3, 1, 90]);
 });
 check('default line height and unbounded width', () => {
     ctx.bf_draw_text(10, 20, 'line');
-    assert.equal(draws[0].args[3], 80); assert.equal(draws[0].args[4], -1);
+    assert.equal(draws[0].args[3], 20); assert.equal(draws[0].args[4], -1);
 });
 check('outline core and border alpha stay independent', () => {
     const before = { ...state };
@@ -141,8 +301,10 @@ for (const [name, setup] of [
     check(name + ' falls back without changing state', () => {
         setup(); const before = { ...state };
         ctx.bf_draw_text(10, 20, 'line');
-        assert.equal(draws.length, 1); assert.equal(draws[0].state.font, before.font);
-        assert.equal(draws[0].state.shader, before.shader); assert.deepEqual(state, before);
+        assert.equal(draws.length, 1);
+        assert.equal(draws[0].state.font, before.font);
+        assert.equal(draws[0].state.shader, before.shader);
+        assert.deepEqual(state, before);
     });
 }
 check('large outline rejects before mutating state', () => {
@@ -164,7 +326,7 @@ check('all six slots cache SDF and release on rebuild', () => {
 });
 check('measurement still uses language-owned handles', () => {
     ctx.bf_draw_text(0, 0, 'line');
-    assert.equal(state.font, 100); assert.equal(ctx.bf_string_width('line'), 25);
+    assert.equal(state.font, 100); assert.equal(ctx.bf_string_width('line'), 100);
     assert.equal(ctx.bf_string_height('line'), 20);
 });
 check('SDF creation restores AA and reuses same font', () => {
@@ -200,7 +362,9 @@ check('long ordinary text remains bitmap after an outline warms the SDF cache', 
     for (let i = 0; i < 10; i++) ctx.bf_draw_text_ext(0, 0, longText, -1, 400);
     assert.equal(fonts.size, 7);
     assert.notEqual(outlineFont, 100);
-    assert.equal(draws.slice(1).every(draw => draw.state.font === 100 && draw.state.shader === -1), true);
+    const bodyFont = draws[1].state.font;
+    assert.equal(fonts.get(bodyFont).sdf, undefined);
+    assert.equal(draws.slice(1).every(draw => draw.state.font === bodyFont && draw.state.shader === -1), true);
     assert.equal(ctx.bf_outline_font(0), outlineFont);
 });
 process.stdout.write(JSON.stringify({ checks }));

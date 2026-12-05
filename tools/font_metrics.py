@@ -231,7 +231,7 @@ def windows_vertical_metrics(metrics: dict[str, Any], size: float, dpi: float = 
 
 
 def estimate_vertical_layout(reference: dict[str, Any], custom: dict[str, Any],
-                             reference_size: float, raster_size: int, scale: float,
+                             reference_size: float, raster_size: float, scale: float,
                              old: dict[str, Any], dpi: float = 96) -> dict[str, Any]:
     reference_box = windows_vertical_metrics(reference, reference_size, dpi)
     custom_box = windows_vertical_metrics(custom, raster_size, dpi)

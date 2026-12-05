@@ -8,8 +8,18 @@ function bf_outline_probe_write(_name, _data) {
 function bf_outline_probe_tick() {
     if (!variable_global_exists("bf_outline_probe_frame")) {
         global.bf_outline_probe_frame = 0;
-        var _languages = variable_struct_get_names(global.better_fonts_profiles);
-        global.bf_outline_probe_language = _languages[0];
+        var _rules = variable_struct_get_names(global.better_fonts_profiles);
+        var _languages = variable_struct_get_names(global.language_data.languages);
+        global.bf_outline_probe_language = "";
+        for (var _i = 0; _i < array_length(_languages); _i++) {
+            var _profile = bf_profile_for(_languages[_i]);
+            if (!is_undefined(_profile) && _profile.language_id == _rules[0]) {
+                global.bf_outline_probe_language = _languages[_i];
+                break;
+            }
+        }
+        if (global.bf_outline_probe_language == "")
+            throw "No registered language matches the first font rule";
     }
     global.bf_outline_probe_frame++;
     var _frame = global.bf_outline_probe_frame;
@@ -27,7 +37,7 @@ function bf_outline_probe_tick() {
     if (_frame == 240) screen_save("bf-outline-1440.png");
     if (_frame == 250) {
         global.bf_outline_probe_old_fonts = array_copy_outline_probe();
-        language_set_new_language("english");
+        language_set_new_language("french");
         reload_main_menu();
     }
     if (_frame == 290) {

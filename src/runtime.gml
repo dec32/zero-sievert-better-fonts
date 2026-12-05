@@ -1,16 +1,55 @@
 // The CSX reads generated JSON and calls this initializer during script setup.
 function bf_initialize(_profiles) {
     global.better_fonts_profiles = _profiles;
+    global.better_fonts_matches = {};
     global.better_fonts_outline_fonts = array_create(6, -1);
 }
 
 function bf_settings() {
     if (!variable_global_exists("better_fonts_profiles")) return undefined;
     if (!variable_global_exists("language_current")) return undefined;
+    return bf_profile_for(global.language_current);
+}
+
+// Generated DFA tables support language IDs registered after the mod starts.
+function bf_rule_matches(_matcher, _language) {
+    var _state = 0;
+    for (var _i = 1; _i <= string_length(_language); _i++) {
+        var _ch = ord(string_char_at(_language, _i));
+        var _row = _matcher.transitions[_state];
+        var _next = -1;
+        for (var _j = 0; _j < array_length(_row); _j++) {
+            var _edge = _row[_j];
+            if (_ch >= _edge[0] && _ch <= _edge[1]) { _next = _edge[2]; break; }
+        }
+        if (_next < 0) return false;
+        _state = _next;
+    }
+    return _matcher.accept[_state];
+}
+
+function bf_profile_for(_language) {
+    if (_language == "") return undefined;
+    if (variable_struct_exists(global.better_fonts_matches, _language))
+        return variable_struct_get(global.better_fonts_matches, _language);
     var _profiles = global.better_fonts_profiles;
-    var _language = global.language_current;
-    return variable_struct_exists(_profiles, _language)
-        ? variable_struct_get(_profiles, _language) : undefined;
+    var _rules = variable_struct_get_names(_profiles);
+    var _found = undefined;
+    var _hits = [];
+    for (var _i = 0; _i < array_length(_rules); _i++) {
+        var _profile = variable_struct_get(_profiles, _rules[_i]);
+        if (_profile.matcher.exact != "" && _profile.matcher.exact == _language) { _found = _profile; break; }
+        if (bf_rule_matches(_profile.matcher, _language)) {
+            _found = _profile;
+            array_push(_hits, _rules[_i]);
+        }
+    }
+    if (array_length(_hits) > 1 && (is_undefined(_found) || _found.matcher.exact != _language)) {
+        bf_log("ambiguous language rules: " + json_stringify({language: _language, rules: _hits}));
+        _found = undefined;
+    }
+    variable_struct_set(global.better_fonts_matches, _language, _found);
+    return _found;
 }
 
 // Font construction and runtime diagnostics.
@@ -46,19 +85,15 @@ function bf_apply_font_config() {
     if (!is_struct(global.language_data)) return;
     if (!variable_struct_exists(global.language_data, "languages")) return;
     var _languages = global.language_data.languages;
-    var _profiles = global.better_fonts_profiles;
-    var _ids = variable_struct_get_names(_profiles);
-    for (var _profile_index = 0; _profile_index < array_length(_ids); _profile_index++) {
-        bf_apply_language_config(_languages, variable_struct_get(_profiles, _ids[_profile_index]));
+    var _ids = variable_struct_get_names(_languages);
+    for (var _i = 0; _i < array_length(_ids); _i++) {
+        var _profile = bf_profile_for(_ids[_i]);
+        if (!is_undefined(_profile)) bf_apply_language_config(_languages, _ids[_i], _profile);
     }
 }
 
-function bf_apply_language_config(_languages, _bf) {
-    if (!variable_struct_exists(_languages, _bf.language_id)) {
-        bf_log("target language not registered: " + _bf.language_id);
-        return;
-    }
-    var _entry = variable_struct_get(_languages, _bf.language_id);
+function bf_apply_language_config(_languages, _language, _bf) {
+    var _entry = variable_struct_get(_languages, _language);
     if (!file_exists(_bf.font)) {
         show_debug_message("[better-fonts] Missing font: " + _bf.font);
         bf_log("missing font: " + _bf.font);
@@ -74,7 +109,7 @@ function bf_apply_language_config(_languages, _bf) {
         _entry.font_sizes = _bf.font_raster_sizes;
         _entry.font_offset = _bf.font_offset;
         global.languages_last_compiled = "";
-        bf_log("configured " + _bf.language_id + " -> " + _bf.font);
+        bf_log("configured " + _language + " via " + _bf.language_id + " -> " + _bf.font);
     }
 }
 

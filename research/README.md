@@ -7,7 +7,7 @@
 | [tools/](tools/) | 原版扫描、导出与度量工具 |
 | [sources/](sources/) | 只读上游源码及文档快照 |
 
-当前验收见 [状态](../docs/status.md)，结论见 [文本路径](../docs/text-paths.md) 与 [字体度量](../docs/font-metrics.md)，来源和证据索引见 [来源](../docs/sources.md)，复现步骤见 [开发验证](../docs/development.md)。
+当前验收见 [状态](../docs/project-status.md)，结论见 [文本路径](../docs/text-rendering-paths.md) 与 [字体度量](../docs/font-metrics.md)，来源和证据索引见 [来源](../docs/research-sources-and-evidence.md)，复现步骤见 [开发验证](../docs/build-install-and-test.md)。
 
 原版输入的早期 1.4.6 标签已纠正，同 hash 的 Windows 菜单显示为 1.4.13。扫描必须使用匹配原版，不能将打过补丁的数据标成原版证据。
 

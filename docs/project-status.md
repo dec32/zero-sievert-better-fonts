@@ -15,9 +15,9 @@
 
 ## 当前实现与决策
 
-- 使用外部 Noto Sans SC，以六档高分辨率字形配合逻辑缩放绘制；同步处理宽高测量、默认行框和显式行距。
+- 简体中文使用 Noto Sans SC，英文使用 Inter，以六档高分辨率字形配合逻辑缩放绘制；同步处理宽高测量、默认行框和显式行距。
 - 从字体数据选择 hhea 或 OS/2 typo 度量，计算与原版对齐的基线补偿。字段、公式与控制实验见 [字体度量](font-metrics.md)。
-- 两个公共描边 helper 及 NPC 对白淡出分支使用独立 SDF 字体，暂用自定义 Windows 着色器解决内置描边效果异常；具体原因尚未定位。保留原版颜色、逻辑距离与局部缩放；普通文字及独立 UI 描边不变。异常与回退条件见 [描边实现](implementation.md#sdf-描边)。
+- 两个公共描边 helper 及 NPC 对白淡出分支使用独立 SDF 字体，暂用自定义 Windows 着色器解决内置描边效果异常；具体原因尚未定位。保留原版颜色、逻辑距离与局部缩放；普通文字及独立 UI 描边不变。异常与回退条件见 [描边实现](font-patching-and-rendering.md#sdf-描边)。
 - 在两个语言构建入口应用配置，由游戏原有构建器创建、删除动态字体句柄；已知直接字体选择也接入语言解析。
 - GML helper 由 CSX 创建为独立全局脚本。按 CODE 名称和局部结构改写，避免固定资源 ID 与旧版偏移。
 - 保留翻译语言的 CSV、ID 和显示名；不创建翻译、不重建整套内嵌字体 atlas。
@@ -26,18 +26,20 @@
 
 构建、安装与卸载共用 Steam 自动定位；`--game-dir` 或 `ZS_GAME_DIR` 为可选覆盖，多安装不自动猜选。
 
-源码与配置以 [src/](../src/) 为准，构建安装见 [安装说明](development.md#安装)。
+源码与配置以 [src/](../src/) 为准，构建安装见 [安装说明](build-install-and-test.md#安装)。
 
 ## 语言配置
 
-`src/config.json` 以 `languages` 对象声明语言 ID 与字体的对应；当前使用精确 ID，不自动识别翻译 mod 的语言变体。正则规则尚未实现。字体自动从 Fontsource Registry 下载完整 TTF 并校验 SHA-256，可变源文件按字重生成静态实例，缓存在 `.cache/fonts/`；有效缓存可离线复用。按用户要求不下载或打包许可证，不提交字体资源。构建自动生成各语言配置；中文以外的字体/语言组合尚未实机适配。
+`src/config.json` 的 `languages` 键支持 ASCII 正则搜索，默认识别包含简体中文或英文关键字的语言 ID；双边界固定 ID 支持精确覆盖，对实际 ID 的多规则冲突报错或在运行时回退。DFA 匹配表在构建时生成，运行时扫描已注册语言，支持 mod 晚注册的新 ID。语法范围见 [字体配置](font-configuration.md#正则匹配范围与冲突)。
+
+字体自动从 Fontsource Registry 下载完整 TTF 并校验 SHA-256，可变源文件按字重生成静态实例，缓存在 `.cache/fonts/`；有效缓存可离线复用。按用户要求不下载或打包许可证，不提交字体资源。当前实现 `cjk` 与 `lgc` 度量策略，分别验证中文与英文；`lgc` 名称涵盖拉丁、希腊与西里尔文字的预期范围，尚未验证后两者。
 
 | 环境 | ID 示例 |
 | --- | --- |
-| 本机 Better Trans | `chinese_simplified_modded`，当前默认配置 |
-| 原版简体中文 | `chinese_simplified`，需修改配置后重新构建 |
+| 原版简体中文及 Better Trans | `chinese_simplified`、`chinese_simplified_modded` → Noto Sans SC |
+| 原版英文及包含英文关键字的翻译 mod | `english`、`mod_english_custom` → Inter |
 
-翻译语言可能晚于初次字体构建注册；日志短暂出现 `target language not registered` 后，应继续看到目标语言构建成功。无法仅凭补丁编译成功判断当前语言已使用新字体。
+翻译语言可能晚于初次字体构建注册；后续构建会重新扫描当前语言表。需从 `configured` 与 `built` 日志确认实际 ID、规则和字体路径，无法仅凭补丁编译成功判断当前语言已使用新字体。
 
 像素字体与多方案切换尚未实现；配置、渲染分流和设置菜单的设计依据见 [多字体方案设计](font-configuration.md#多字体方案与像素字体设计结论)。
 
@@ -45,14 +47,16 @@
 
 | 项目 | 结论与边界 | 证据 |
 | --- | --- | --- |
-| 结构重构后的构建与写出 | 原样复制 CSX/GML、独立 JSON 初始化通过隔离 GMLoader 编译、数据写出与 sanity check；字号等计算结果与重构前一致 | [构建与验证](development.md) |
+| 结构重构后的构建与写出 | 原样复制 CSX/GML、独立 JSON 初始化通过隔离 GMLoader 编译、数据写出与 sanity check；字号等计算结果与重构前一致 | [构建与验证](build-install-and-test.md) |
 | 字体加载与语言切换 | 中文菜单、设置页及 English/Better Trans 往返通过，六档句柄有效 | [初期日志](../research/evidence/windows-font-runtime-2026-12-03.txt)、[后续日志](../research/evidence/windows-font-baseline-runtime-2026-12-04.txt) |
+| 中英文正则规则 | 1080p 原版英文 Inter、中文 Noto 菜单与描边样本通过；启动后新增两个测试 ID，均正确命中并构建六档字体；四组逻辑行高保持原版，未匹配法语回退通过 | [语言规则验证](../research/evidence/windows-language-rules-2026-12-05.txt) |
+| 正则搜索与冲突回退 | 默认规则对前后缀部分匹配；启动后新注册的中英文 ID 构建六档字体；冲突 ID 保留 Silver 并记录日志，空 ID 与法语回退通过；39 项测试含 `re.search` 对照与显式精确覆盖 | [搜索语义验证](../research/evidence/windows-language-search-2026-12-05.json) |
 | 字形采样与地堡名称 | 完成 720p/1080p/1440p 输出检查；1440p 为引擎窗口输出检查，未代表独立显示器验收 | [字号实验记录](../research/evidence/windows-font-sizing-runtime-2026-12-04.txt) |
 | 基线与行框 | 两种字体六档原生度量、三种控制字体的表选择验证通过；18 处单行基线差为 0 像素，24 组多行/变换样本最大差为 1 像素 | [结构化数据](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | 高度测量 | 六档单行、默认两行、指定行距两行均与参考字体一致 | [基线实验](../research/evidence/font-baseline-metrics-2026-12-04.json) |
 | SDF 描边 | 两个公共入口及 NPC 淡出分支编译通过；720p/1080p/1440p 对照板检查局部缩放、独立宽度、颜色和透明度；六档度量一致，绘制状态恢复、自定义 shader 回退、English 往返释放重建通过；1080p 地堡名称与快捷键实景检查通过 | [描边验证](../research/evidence/windows-sdf-outline-2026-12-05.txt) |
 | 安装与卸载 | 清单记录安装文件；安装前先预检、卸载，缺失文件和重复卸载可接受；实际发行包在仓库外临时目录完成安装两次、卸载两次，其他 mod 与 data.win 哨兵保持不变 | [安装卸载测试](../tests/test_install.py) |
-| 自动回归 | 33 项 Python 测试覆盖保存的运行度量、表选择、生成器边界、下载缓存故障恢复、安装卸载故障恢复、Steam 路径定位和打包契约，包含 shader 缺失/编译失败时保留旧包和旧安装；不启动游戏 | [验证流程](development.md) |
+| 自动回归 | 39 项 Python 测试覆盖保存的运行度量、表选择、生成器边界、下载缓存故障恢复、安装卸载故障恢复、Steam 路径定位和打包契约，以及正则语义/冲突、Latin 无汉字字体与重音安全包络；不启动游戏 | [验证流程](build-install-and-test.md) |
 
 2026-12-05 使用当前构建包重新启动隔离副本完成 SDF 运行探针；这不追认所有历史场景在结构重构后的视觉表现。
 
@@ -64,6 +68,7 @@ Fontsource 自动取得的当前 Noto Sans SC 与历史本地文件不同，生�
 
 - 所有 NPC 对话、tooltip、loading tips、PDA、地图及长文本布局；背包打开尝试没有形成稳定页面验收。
 - 相机运动、所有局部 surface、4K、其他字体和其他平台。
+- 英文界面中 CJK 片段的字体回退，例如语言选择页的本地语言名称；Inter 本身不包含汉字，本次未加入跨字体混排。
 - mod 刷新、禁用/卸载恢复、更多翻译 mod 并用及加载顺序。
 - 覆盖全部字体与布局场景的完整实机测试驱动。描边探针已入库，其他历史完整截图和部分运行脚本仍位于仓库外。
 

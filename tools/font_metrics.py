@@ -1,8 +1,7 @@
 """Standard font metrics used by production and research tooling.
 
-The size estimate follows explicit OpenType-aligned metrics. It uses the
-ideographic face when the font exposes BASE/icfb/icft values and falls back to
-a fixed CJK outline set when those values are unavailable.
+Size estimation uses either CJK face/advance metrics or Latin-only probes.
+CJK faces use BASE/icfb/icft when available and a fixed outline set otherwise.
 """
 from __future__ import annotations
 
@@ -27,6 +26,8 @@ SIZE_WEIGHTS = {
     "digit_advance": 0.10,
     "descender": 0.05,
 }
+LGC_SIZE_WEIGHTS = {"cap_height": 0.35, "x_height": 0.30,
+                      "digit_advance": 0.20, "descender": 0.15}
 
 
 def _glyph_bounds(glyph_set: Any, glyph_name: str) -> tuple[float, float, float, float]:
@@ -68,13 +69,16 @@ def _metric_from_outline(bounds: tuple[float, float, float, float], units_per_em
     }
 
 
-def load_font_metrics(path: Path) -> dict[str, Any]:
+def load_font_metrics(path: Path, script: str = "cjk") -> dict[str, Any]:
     """Read normalized metrics needed for standard size estimation."""
     with TTFont(path) as font:
         head = font["head"]
         units_per_em = float(head.unitsPerEm)
         cmap = font.getBestCmap()
-        missing = [character for character in STANDARD_CHARACTERS if ord(character) not in cmap]
+        if script not in ("cjk", "lgc"):
+            raise ValueError("Unsupported font metrics mode: " + script)
+        characters = STANDARD_CHARACTERS if script == "cjk" else STANDARD_CHARACTERS[:-1]
+        missing = [character for character in characters if ord(character) not in cmap]
         if missing:
             raise ValueError(f"font lacks required standard characters: {''.join(missing)}")
 
@@ -93,11 +97,18 @@ def load_font_metrics(path: Path) -> dict[str, Any]:
                 **_metric_from_outline(bounds, units_per_em),
             }
 
-        standard = {character: glyph(character) for character in STANDARD_CHARACTERS}
+        standard = {character: glyph(character) for character in characters}
+        if script == "lgc":
+            # Include existing accents and descenders in the safety envelope.
+            for character in "ÁÉÍÓÚÀÂÄÅÇÈÊËÌÎÏÑÒÔÖÙÛÜÝŸáéíóúàâäåçèêëìîïñòôöùûüýÿjpqy":
+                if ord(character) in cmap:
+                    standard[character] = glyph(character)
         horizontal_base = _base_axis_values(font, "HorizAxis")
         icf_bottom = horizontal_base.get("icfb")
         icf_top = horizontal_base.get("icft")
-        if icf_bottom is not None and icf_top is not None and icf_top > icf_bottom:
+        if script == "lgc":
+            cjk_face = None
+        elif icf_bottom is not None and icf_top is not None and icf_top > icf_bottom:
             cjk_face = {
                 "source": "BASE.icfb_icft",
                 "bottom": icf_bottom,
@@ -123,19 +134,21 @@ def load_font_metrics(path: Path) -> dict[str, Any]:
                 "top": max(bounds[3] for _, bounds in fallback),
             }
 
-        cjk_face["height"] = cjk_face["top"] - cjk_face["bottom"]
-        cjk_face["height_em"] = cjk_face["height"] / units_per_em
-        cjk_face["center"] = (cjk_face["bottom"] + cjk_face["top"]) / 2
-        cjk_face["center_em"] = cjk_face["center"] / units_per_em
+        if cjk_face is not None:
+            cjk_face["height"] = cjk_face["top"] - cjk_face["bottom"]
+            cjk_face["height_em"] = cjk_face["height"] / units_per_em
+            cjk_face["center"] = (cjk_face["bottom"] + cjk_face["top"]) / 2
+            cjk_face["center_em"] = cjk_face["center"] / units_per_em
 
         normalized = {
-            "cjk_face_height": cjk_face["height_em"],
-            "cjk_advance": standard["水"]["advance_em"],
             "cap_height": standard["H"]["bounds"][3] / units_per_em,
             "x_height": standard["x"]["bounds"][3] / units_per_em,
             "digit_advance": standard["0"]["advance_em"],
             "descender": max(0.0, -standard["g"]["bounds"][1] / units_per_em),
         }
+        if cjk_face is not None:
+            normalized.update(cjk_face_height=cjk_face["height_em"],
+                              cjk_advance=standard["水"]["advance_em"])
         # Controlled table variants in this Windows runner select typo metrics
         # when USE_TYPO_METRICS is set, and hhea otherwise. usWinAscent/Descent
         # are clipping bounds, not the line box; the unmodified fonts happen to
@@ -166,14 +179,16 @@ def load_font_metrics(path: Path) -> dict[str, Any]:
         }
 
 
-def estimate_size(reference_size: float, reference: dict[str, Any], custom: dict[str, Any]) -> dict[str, Any]:
+def estimate_size(reference_size: float, reference: dict[str, Any], custom: dict[str, Any],
+                  script: str = "cjk") -> dict[str, Any]:
     """Estimate one logical size from normalized standard metrics."""
     reference_values = reference["normalized"]
     custom_values = custom["normalized"]
     metric_sizes = {}
     weighted_log_sum = 0.0
     total_weight = 0.0
-    for metric, weight in SIZE_WEIGHTS.items():
+    weights = LGC_SIZE_WEIGHTS if script == "lgc" else SIZE_WEIGHTS
+    for metric, weight in weights.items():
         reference_value = reference_values[metric]
         custom_value = custom_values[metric]
         if reference_value <= 0 or custom_value <= 0:
@@ -189,7 +204,7 @@ def estimate_size(reference_size: float, reference: dict[str, Any], custom: dict
         "reference_size": reference_size,
         "continuous_size": estimate,
         "metric_sizes": metric_sizes,
-        "weights": {metric: SIZE_WEIGHTS[metric] for metric in metric_sizes},
+        "weights": {metric: weights[metric] for metric in metric_sizes},
     }
 
 
@@ -222,9 +237,12 @@ def estimate_vertical_layout(reference: dict[str, Any], custom: dict[str, Any],
     custom_box = windows_vertical_metrics(custom, raster_size, dpi)
     # Keep the original baseline-to-baseline distance, unless the fitted font's
     # actual design envelope would overlap. This is not the font's padded cell.
-    standards = custom["standard_characters"].values()
-    ink_top = max(custom["cjk_face"]["top"], *(glyph["bounds"][3] for glyph in standards))
-    ink_bottom = min(custom["cjk_face"]["bottom"], *(glyph["bounds"][1] for glyph in standards))
+    bounds = [glyph["bounds"] for glyph in custom["standard_characters"].values()]
+    face = custom["cjk_face"]
+    if face is not None:
+        bounds.append([0, face["bottom"], 0, face["top"]])
+    ink_top = max(bound[3] for bound in bounds)
+    ink_bottom = min(bound[1] for bound in bounds)
     ink_height = (ink_top - ink_bottom) / custom["units_per_em"] * raster_size * dpi / 72 * scale
     safe_height = math.ceil(ink_height)
     return {

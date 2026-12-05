@@ -1,6 +1,6 @@
 # 开发验证流程
 
-适用输入和已验收范围见 [项目状态](status.md)。本页描述如何检查改动。
+适用输入和已验收范围见 [项目状态](project-status.md)。本页描述如何检查改动。
 
 ## 安装
 
@@ -87,7 +87,7 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 
 启动后核对进程的可执行文件路径、输入/配置标识及新产生的运行日志。Steam 或 GPU 重启曾把隔离副本转回安装目录，因此进程存在和旧日志都不能单独作为本次测试通过的依据。
 
-`better-fonts-runtime.log` 应记录当前语言、实际字体路径、六档有效句柄、请求字号、缩放和垂直配置。晚注册语言短暂未命中后，应继续看到成功构建。
+`better-fonts-runtime.log` 应记录当前语言、命中规则、实际字体路径、六档有效句柄、请求字号、缩放和垂直配置。晚注册语言需要在后续构建入口被发现，并看到对应实际 ID 的成功构建。
 
 需要临时探针时，使用明确的测试开关或独立脚本，并在生成包中检查其缺席。当前完整实机驱动尚未整理成仓库内的一键工具；历史 TEMP 脚本不能当作其他机器必备的依赖。
 
@@ -111,19 +111,27 @@ GMLoader 可能在 CSX 失败后继续写出数据。`All good` 或重编译完�
 
 按前述步骤准备隔离副本、备份玩家目录并安装构建包后，复制 [outline_probe.csx](../research/tools/outline_probe.csx) 为测试副本的 `mods/csx/post/zz_outline_probe.csx`，设置 `ZS_OUTLINE_PROBE_GML` 为 [outline_probe.gml](../research/tools/outline_probe.gml) 的绝对路径，再运行 GMLoader。确认 `[outline-probe] test-only boot and drawing hooks installed` 后才能启动；任何导入错误都需先修复。
 
-启动隔离可执行文件时为该进程设置 `SteamAppId=1782120` 和 `SteamGameId=1782120`，并核对进程绝对路径，避免 Steam 转回安装目录。探针跳过启动视频，选择配置的第一个目标语言，在主菜单绘制对照板，生成 720p/1080p/1440p 截图、六档度量和绘制状态 JSON，执行 English/目标语言往返，再自动退出。不进入存档；仍需按前述流程备份、恢复玩家目录。
+启动隔离可执行文件时为该进程设置 `SteamAppId=1782120` 和 `SteamGameId=1782120`，并核对进程绝对路径，避免 Steam 转回安装目录。探针跳过启动视频，选择首条规则命中的已注册语言，在主菜单绘制对照板，生成 720p/1080p/1440p 截图、六档度量和绘制状态 JSON，执行 French/目标语言往返，再自动退出。当前默认配置未匹配 French，用于检查非目标语言回退。不进入存档；仍需按前述流程备份、恢复玩家目录。
 
 产物在游戏保存目录，文件名前缀为 `bf-outline-`。左右分别是原八方向与 SDF；六行分别为 `s/o=0.5/0.5、1/1、2/1、3/3`、红字绿边、正文 alpha 0.5/描边 alpha 0.25。度量 JSON 检查宽高、字体/颜色/alpha/对齐/过滤/shader 恢复和自定义 shader 回退；语言 JSON 检查专用句柄释放和非目标语言回退。删除测试 CSX 后重新编译，核对发行包和最终数据不含探针。对照板不代替真实世界文本与 surface 的验收。
 
 可选设置 `ZS_OUTLINE_PROBE_BUNKER=1` 后再编译探针，会在对照板完成后恢复当前存档，生成地堡截图及实际使用的 SDF 档位，再自动退出。该模式会进入游戏的正常自动保存路径，必须先备份玩家目录，结束后恢复并核对全部文件 hash。
 
+### 中英文与晚注册语言探针
+
+在已备份玩家目录的隔离副本中，将 [language_probe.csx](../research/tools/language_probe.csx) 复制为 `mods/csx/post/zz_language_probe.csx`，设置 `ZS_LANGUAGE_PROBE_GML` 为 [language_probe.gml](../research/tools/language_probe.gml) 的绝对路径，运行 GMLoader 并确认 `[language-probe] test-only runtime hooks installed`。此轮仅启用这一种运行探针；启动方式和进程路径检查同上。
+
+探针不进入存档，在初次字体构建之后向内存语言表新增 `mod_english_runtime_probe` 和 `mod_chinese_simplified_runtime_probe`，另注册冲突 ID `english_chinese_simplified`，使用原版对应 CSV/字体声明模拟晚注册。随后执行中英文和两个新增 ID 的切换，生成 `bf-language-*.png` 与 `bf-language-result.json`，检查六档实际字体、bitmap/SDF 宽高、逻辑行高，以及前后缀部分匹配、未匹配 French 和空 ID 的回退、冲突 ID 的日志与原版字体保留，再自动退出。它验证注册表中晚出现的 ID，不代表所有翻译 mod 的注册流程或任意字体声明都已验收。
+
+检查结果后恢复玩家目录及全部文件 hash，移除测试 CSX，重新编译并检查最终数据中没有 `bf_language_probe` CODE。完整截图和临时数据留在仓库外，必要的小型结果与结论保存在 `research/evidence/`。
+
 测试结束后核对正常退出和玩家文件恢复，归档必要日志/度量，移除发布包中的临时 helper、启动跳过和截图钩子。完整运行产物留在仓库外，仓库只保存必要的输入标识、文本证据和小型度量数据。
 
 ## 6. 证据与文档更新
 
-当前证据入口统一在 [项目状态](status.md#验证范围)，度量公式见 [字体度量](font-metrics.md)。
+当前证据入口统一在 [项目状态](project-status.md#验证范围)，度量公式见 [字体度量](font-metrics.md)。
 
-新实验保留日期、输入、设置、观察和边界；失效结论直接替换，普通修订历史由 Git 保存。功能或验收范围变化时更新状态页，原理变化更新对应技术文档。`docs/note.md` 与上游源码快照保持原样。
+新实验保留日期、输入、设置、观察和边界；失效结论直接替换，普通修订历史由 Git 保存。功能或验收范围变化时更新状态页，原理变化更新对应技术文档。`research/sources/` 中的上游源码快照保持原样。
 
 ## 研究复现
 

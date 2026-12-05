@@ -1,6 +1,6 @@
 # 来源、证据与复现
 
-上游资料主要采集于 2026-12-03，后续运行证据按日期补充。本页维护来源和证据索引，不将快照描述为上游最新状态；当前依赖、适用输入和验收范围统一见 [项目状态](status.md)。
+上游资料主要采集于 2026-12-03，后续运行证据按日期补充。本页维护来源和证据索引，不将快照描述为上游最新状态；当前依赖、适用输入和验收范围统一见 [项目状态](project-status.md)。
 
 ## 网络来源
 
@@ -12,7 +12,8 @@
 | [GMLoader开发指南](https://github.com/Senjay-id/GMLoader/wiki/Modders-guide) | CSX阶段、GML局部补丁语法、资源操作入口 | [Wiki 快照](../research/sources/gmloader/wiki/Modders-guide.md) |
 | [GMLML](https://github.com/BlurOne-GIT/GML-Mod-Loader) | GMLoader README明确将其列为proof-of-concept来源；未单独审计 | 见GMLoader README credits |
 | [UndertaleModTool](https://github.com/UnderminersTeam/UndertaleModTool) | FONT/glyph格式、CODE指令格式、字体PNG/CSV和.yy导入脚本 | [模型源码](../research/sources/undertalemodlib)、[字体脚本](../research/sources/utmt-font-scripts) |
-| GameMaker [SDF 字体](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_enable_sdf.htm)、[spread](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_sdf_spread.htm)、[内置效果](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_enable_effects.htm) | 外部 TTF 可运行时启用 SDF；spread 为纹理距离并限制效果范围。内置效果未在本机游戏正常渲染，具体原因尚未定位，暂用自定义着色器解决 | [实现](implementation.md#sdf-描边)、[实机证据](../research/evidence/windows-sdf-outline-2026-12-05.txt) |
+| GameMaker [SDF 字体](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_enable_sdf.htm)、[spread](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_sdf_spread.htm)、[内置效果](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Fonts/font_enable_effects.htm) | 外部 TTF 可运行时启用 SDF；spread 为纹理距离并限制效果范围。内置效果未在本机游戏正常渲染，具体原因尚未定位，暂用自定义着色器解决 | [实现](font-patching-and-rendering.md#sdf-描边)、[实机证据](../research/evidence/windows-sdf-outline-2026-12-05.txt) |
+| [Inter](https://rsms.me/inter/)、[上游许可](https://github.com/rsms/inter/blob/master/LICENSE.txt) | 英文平滑字体候选，SIL OFL 1.1；本机取得完整 TTF、固定为 400 字重，并检查原版英文 CSV 的字符覆盖 | [中英文验证](../research/evidence/windows-language-rules-2026-12-05.txt) |
 | [JSON Override Framework](https://www.nexusmods.com/zerosievert/mods/46) | 专用指南推荐用来修改游戏数据；详情403，合并语义与语言支持未核实 | 尚未验证 |
 | [LazyDataLib](https://www.nexusmods.com/zerosievert/mods/96) | 专用指南已展示item_set/trader_set；详情403，语言接口未核实 | 尚未验证 |
 
@@ -31,7 +32,7 @@
 
 游戏自带的 `Modding Documentation` 中LanguageCreate/LanguageSetFontSizes/LanguageSetFontOffsets、ScriptGet及示例41提供了公开API语义；内部实际行为由反汇编证据补充。
 
-文泉驿包是用户提供的研究输入：只保留[wqy-ui.diff](../research/evidence/wqy-ui.diff)与[分析结论](text-paths.md#语言接口与-json-边界)，不保存完整mod或游戏资源。
+文泉驿包是用户提供的研究输入：只保留[wqy-ui.diff](../research/evidence/wqy-ui.diff)与[分析结论](text-rendering-paths.md#语言接口与-json-边界)，不保存完整mod或游戏资源。
 
 ## 逆向证据索引
 
@@ -44,17 +45,17 @@
 | [mod-api.txt](../research/evidence/mod-api.txt) | mod函数暴露表 |
 | [windows-font-runtime-2026-12-03.txt](../research/evidence/windows-font-runtime-2026-12-03.txt) | 本机启动及语言往返切换的实际字体路径、字号和有效句柄 |
 | [world-text-rendering.txt](../research/evidence/world-text-rendering.txt) | 原版反编译摘录：地堡 NPC 标记的 Draw GUI 分支、480/1920 GUI 切换、八方向描边和世界文本路径 |
-| [text-resolution-excerpts.txt](../research/evidence/text-resolution-excerpts.txt) | 全量调用扫描后选取的 GUI 尺寸、文字局部缩放、相机、surface 及 UI 根框证据；统计入口见 [文本路径](text-paths.md) |
+| [text-resolution-excerpts.txt](../research/evidence/text-resolution-excerpts.txt) | 全量调用扫描后选取的 GUI 尺寸、文字局部缩放、相机、surface 及 UI 根框证据；统计入口见 [文本路径](text-rendering-paths.md) |
 | [font-standard-metrics.json](../research/evidence/font-standard-metrics.json) | 默认 TTF 与 Noto 的 OpenType 标准字符和 CJK ICF 度量检查 |
 | [font-baseline-metrics-2026-12-04.json](../research/evidence/font-baseline-metrics-2026-12-04.json) | 字体表度量、控制字体实验、逻辑高度和基线像素对照 |
 | [windows-font-sizing-runtime-2026-12-04.txt](../research/evidence/windows-font-sizing-runtime-2026-12-04.txt) | 高分辨率字形实验的编译与运行摘录 |
 | [windows-font-baseline-runtime-2026-12-04.txt](../research/evidence/windows-font-baseline-runtime-2026-12-04.txt) | 基线修复、语言切换及启动复核摘录 |
 | [windows-original-outline-2026-12-04.txt](../research/evidence/windows-original-outline-2026-12-04.txt) | 撤回细描边后的编译和反编译核对 |
 
-静态反汇编输出与上面的固定输入 hash 对应，只读 Python 工具不恢复原始 GML 源码；不据函数名称或某条调用单独宣称运行时已经命中。Windows 运行日志是独立的实测证据；当前范围见 [项目状态](status.md)。
+静态反汇编输出与上面的固定输入 hash 对应，只读 Python 工具不恢复原始 GML 源码；不据函数名称或某条调用单独宣称运行时已经命中。Windows 运行日志是独立的实测证据；当前范围见 [项目状态](project-status.md)。
 
 
 
 ## 复现入口
 
-准备本地输入、检查 hash 和运行反汇编的步骤见 [研究复现指南](development.md#研究复现)。
+准备本地输入、检查 hash 和运行反汇编的步骤见 [研究复现指南](build-install-and-test.md#研究复现)。

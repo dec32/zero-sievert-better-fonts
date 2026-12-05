@@ -33,7 +33,7 @@ class PackageTests(unittest.TestCase):
             game = base / "game"
             language_file = game / "ZS_vanilla/gamedata/languages.json"
             language_file.parent.mkdir(parents=True)
-            language_file.write_text(json.dumps({"data": {"languages": {"chinese_simplified": {}}}}))
+            language_file.write_text(json.dumps({"data": {"languages": {"chinese_simplified": {}, "english": {}}}}))
             font = base / "font.ttf"
             font.write_bytes(b"test asset")
             output = base / "package"

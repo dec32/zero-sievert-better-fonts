@@ -1,6 +1,6 @@
 # 补丁实现
 
-实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体声明](../src/config.json) 为准。适用输入及验收范围见 [状态](status.md)。
+实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体声明](../src/config.json) 为准。适用输入及验收范围见 [状态](project-status.md)。
 
 ## 构建与加载
 
@@ -17,7 +17,7 @@ TTF 复制到 `mods/better-fonts/fonts/<字体>/<字重>-<样式>/`。字体由�
 
 所检查的 GMLoader 默认读取匹配备份，执行 pre / builtin / post CSX，写出数据，再执行 after CSX；受版本 hash 检查约束。它直接写磁盘，有备份不等于事务式写入。关闭或修改 hash 检查不能证明兼容新版本。
 
-post 阶段默认扫描 `mods/csx/post` 第一层，并按文件名排序。`mods/code/*.gml` 是以已有 CODE 名称为文件名的完整替换入口，不能用任意文件名注册 helper。better-fonts 通过 CSX 的 `CodeImportGroup.QueueReplace` 创建独立的 `gml_GlobalScript_better_fonts`，由库注册全局初始化。依据见 [上游快照](sources.md)。
+post 阶段默认扫描 `mods/csx/post` 第一层，并按文件名排序。`mods/code/*.gml` 是以已有 CODE 名称为文件名的完整替换入口，不能用任意文件名注册 helper。better-fonts 通过 CSX 的 `CodeImportGroup.QueueReplace` 创建独立的 `gml_GlobalScript_better_fonts`，由库注册全局初始化。依据见 [上游快照](research-sources-and-evidence.md)。
 
 ## 修改入口
 
@@ -33,7 +33,9 @@ CSX 只向根 CODE 导入，按名称与局部结构检查、排队，满足匹�
 
 ## 运行时行为
 
-源配置按语言 ID 声明字体；构建为每个声明生成独立的配置。CSX 在补丁阶段读取生成 JSON，追加 `bf_initialize(json_parse(...))` 初始化调用，GML 主体保持合法且与源码一致。helper 按当前语言 ID 选择配置，并修改已注册目标语言的字体路径、字号和偏移，保留 CSV、ID 和显示名。字段改变时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。翻译 mod 晚注册时，首次未命中后需要继续观察到目标语言成功构建。
+源配置按语言 ID 的正则搜索规则声明字体；构建为每条规则生成布局配置和 DFA 匹配表，规则语法与冲突处理见 [字体配置](font-configuration.md#正则匹配范围与冲突)。CSX 在补丁阶段读取生成 JSON，追加 `bf_initialize(json_parse(...))` 初始化调用，GML 主体保持合法且与源码一致。helper 按当前实际语言 ID 选择配置，两个构建入口扫描已注册条目并应用匹配规则；因此无需在构建发行包时预先列出翻译 mod 的全部 ID。
+
+修改仅涉及匹配条目的字体路径、字号和偏移，保留其 CSV、ID 和显示名。布局参数统一以原版 `english` 条目的 Silver 字体及布局为基准；字体使用该规则的 `cjk` 或 `lgc` 度量策略。字段改变时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。晚注册的条目会在后续语言构建入口被处理，需从日志确认其实际 ID、命中规则和最终字体路径。
 
 绘制前确认当前语言和字体句柄属于目标配置，再应用对应档位参数。未知字体、`__uiDefaultFont` 和其他语言保留原生行为。未设置字体的 helper 继承调用者状态，不能凭函数名推断字体档位。
 
@@ -47,7 +49,7 @@ CSX 只向根 CODE 导入，按名称与局部结构检查、排队，满足匹�
 字形纹理到输出的几何倍率 = s × t × g
 ```
 
-480 宽 GUI 铺满 1920 宽输出时，`g=4`。普通地堡标记的 `s=0.25、t=1`，字形纹理到输出倍率为 1，原有逻辑位置保持不变。GUI 范围不等于 surface 像素尺寸；世界绘制还受相机和动态 application surface 影响，见 [文本路径](text-paths.md)。
+480 宽 GUI 铺满 1920 宽输出时，`g=4`。普通地堡标记的 `s=0.25、t=1`，字形纹理到输出倍率为 1，原有逻辑位置保持不变。GUI 范围不等于 surface 像素尺寸；世界绘制还受相机和动态 application surface 影响，见 [文本路径](text-rendering-paths.md)。
 
 基线补偿随局部纵向缩放和旋转变换。默认行距使用参考字体的逻辑行框，显式行距和最后一行 cell 的差异分别处理；绘制与测量必须一致，公式见 [基线与行距](font-metrics.md#基线与行距)。
 

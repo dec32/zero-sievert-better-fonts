@@ -1,7 +1,12 @@
 {
   "languages": {
-    "chinese_simplified_modded": {
-      "family": "Noto Sans SC"
+    "chinese_simplified": {
+      "family": "Noto Sans SC",
+      "metrics": "cjk"
+    },
+    "english": {
+      "family": "Inter",
+      "metrics": "lgc"
     }
   }
 }

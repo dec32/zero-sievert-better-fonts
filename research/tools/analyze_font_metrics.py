@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / ".cache/font-research"))
 sys.path.insert(0, str(ROOT / "tools"))
+from language_rules import font_declaration, resolve_rule
 try:
     import fontTools
     from font_metrics import (
@@ -30,8 +31,8 @@ except ImportError as error:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
-    parser.add_argument("--font", type=Path, help="local candidate; defaults to the declared Chinese font")
-    parser.add_argument("--reference-language", default="chinese_simplified")
+    parser.add_argument("--font", type=Path, help="local candidate; defaults to the matched language rule")
+    parser.add_argument("--language-id", default="chinese_simplified")
     parser.add_argument("--raster-scale", type=float, default=4.0)
     parser.add_argument("--embedded", type=Path, help="Optional GMLoader metadata export")
     parser.add_argument("--output", required=True, type=Path)
@@ -47,22 +48,22 @@ def main() -> None:
     languages = json.loads(
         (game / "ZS_vanilla/gamedata/languages.json").read_text(encoding="utf-8-sig")
     )["data"]["languages"]
-    reference_config = languages[args.reference_language]
+    reference_config = languages["english"]
     reference_path = game / reference_config["font"]
-    reference_metrics = load_font_metrics(reference_path)
+    declarations = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))["languages"]
+    _, rule = resolve_rule(declarations, args.language_id)
+    script = rule.get("metrics", "cjk")
     if args.font is None:
         from fonts import cached_font
-        declarations = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))["languages"]
-        if len(declarations) != 1:
-            parser.error("Specify --font when multiple language fonts are declared")
-        args.font, _ = cached_font(next(iter(declarations.values())))
-    custom_metrics = load_font_metrics(args.font.resolve())
+        args.font, _ = cached_font(font_declaration(rule))
+    reference_metrics = load_font_metrics(reference_path, script)
+    custom_metrics = load_font_metrics(args.font.resolve(), script)
     profile_path = ROOT / "dist/gmloader/mods/better-fonts/font-config.json"
     current = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else None
 
     slots = []
     for index, reference_size in enumerate(reference_config["font_sizes"]):
-        estimate = estimate_size(reference_size, reference_metrics, custom_metrics)
+        estimate = estimate_size(reference_size, reference_metrics, custom_metrics, script)
         raster_size = quantize_raster_size(estimate["continuous_size"], args.raster_scale)
         rendered_size = raster_size / args.raster_scale
         slots.append({
@@ -85,16 +86,18 @@ def main() -> None:
                     reference_config["font_offset"][index],
                     alignment,
                 )
-                for alignment in ("reference", "top", "middle", "bottom")
+                for alignment in (("reference",) if script == "lgc" else ("reference", "top", "middle", "bottom"))
             },
         })
 
     result = {
         "engine_calibrated": False,
-        "objective": "Match normalized CJK face, CJK width, cap height, x-height, digit width and descender metrics",
-        "method": "OpenType BASE ICF with explicit CJK outline fallback and standard reference characters H, x, 0, g, 水",
+        "metrics": script,
+        "objective": "Match normalized cap height, x-height, digit width and descender metrics"
+                     + (", CJK face and width" if script == "cjk" else ""),
+        "method": "OpenType metrics and script-specific reference glyphs",
         "versions": {"fonttools": fontTools.__version__},
-        "reference_language": args.reference_language,
+        "language_id": args.language_id,
         "reference_config": reference_config,
         "current_config": current,
         "reference_metrics": reference_metrics,

@@ -6,7 +6,6 @@ import argparse
 import json
 import math
 import os
-import re
 import shutil
 from pathlib import Path
 
@@ -14,6 +13,8 @@ from fonts import cached_font
 from generate_font_config import calculate_profile
 from game_paths import game_directory
 from shader import compile_outline
+from language_rules import compile_matcher, font_declaration, select_rule
+from json_format import format_json
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "gmloader"
@@ -75,21 +76,20 @@ def build(game_dir: Path, output: Path = OUTPUT) -> Path:
         encoding="utf-8-sig"))["data"]["languages"]
     profiles = {}
     assets = {}
+    matchers = {key: compile_matcher(key) for key in declaration["languages"]}
+    for registered_id in languages:
+        select_rule(matchers, registered_id)
     for language_id, font in declaration["languages"].items():
-        # Regex selection is a separate change; reject it rather than silently
-        # treating patterns as runtime language IDs.
-        if not re.fullmatch(r"[A-Za-z0-9_]+", language_id):
-            raise ValueError("language keys currently require exact IDs, not regex: " + language_id)
-        reference_ids = [key for key in languages
-                         if language_id == key or language_id.startswith(key + "_")]
-        if not reference_ids:
-            raise ValueError("No original reference language for " + language_id)
-        reference_id = max(reference_ids, key=len)
-        font_file, asset_id = cached_font(font)
+        font_source = font_declaration(font)
+        script = font.get("metrics", "cjk")
+        if script not in ("cjk", "lgc"):
+            raise ValueError("metrics must be cjk or lgc")
+        font_file, asset_id = cached_font(font_source)
         relative = "fonts/" + asset_id + "/" + font_file.name
-        profile = calculate_profile(game_dir, languages[reference_id], font_file,
-                                    language_id, "mods/better-fonts/" + relative)
+        profile = calculate_profile(game_dir, languages["english"], font_file,
+                                    language_id, "mods/better-fonts/" + relative, script)
         validate(profile)
+        profile.update(matcher=matchers[language_id])
         profiles[language_id] = profile
         assets[asset_id] = font_file
 
@@ -102,8 +102,7 @@ def build(game_dir: Path, output: Path = OUTPUT) -> Path:
         copy(ROOT / "src/better_fonts.csx", staging / "mods/csx/post/better_fonts.csx")
         copy(ROOT / "src/runtime.gml", package / "runtime.gml")
         (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
-        write_text(package / "font-config.json", json.dumps(
-            {"languages": profiles}, ensure_ascii=False, indent=2) + "\n")
+        write_text(package / "font-config.json", format_json({"languages": profiles}))
         for asset_id, font_file in assets.items():
             copy(font_file, package / "fonts" / asset_id / font_file.name)
         if output.exists():

@@ -1,0 +1,498 @@
+{
+  "date": "2026-12-05",
+  "game": "ZERO Sievert 1.4.13 / Windows runner 2026.0.0.23",
+  "loader": "GMLoader 1.1.0.0",
+  "original_data_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "isolated_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\better-fonts-languages-9im5knpr",
+  "raw_outputs": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\better-fonts-languages-9im5knpr\\runtime-results-search",
+  "source_sha256": {
+    "src\\runtime.gml": "d08690d0c184eccb12887984b1309760f52dc2da73aa22765d05e9db29123a41",
+    "src\\config.json": "c32975579b9762c05128654909daa393125c8aae5631ae2c04d41ad45f0c9310",
+    "tools\\language_rules.py": "57036a9e14c70a849885303d1e0c01d55f2bf64f20e6d2349229b80ca3f658ba",
+    "research\\tools\\language_probe.gml": "ec4bc1172ad8450dc41e91b1e44a64d2e15be0d41655b1c388704f17c4598cc6"
+  },
+  "result": {
+    "samples": [
+      {
+        "metrics": "cjk",
+        "language": "chinese_simplified_modded",
+        "rows": [
+          {
+            "raster_size": 33.0,
+            "bitmap_width": 103.0,
+            "slot": 0.0,
+            "bitmap_height": 64.0,
+            "logical_height": 19.0,
+            "sdf_width": 103.0,
+            "sdf_height": 64.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 52.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 68.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 38.0,
+            "bitmap_width": 119.0,
+            "slot": 1.0,
+            "bitmap_height": 73.0,
+            "logical_height": 22.0,
+            "sdf_width": 119.0,
+            "sdf_height": 73.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 59.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 75.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 45.0,
+            "bitmap_width": 141.0,
+            "slot": 2.0,
+            "bitmap_height": 87.0,
+            "logical_height": 27.0,
+            "sdf_width": 141.0,
+            "sdf_height": 87.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 70.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 86.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 68.0,
+            "bitmap_width": 212.0,
+            "slot": 3.0,
+            "bitmap_height": 131.0,
+            "logical_height": 40.0,
+            "sdf_width": 212.0,
+            "sdf_height": 131.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 106.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 122.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 91.0,
+            "bitmap_width": 283.0,
+            "slot": 4.0,
+            "bitmap_height": 176.0,
+            "logical_height": 53.0,
+            "sdf_width": 283.0,
+            "sdf_height": 176.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 141.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 157.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 171.0,
+            "bitmap_width": 536.0,
+            "slot": 5.0,
+            "bitmap_height": 330.0,
+            "logical_height": 100.0,
+            "sdf_width": 536.0,
+            "sdf_height": 330.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 265.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 281.0,
+              "yoffset": 0.0
+            }
+          }
+        ],
+        "rule": "chinese_simplified",
+        "csv": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\better-fonts-languages-9im5knpr\\Mods/better_trans/chinese_simplified.csv"
+      },
+      {
+        "metrics": "latin",
+        "language": "mod_english_runtime_probe",
+        "rows": [
+          {
+            "raster_size": 30.0,
+            "bitmap_width": 102.0,
+            "slot": 0.0,
+            "bitmap_height": 48.0,
+            "logical_height": 19.0,
+            "sdf_width": 102.0,
+            "sdf_height": 48.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 39.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 55.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 34.0,
+            "bitmap_width": 116.0,
+            "slot": 1.0,
+            "bitmap_height": 55.0,
+            "logical_height": 22.0,
+            "sdf_width": 116.0,
+            "sdf_height": 55.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 44.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 60.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 41.0,
+            "bitmap_width": 139.0,
+            "slot": 2.0,
+            "bitmap_height": 66.0,
+            "logical_height": 27.0,
+            "sdf_width": 139.0,
+            "sdf_height": 66.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 53.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 69.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 62.0,
+            "bitmap_width": 209.0,
+            "slot": 3.0,
+            "bitmap_height": 100.0,
+            "logical_height": 40.0,
+            "sdf_width": 209.0,
+            "sdf_height": 100.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 81.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 97.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 82.0,
+            "bitmap_width": 277.0,
+            "slot": 4.0,
+            "bitmap_height": 132.0,
+            "logical_height": 53.0,
+            "sdf_width": 277.0,
+            "sdf_height": 132.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 106.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 122.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 155.0,
+            "bitmap_width": 524.0,
+            "slot": 5.0,
+            "bitmap_height": 250.0,
+            "logical_height": 100.0,
+            "sdf_width": 524.0,
+            "sdf_height": 250.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 201.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 217.0,
+              "yoffset": 0.0
+            }
+          }
+        ],
+        "rule": "english",
+        "csv": "ZS_vanilla/languages/english/english.csv"
+      },
+      {
+        "metrics": "cjk",
+        "language": "mod_chinese_simplified_runtime_probe",
+        "rows": [
+          {
+            "raster_size": 33.0,
+            "bitmap_width": 103.0,
+            "slot": 0.0,
+            "bitmap_height": 64.0,
+            "logical_height": 19.0,
+            "sdf_width": 103.0,
+            "sdf_height": 64.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 52.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 68.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 38.0,
+            "bitmap_width": 119.0,
+            "slot": 1.0,
+            "bitmap_height": 73.0,
+            "logical_height": 22.0,
+            "sdf_width": 119.0,
+            "sdf_height": 73.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 59.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 75.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 45.0,
+            "bitmap_width": 141.0,
+            "slot": 2.0,
+            "bitmap_height": 87.0,
+            "logical_height": 27.0,
+            "sdf_width": 141.0,
+            "sdf_height": 87.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 70.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 86.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 68.0,
+            "bitmap_width": 212.0,
+            "slot": 3.0,
+            "bitmap_height": 131.0,
+            "logical_height": 40.0,
+            "sdf_width": 212.0,
+            "sdf_height": 131.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 106.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 122.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 91.0,
+            "bitmap_width": 283.0,
+            "slot": 4.0,
+            "bitmap_height": 176.0,
+            "logical_height": 53.0,
+            "sdf_width": 283.0,
+            "sdf_height": 176.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 141.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 157.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 171.0,
+            "bitmap_width": 536.0,
+            "slot": 5.0,
+            "bitmap_height": 330.0,
+            "logical_height": 100.0,
+            "sdf_width": 536.0,
+            "sdf_height": 330.0,
+            "path": "mods/better-fonts/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf",
+            "bitmap_H": {
+              "h": 265.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 281.0,
+              "yoffset": 0.0
+            }
+          }
+        ],
+        "rule": "chinese_simplified",
+        "csv": "ZS_vanilla/languages/chinese_simplified/chinese_simplified.csv"
+      },
+      {
+        "metrics": "latin",
+        "language": "english",
+        "rows": [
+          {
+            "raster_size": 30.0,
+            "bitmap_width": 102.0,
+            "slot": 0.0,
+            "bitmap_height": 48.0,
+            "logical_height": 19.0,
+            "sdf_width": 102.0,
+            "sdf_height": 48.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 39.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 55.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 34.0,
+            "bitmap_width": 116.0,
+            "slot": 1.0,
+            "bitmap_height": 55.0,
+            "logical_height": 22.0,
+            "sdf_width": 116.0,
+            "sdf_height": 55.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 44.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 60.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 41.0,
+            "bitmap_width": 139.0,
+            "slot": 2.0,
+            "bitmap_height": 66.0,
+            "logical_height": 27.0,
+            "sdf_width": 139.0,
+            "sdf_height": 66.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 53.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 69.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 62.0,
+            "bitmap_width": 209.0,
+            "slot": 3.0,
+            "bitmap_height": 100.0,
+            "logical_height": 40.0,
+            "sdf_width": 209.0,
+            "sdf_height": 100.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 81.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 97.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 82.0,
+            "bitmap_width": 277.0,
+            "slot": 4.0,
+            "bitmap_height": 132.0,
+            "logical_height": 53.0,
+            "sdf_width": 277.0,
+            "sdf_height": 132.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 106.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 122.0,
+              "yoffset": 0.0
+            }
+          },
+          {
+            "raster_size": 155.0,
+            "bitmap_width": 524.0,
+            "slot": 5.0,
+            "bitmap_height": 250.0,
+            "logical_height": 100.0,
+            "sdf_width": 524.0,
+            "sdf_height": 250.0,
+            "path": "mods/better-fonts/fonts/inter/400-normal/inter-400-normal.ttf",
+            "bitmap_H": {
+              "h": 201.0,
+              "yoffset": 0.0
+            },
+            "sdf_H": {
+              "h": 217.0,
+              "yoffset": 0.0
+            }
+          }
+        ],
+        "rule": "english",
+        "csv": "ZS_vanilla/languages/english/english.csv"
+      }
+    ],
+    "unsupported_language": "french",
+    "unsupported_profile": true,
+    "empty_profile": true,
+    "partial_rule": "english",
+    "conflicting_profile": true,
+    "conflicting_cached": true,
+    "unsupported_font": "ZS_vanilla/languages/french/silver.ttf",
+    "unsupported_path": "ZS_vanilla/languages/french/silver.ttf",
+    "conflicting_path": "ZS_vanilla/languages/english/silver.ttf"
+  },
+  "checks": {
+    "python_tests": 39,
+    "re_search_equivalence": true,
+    "conflict_logged": true,
+    "player_files_restored": 22
+  },
+  "scope": "Menu probe, four language selections and six font slots; partial search, late IDs, empty/unmatched fallback and actual-ID conflict fallback. Does not validate all mod registration flows or all game text."
+}

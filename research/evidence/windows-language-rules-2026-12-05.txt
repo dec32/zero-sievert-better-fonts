@@ -1,0 +1,70 @@
+Chinese/English runtime language-rule validation / 2026-12-05
+Input: ZERO Sievert 1.4.13 / Mod API 3 / existing Windows runner environment.
+Original data SHA256: 169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092
+Loader: GMLoader 1.1.0.0, CheckHash=true, AutoGameStart=false.
+Isolated copy: C:\Users\Administrator\AppData\Local\Temp\better-fonts-languages-9im5knpr
+Raw screenshots/results/runtime log: runtime-results/ under the isolated copy.
+Structured results and source/font identifiers: font-language-rules-2026-12-05.json.
+
+Configuration:
+- ^chinese_simplified(?:_.+)?$ -> Noto Sans SC 400, reference chinese_simplified, metrics cjk.
+- ^english(?:_.+)?$ -> Inter 400, reference english, metrics latin.
+- All five Chinese layout arrays exactly match the previous SDF build's configuration.
+- Inter full TTF obtained through Fontsource, static instance generated with FontTools 4.69.1.
+  Source SHA256: 29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031
+  Instance SHA256: 0b59f6b6fc9e8a9ad8032802d1797c4237d9288a3e7b7661517070627b577060
+  Font version: Version 4.001;git-66647c0bb. Existing name-table license information retained.
+- Latin fitting uses cap height .35, x-height .30, digit advance .20, descender .15.
+  It neither requires the character 水 nor reads CJK face metrics.
+
+Method and observations:
+- Probe compiled with research/tools/language_probe.csx and language_probe.gml.
+- Executable path checked against the isolated copy; output size 1920x1080.
+- Existing Better Trans ID chinese_simplified_modded selected first: Noto Sans SC.
+- After initial font creation, probe inserted english_runtime_probe and
+  chinese_simplified_runtime_probe into the in-memory language registry, starting with
+  original font declarations and the corresponding original CSV paths.
+- Switching to the new English ID matched the English rule and built Inter at all six slots.
+- Switching to the new Chinese ID matched the Chinese rule and built Noto at all six slots.
+- Switching to original english rebuilt Inter correctly. Registry/CSV IDs were not renamed.
+- Both native English and the simulated late Chinese menu captured and visually inspected;
+  native-English and late-English snapshots, plus existing-Chinese and late-Chinese snapshots,
+  include a high-resolution outlined text sample. Four full screenshots remain outside Git.
+- All four samples x six slots: bitmap/SDF widths and heights agree; predicted native line
+  heights equal measurements, and predicted baselines equal the native H glyph cell bottoms.
+- All logical line heights remain 19,22,27,40,53,100. Inter raster sizes are 30,34,41,62,82,155;
+  Noto raster sizes remain 33,38,45,68,91,171.
+- French has no profile and retains ZS_vanilla/languages/french/silver.ttf.
+- Empty ID and partial ID not_english have no profile. Empty IDs return before the GML
+  struct cache because variable_struct_set rejects empty field names in this runner.
+- Inter cmap covers every visible character in the original English CSV (control characters
+  below U+0020 excluded). This is source-character coverage, not full shaping or layout proof.
+
+Offline checks:
+- 39 regression tests passed. Regex tables compared with ASCII Python fullmatch, including
+  alternation, classes, negation, repeats, empty strings and negative language-ID boundaries.
+- Conflicting general expressions rejected even without any installed matching language.
+  Exact overrides are independent of declaration order. Unsupported regex features fail.
+- A generated Latin-only TTF without Han characters loads in latin mode, is rejected in cjk
+  mode, ignores CJK fitting weights, and expands its safety envelope for a high accent.
+- Standard build, font download/cache CLI, English single-profile CLI, Chinese and English
+  research reports succeeded. git diff --check passed.
+
+Final production compile, runtime probe disabled:
+2026-12-05 13:29:26 [better-fonts] queued 5 draw roots, 58 text roots, 33 measurement roots and 2 language roots
+2026-12-05 13:29:26 [better-fonts] patched 3 SDF outline roots
+2026-12-05 13:29:29 All good.
+2026-12-05 13:29:29 [language-verify] compiled matcher, Inter profile and clean production data verified
+Final helper decompiled; matching functions and Inter profile present, probe CODE absent.
+Redirected Console.ReadKey exit-prompt exception occurred after successful data write/checks.
+
+Scope and cleanup:
+- Tests simulate late registry entries; they do not run every third-party registration API.
+- This round covers English/Chinese main menus and samples at 1080p, not every UI, world text,
+  scroll surface, resolution, translation mod or language. Inter has no Han glyphs; cross-font
+  fallback for CJK names within English UI has not been implemented or visually validated.
+- Release built at dist/gmloader. Installation and loader writes were confined to the isolated copy.
+- All 22 original local player files restored and individually SHA256-verified; five archived
+  probe outputs removed from the save directory. No game process remains. Cloud history not rolled back.
+- README.md and docs/README.md unchanged; this task did not edit docs/note.md.
+  No font binaries committed.

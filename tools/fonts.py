@@ -183,6 +183,7 @@ def cached_font(declaration: dict, *, refresh: bool = False) -> tuple[Path, str]
 
 
 def main() -> None:
+    from language_rules import font_declaration
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="resolve the latest Fontsource sources again")
     args = parser.parse_args()
@@ -190,6 +191,7 @@ def main() -> None:
         declaration = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))
         seen = set()
         for font in declaration["languages"].values():
+            font = font_declaration(font)
             identity = _identity(font)
             if identity not in seen:
                 path, _ = cached_font(font, refresh=args.refresh)

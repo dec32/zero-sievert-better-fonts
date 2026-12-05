@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import sys
 from game_paths import game_directory
+from language_rules import font_declaration, resolve_rule
+from json_format import format_json
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".cache/font-research"))
@@ -27,14 +29,14 @@ except ImportError as error:
 
 
 def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
-                      language_id: str, font_path: str) -> dict:
+                      language_id: str, font_path: str, script: str = "cjk") -> dict:
     """Calculate the production layout with the calibrated, fixed policy."""
     reference_path = game_dir / reference_config["font"]
     custom_path = font.resolve()
-    reference_metrics = load_font_metrics(reference_path)
-    custom_metrics = load_font_metrics(custom_path)
+    reference_metrics = load_font_metrics(reference_path, script)
+    custom_metrics = load_font_metrics(custom_path, script)
     estimates = [
-        estimate_size(size, reference_metrics, custom_metrics)
+        estimate_size(size, reference_metrics, custom_metrics, script)
         for size in reference_config["font_sizes"]
     ]
     logical_sizes = [estimate["continuous_size"] for estimate in estimates]
@@ -76,6 +78,7 @@ def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
         "font_offset": offsets,
         "font_vertical": vertical,
         "antialias": True,
+        "metrics": script,
     }
 
 
@@ -84,7 +87,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"),
                         help="ZERO Sievert directory containing ZS_vanilla")
     parser.add_argument("--font", type=Path, help="local candidate; otherwise resolve the source declaration")
-    parser.add_argument("--reference-language", default="chinese_simplified")
     parser.add_argument("--language-id", default="chinese_simplified_modded")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -108,17 +110,19 @@ def main() -> None:
     game_dir = Path(args.game_dir).resolve()
     languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]
+    declarations = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))["languages"]
+    _, rule = resolve_rule(declarations, args.language_id)
+    script = rule.get("metrics", "cjk")
     if args.font is None:
         from fonts import cached_font
-        declarations = json.loads((ROOT / "src/config.json").read_text(encoding="utf-8"))["languages"]
-        args.font, asset_id = cached_font(declarations[args.language_id])
+        args.font, asset_id = cached_font(font_declaration(rule))
         font_path = "mods/better-fonts/fonts/" + asset_id + "/" + args.font.name
     else:
         font_path = "mods/better-fonts/fonts/" + args.font.name
-    config = calculate_profile(game_dir, languages[args.reference_language], args.font,
-                               args.language_id, font_path)
+    config = calculate_profile(game_dir, languages["english"], args.font,
+                               args.language_id, font_path, script)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(format_json(config), encoding="utf-8")
     print(f"Wrote {args.output}")
     print(f"Logical sizes: {config['font_sizes']}")
     print(f"Raster sizes:  {config['font_raster_sizes']}")

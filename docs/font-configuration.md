@@ -1,18 +1,33 @@
 # 字体声明与生成配置
 
-`src/config.json` 只声明项目需要的字体和语言，不保存字号、偏移或行距：
+`src/config.json` 声明语言匹配规则、字体及度量策略，不保存字号、偏移或行距：
 
 ```json
 {
   "languages": {
-    "chinese_simplified_modded": {
-      "family": "Noto Sans SC"
+    "chinese_simplified": {
+      "family": "Noto Sans SC",
+      "metrics": "cjk"
+    },
+    "english": {
+      "family": "Inter",
+      "metrics": "lgc"
     }
   }
 }
 ```
 
-语言键当前是游戏中的精确 ID。字体可声明 `family`、`weight`、`style`，后两项默认为 `400`、`normal`；未声明的语言保留原版行为。字体来源固定为 Fontsource，不需要 provider 或 lock 文件。正则语言规则属于后续工作，当前不接受正则键。
+`languages` 的键使用 ASCII 正则语法，对游戏中的实际语言 ID 做区分大小写的搜索，只要部分匹配就命中。默认规则覆盖任何包含 `chinese_simplified` 或 `english` 的 ID，例如 `chinese_simplified_modded`、`mod_english_translation`。未知命名方式需显式调整规则，不根据显示名称猜测语言；空 ID 或未匹配的语言保留原版行为。
+
+每条规则声明 `family`、可选的 `weight`/`style`（默认为 `400`/`normal`），以及 `metrics`。度量策略当前支持 `cjk` 和 `lgc`（当前分别验证中文与英文），命名范围与度量区别见 [字体度量](font-metrics.md)。字体来源固定为 Fontsource，不需要 provider 或 lock 文件。
+
+### 正则匹配范围与冲突
+
+支持 ASCII 字面字符、`.`、字符类与范围、否定字符类、分组与非捕获分组、`|`、`?`、`*`、`+`，以及 ASCII `\d`/`\w`/`\s` 和对应大写反集。用 `^` 限定开头、`$` 限定结尾；例如 `^english$` 只匹配完整 ID（`$` 也遵循 Python 在末尾换行之前匹配的规则）。边界在各自分支内生效，`^a|b$` 表示以 a 开头或以 b 结尾；`\^`、`\$` 匹配字面符号。暂不支持 Unicode ID、内联标志、回溯引用、前后查找、计数重复或惰性量词；无效或不支持的语法在构建时明确报错，不静默退化为字面匹配。
+
+仅以 `^`、`$` 包围的固定 ID（ASCII 字母、数字、下划线或连字符，例如 `^english_special$`）视为精确覆盖，优先于一般正则。普通 `english_special` 仍为搜索规则。构建时检查原版语言表中的实际 ID，若多条规则命中且没有精确覆盖则报错；不拒绝仅在假想 ID 上可能发生的重叠。运行时遇到此类冲突会记录规则与 ID，并缓存未命中结果、保留原版字体。规则不以文件顺序决定优先级。
+
+[规则编译器](../tools/language_rules.py) 将表达式编译为 DFA 状态和字符范围表，随生成配置传给 GML；运行时只执行匹配表，不调用 Python 或依赖外部正则扩展。两个语言构建入口都会扫描当前已注册的语言条目，因此启动后才由 mod 注册的新 ID 也能匹配；同一 ID 的规则查询结果在运行时缓存。
 
 ## 准备依赖
 
@@ -32,7 +47,7 @@ python tools/fonts.py
 
 工具通过 [Fontsource Registry](https://api.fontsource.org/v1/registry/families/noto-sans-sc) 查找完整原始 TTF，用平台给出的 SHA-256 校验文件。不会取默认 Latin 子集，也不会下载整套 Web 字体 ZIP。可变字体由现有 FontTools 固定到指定字重，其他轴使用原始默认值，保留源文件的全部 Unicode 映射，生成供游戏加载的静态 TTF。当前仅支持 TrueType 轮廓的 TTF，OTF 不会被静默转换或替换。
 
-自动下载不获取许可证文件，不做许可审批；发行包只包含字体。源配置仍只有 family、weight、style。
+自动下载不获取许可证文件，不做许可审批；发行包包含字体资源。传给字体下载器的声明仍只有 family、weight、style，匹配与度量字段由构建器处理。
 
 ```text
 .cache/fonts/
@@ -59,9 +74,11 @@ just build
 python tools/build.py
 ```
 
-游戏目录默认从 Steam 自动定位，`--game-dir` 和 `ZS_GAME_DIR` 可覆盖。工具读取游戏目录中的 `ZS_vanilla/gamedata/languages.json` 和原版字体，只读计算，不修改游戏。目标语言存在于原版配置时直接使用其度量；否则选取最长的原版语言 ID 前缀，例如 `chinese_simplified_modded` 对应 `chinese_simplified`。没有可用参考时停止构建。
+游戏目录默认从 Steam 自动定位，`--game-dir` 和 `ZS_GAME_DIR` 可覆盖。工具读取游戏目录中的 `ZS_vanilla/gamedata/languages.json` 和原版字体，只读计算，不修改游戏。所有规则统一使用原版 `english` 条目的 Silver 字体、六档字号及偏移作为布局基准，不提供逐语言参考配置。当前原版各语言的字号及偏移相同，中英文 Silver 文件内容一致；俄语 Silver 文件不同，但当前采用的拉丁采样与行框度量一致。布局基准不会替换实际匹配语言的 ID、CSV 或显示名。
 
 字号、四倍栅格化、基线和安全行距按 [字体度量模型](font-metrics.md) 自动计算，不提供手工微调选项。生成结果位于 `dist/gmloader/mods/better-fonts/font-config.json`，以 `languages` 保存各目标语言配置。它与源声明不是同一个文件。
+
+生成配置继续使用标准 JSON。构建包和单独导出共用 [排版函数](../tools/json_format.py)：外层对象保留两空格缩进，短数组和仅含标量的小对象尽量单行；长标量数组按约 120 字符行宽分组，复杂数组逐项展开。字符串和数值保持标准 JSON 编码，不拆分、不截断或降低精度；排版只改变空白。
 
 发行目录：
 
@@ -71,6 +88,7 @@ dist/gmloader/mods/
 └── better-fonts/
     ├── runtime.gml
     ├── font-config.json
+    ├── outline.bin
     └── fonts/noto-sans-sc/400-normal/
         └── noto-sans-sc-400-normal.ttf
 ```
@@ -85,7 +103,7 @@ CSX 和 GML 原样复制。CSX 读取生成 JSON 和 GML，通过初始化调用
 python tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
 ```
 
-默认按目标语言读取源声明，并自动取得对应字体。可指定 `--font` 检查本地候选，以及 `--reference-language`、`--language-id`、`--game-dir` 和 `--output`；生产计算策略固定。工具拒绝向 `src/` 写入生成配置。
+默认按 `--language-id` 匹配源规则，取得字体与度量策略。可指定 `--font` 检查本地候选，仍采用该规则的度量策略和统一 Silver 基准；另支持 `--game-dir` 和 `--output`。例如 `--language-id english_custom` 使用英文规则与 `lgc` 度量。工具拒绝向 `src/` 写入生成配置。
 
 ## 研究报告
 
@@ -93,11 +111,11 @@ python tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.
 python research/tools/analyze_font_metrics.py --raster-scale 4 --output "$env:TEMP\font-standard-report.json"
 ```
 
-报告包含标准字符轮廓、CJK 字面框、字号估计、偏移候选与当前已构建配置。研究命令可比较不同栅格倍率和对齐方式，不会修改生产声明或游戏。验证方法见 [开发验证流程](development.md)，已完成范围见 [项目状态](status.md)。
+报告包含标准字符轮廓、CJK 字面框、字号估计、偏移候选与当前已构建配置。研究命令可比较不同栅格倍率和对齐方式，不会修改生产声明或游戏。验证方法见 [开发验证流程](build-install-and-test.md)，已完成范围见 [项目状态](project-status.md)。
 
 ## 多字体方案与像素字体：设计结论
 
-本节记录后续实现的设计依据，尚未修改配置格式或运行时行为。当前仍是一种语言对应一个字体，生产生成器固定使用四倍栅格化和抗锯齿；尚未提供像素字体方案、字体选择菜单或选择持久化。未选定或实机验收新的像素字体。
+本节记录像素字体与用户选择功能的后续设计。当前每条语言规则仍只有一个平滑字体，生产生成器使用四倍栅格化和抗锯齿；尚未提供像素字体方案、字体选择菜单或选择持久化。未选定或实机验收新的像素字体。
 
 ### 配置与渲染策略
 
@@ -126,7 +144,7 @@ python research/tools/analyze_font_metrics.py --raster-scale 4 --output "$env:TE
 
 [配置生成器](../tools/generate_font_config.py) 当前按连续标准度量拟合字号，再乘四量化。像素字体应先确认原生网格与适用尺寸，再从可用离散尺寸中选择接近原版布局的一档；连续拟合结果可帮助选择候选，不能作为任意缩放字形的依据。
 
-不能统一规定像素模式使用 `font_scale=1`，也不能直接沿用所有档位四倍字号加 `0.25` 缩放。最终网格同时取决于字体栅格化、局部文字缩放、GUI/相机变换和实际渲染目标，需按 [文本路径](text-paths.md) 分别验证 270p GUI、1080p UI 与世界文本。本机 TTF 字号还受已校准的 `96/72` 换算影响，字号数值不等于可见字高，见 [字体度量](font-metrics.md)。
+不能统一规定像素模式使用 `font_scale=1`，也不能直接沿用所有档位四倍字号加 `0.25` 缩放。最终网格同时取决于字体栅格化、局部文字缩放、GUI/相机变换和实际渲染目标，需按 [文本路径](text-rendering-paths.md) 分别验证 270p GUI、1080p UI 与世界文本。本机 TTF 字号还受已校准的 `96/72` 换算影响，字号数值不等于可见字高，见 [字体度量](font-metrics.md)。
 
 关闭抗锯齿不能修复不合适的网格缩放。如果候选字体的原生网格无法装进原版小字号，应选择更小网格的字体，或明确接受并验证布局调整。位置对齐也只能在已确认的绘制空间中处理，不能全局对所有文本坐标取整，否则可能改变世界文字随相机移动的表现。
 

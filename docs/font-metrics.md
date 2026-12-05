@@ -1,6 +1,6 @@
 # 字体尺寸、基线与标准化配置
 
-这份文档定义字体配置生成器使用的度量方法。当前方法以 OpenType 的字体度量为基础，优先使用 ICF，缺少 ICF 时使用固定的 CJK 轮廓集合估计字面框。它是离线生成方法；具体输入的实机验收范围统一见 [项目状态](status.md)。
+这份文档定义字体配置生成器使用的度量方法。当前分为 `cjk` 与 `lgc` 两种策略，以 OpenType 字体度量和实际字形轮廓为基础。`lgc` 取自 Latin / Greek / Cyrillic，表达该策略的预期文字范围；目前仍使用拉丁字符采样，仅完成英文适配，未验证希腊文或西里尔文。`cjk` 目前仅完成中文适配。它是离线生成方法；具体输入的实机验收范围统一见 [项目状态](project-status.md)。
 
 ## 目标
 
@@ -30,7 +30,7 @@
 | `水` | CJK 字幅和单个汉字轮廓 |
 | `BASE.icfb` / `BASE.icft` | 字体声明的 CJK 字面框上下边界 |
 
-`H`、`x`、`0`、`g` 和 `水` 都必须存在。缺少其中任意一个字符时，工具停止生成，避免用缺字方框参与估计。
+`cjk` 模式要求 `H`、`x`、`0`、`g` 和 `水` 都存在。`lgc` 模式只要求前四个字符，不读取 CJK 字面框或要求字体包含汉字。缺少本模式必需字符时，工具停止生成，避免用缺字方框参与估计。
 
 ### CJK 字面框
 
@@ -60,7 +60,7 @@ metric_em = metric_in_font_units / unitsPerEm
 candidate_size = reference_size × reference_metric_em / custom_metric_em
 ```
 
-生产配置使用这些度量的加权几何平均值，权重固定写在 `tools/font_metrics.py`：
+生产配置使用这些度量的加权几何平均值，权重固定写在 `tools/font_metrics.py`。`cjk` 模式沿用以下权重：
 
 | 度量 | 权重 |
 | --- | ---: |
@@ -71,9 +71,9 @@ candidate_size = reference_size × reference_metric_em / custom_metric_em
 | `0` 的 advance | 0.10 |
 | `g` 的下伸部 | 0.05 |
 
-CJK 字面框高度和 `水` 的 advance 占主要权重，因为当前目标是中文 UI。Latin 度量用于保持混合文本的比例和基线关系。
+CJK 字面框高度和 `水` 的 advance 占主要权重，Latin 度量用于保持混合文本的比例和基线关系。`lgc` 模式独立使用 cap height 0.35、x-height 0.30、数字 advance 0.20、下伸部 0.15，不把 CJK 度量带入英文拟合。该权重是当前英文适配策略，不能直接推广为日语、韩语或其他文字系统的方案。
 
-六档参考字号来自默认语言的 `languages.json`。每档独立计算一个连续字号。这个连续结果就是 `font_sizes` 中的理想逻辑字号记录，不参与字体创建。生成器另行将连续字号乘以栅格化倍率，再以正数四舍五入得到实际传给 `font_add` 的整数建字形字号。
+六档参考字号统一来自原版 `languages.json` 的 `english` 条目，参考字体也使用该条目的 Silver，不随匹配语言变化。每档独立计算一个连续字号。这个连续结果就是 `font_sizes` 中的理想逻辑字号记录，不参与字体创建。生成器另行将连续字号乘以栅格化倍率，再以正数四舍五入得到实际传给 `font_add` 的整数建字形字号。
 
 当前 `font_sizes` 保留标准度量计算出的连续值。`font_raster_sizes` 保存四倍建字形后的整数值，`font_scale` 负责将绘制和测量恢复到逻辑尺寸。三组数组均须有六档有效值；配置校验不要求它们之间满足反向等式。
 
@@ -145,6 +145,8 @@ safe_ink_height = ceil((ink_top - ink_bottom) / unitsPerEm
                        × raster_size × font_dpi / 72 × font_scale)
 linebreak_height = max(reference_linebreak_height, safe_ink_height)
 ```
+
+`lgc` 模式使用 `H/x/0/g` 及字体中存在的预设 Latin 重音字母、下伸字母轮廓形成安全包络，不使用 CJK 字面框。该包络仍不保证覆盖任意组合附加符号。
 
 当前 Noto 六档均能安全装入原版行框和步进，因此显式步进仍为 `18,20,23,32,41,73`。保留这些值可保持原版各行的基线位置。更换字形特别高或下伸特别深的字体时，工具会扩大必要的默认行框和显式行距，此时优先避免重叠，不能再保证每一行都停在原版位置。安全包络并不保证覆盖所有罕见组合附加符号。
 

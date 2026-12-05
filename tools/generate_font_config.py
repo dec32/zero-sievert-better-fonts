@@ -23,7 +23,7 @@ try:
     )
 except ImportError as error:
     raise SystemExit(
-        "Run just setup, then use research/.venv Python; see docs/font-configuration.md"
+        "Run just setup, then use .venv Python; see docs/font-configuration.md"
     ) from error
 
 

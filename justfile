@@ -2,12 +2,12 @@ set dotenv-load := true
 set shell := ["sh", "-cu"]
 
 system_python := if os() == "windows" { "python" } else { "python3" }
-python := if os() == "windows" { "research/.venv/Scripts/python.exe" } else { "research/.venv/bin/python" }
+python := if os() == "windows" { ".venv/Scripts/python.exe" } else { ".venv/bin/python" }
 
-# Create the shared environment for development, tests and research.
+# Prepare the build and test environment, independently of research/.
 setup:
-    {{system_python}} -m venv research/.venv
-    {{python}} -m pip install -r research/requirements.txt
+    {{system_python}} -m venv .venv
+    {{python}} -m pip install -r requirements.txt
 
 # Run the offline regression suite.
 test:

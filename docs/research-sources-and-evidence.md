@@ -4,9 +4,9 @@
 
 ## 目录用途
 
-`research/` 用于项目各类研究和实验，包括字体选型、度量分析、渲染验证与逆向工程。可复用工具放在 `research/tools/`，原始证据放在 `research/evidence/`，上游快照放在 `research/sources/`；安装的 Python 依赖统一放在 `research/.venv/`，由 `research/requirements.txt` 重建；下载、批量导出及临时结果放在 `.cache/` 或仓库外实验目录，二者均不提交 Git。研究材料按用途组织，不以是否属于逆向工程或文件扩展名划界：有解释价值的小型图像、数据等可保留为证据，依赖安装目录、完整游戏副本及可再生成的大型输出不混入研究资料。
+`research/` 用于项目各类研究和实验，包括字体选型、度量分析、渲染验证与逆向工程。可复用工具放在 `research/tools/`，原始证据放在 `research/evidence/`，上游快照放在 `research/sources/`；研究依赖放在 `research/.venv/`，由 `research/requirements.txt` 重建，与根目录构建环境 `.venv/` 和 `requirements.txt` 独立；下载、批量导出及临时结果放在 `.cache/` 或仓库外实验目录，二者均不提交 Git。研究材料按用途组织，不以是否属于逆向工程或文件扩展名划界：有解释价值的小型图像、数据等可保留为证据，依赖安装目录、完整游戏副本及可再生成的大型输出不混入研究资料。
 
-研究目录自带环境定义；也可进入 `research/` 后执行 `python -m venv .venv` 和 `.venv/Scripts/python.exe -m pip install -r requirements.txt`（Windows）。环境准备见 [字体配置](font-configuration.md#准备依赖)。
+研究目录自带环境定义和 `justfile`，进入 `research/` 后运行 `just setup`；也可执行 `python -m venv .venv` 和 `.venv/Scripts/python.exe -m pip install -r requirements.txt`（Windows）。环境准备见 [字体配置](font-configuration.md#准备依赖)。
 
 ## 网络来源
 

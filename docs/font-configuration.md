@@ -31,21 +31,21 @@
 
 ## 准备依赖
 
-构建、测试和研究工具共用 `research/.venv/`，依赖版本由 `research/requirements.txt` 声明。首次使用运行 `just setup`，或在 Windows 执行：
+构建与测试使用根目录的 `.venv/`，依赖版本由根目录 `requirements.txt` 声明。首次使用在仓库根目录运行 `just setup`，或在 Windows 执行：
 
 ```powershell
-python -m venv research/.venv
-research/.venv/Scripts/python.exe -m pip install -r research/requirements.txt
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
 ```
 
-下方命令显式使用虚拟环境的 Python，不需要激活环境。其他平台对应 `research/.venv/bin/python`；Windows shader 构建仍仅支持 Windows。当前实际使用的第三方依赖只有 FontTools；研究环境中若需要其他库，应显式维护依赖清单，不把安装后的包当作研究源码。
+下方命令显式使用虚拟环境的 Python，不需要激活环境。其他平台对应 `.venv/bin/python`；Windows shader 构建仍仅支持 Windows。当前实际使用的第三方依赖只有 FontTools；研究环境独立放在 `research/.venv/`，由 `research/requirements.txt` 声明依赖；在 `research/` 内运行 `just setup` 准备，不与构建环境共享。
 
 ## 自动下载与缓存
 
 构建会自动从 Fontsource 下载缺失字体；也可以先运行不依赖游戏目录的命令：
 
 ```powershell
-research/.venv/Scripts/python.exe tools/fonts.py
+.venv/Scripts/python.exe tools/fonts.py
 ```
 
 工具通过 [Fontsource Registry](https://api.fontsource.org/v1/registry/families/noto-sans-sc) 查找完整原始 TTF，用平台给出的 SHA-256 校验文件。不会取默认 Latin 子集，也不会下载整套 Web 字体 ZIP。可变字体由现有 FontTools 固定到指定字重，其他轴使用原始默认值，保留源文件的全部 Unicode 映射，生成供游戏加载的静态 TTF。当前仅支持 TrueType 轮廓的 TTF，OTF 不会被静默转换或替换。
@@ -65,7 +65,7 @@ research/.venv/Scripts/python.exe tools/fonts.py
 如需主动升级到 Fontsource 当前源文件：
 
 ```powershell
-research/.venv/Scripts/python.exe tools/fonts.py --refresh
+.venv/Scripts/python.exe tools/fonts.py --refresh
 just build
 ```
 
@@ -74,7 +74,7 @@ just build
 ## 构建与数据来源
 
 ```powershell
-research/.venv/Scripts/python.exe tools/build.py
+.venv/Scripts/python.exe tools/build.py
 ```
 
 游戏目录默认从 Steam 自动定位，`--game-dir` 和 `ZS_GAME_DIR` 可覆盖。工具读取游戏目录中的 `ZS_vanilla/gamedata/languages.json` 和原版字体，只读计算，不修改游戏。所有规则统一使用原版 `english` 条目的 Silver 字体、六档字号及偏移作为布局基准，不提供逐语言参考配置。当前原版各语言的字号及偏移相同，中英文 Silver 文件内容一致；俄语 Silver 文件不同，但当前采用的拉丁采样与行框度量一致。布局基准不会替换实际匹配语言的 ID、CSV 或显示名。
@@ -108,7 +108,7 @@ CSX 和 GML 原样复制。CSX 读取生成 JSON 和 GML，通过初始化调用
 用于检查的命令不会覆盖源声明：
 
 ```powershell
-research/.venv/Scripts/python.exe tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
+.venv/Scripts/python.exe tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
 ```
 
 默认按 `--language-id` 匹配源规则，取得字体与度量策略。可指定 `--font` 检查本地候选，仍采用该规则的度量策略和统一 Silver 基准；另支持 `--game-dir` 和 `--output`。例如 `--language-id english_custom` 使用英文规则与 `lgc` 度量。工具拒绝向 `src/` 写入生成配置。

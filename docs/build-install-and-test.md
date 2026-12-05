@@ -4,18 +4,18 @@
 
 ## 安装
 
-构建和安装工具需要 Python 3.12+、FontTools、网络或有效字体缓存，以及本机游戏目录中的原版语言/字体输入。描边 shader 构建需要 Windows 系统的 `d3dcompiler_47.dll`，不另需 SDK 或 `fxc.exe`；当前 shader 仅提供 Windows Direct3D 11 实现。运行需要与游戏输入匹配的 ZERO Sievert 专用 GMLoader。安装前保留匹配的原版数据和备份；GMLoader 默认备份后写回磁盘 `data.win`，受版本 hash 检查约束。
+开发构建需要 Python 3.12+、通过 `just setup` 准备的 `research/.venv/` 环境、网络或有效字体缓存，以及本机游戏目录中的原版语言/字体输入。描边 shader 构建需要 Windows 系统的 `d3dcompiler_47.dll`，不另需 SDK 或 `fxc.exe`；当前 shader 仅提供 Windows Direct3D 11 实现。运行需要与游戏输入匹配的 ZERO Sievert 专用 GMLoader。安装前保留匹配的原版数据和备份；GMLoader 默认备份后写回磁盘 `data.win`，受版本 hash 检查约束。
 
 在仓库根目录运行：
 
 ```powershell
-python tools/build.py
-python tools/install.py
+research/.venv/Scripts/python.exe tools/build.py
+research/.venv/Scripts/python.exe tools/install.py
 ```
 
 随后在游戏目录运行 GMLoader，确认 `Finished executing 'better_fonts.csx'` 且没有补丁异常，再启动游戏。`install.py` 跳过发行包根目录的 `INSTALL.md`，只部署模组文件；它预检发行包与目标路径，先卸载上次安装，再记录清单并复制发布包；不负责重编译或启动。
 
-构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、编译后的 shader、Noto Sans SC 与 Inter 字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `python tools/game_paths.py`。
+构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、编译后的 shader、Noto Sans SC 与 Inter 字体，以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `research/.venv/Scripts/python.exe tools/game_paths.py`。
 
 `src/config.json` 的 `languages` 将游戏语言 ID 映射到字体声明，示例见 [字体配置](font-configuration.md)。构建自动计算字号、基线与行距；修改声明后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
 
@@ -35,7 +35,7 @@ MO2 生成的文件可能位于 Overwrite 或配置的输出模组中。切换�
 
 ```powershell
 just uninstall
-# 或 python tools/uninstall.py --game-dir 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
+# 或 research/.venv/Scripts/python.exe tools/uninstall.py --game-dir 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 ```
 
 `just uninstall` 不依赖构建、字体下载或 `dist/`。它读取游戏目录中的 `mods/BetterFonts/install-manifest.json`，只删除上次安装记录的文件及空的本项目目录，保留其他 mod 和未记录文件。文件已不存在时跳过，多次执行仍成功；清单损坏、权限不足或路径异常时明确失败。
@@ -50,13 +50,15 @@ just uninstall
 
 工具拒绝越界路径、绝对路径、符号链接及 Windows junction，不递归删除共享的 `mods/` 或 `mods/csx/post/`。卸载不要求 `data.win` 仍存在，也不修改它。**文件卸载后仍需运行 GMLoader，从匹配备份重新生成不含本补丁的 `data.win`。**
 
+`just setup` 用 `research/requirements.txt` 重建开发依赖，`just test`、`just build` 和 `just install` 使用同一环境；`just uninstall` 只用系统 Python，不要求依赖环境仍存在。`research/` 保存研究代码与证据，`research/.venv/` 保存安装的 Python 依赖，`.cache/` 保存字体下载和其他可再生成产物，后两者不提交 Git。
+
 ## 1. 不启动游戏的检查
 
 以下示例为 Windows PowerShell，在仓库根目录运行。回归测试及配置生成器依赖 FontTools，安装方法见 [字体配置指南](font-configuration.md#准备依赖)；构建同样使用 FontTools 计算配置。
 
 ```powershell
-python -m unittest discover -s tests -v
-python tools/build.py
+research/.venv/Scripts/python.exe -m unittest discover -s tests -v
+research/.venv/Scripts/python.exe tools/build.py
 git diff --check
 ```
 
@@ -66,7 +68,7 @@ git diff --check
 
 ```powershell
 $env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
-python tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
+research/.venv/Scripts/python.exe tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
 ```
 
 生成器固定使用已校准的计算策略，不提供生产字号、缩放或偏移微调选项。出现显示问题时修正模型并重新生成，按需进行实机验证。
@@ -153,16 +155,16 @@ Windows PowerShell：
 
 ```powershell
 $env:ZS_GAME_DIR = 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
-python research/tools/disassemble.py language_resolve_font uiResolveFont
-python research/tools/disassemble.py __MODS_LanguageCreate gamedata_load
+research/.venv/Scripts/python.exe research/tools/disassemble.py language_resolve_font uiResolveFont
+research/.venv/Scripts/python.exe research/tools/disassemble.py __MODS_LanguageCreate gamedata_load
 ```
 
 macOS/Linux shell或本地已下载depot：
 
 ```sh
 export ZS_GAME_DIR='/本机/游戏目录'
-python3 research/tools/disassemble.py language_resolve_font uiResolveFont
-python3 research/tools/disassemble.py __MODS_LanguageCreate gamedata_load
+research/.venv/bin/python research/tools/disassemble.py language_resolve_font uiResolveFont
+research/.venv/bin/python research/tools/disassemble.py __MODS_LanguageCreate gamedata_load
 ```
 
 检查本地输入hash：
@@ -173,17 +175,17 @@ Get-FileHash "$env:ZS_GAME_DIR\data.win" -Algorithm SHA256
 
 hash 不同则先记录游戏版本并重新解析；研究用偏移不用于生产补丁。工具需要显式配置 `ZS_GAME_DIR`。
 
-调用表可用 `python research/tools/build_text_evidence.py` 生成。全量绘制规格证据按以下顺序生成，`$testDir` 是按前述流程准备的仓库外原版副本，`$gameDir` 是包含 `ZS_vanilla/ui` 的游戏目录：
+调用表可用 `research/.venv/Scripts/python.exe research/tools/build_text_evidence.py` 生成。全量绘制规格证据按以下顺序生成，`$testDir` 是按前述流程准备的仓库外原版副本，`$gameDir` 是包含 `ZS_vanilla/ui` 的游戏目录：
 
 ```powershell
 $env:ZS_GAME_DIR = $testDir
-python -B research/tools/scan_text_resolution.py $testDir
+research/.venv/Scripts/python.exe -B research/tools/scan_text_resolution.py $testDir
 Copy-Item research/tools/export_text_resolution.csx "$testDir/mods/csx/pre/export_text_resolution.csx"
 $env:ZS_TEXT_RESOLUTION_ROOTS = "$testDir/text-resolution-roots.txt"
 $env:ZS_TEXT_RESOLUTION_OUTPUT = "$testDir/text-resolution"
 Push-Location $testDir
 try { & .\GMLoader.exe } finally { Pop-Location }
-python -B research/tools/build_text_resolution_evidence.py $testDir --ui-dir "$gameDir/ZS_vanilla/ui"
+research/.venv/Scripts/python.exe -B research/tools/build_text_resolution_evidence.py $testDir --ui-dir "$gameDir/ZS_vanilla/ui"
 ```
 
 仅启用此次导出 CSX；保留 loader 的 `mods/lib` 等配套依赖。完整导出结果不入库。

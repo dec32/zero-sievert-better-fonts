@@ -31,18 +31,21 @@
 
 ## 准备依赖
 
-构建和离线报告都需要 FontTools：
+构建、测试和研究工具共用 `research/.venv/`，依赖版本由 `research/requirements.txt` 声明。首次使用运行 `just setup`，或在 Windows 执行：
 
 ```powershell
-python -m pip install --target .cache/font-research fonttools==4.69.1
+python -m venv research/.venv
+research/.venv/Scripts/python.exe -m pip install -r research/requirements.txt
 ```
+
+下方命令显式使用虚拟环境的 Python，不需要激活环境。其他平台对应 `research/.venv/bin/python`；Windows shader 构建仍仅支持 Windows。当前实际使用的第三方依赖只有 FontTools；研究环境中若需要其他库，应显式维护依赖清单，不把安装后的包当作研究源码。
 
 ## 自动下载与缓存
 
 构建会自动从 Fontsource 下载缺失字体；也可以先运行不依赖游戏目录的命令：
 
 ```powershell
-python tools/fonts.py
+research/.venv/Scripts/python.exe tools/fonts.py
 ```
 
 工具通过 [Fontsource Registry](https://api.fontsource.org/v1/registry/families/noto-sans-sc) 查找完整原始 TTF，用平台给出的 SHA-256 校验文件。不会取默认 Latin 子集，也不会下载整套 Web 字体 ZIP。可变字体由现有 FontTools 固定到指定字重，其他轴使用原始默认值，保留源文件的全部 Unicode 映射，生成供游戏加载的静态 TTF。当前仅支持 TrueType 轮廓的 TTF，OTF 不会被静默转换或替换。
@@ -62,7 +65,7 @@ python tools/fonts.py
 如需主动升级到 Fontsource 当前源文件：
 
 ```powershell
-python tools/fonts.py --refresh
+research/.venv/Scripts/python.exe tools/fonts.py --refresh
 just build
 ```
 
@@ -71,7 +74,7 @@ just build
 ## 构建与数据来源
 
 ```powershell
-python tools/build.py
+research/.venv/Scripts/python.exe tools/build.py
 ```
 
 游戏目录默认从 Steam 自动定位，`--game-dir` 和 `ZS_GAME_DIR` 可覆盖。工具读取游戏目录中的 `ZS_vanilla/gamedata/languages.json` 和原版字体，只读计算，不修改游戏。所有规则统一使用原版 `english` 条目的 Silver 字体、六档字号及偏移作为布局基准，不提供逐语言参考配置。当前原版各语言的字号及偏移相同，中英文 Silver 文件内容一致；俄语 Silver 文件不同，但当前采用的拉丁采样与行框度量一致。布局基准不会替换实际匹配语言的 ID、CSV 或显示名。
@@ -105,7 +108,7 @@ CSX 和 GML 原样复制。CSX 读取生成 JSON 和 GML，通过初始化调用
 用于检查的命令不会覆盖源声明：
 
 ```powershell
-python tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
+research/.venv/Scripts/python.exe tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.json"
 ```
 
 默认按 `--language-id` 匹配源规则，取得字体与度量策略。可指定 `--font` 检查本地候选，仍采用该规则的度量策略和统一 Silver 基准；另支持 `--game-dir` 和 `--output`。例如 `--language-id english_custom` 使用英文规则与 `lgc` 度量。工具拒绝向 `src/` 写入生成配置。
@@ -113,7 +116,7 @@ python tools/generate_font_config.py --output "$env:TEMP\better-fonts-candidate.
 ## 研究报告
 
 ```powershell
-python research/tools/analyze_font_metrics.py --raster-scale 4 --output "$env:TEMP\font-standard-report.json"
+research/.venv/Scripts/python.exe research/tools/analyze_font_metrics.py --raster-scale 4 --output "$env:TEMP\font-standard-report.json"
 ```
 
 报告包含标准字符轮廓、CJK 字面框、字号估计、偏移候选与当前已构建配置。研究命令可比较不同栅格倍率和对齐方式，不会修改生产声明或游戏。验证方法见 [开发验证流程](build-install-and-test.md)，已完成范围见 [项目状态](project-status.md)。

@@ -2,6 +2,12 @@
 
 上游资料主要采集于 2026-12-03，后续运行证据按日期补充。本页维护来源和证据索引，不将快照描述为上游最新状态；当前依赖、适用输入和验收范围统一见 [项目状态](project-status.md)。
 
+## 目录用途
+
+`research/` 用于项目各类研究和实验，包括字体选型、度量分析、渲染验证与逆向工程。可复用工具放在 `research/tools/`，原始证据放在 `research/evidence/`，上游快照放在 `research/sources/`；安装的 Python 依赖统一放在 `research/.venv/`，由 `research/requirements.txt` 重建；下载、批量导出及临时结果放在 `.cache/` 或仓库外实验目录，二者均不提交 Git。研究材料按用途组织，不以是否属于逆向工程或文件扩展名划界：有解释价值的小型图像、数据等可保留为证据，依赖安装目录、完整游戏副本及可再生成的大型输出不混入研究资料。
+
+研究目录自带环境定义；也可进入 `research/` 后执行 `python -m venv .venv` 和 `.venv/Scripts/python.exe -m pip install -r requirements.txt`（Windows）。环境准备见 [字体配置](font-configuration.md#准备依赖)。
+
 ## 网络来源
 
 | 来源 | 已取得的有效信息 | 本地材料 |

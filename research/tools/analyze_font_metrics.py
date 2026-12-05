@@ -12,7 +12,6 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / ".cache/font-research"))
 sys.path.insert(0, str(ROOT / "tools"))
 from language_rules import font_declaration, resolve_rule
 try:

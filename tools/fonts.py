@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
 import tempfile
 import time
 from urllib.error import HTTPError, URLError
@@ -17,7 +16,6 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache/fonts"
 API = "https://api.fontsource.org/v1/registry"
-sys.path.insert(0, str(ROOT / ".cache/font-research"))
 
 
 def _sha256(data: bytes) -> str:

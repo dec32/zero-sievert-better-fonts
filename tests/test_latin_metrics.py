@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / ".cache/font-research"), str(ROOT / "tools")]
+sys.path.insert(0, str(ROOT / "tools"))
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from font_metrics import load_font_metrics, estimate_size, estimate_vertical_layout

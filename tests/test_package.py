@@ -8,7 +8,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / ".cache/font-research"), str(ROOT / "tools")]
+sys.path.insert(0, str(ROOT / "tools"))
 import build
 from generate_font_config import calculate_profile
 

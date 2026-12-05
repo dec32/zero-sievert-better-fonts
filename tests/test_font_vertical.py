@@ -6,7 +6,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / ".cache/font-research"), str(ROOT / "tools")]
+sys.path.insert(0, str(ROOT / "tools"))
 from font_metrics import estimate_vertical_layout, windows_vertical_metrics
 
 

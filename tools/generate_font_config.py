@@ -12,7 +12,6 @@ from language_rules import font_declaration, resolve_rule
 from json_format import format_json
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / ".cache/font-research"))
 sys.path.insert(0, str(ROOT / "tools"))
 try:
     from font_metrics import (
@@ -24,7 +23,7 @@ try:
     )
 except ImportError as error:
     raise SystemExit(
-        "Install fonttools in .cache/font-research; see docs/font-configuration.md"
+        "Run just setup, then use research/.venv Python; see docs/font-configuration.md"
     ) from error
 
 

@@ -14,9 +14,9 @@ from datetime import datetime
 from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-from game_paths import game_directory
-from gmloader import run_gmloader
+sys.path.insert(0, str(ROOT))
+from tools.game.paths import game_directory
+from tools.game.gmloader import run_gmloader
 
 
 def digest(path: Path) -> str:

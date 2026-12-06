@@ -7,17 +7,21 @@ import json
 import math
 import os
 import shutil
+import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from build_fonts import DEFAULT_RECIPE, build_fonts
-from game_paths import game_directory
-from generate_font_config import calculate_profile
-from json_format import format_json
-from languages import CJK_LANGUAGES, font_policy
-from shader import compile_outline
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.fontbuild.builder import DEFAULT_RECIPE, build_fonts
+from tools.game.languages import CJK_LANGUAGES, font_policy
+from tools.game.paths import game_directory
+from tools.game.profiles import calculate_profile
+from tools.game.shader import compile_outline
+from tools.json_format import format_json
+
 OUTPUT = ROOT / "dist" / "better-fonts"
 
 def copy(source: Path, target: Path) -> None:

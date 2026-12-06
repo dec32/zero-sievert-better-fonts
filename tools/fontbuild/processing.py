@@ -19,7 +19,7 @@ from fontTools.ttLib import TTCollection, TTFont, newTable
 from fontTools.ttLib.scaleUpem import scale_upem
 from fontTools.varLib.instancer import instantiateVariableFont
 
-from .fonts import CACHE, _archive_font, _atomic_write
+from tools.fontbuild.sources import CACHE, _archive_font, _atomic_write
 
 
 def sha(data: bytes) -> str:

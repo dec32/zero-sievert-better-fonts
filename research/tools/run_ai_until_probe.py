@@ -13,8 +13,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from game_paths import game_directory
+sys.path.insert(0, str(ROOT))
+from tools.game.paths import game_directory
 from probe_errors import capture_script, check_exit, clear_crash, copy_crash
 
 

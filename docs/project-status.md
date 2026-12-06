@@ -20,8 +20,8 @@
 | 字体与语言入口 | TOML 配方生成 `sc.ttf`、`tc.ttf`、`jp.ttf`，内部名称为 sc/tc/jp。配置含简中、繁中、日文三项 `languages` 及一项 TC 西文度量 `default`，韩语与其他语言走默认项。成品与旧配方相比仅名称元数据和对应校验和变化，全部其他字体表、CJK/西文度量和六档布局数值一致 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
 | 字符与原地区字形 | 按当前语言路由检查原版 13 份 CSV 均无缺字；三份字体各含 11172 个非空现代韩文音节。原地区汉字、假名、东亚标点的轮廓与字宽保持；补字未据此完成当地笔形审校 | [TOML 成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json) |
 | 统一变换与离线栅格 | 当前合并的韩文、西文和补字层均核对统一变换，记录样本边界误差不超过 1 字体单位；成品检查记录 62 个字母/数字在六档原生字号的墨迹底行。另有 SC/TC/JP 各 9 组源输入与成品栅格对照通过 | [成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json)、[合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
-| 构建与打包 | 85 项回归通过；实际 TOML 发行构建、ZIP 与目录逐字节一致、真实原料离线缓存复用、本地样张刷新通过。本次未部署到游戏安装目录 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
-| GMLoader 集成 | 当前 TOML 发行包通过标准与颜色别名两种隔离编译，并重新读取序列化输出检查入口、共享 helper、SDF 描边、bitmap 字体构建及滚动 surface。未启动游戏 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json)、[检查工具](../tests/check_gmloader.py) |
+| 构建与打包 | 按职责分组后的工具通过 86 项回归；五个顶层命令可从仓库外运行，十个研究模块导入通过。真实重建的八个发行文件与提交 `87524c7` 逐字节一致；ZIP 与目录一致，真实离线缓存复用、样张刷新和 27 组栅格对照通过。本次未部署到游戏安装目录 | [工具分组验证](../research/evidence/tools-package-grouping-2026-12-06.json) |
+| GMLoader 集成 | 分组后重建的 TOML 发行包通过标准与颜色别名两种隔离编译，并重新读取序列化输出检查入口、共享 helper、SDF 描边、bitmap 字体构建及滚动 surface。未启动游戏 | [工具分组验证](../research/evidence/tools-package-grouping-2026-12-06.json)、[检查工具](../tests/check_gmloader.py) |
 
 ## 支持当前实现的专项证据
 

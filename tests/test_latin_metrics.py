@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-from font_metrics import estimate_size, estimate_vertical_layout, load_font_metrics
+sys.path.insert(0, str(ROOT))
+from tools.game.metrics import estimate_size, estimate_vertical_layout, load_font_metrics
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 

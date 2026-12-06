@@ -7,11 +7,16 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
-from game_paths import game_directory
-from gmloader import preflight_gmloader, run_gmloader
-from uninstall import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.game.gmloader import preflight_gmloader, run_gmloader
+from tools.game.paths import game_directory
+from tools.uninstall import (
     ENTRY,
     PRIVATE,
     checked_path,
@@ -21,7 +26,6 @@ from uninstall import (
     write_manifest,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "dist/better-fonts"
 
 

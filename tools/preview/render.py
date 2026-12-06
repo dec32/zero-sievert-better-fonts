@@ -11,7 +11,7 @@ from urllib.parse import quote
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont, features
 
-from tools.specimen_settings import _settings
+from tools.preview.settings import _settings
 
 WIDTH, MARGIN = 1280, 24
 

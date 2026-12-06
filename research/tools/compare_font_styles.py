@@ -29,11 +29,11 @@ from PIL import Image, ImageDraw, ImageFont
 from research_paths import EVIDENCE
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-import fonts
-from font_metrics import load_font_metrics
-from game_paths import game_directory
-from generate_font_config import calculate_profile
+sys.path.insert(0, str(ROOT))
+from tools.fontbuild import sources as fonts
+from tools.game.metrics import load_font_metrics
+from tools.game.paths import game_directory
+from tools.game.profiles import calculate_profile
 
 CANDIDATES = [
     ("Noto Sans SC", 400, "cjk", "中文结构对照"),

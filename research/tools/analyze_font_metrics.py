@@ -12,11 +12,11 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from languages import font_policy
+sys.path.insert(0, str(ROOT))
+from tools.game.languages import font_policy
 try:
     import fontTools
-    from font_metrics import (
+    from tools.game.metrics import (
         estimate_offset,
         estimate_size,
         estimate_vertical_layout,
@@ -51,7 +51,7 @@ def main() -> None:
     reference_path = game / reference_config["font"]
     region, script = font_policy(args.language_id)
     if args.font is None:
-        from build_fonts import build_fonts
+        from tools.fontbuild.builder import build_fonts
         args.font = build_fonts()[region]
     reference_metrics = load_font_metrics(reference_path, script)
     custom_metrics = load_font_metrics(args.font.resolve(), script)

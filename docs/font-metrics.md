@@ -17,7 +17,7 @@
 
 ## 标准度量
 
-生产工具使用 [tools/font_metrics.py](../tools/font_metrics.py) 读取字体的设计单位，并归一化到 `unitsPerEm`。
+生产工具使用 [tools/game/metrics.py](../tools/game/metrics.py) 读取字体的设计单位，并归一化到 `unitsPerEm`。
 
 标准字符含义如下：
 
@@ -60,7 +60,7 @@ metric_em = metric_in_font_units / unitsPerEm
 candidate_size = reference_size × reference_metric_em / custom_metric_em
 ```
 
-生产配置使用这些度量的加权几何平均值，权重固定写在 `tools/font_metrics.py`。`cjk` 模式沿用以下权重：
+生产配置使用这些度量的加权几何平均值，权重固定写在 `tools/game/metrics.py`。`cjk` 模式沿用以下权重：
 
 | 度量 | 权重 |
 | --- | ---: |
@@ -101,7 +101,7 @@ baseline_shift = reference_baseline - ceil(font_ascent × actual_font_size) × d
 
 ## 基线与行距
 
-[font_metrics.py](../tools/font_metrics.py) 在 `fsSelection` 的 `USE_TYPO_METRICS` 位设置时选择 OS/2 typo 度量，否则选择 hhea，并记录来源。选择结果中的下降部转为正深度。此处选择规则对应 OpenType 的 [OS/2](https://learn.microsoft.com/en-us/typography/opentype/otspec190/os2) 和 [hhea](https://learn.microsoft.com/en-us/typography/opentype/spec/hhea) 字段；此版本 runner 的实测模型是：
+[metrics.py](../tools/game/metrics.py) 在 `fsSelection` 的 `USE_TYPO_METRICS` 位设置时选择 OS/2 typo 度量，否则选择 hhea，并记录来源。选择结果中的下降部转为正深度。此处选择规则对应 OpenType 的 [OS/2](https://learn.microsoft.com/en-us/typography/opentype/otspec190/os2) 和 [hhea](https://learn.microsoft.com/en-us/typography/opentype/spec/hhea) 字段；此版本 runner 的实测模型是：
 
 ```text
 factor = requested_size × 96 / 72 / unitsPerEm

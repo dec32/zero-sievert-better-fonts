@@ -20,10 +20,10 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from font_metrics import estimate_size, load_font_metrics, windows_vertical_metrics
-from game_paths import game_directory
-from generate_font_config import calculate_profile
+sys.path.insert(0, str(ROOT))
+from tools.game.metrics import estimate_size, load_font_metrics, windows_vertical_metrics
+from tools.game.paths import game_directory
+from tools.game.profiles import calculate_profile
 
 
 def measured_baseline(row: dict, path: Path) -> tuple[str, float]:

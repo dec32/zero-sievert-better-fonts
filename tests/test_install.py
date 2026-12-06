@@ -9,11 +9,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import install
-import uninstall
-
-
+sys.path.insert(0, str(ROOT))
+from tools import install
+from tools import uninstall
 class InstallTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="better-fonts-install-")
@@ -44,19 +42,19 @@ class InstallTests(unittest.TestCase):
     def test_command_preflights_loader_then_installs_and_compiles(self):
         events = []
         with patch.object(sys, 'argv', ['install.py']), \
-             patch('install.game_directory', return_value=self.game), \
-             patch('install.preflight_gmloader', side_effect=lambda game: events.append('preflight')), \
-             patch('install.install', side_effect=lambda game: events.append('install') or 6), \
-             patch('install.run_gmloader', side_effect=lambda game: events.append('compile')), \
+             patch('tools.install.game_directory', return_value=self.game), \
+             patch('tools.install.preflight_gmloader', side_effect=lambda game: events.append('preflight')), \
+             patch('tools.install.install', side_effect=lambda game: events.append('install') or 6), \
+             patch('tools.install.run_gmloader', side_effect=lambda game: events.append('compile')), \
              patch('builtins.print'):
             install.main()
         self.assertEqual(events, ['preflight', 'install', 'compile'])
 
     def test_command_does_not_install_when_loader_is_missing(self):
         with patch.object(sys, 'argv', ['install.py']), \
-             patch('install.game_directory', return_value=self.game), \
-             patch('install.preflight_gmloader', side_effect=ValueError('GMLoader is missing')), \
-             patch('install.install') as deploy, patch('install.run_gmloader') as compile_game, \
+             patch('tools.install.game_directory', return_value=self.game), \
+             patch('tools.install.preflight_gmloader', side_effect=ValueError('GMLoader is missing')), \
+             patch('tools.install.install') as deploy, patch('tools.install.run_gmloader') as compile_game, \
              patch('sys.stderr'):
             with self.assertRaises(SystemExit) as error:
                 install.main()
@@ -66,9 +64,9 @@ class InstallTests(unittest.TestCase):
 
     def test_command_reports_loader_failure(self):
         with patch.object(sys, 'argv', ['install.py']), \
-             patch('install.game_directory', return_value=self.game), \
-             patch('install.preflight_gmloader'), patch('install.install', return_value=6), \
-             patch('install.run_gmloader', side_effect=RuntimeError('script failed')), \
+             patch('tools.install.game_directory', return_value=self.game), \
+             patch('tools.install.preflight_gmloader'), patch('tools.install.install', return_value=6), \
+             patch('tools.install.run_gmloader', side_effect=RuntimeError('script failed')), \
              patch('builtins.print'), patch('sys.stderr'):
             with self.assertRaises(SystemExit) as error:
                 install.main()
@@ -201,7 +199,7 @@ class InstallTests(unittest.TestCase):
                 raise OSError("simulated copy failure")
             return actual_copy(source, target)
 
-        with patch("install.shutil.copy2", side_effect=fail_after_one):
+        with patch("tools.install.shutil.copy2", side_effect=fail_after_one):
             with self.assertRaisesRegex(OSError, "simulated copy failure"):
                 install.install(self.game, self.package)
         self.assertFalse((self.game / uninstall.MANIFEST).exists())
@@ -238,8 +236,8 @@ class InstallTests(unittest.TestCase):
 
     def test_failed_uninstall_stops_install_before_copying(self):
         install.install(self.game, self.package)
-        with patch("install.uninstall", side_effect=PermissionError("file is busy")), \
-             patch("install.shutil.copy2") as copy:
+        with patch("tools.install.uninstall", side_effect=PermissionError("file is busy")), \
+             patch("tools.install.shutil.copy2") as copy:
             with self.assertRaises(PermissionError):
                 install.install(self.game, self.package)
         copy.assert_not_called()

@@ -23,12 +23,11 @@ from fontTools.ttLib.tables.ttProgram import Program
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import build_fonts
-import fonts
-
-from tools import font_processing
-from tools.overlays import fit_overlay
+sys.path.insert(0, str(ROOT))
+from tools.fontbuild import builder as build_fonts
+from tools.fontbuild import sources as fonts
+from tools.fontbuild import processing as font_processing
+from tools.fontbuild.overlays import fit_overlay
 
 
 def source_font(*, donor=False):
@@ -123,7 +122,7 @@ class FontRecipeTests(unittest.TestCase):
     def setUp(self):
         cache = tempfile.TemporaryDirectory()
         self.addCleanup(cache.cleanup)
-        for module in ("build_fonts", "tools.recipe", "tools.font_processing", "tools.fonts"):
+        for module in ("tools.fontbuild.builder", "tools.fontbuild.recipe", "tools.fontbuild.processing", "tools.fontbuild.sources"):
             cache_patch = patch(module + ".CACHE", Path(cache.name))
             cache_patch.start()
             self.addCleanup(cache_patch.stop)
@@ -179,7 +178,7 @@ texts = ["H"]
             output = folder / "output"
             output.mkdir()
             (output / "build.json").write_text("previous successful delivery")
-            with patch("build_fonts.shutil.copyfile", side_effect=OSError("copy failed")):
+            with patch("tools.fontbuild.builder.shutil.copyfile", side_effect=OSError("copy failed")):
                 with self.assertRaisesRegex(OSError, "copy failed"):
                     build_fonts.build_fonts(recipe, output)
             self.assertEqual((output / "build.json").read_text(), "previous successful delivery")
@@ -210,7 +209,7 @@ texts = ["H"]
                 """)
                 base.save(reference)
                 source.save(donor)
-            with patch("tools.font_processing.CACHE", folder / "cache"):
+            with patch("tools.fontbuild.processing.CACHE", folder / "cache"):
                 fit_overlay(donor, reference, output, characters="western", fit="cap-height")
             with TTFont(output) as fitted:
                 for char in "Ha":
@@ -248,7 +247,7 @@ texts = ["H"]
                     [(0, 0), (100, 0), (0, 0), (0, 0), (100, 0), (0, 0), (0, 0)],
                 )]
                 font.save(source)
-            with patch("tools.font_processing.CACHE", folder / "cache"):
+            with patch("tools.fontbuild.processing.CACHE", folder / "cache"):
                 prepared = font_processing.prepare_font(source, axes={"wght": 900})
                 with self.assertRaisesRegex(ValueError, "Invalid variable font coordinate"):
                     font_processing.prepare_font(source, axes={"wght": 9999})
@@ -268,7 +267,7 @@ texts = ["H"]
                 program.fromAssembly(["SVTCA[0]"])
                 font["glyf"]["H"].program = program
                 font.save(source)
-            with patch("tools.font_processing.CACHE", folder / "cache"):
+            with patch("tools.fontbuild.processing.CACHE", folder / "cache"):
                 with self.assertRaisesRegex(ValueError, "drop_hints=True"):
                     font_processing.prepare_font(source, upem=2048)
                 result = font_processing.prepare_font(source, upem=2048, drop_hints=True)
@@ -286,7 +285,7 @@ texts = ["H"]
                 font.save(source)
             font_processing.build_font(source, copy)
             self.assertEqual(source.read_bytes(), copy.read_bytes())
-            with patch("tools.font_processing.CACHE", folder / "cache"):
+            with patch("tools.fontbuild.processing.CACHE", folder / "cache"):
                 converted = font_processing.prepare_font(source, truetype=True, upem=2048)
             with TTFont(source) as original, TTFont(converted) as font:
                 self.assertIn("glyf", font)
@@ -313,7 +312,7 @@ texts = ["H"]
                 collection = TTCollection()
                 collection.fonts = [base, donor]
                 collection.save(source)
-            with patch("tools.font_processing.CACHE", folder / "cache"):
+            with patch("tools.fontbuild.processing.CACHE", folder / "cache"):
                 with self.assertRaisesRegex(ValueError, "Choose a collection face"):
                     font_processing.prepare_font(source)
                 prepared = font_processing.prepare_font(source, face=1)
@@ -338,15 +337,15 @@ url = "https://example.test/fonts.zip"
 member = "fonts/regular.ttc"
 face = "Base-Regular"
 ''', encoding="utf-8")
-            with patch("tools.fonts._request", return_value=payload) as request, \
-                 patch("tools.fonts.CACHE", folder / "cache"), \
-                 patch("tools.font_processing.CACHE", folder / "cache"):
+            with patch("tools.fontbuild.sources._request", return_value=payload) as request, \
+                 patch("tools.fontbuild.sources.CACHE", folder / "cache"), \
+                 patch("tools.fontbuild.processing.CACHE", folder / "cache"):
                 assets = build_fonts.build_fonts(script, folder / "output")
                 request.assert_called_once()
                 (folder / "output/stale.ttf").write_bytes(b"old font")
                 (folder / "output/inputs").mkdir()
                 (folder / "output/inputs/debug.json").write_text("old report")
-                with patch("tools.fonts._request", side_effect=AssertionError("network")):
+                with patch("tools.fontbuild.sources._request", side_effect=AssertionError("network")):
                     repeated = build_fonts.build_fonts(script, folder / "output")
                 self.assertEqual(assets, repeated)
             self.assertEqual(set(assets), {"primary", "shared"})
@@ -391,7 +390,7 @@ face = "Base-Regular"
             output = folder / "output.ttf"
             font_processing.build_font(base_path, output, overlay=donor_path, recipe=recipe)
             first = json.loads(output.with_suffix(".json").read_text())
-            with patch("tools.font_processing.merge_fonts", side_effect=AssertionError("cache missed")):
+            with patch("tools.fontbuild.processing.merge_fonts", side_effect=AssertionError("cache missed")):
                 self.assertEqual(font_processing.build_font(
                     base_path, output, overlay=donor_path, recipe=recipe), output)
             with TTFont(donor_path) as changed:
@@ -451,21 +450,21 @@ face = "Base-Regular"
         replacement = stream.getvalue()
         with tempfile.TemporaryDirectory() as directory:
             cache = Path(directory)
-            with patch("fonts._request", return_value=data) as request:
+            with patch("tools.fontbuild.sources._request", return_value=data) as request:
                 path = fonts.download_font("https://example.test/font.ttf", cache_dir=cache)
                 request.assert_called_once()
-            with patch("fonts._request", side_effect=AssertionError("unexpected network")):
+            with patch("tools.fontbuild.sources._request", side_effect=AssertionError("unexpected network")):
                 self.assertEqual(fonts.download_font("https://example.test/font.ttf",
                                                     cache_dir=cache), path)
-            with patch("fonts._request", return_value=replacement):
+            with patch("tools.fontbuild.sources._request", return_value=replacement):
                 fonts.download_font("https://example.test/font.ttf", cache_dir=cache, refresh=True)
             self.assertEqual(path.read_bytes(), replacement)
-            with patch("fonts._request", return_value=b"<html>service unavailable</html>"):
+            with patch("tools.fontbuild.sources._request", return_value=b"<html>service unavailable</html>"):
                 with self.assertRaisesRegex(ValueError, "not a readable font"):
                     fonts.download_font("https://example.test/font.ttf", cache_dir=cache, refresh=True)
             self.assertEqual(path.read_bytes(), replacement)
             path.write_bytes(b"corrupt cached font")
-            with patch("fonts._request", return_value=data):
+            with patch("tools.fontbuild.sources._request", return_value=data):
                 fonts.download_font("https://example.test/font.ttf", cache_dir=cache)
             self.assertEqual(path.read_bytes(), data)
 
@@ -477,7 +476,7 @@ face = "Base-Regular"
                 payload = archive_bytes({"ttf/base.ttf": data, "ttf/donor.ttf": donor,
                                          "unused.txt": b"not a font"}, kind)
                 url = "https://example.test/download"  # No filename extension required.
-                with patch("fonts._request", return_value=payload) as request:
+                with patch("tools.fontbuild.sources._request", return_value=payload) as request:
                     base = fonts.download_font(url, member="ttf/base.ttf", cache_dir=cache)
                     other = fonts.download_font(url, member="ttf/donor.ttf", cache_dir=cache)
                     request.assert_called_once_with(url)
@@ -485,7 +484,7 @@ face = "Base-Regular"
                 self.assertEqual(base.read_bytes(), data)
                 self.assertEqual(other.read_bytes(), donor)
                 base.unlink()  # Recreate from the archive cache with no network.
-                with patch("fonts._request", side_effect=AssertionError("unexpected network")):
+                with patch("tools.fontbuild.sources._request", side_effect=AssertionError("unexpected network")):
                     self.assertEqual(fonts.download_font(url, member="ttf/base.ttf", cache_dir=cache), base)
                     self.assertEqual(base.read_bytes(), data)
 
@@ -494,21 +493,21 @@ face = "Base-Regular"
         url = "https://example.test/fonts.zip"
         with tempfile.TemporaryDirectory() as directory:
             cache = Path(directory)
-            with patch("fonts._request", return_value=archive_bytes({"a.ttf": data, "b.ttf": donor})):
+            with patch("tools.fontbuild.sources._request", return_value=archive_bytes({"a.ttf": data, "b.ttf": donor})):
                 fonts.download_font(url, member="a.ttf", cache_dir=cache)
                 old = fonts.download_font(url, member="b.ttf", cache_dir=cache)
             replacement = archive_bytes({"a.ttf": donor, "b.ttf": data})
-            with patch("fonts._request", return_value=replacement):
+            with patch("tools.fontbuild.sources._request", return_value=replacement):
                 fonts.download_font(url, member="a.ttf", cache_dir=cache, refresh=True)
-            with patch("fonts._request", side_effect=AssertionError("unexpected network")):
+            with patch("tools.fontbuild.sources._request", side_effect=AssertionError("unexpected network")):
                 current = fonts.download_font(url, member="b.ttf", cache_dir=cache)
             self.assertNotEqual(current, old)
             self.assertEqual(current.read_bytes(), data)
             for invalid in (b"<html>error</html>", archive_bytes({"a.ttf": b"invalid"}),
                             archive_bytes({"other.ttf": data})):
-                with patch("fonts._request", return_value=invalid), self.assertRaises(ValueError):
+                with patch("tools.fontbuild.sources._request", return_value=invalid), self.assertRaises(ValueError):
                     fonts.download_font(url, member="a.ttf", cache_dir=cache, refresh=True)
-                with patch("fonts._request", side_effect=AssertionError("unexpected network")):
+                with patch("tools.fontbuild.sources._request", side_effect=AssertionError("unexpected network")):
                     kept = fonts.download_font(url, member="a.ttf", cache_dir=cache)
                     self.assertEqual(kept.read_bytes(), donor)
 
@@ -531,7 +530,7 @@ face = "Base-Regular"
                                 (archive_bytes({"font.ttf": data}), "missing.ttf")):
             with self.subTest(member=member), self.assertRaisesRegex(ValueError, "exactly one"):
                 fonts._archive_font(payload, member)
-        with patch("fonts.FONT_LIMIT", 1), self.assertRaisesRegex(ValueError, "size limit"):
+        with patch("tools.fontbuild.sources.FONT_LIMIT", 1), self.assertRaisesRegex(ValueError, "size limit"):
             fonts._archive_font(archive_bytes({"font.ttf": data}), "font.ttf")
 
 

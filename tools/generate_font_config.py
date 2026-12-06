@@ -8,68 +8,14 @@ import os
 import sys
 from pathlib import Path
 
-from game_paths import game_directory
-from json_format import format_json
-from languages import font_policy
-
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-try:
-    from font_metrics import (
-        estimate_offset,
-        estimate_size,
-        estimate_vertical_layout,
-        load_font_metrics,
-    )
-except ImportError as error:
-    raise SystemExit(
-        "Run just setup, then use .venv Python; see docs/font-configuration.md"
-    ) from error
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-
-def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
-                      font_path: str, script: str = "cjk") -> dict:
-    """Calculate the production layout with the calibrated, fixed policy."""
-    reference_path = game_dir / reference_config["font"]
-    custom_path = font.resolve()
-    reference_metrics = load_font_metrics(reference_path, script)
-    custom_metrics = load_font_metrics(custom_path, script)
-    estimates = [
-        estimate_size(size, reference_metrics, custom_metrics, script)
-        for size in reference_config["font_sizes"]
-    ]
-    logical_sizes = [estimate["continuous_size"] for estimate in estimates]
-    offsets = [
-        estimate_offset(
-            reference_metrics,
-            custom_metrics,
-            reference_size,
-            logical_size,
-            old_offset,
-            "reference",
-        )
-        for reference_size, logical_size, old_offset in zip(
-            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"], strict=True
-        )
-    ]
-
-    vertical = [
-        estimate_vertical_layout(reference_metrics, custom_metrics, reference_size,
-                                 logical_size, 1.0, offset, 96.0)
-        for reference_size, logical_size, offset in zip(
-            reference_config["font_sizes"], logical_sizes, reference_config["font_offset"], strict=True)
-    ]
-    for offset, layout in zip(offsets, vertical, strict=True):
-        offset["linebreak_height"] = layout.pop("linebreak_height")
-
-    return {
-        "font": font_path,
-        "font_sizes": logical_sizes,
-        "font_offset": offsets,
-        "font_vertical": vertical,
-        "font_ascent": custom_metrics["vertical"]["ascent"] * 96 / 72 / custom_metrics["units_per_em"],
-        "antialias": True,
-    }
+from tools.game.languages import font_policy
+from tools.game.paths import game_directory
+from tools.game.profiles import calculate_profile
+from tools.json_format import format_json
 
 
 def parse_args() -> argparse.Namespace:
@@ -103,7 +49,7 @@ def main() -> None:
         encoding="utf-8-sig"))["data"]["languages"]
     region, script = font_policy(args.language_id)
     if args.font is None:
-        from build_fonts import DEFAULT_RECIPE, build_fonts
+        from tools.fontbuild.builder import DEFAULT_RECIPE, build_fonts
         args.font = build_fonts(args.recipe or DEFAULT_RECIPE)[region]
     font_path = "mods/BetterFonts/fonts/" + args.font.name
     config = calculate_profile(game_dir, languages["english"], args.font,

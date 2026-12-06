@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.build_fonts import build_fonts, publish_directory
-from tools.fonts import CACHE
-from tools.recipe import load_recipe
-from tools.specimens import render_comparison, render_previews
+from tools.fontbuild.builder import build_fonts, publish_directory
+from tools.fontbuild.recipe import load_recipe
+from tools.fontbuild.sources import CACHE
+from tools.preview.render import render_comparison, render_previews
 
 
 def build(recipe: Path, output: Path | None = None, *, refresh: bool = False,

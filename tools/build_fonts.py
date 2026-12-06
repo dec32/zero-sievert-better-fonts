@@ -1,42 +1,35 @@
-"""Run a Python font recipe and return its regional font files."""
+"""Execute a custom recipe, validate its fonts and export a clean delivery."""
 from __future__ import annotations
 
-import argparse
 import json
-import runpy
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Recipes use normal imports from tools, even when this file is run directly.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from fontTools.ttLib import TTFont, TTLibError
 
 from tools.fonts import CACHE, _atomic_write
+from tools.recipe import load_recipe
 
-DEFAULT_RECIPE = ROOT / "font_recipe.py"
-REGIONS = ("sc", "tc", "jp", "kr")
+DEFAULT_RECIPE = ROOT / "recipes/kosugi.toml"
 
 
-def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *,
-                regions: tuple[str, ...] = REGIONS, refresh: bool = False) -> dict[str, Path]:
+def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *, refresh: bool = False,
+                preview_dir: Path | None = None) -> dict[str, Path]:
     recipe = Path(recipe).resolve()
-    regions = tuple(dict.fromkeys(regions))
-    if not regions or set(regions) - set(REGIONS):
-        raise ValueError("Choose one or more regions: sc, tc, jp, kr")
-    output_dir = (Path(output_dir) if output_dir is not None
-                  else CACHE / "recipes" / recipe.stem).resolve()
-    namespace = runpy.run_path(str(recipe))
-    builder = namespace.get("build")
-    if not callable(builder):
-        raise ValueError(f"Recipe must define build(output_dir, regions, refresh): {recipe}")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    result = builder(output_dir=output_dir, regions=regions, refresh=refresh)
-    if not isinstance(result, dict) or set(result) != set(regions):
-        raise ValueError(f"Recipe must return exactly the requested regions: {regions}")
-    assets = {region: Path(result[region]).resolve() for region in regions}
+    output_dir = (Path(output_dir) if output_dir is not None else
+                  ROOT / ".cache/font-candidates" / recipe.stem / "fonts").resolve()
+    if (ROOT.is_relative_to(output_dir) or recipe.is_relative_to(output_dir)
+            or CACHE.resolve().is_relative_to(output_dir)
+            or output_dir.is_relative_to(CACHE.resolve())):
+        raise ValueError("Output must be separate from the repository root and recipe cache")
+    definition = load_recipe(recipe)
+    assets, construction = definition.construct(refresh=refresh)
     for path in set(assets.values()):
         try:
             with TTFont(path) as font:
@@ -48,29 +41,50 @@ def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *
                     raise ValueError(f"Recipe output must be a standalone static TTF/OTF: {path}")
         except TTLibError as error:
             raise ValueError(f"Invalid recipe output {path}: {error}") from error
-    # Derived report for inspection tools, never a hand-maintained source manifest.
-    _atomic_write(output_dir / "build.json", (json.dumps({
-        "recipe": str(recipe), "fonts": {region: str(path) for region, path in assets.items()},
-    }, ensure_ascii=False, indent=2) + "\n").encode())
-    return assets
+    files: dict[str, Path] = {}
+    for path in assets.values():
+        key = path.name.casefold()
+        if key == "build.json" or (key in files and files[key] != path):
+            raise ValueError(f"Recipe outputs have conflicting filenames: {path.name}")
+        files[key] = path
+    report = {
+        "recipe": recipe.name,
+        "fonts": {label: path.name for label, path in assets.items()},
+        "construction": construction,
+        "validation": {label: str(path.with_suffix(".json")) for label, path in assets.items()},
+    }
+    # Build privately, then replace the managed output directory as a whole.
+    # A failed recipe/export keeps the previous successful delivery intact.
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{output_dir.name}-", dir=output_dir.parent) as temp:
+        staging = Path(temp).resolve()
+        ready = staging / "ready"
+        assert ready.is_relative_to(staging)
+        ready.mkdir()
+        for path in files.values():
+            shutil.copyfile(path, ready / path.name)
+        _atomic_write(ready / "build.json",
+                      (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())
+        publish_directory(ready, output_dir)
+    if preview_dir is not None:
+        from tools.specimens import render_previews
+        render_previews(output_dir, preview_dir, definition.specimen)
+    return {label: output_dir / path.name for label, path in assets.items()}
 
 
-def main(default_recipe: Path = DEFAULT_RECIPE) -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--recipe", type=Path, default=default_recipe,
-                        help="Python script defining build; defaults to font_recipe.py")
-    parser.add_argument("--region", choices=REGIONS, action="append")
-    parser.add_argument("--output", type=Path, help="font output directory")
-    parser.add_argument("--refresh", action="store_true", help="refetch recipe inputs")
-    args = parser.parse_args()
+def publish_directory(ready: Path, target: Path) -> None:
+    """Publish a prepared directory; its parent is a temporary staging area."""
+    previous = ready.parent / "previous"
+    if target.exists():
+        target.rename(previous)
     try:
-        assets = build_fonts(args.recipe, args.output, regions=tuple(args.region or REGIONS),
-                             refresh=args.refresh)
-    except (OSError, ValueError) as error:
-        parser.exit(1, f"Font recipe failed: {error}\n")
-    for region, path in assets.items():
-        print(f"{region}: {path}")
+        ready.rename(target)
+    except OSError:
+        if previous.exists():
+            previous.rename(target)
+        raise
 
 
 if __name__ == "__main__":
+    from tools.font_candidates import main
     main()

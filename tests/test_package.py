@@ -23,9 +23,9 @@ class PackageTests(unittest.TestCase):
             languages.write_text(json.dumps({"data": {"languages": {"english": {}}}}))
             font = folder / "single.otf"
             font.write_bytes(b"test font")
-            recipe = folder / "candidate.py"
+            recipe = folder / "candidate.toml"
             output = folder / "package"
-            with patch("build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp", "kr"), font)) as builder, \
+            with patch("build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp"), font)) as builder, \
                  patch("build.compile_outline", return_value=b"shader"), \
                  patch("build.calculate_profile", side_effect=lambda _game, _reference, _font,
                        path, script: {"font": path}) as calculator, \
@@ -36,11 +36,28 @@ class PackageTests(unittest.TestCase):
                              [output / "mods/BetterFonts/fonts/single.otf"])
             config = json.loads((output / "mods/BetterFonts/font-config.json").read_text())
             profiles = {**config["languages"], "default": config["default"]}
-            self.assertEqual(len(profiles), 5)
+            self.assertEqual(len(profiles), 4)
             self.assertEqual({row["font"] for row in profiles.values()},
                              {"mods/BetterFonts/fonts/single.otf"})
             self.assertEqual([call.args[-1] for call in calculator.call_args_list],
-                             ["cjk", "cjk", "cjk", "cjk", "lgc"])
+                             ["cjk", "cjk", "cjk", "lgc"])
+
+    def test_game_recipe_rejects_missing_or_extra_labels_before_replacing_package(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            languages = folder / "game/ZS_vanilla/gamedata/languages.json"
+            languages.parent.mkdir(parents=True)
+            languages.write_text(json.dumps({"data": {"languages": {"english": {}}}}))
+            output = folder / "package"
+            output.mkdir()
+            marker = output / "previous"
+            marker.write_bytes(b"successful package")
+            for labels in (("sc", "tc"), ("sc", "tc", "jp", "kr"), ("regular",)):
+                with self.subTest(labels=labels), patch("build.build_fonts",
+                        return_value=dict.fromkeys(labels, folder / "font.ttf")):
+                    with self.assertRaisesRegex(ValueError, "exactly sc, tc and jp"):
+                        build.build(folder / "game", output)
+                    self.assertEqual(marker.read_bytes(), b"successful package")
 
     def test_generated_profile_matches_calibrated_layout(self):
         evidence = json.loads((ROOT / "research/evidence/font-baseline-metrics-2026-12-04.json").read_text())
@@ -71,7 +88,7 @@ class PackageTests(unittest.TestCase):
             language_file = game / "ZS_vanilla/gamedata/languages.json"
             language_file.parent.mkdir(parents=True)
             language_file.write_text(json.dumps({"data": {"languages": {"chinese_simplified": {}, "english": {}}}}))
-            assets = {region: base / f"font-{region}.ttf" for region in ("sc", "tc", "jp", "kr")}
+            assets = {region: base / f"font-{region}.ttf" for region in ("sc", "tc", "jp")}
             for font in assets.values():
                 font.write_bytes(b"test asset")
             output = base / "package"
@@ -85,13 +102,13 @@ class PackageTests(unittest.TestCase):
                 first_generated = (output / "mods/BetterFonts/font-config.json").read_bytes()
                 generated = json.loads(first_generated)
                 self.assertEqual(set(generated), {"languages", "default"})
-                self.assertEqual(set(generated["languages"]), {"chinese_simplified", "chinese_traditional", "japanese", "korean"})
+                self.assertEqual(set(generated["languages"]), {"chinese_simplified", "chinese_traditional", "japanese"})
                 rows = [*generated["languages"].values(), generated["default"]]
                 self.assertTrue(all("language_id" not in row for row in rows))
                 expected_fonts = {f"mods/BetterFonts/fonts/font-{region}.ttf"
-                                  for region in ("sc", "tc", "jp", "kr")}
+                                  for region in ("sc", "tc", "jp")}
                 self.assertEqual({row["font"] for row in rows}, expected_fonts)
-                self.assertEqual(len(list((output / "mods/BetterFonts/fonts").rglob("*.ttf"))), 4)
+                self.assertEqual(len(list((output / "mods/BetterFonts/fonts").rglob("*.ttf"))), 3)
                 self.assertTrue(all("matcher" not in row for row in rows))
                 archive = output.with_name(output.name + ".zip")
                 first_archive = archive.read_bytes()

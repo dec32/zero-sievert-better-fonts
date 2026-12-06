@@ -95,9 +95,16 @@ def describe(path: Path, characters: str) -> dict:
 
 def prepare_assets(isolated: Path, output: Path, language: str = "chinese_simplified") -> str:
     region, metrics_mode = font_policy(language)
-    font_dir = ROOT / ".cache/fonts/recipes/font_recipe"
-    merged = font_dir / f"{region}.ttf"
-    built = json.loads(merged.with_suffix(".json").read_text(encoding="utf-8"))
+    font_dir = ROOT / ".cache/font-candidates/kosugi/fonts"
+    delivery = json.loads((font_dir / "build.json").read_text(encoding="utf-8"))
+    merged = font_dir / delivery["fonts"][region]
+    built = json.loads(Path(delivery["validation"][region]).read_text(encoding="utf-8"))
+    # The clean export follows a final passthrough composition stage.
+    while len(built["inputs"]) == 1:
+        previous = Path(built["inputs"][0]["cache_path"]).with_suffix(".json")
+        if not previous.is_file():
+            raise ValueError("Baseline comparison requires a base and a Western overlay")
+        built = json.loads(previous.read_text(encoding="utf-8"))
     sources = [Path(item["cache_path"]) for item in built["inputs"]]
     paths = {"source-cjk": sources[0], "source-latin": sources[1], "merged": merged}
     controls = output / "controls"

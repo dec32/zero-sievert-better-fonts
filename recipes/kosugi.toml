@@ -1,0 +1,16 @@
+fonts = { sc = "chill", tc = "huninn", jp = "kosugi" }
+
+[[overlays]]
+source = "chill"
+mode = "missing"
+fit = "han"
+
+[[overlays]]
+source = "gowun"
+characters = "hangul"
+fit = "hangul"
+
+[[overlays]]
+source = "saira"
+characters = "western"
+fit = "cap-height"

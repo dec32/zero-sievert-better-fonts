@@ -30,4 +30,4 @@
 
 准确取得方式见各 `research/sources/` 子目录中的来源说明。最初取得的四个 UndertaleModLib 模型文件未固定提交，只作格式解释，不据此锁定整个工具版本。快照不声明为上游最新版本，第三方二进制与依赖不入库。
 
-字体来源和版本以 [font_recipe.py](../font_recipe.py) 及各报告的输入指纹为准。选型理由集中在[字体选型](font-selection.md)，不另维护候选或文档总目录。
+字体来源和版本以 [字体配方](../recipes/kosugi.toml) 及各报告的输入指纹为准。选型理由集中在[字体选型](font-selection.md)，不另维护候选或文档总目录。

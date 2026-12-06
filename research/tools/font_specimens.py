@@ -8,11 +8,11 @@ BG, INK, MUTED, RULE = "#141a22", "#f0f3f7", "#a8bacb", "#984e5d"
 
 
 def label_path():
-    for path in (ROOT / ".cache/fonts/recipes/font_recipe/sc.ttf",
+    for path in (ROOT / ".cache/font-candidates/kosugi/fonts/sc.ttf",
                  ROOT / ".cache/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf"):
         if path.is_file():
             return path
-    raise FileNotFoundError("Build the SC font with tools/build_fonts.py --region sc for specimen labels")
+    raise FileNotFoundError("Build the SC font with tools/font_candidates.py recipes/kosugi.toml for specimen labels")
 
 
 @lru_cache(None)

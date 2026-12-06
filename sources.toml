@@ -1,0 +1,30 @@
+[chill]
+name = "ChillRoundF 3.200 Regular"
+url = "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip"
+member = "ChillRoundF_v3.200/ChillRoundFRegular.ttf"
+
+[huninn]
+name = "jf open-huninn 2.1"
+url = "https://raw.githubusercontent.com/justfont/open-huninn-font/master/font/jf-openhuninn-2.1.ttf"
+
+[kosugi]
+name = "Kosugi Maru Regular"
+url = "https://raw.githubusercontent.com/google/fonts/main/apache/kosugimaru/KosugiMaru-Regular.ttf"
+
+[gowun]
+name = "Gowun Dodum Regular"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/gowundodum/GowunDodum-Regular.ttf"
+
+[saira]
+name = "Saira"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/saira/Saira%5Bwdth,wght%5D.ttf"
+axes = { wght = 400, wdth = 100 }
+
+[wenyuan]
+name = "WenYuan Rounded SC 1.110"
+url = "https://github.com/takushun-wu/WenYuanFonts/releases/download/v1.110/WenYuanRoundedSCVF.ttf"
+axes = { wght = 400, ital = 0 }
+
+[yuan975]
+name = "975 Yuan SC 400W"
+url = "https://raw.githubusercontent.com/lxgw/975Yuan/37b753f408b25d3ab3d25cbddb5dd9dacca0289a/TTF/LXGW975YuanSC-400W.ttf"

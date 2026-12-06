@@ -17,9 +17,9 @@
 
 自动编译与集成测试共用 [GMLoader 执行与日志检查](../tools/gmloader.py)，要求补丁明确执行完成且没有提前错误，不能以 `All good` 代替成功。执行期间临时设置 `AutoGameStart=false`，结束或失败后按原字节恢复 INI，不自动启动游戏；保留其他配置。编译失败时命令返回非零，保留已部署文件和游戏目录中的 `GMLoader.log`，不宣称安装生效。
 
-构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、描边用的 `outline.bin`、SC、TC、JP 三份地区成品（JP/KR 共享文件，韩文为 Gowun、西文为 Saira），以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe tools/game_paths.py`。
+构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、描边用的 `outline.bin`、SC、TC、JP 三份地区成品（三个成品均含 Gowun 韩文覆盖层与 Saira 西文覆盖层），以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe tools/game_paths.py`。
 
-语言选择按[固定策略](font-configuration.md)执行，不维护语言配置文件或正则。构建按地区成品自动计算五组字号、基线与行距；修改来源或构建逻辑后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
+语言选择按[固定策略](font-configuration.md)执行，不维护语言配置文件或正则。构建按地区成品自动计算四组字号、基线与行距；修改来源或构建逻辑后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
 
 排查时核对语言 ID、生成配置在游戏目录中所引用的 `mods/BetterFonts/fonts/sc.ttf`、`tc.ttf` 或 `jp.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
 
@@ -93,8 +93,8 @@ research/.venv/Scripts/python.exe research/tools/analyze_text_sampling.py .cache
 `--font` 可将本地 TTF 仅注入隔离副本，按真实语言 ID 对应的度量策略重新计算配置，不修改源配置、发布包或正式安装。它同时生成 Win clipping、hhea、typo 控制字体，并记录六档 1×/2×/4× 请求、真实行框与 `H` cell 基线、包装后的多行高度。控制字体只在副本使用；typo 控制显式提升 OS/2 版本以使 USE_TYPO_METRICS 位有效。
 
 ```powershell
-research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py --isolated-dir 'C:/external/zero-sievert' --output .cache/merged-sc-runtime/chinese --language-id chinese_simplified --font .cache/fonts/recipes/font_recipe/sc.ttf
-research/.venv/Scripts/python.exe research/tools/analyze_font_conversion.py --font .cache/fonts/recipes/font_recipe/sc.ttf --runtime .cache/merged-sc-runtime/chinese/bf-bitmap-result.json --isolated-dir 'C:/external/zero-sievert' --output .cache/merged-sc-runtime/chinese/conversion-analysis.json
+research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py --isolated-dir 'C:/external/zero-sievert' --output .cache/merged-sc-runtime/chinese --language-id chinese_simplified --font .cache/font-candidates/kosugi/fonts/sc.ttf
+research/.venv/Scripts/python.exe research/tools/analyze_font_conversion.py --font .cache/font-candidates/kosugi/fonts/sc.ttf --runtime .cache/merged-sc-runtime/chinese/bf-bitmap-result.json --isolated-dir 'C:/external/zero-sievert' --output .cache/merged-sc-runtime/chinese/conversion-analysis.json
 research/.venv/Scripts/python.exe research/tools/analyze_text_sampling.py .cache/merged-sc-runtime/chinese
 ```
 

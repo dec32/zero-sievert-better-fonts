@@ -1,11 +1,11 @@
 # 补丁实现
 
-实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体来源](../font_recipe.py) 与[固定语言策略](../tools/languages.py) 为准。适用输入及验收范围见 [状态](project-status.md)。
+实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体来源](../recipes/kosugi.toml) 与[固定语言策略](../tools/languages.py) 为准。适用输入及验收范围见 [状态](project-status.md)。
 
 ## 构建与加载
 
 ```text
-font_recipe.py + 固定语言策略 + 准备小杉谱系地区字体与 Gowun / Saira + 本机原版语言/字体度量
+sources.toml + recipes/kosugi.toml + 固定语言策略 + 准备小杉谱系地区字体与 Gowun / Saira + 本机原版语言/字体度量
   → tools/build.py 计算配置、原样复制 CSX/GML、编译 HLSL、打包资源与安装说明，并生成 ZIP
   → dist/better-fonts/mods/csx/post/better_fonts.csx
   → dist/better-fonts/mods/BetterFonts/{runtime.gml,font-config.json,outline.bin,fonts/}
@@ -44,7 +44,7 @@ AI 根中包含调试文字，因此字体接入会重新编译同一根中的�
 
 ## 运行时行为
 
-构建按固定语言策略生成四项语言配置和一项默认配置，见[字体来源与生成配置](font-configuration.md)。CSX 读取含 `languages` 与 `default` 的完整 JSON，追加 `bf_initialize(json_parse(...))` 调用，GML 主体保持合法且与源码一致。运行时以真实游戏语言 ID 查找 `languages`，未列出的非空 ID 使用 `default`；没有正则状态机、冲突处理或翻译 mod 别名推断。
+构建按固定语言策略生成三项语言配置和一项默认配置，见[字体来源与生成配置](font-configuration.md)。CSX 读取含 `languages` 与 `default` 的完整 JSON，追加 `bf_initialize(json_parse(...))` 调用，GML 主体保持合法且与源码一致。运行时以真实游戏语言 ID 查找 `languages`，未列出的非空 ID 使用 `default`；没有正则状态机、冲突处理或翻译 mod 别名推断。
 
 两个语言构建入口扫描已注册条目并应用对应的字体路径、字号和偏移，保留 CSV、ID 和显示名。参数统一以原版 `english` 的 Silver 与布局为基准，字段变化时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。
 

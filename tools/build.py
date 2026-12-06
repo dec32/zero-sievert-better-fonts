@@ -68,6 +68,8 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE) 
         encoding="utf-8-sig"))["data"]["languages"]
     config = {"languages": {}}
     assets = build_fonts(recipe)
+    if set(assets) != {"sc", "tc", "jp"}:
+        raise ValueError("Game recipes must provide exactly sc, tc and jp fonts")
     packaged = {}
     for font_file in assets.values():
         key = font_file.name.casefold()

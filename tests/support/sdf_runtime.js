@@ -90,14 +90,14 @@ function check(name, fn) {
 }
 for (const [language, expected] of [
     ['chinese_simplified', 'chinese_simplified'], ['japanese', 'japanese'],
-    ['chinese_traditional', 'chinese_traditional'], ['korean', 'korean'],
+    ['chinese_traditional', 'chinese_traditional'], ['korean', 'default'],
     ['english', 'default'], ['russian', 'default'], ['french', 'default'],
     ['chinese_simplified_modded', 'default'], ['mod_japanese', 'default'],
     ['unknown', 'default'],
 ]) {
     check('fixed language routing ' + language, () => {
         ctx.bf_initialize({
-            languages: Object.fromEntries(['chinese_simplified', 'japanese', 'chinese_traditional', 'korean']
+            languages: Object.fromEntries(['chinese_simplified', 'japanese', 'chinese_traditional']
                 .map(id => [id, { id }])),
             default: { id: 'default' },
         });

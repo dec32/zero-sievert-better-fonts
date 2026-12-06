@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from game_paths import game_directory  # noqa: E402
-from gmloader import run_gmloader  # noqa: E402
-from probe_errors import capture_script, check_exit, clear_crash, copy_crash  # noqa: E402
+from game_paths import game_directory
+from gmloader import run_gmloader
+from probe_errors import capture_script, check_exit, clear_crash, copy_crash
 
 
 def instrument(source: str, language: str, all_text_sdf: bool = False) -> str:

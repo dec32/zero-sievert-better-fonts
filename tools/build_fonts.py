@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from fontTools.ttLib import TTFont, TTLibError  # noqa: E402
+from fontTools.ttLib import TTFont, TTLibError
 
-from tools.fonts import CACHE, _atomic_write  # noqa: E402
+from tools.fonts import CACHE, _atomic_write
 
 DEFAULT_RECIPE = ROOT / "font_recipe.py"
 REGIONS = ("sc", "tc", "jp", "kr")

@@ -21,7 +21,7 @@ from research_paths import EVIDENCE as DEST
 from research_paths import ROOT, artifact_reference, sha, specimen_path
 
 sys.path.insert(0, str(ROOT / "tools"))
-from languages import font_policy  # noqa: E402
+from languages import font_policy
 
 FONT_DIR = ROOT / ".cache/fonts/recipes/font_recipe"
 LETTERS_DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"

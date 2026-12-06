@@ -22,10 +22,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont, __version__, features
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from font_metrics import load_font_metrics  # noqa: E402
-from game_paths import game_directory  # noqa: E402
-from generate_font_config import calculate_profile  # noqa: E402
-from research_paths import specimen_path  # noqa: E402
+from font_metrics import load_font_metrics
+from game_paths import game_directory
+from generate_font_config import calculate_profile
+from research_paths import specimen_path
 
 SIZES = [12, 16, 32]
 LATIN = ["AVATAR To WA  ffi fl  Ammo is running low.  0123456789",

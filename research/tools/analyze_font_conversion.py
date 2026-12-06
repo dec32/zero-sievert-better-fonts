@@ -21,9 +21,9 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from font_metrics import estimate_size, load_font_metrics, windows_vertical_metrics  # noqa: E402
-from game_paths import game_directory  # noqa: E402
-from generate_font_config import calculate_profile  # noqa: E402
+from font_metrics import estimate_size, load_font_metrics, windows_vertical_metrics
+from game_paths import game_directory
+from generate_font_config import calculate_profile
 
 
 def measured_baseline(row: dict, path: Path) -> tuple[str, float]:

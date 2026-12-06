@@ -21,10 +21,10 @@ Titillium Web 是西文字母结构的参照。选型重点是字形、数字、
 | JP | 小杉圆体 / Kosugi Maru 4.002 | 日文圆体基础及当地字形 |
 | TC | jf open 粉圆 2.1 | 同谱系、面向台湾的独立地区字形与标点 |
 | SC | 寒蝉全圆 / ChillRoundF 3.200 Regular | 同谱系的简体扩充及修订 |
-| KR | Gowun Dodum 2.000 Regular | 独立设计的圆润无衬线；正文节奏较规整，全部 11172 个现代韩文音节有轮廓 |
+| 韩文覆盖层 | Gowun Dodum 2.000 Regular | 独立设计的圆润无衬线；正文节奏较规整，全部 11172 个现代韩文音节有轮廓 |
 | 西文 | Saira 1.101，Regular / 常规宽度 | 接近 Titillium 的方化字母，所查平底字母与数字对齐，曲线超调一致 |
 
-来源：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum)、[Saira](https://github.com/Omnibus-Type/Saira)。准确下载路径、成员和可变轴由 [font_recipe.py](../font_recipe.py) 定义。
+来源：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum)、[Saira](https://github.com/Omnibus-Type/Saira)。准确下载路径、成员和可变轴由 [sources.toml](../sources.toml) 定义。
 
 TC 必须有独立地区底本；包含繁体字符不能代替当地字形。寒蝉全圆没有独立 TC 发行，本方案以粉圆构造 TC 成品。Gowun 与小杉不属同一谱系，是按韩文正文效果选择的搭配；寒蝉圆黑属于思源体系，不参与当前组合。
 
@@ -34,7 +34,7 @@ Saira 的所查平底大写与数字位于同一设计基线，曲线数字保�
 
 字体构建比最初设想复杂：同谱系仍有不同 UPM、行框和字符覆盖；还要处理地区字形、补字、中西文比例、韩文、字宽、定位表与原有指令。当前配方只对每个输入层使用统一变换，不逐字纠正源字体。
 
-现在字体构建仍与替换模组放在同一项目。未来可能拆成独立的字体构建项目，由 better-fonts 接受成品文件并负责度量与游戏适配。自动定标移入 GMLoader、是否使用 Rust DLL 均留待后续评估，本次不实施。当前构建接口与处理见[字体构建](font-building.md)。
+现在字体构建仍与替换模组放在同一项目。构建层采用合入的独立构建项目 TOML 模型；better-fonts 继续负责度量与游戏适配。自动定标移入 GMLoader、是否使用 Rust DLL 均留待后续评估，本次不实施。当前构建接口与处理见[字体构建](font-building.md)。
 
 ## 样张与验证
 

@@ -1,7 +1,7 @@
 """Audit a local CJK candidate's production sizing and isolated runner results.
 
 Run with research/.venv/Scripts/python.exe research/tools/analyze_font_conversion.py
- --font .cache/fonts/recipes/font_recipe/sc.ttf
+ --font .cache/font-candidates/kosugi/fonts/sc.ttf
  --runtime research/.cache/merged-sc-runtime/chinese/bf-bitmap-result.json
  --isolated-dir <external-game-copy> --output research/.cache/merged-sc-runtime/chinese/analysis.json
 Uses the unchanged production metric functions; reads but never edits game/mod files.

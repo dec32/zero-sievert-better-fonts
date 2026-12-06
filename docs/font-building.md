@@ -1,96 +1,84 @@
-# Python 字体配方
+# 字体配方与构建
 
-根目录 [font_recipe.py](../font_recipe.py) 定义默认成品的来源和构造；字体选择见[选型依据](font-selection.md)，语言到地区的映射见[字体配置](font-configuration.md)。生产构建仅使用根目录 `.venv/` 与 `requirements.txt`，不依赖研究环境。
+字体原料由 [sources.toml](../sources.toml) 定义，组合由 [recipes/](../recipes/) 中的 TOML 配方定义；默认使用 [kosugi.toml](../recipes/kosugi.toml)。字体选择见[选型依据](font-selection.md)，游戏语言路由见[字体配置](font-configuration.md)。构建和测试使用根目录 `.venv/` 与 `requirements.txt`，不依赖研究环境。
 
-默认成品的文件名与字体内部名称均为 `sc`、`tc`、`jp`，文件扩展名为 `.ttf`。
+## 构建与比较
 
-## 构建与替换候选
-
-在仓库根目录运行，首次按[环境准备](font-configuration.md#准备依赖)执行 `just setup`：
+在仓库根目录先执行 `just setup`：
 
 ```powershell
-.venv/Scripts/python.exe font_recipe.py
-.venv/Scripts/python.exe tools/build_fonts.py --region sc
-.venv/Scripts/python.exe tools/build_fonts.py --recipe .cache/candidates/other.py --output .cache/candidates/other-fonts
+# 字体与本地样张；默认输出 .cache/font-candidates/kosugi/
+.venv/Scripts/python.exe tools/font_candidates.py recipes/kosugi.toml --open
+# 各配方成品、样张与统一比较页
+.venv/Scripts/python.exe tools/font_candidates.py "recipes/*.toml" --open
+# 复用成品，只刷新样张
+.venv/Scripts/python.exe tools/font_candidates.py "recipes/*.toml" --preview-only --open
+# 游戏发行包：计算实际成品度量，输出 dist/better-fonts/ 和 ZIP
+.venv/Scripts/python.exe tools/build.py --recipe recipes/kosugi.toml
 ```
 
-[tools/build_fonts.py](../tools/build_fonts.py) 只执行 Python 配方并校验返回的字体。默认输出 `.cache/fonts/recipes/font_recipe/`；其他脚本默认使用自己的文件名作为缓存目录，也可以显式 `--output`。`--region` 可重复使用，默认请求 `sc/tc/jp/kr`；`--refresh` 传入配方，由配方决定如何重新取得输入。
+`tools/build_fonts.py` 也可执行同一候选命令。候选命令的 `--output` 在单配方时指定完整候选目录（内含 `fonts/` 和 `preview/`），多配方时指定各候选的父目录；`--refresh` 重新取得网络原料。候选目录由工具管理，成功后整体替换，失败保留上一份完整字体和样张，不存放手工文件。多配方还生成 `compare/`；比较页使用统一文本和像素字号。
 
-配方只有一个约定：
+字体引擎支持任意标签；本项目交给游戏打包的配方必须恰好定义 `sc/tc/jp` 三个成品入口。单一底本可将三个标签都指向同一个原料，工具会复用同一文件，发行包只复制一次。不定义独立韩文成品；韩文与西文都是普通覆盖层。
 
-```python
-def build(output_dir, regions, refresh):
-    # 取得原料、选择成员、处理格式、修正或合并，然后返回成品。
-    return {region: final_font_path for region in regions}
+## 原料与配方
+
+原料表声明 URL、本地文件、包内成员、集合成员或可变轴。配方用原料别名声明底本，再按顺序处理覆盖层。例如：
+
+```toml
+fonts = { sc = "chill", tc = "huninn", jp = "kosugi" }
+
+[[overlays]]
+source = "chill"
+mode = "missing"
+fit = "han"
+
+[[overlays]]
+source = "gowun"
+characters = "hangul"
+fit = "hangul"
+
+[[overlays]]
+source = "saira"
+characters = "western"
+fit = "cap-height"
 ```
 
-键必须恰好包含所请求的地区；值是可读取的独立静态 TTF/OTF 路径。多个地区可以指向同一文件。缺少某地区版本时，在配方中明确选择复用哪个现有版本；复用不会创造另一套地区字形。没有西文替换需求时直接返回底本或复制底本，不必提供 `lgc`。语言与度量策略继续采用[固定规则](font-configuration.md)，即使省略西文合并，西文界面仍从实际成品计算 lgc metric。
-
-脚本可以自由使用 FontTools、其他 Python 库或外部程序；没有强制的步骤对象或处理后端。修改默认脚本即可替换正式候选；测试其他脚本时可以使用独立目录，不必覆盖默认配方或发行包：
-
-```powershell
-.venv/Scripts/python.exe tools/build.py --recipe .cache/candidates/other.py --output .cache/candidates/other-package
-```
-
-发行构建一次取得四个地区入口的成品，再按真实游戏语言 ID 生成四项 `languages` 配置和一项西文 `default` 配置，结构见[字体配置](font-configuration.md)。字体复制到 `mods/BetterFonts/fonts/<成品文件名>`，共用字体只打包一次；不同内容的成品使用不同文件名。字号、基线与行距始终根据最终成品重新计算。
-
-## 可复用的处理函数
-
-[tools/fonts.py](../tools/fonts.py) 提供普通文件取得功能；[tools/font_processing.py](../tools/font_processing.py) 提供字体准备、合并和验证。配方可以按需组合，也可以直接操作 FontTools 对象。
-
-| 函数 | 用途 |
+| 覆盖层字段 | 默认值与含义 |
 | --- | --- |
-| `fetch(url, refresh=False)` | 取得任意原料，包括 ZIP、tar、TTF、OTF、TTC；不把下载结果预先限定成某种字体 |
-| `download_font(url, member=None, refresh=False)` | 当前配方使用的快捷入口，取得并验证可独立读取的字体；压缩包按 URL 共享缓存 |
-| `prepare_font(path, member=None, face=None, axes=None, truetype=False, upem=None, drop_hints=False)` | 从压缩包或集合选择字体、固定可变轴，并按需转换轮廓、UPM 或移除 TrueType 指令 |
-| `build_font(base, output, overlay=None, region="candidate", recipe=None)` | 无 overlay 时原样复制底本；有 overlay 时合并互斥 cmap 并验证字形归属，生成缓存报告 |
+| `source` | 必填原料名 |
+| `mode` | `replace` 覆盖已有码位；`missing` 仅补当前成品缺字 |
+| `characters` | `all`、`hangul`、`western`，或 Unicode 范围数组，如 `["U+0020-007E"]` |
+| `fit` | `none` 保持 em 比例；`han` 匹配汉字框；`hangul` 将韩文框适配汉字框；`cap-height` 匹配 H；也可写 `{ source = "H", target = "水" }` |
+| `scale` | `1.0`，在适配比例上额外缩放并对齐探针底边 |
+| `shift_em` | `0.0`，按目标 em 追加垂直位移，正值向上 |
+| `targets` | 默认全部成品；可指定 `["tc", "jp"]` |
 
-例如，从同一个包的集合中选取一个字体，让四个地区入口共用，而且不替换西文：
+后面的层优先；空层跳过。`western` 包括拉丁、希腊、西里尔、通用符号、组合附标及原料已映射的私用区辅助字形，排除东亚标点块。适配对整层执行一个统一变换，不逐字修正；轮廓、字宽和 OpenType 定位同步处理，donor 移除 hinting 并统一 UPM。需要合并的 CFF 底本会近似转换为 TrueType；未发生合并的成品按字节保留输入。
 
-```python
-from pathlib import Path
-from tools.fonts import fetch
-from tools.font_processing import prepare_font, build_font
+配方可声明本地原料或覆盖共用原料的部分参数：
 
+```toml
+[sources.saira.axes]
+wght = 500
 
-def build(output_dir, regions, refresh):
-    archive = fetch("https://example.org/family.zip", refresh=refresh)
-    base = prepare_font(archive, member="fonts/Family.ttc", face="FamilyTC-Regular")
-    font = build_font(base, output_dir / ("candidate" + base.suffix), recipe=Path(__file__))
-    return {region: font for region in regions}
+[sources.local]
+path = "inputs/custom.ttf"
 ```
 
-`member` 是区分大小写的精确包内路径，使用 `/`。内置 ZIP 与 tar/gz/bz2/xz 读取只在内存中取得所选成员，不释放包内路径到磁盘；其他编码可以由配方调用相应工具处理。`face` 支持从零开始的索引或精确 PostScript 名称；多成员集合未指定时会列出成员并报错。可变字体的 `axes` 指定需要的坐标，其余轴固定在默认值；未知轴或越界值报错。
+`path` 与 `url` 二选一。配方相对路径以配方目录为准，原料表相对路径以仓库根目录为准。另支持 `member`、`face`、`axes`、`truetype`、`upem`、`drop_hints`。`member` 是区分大小写的精确 ZIP/tar 成员路径，`face` 为集合索引或精确 PostScript 名称。最终输出独立静态 TTF/OTF。
 
-`prepare_font` 默认保留轮廓种类。显式 `truetype=True` 才把 CFF 三次曲线近似为 glyf 二次曲线，误差参数为原 UPM/1000，不转移 PostScript hinting；转换并不保证和原始字体逐像素一致。`upem` 换算同时处理轮廓和度量，不做视觉字面匹配；有 TrueType 字形指令的字体须明确 `drop_hints=True` 后才能换算 UPM。准备后的实际字体另行用于字号计算。
+可选 `[specimen]` 用 `sizes = [12, 16, 24, 32]` 和 `texts = ["返回 營地 装備 가나다", "AVATAR Hx0g 0123456789"]` 设置单配方样张。默认使用统一中日韩与西文样本。样张基于 Pillow/FreeType，有 RAQM 时使用 HarfBuzz，显示缺字，并支持整数倍放大；不模拟游戏渲染。
 
-当前共享合并函数要求静态 glyf、相同 UPM；子集关闭 Unicode bidi mirroring 自动扩充，避免重新加入另一输入拥有的码位。它拒绝静默丢失 overlay 的字形指令。overlay 的全部 cmap 优先，底本提供其余字符；若候选 overlay 带有不想替换的汉字、标点或其他字符，应在 Python 中先裁剪，再合并。不同格式或其他算法也可以由配方自行处理，最终接口仍然只是地区到成品的映射。
+## 缓存、报告与检查
 
-## 缓存与验证
+下载、准备、适配、合并和详细校验报告留在忽略的 `.cache/fonts/`。合并缓存按实际输入、规则、处理代码与 FontTools 版本复用；配方改名或仅改样张不会使合并缓存失效。字体二进制、依赖和缓存不提交。部分来源 URL 跟随分支，不能据此保证未来下载内容相同。
 
-网络输入及生成文件留在忽略的 `.cache/`，不提交依赖或二进制字体。信任来源 URL 的稳定性，不维护预设 SHA-256；原料取得方式由脚本决定，同一压缩包可以先 `fetch` 一次再选取多个成员。
-
-`prepare_font` 成品按内容缓存在 `.cache/fonts/prepared/`。`build_font` 根据实际输入、配方代码、处理代码、FontTools 版本与地区决定缓存键，命中时核对成品内容。普通码位及 variation sequence 的轮廓、hmtx、字形指令、CVT 和复合引用验证通过后，才替换成功成品和报告。无 overlay 的分支按字节保留底本。处理后验证针对准备后的输入，不能据此声称之前的格式转换无损。
-
-每份 `build_font` 成品旁的同名 JSON 记录输入版本、内容指纹与验证范围；构建器另生成 `build.json`，记录本次配方与实际地区路径。这些都是生成报告，不是源配置。完整发行包仍先在 staging 中完成再替换成功版本；配方自己执行的额外操作遵循普通 Python 语义。
-
-默认配方先将 Gowun 的整套韩文探针字面框匹配到各地区汉字探针字面框，再将整套 Saira 按各底本原生 H 的高度和底边统一适配；同一输入层使用一个缩放和平移，不逐字修正。字重数值相同不代表笔画粗细相等。转换的 donor 明确移除 hinting；CJK 底本指令保留。字体轮廓与 hmtx、GPOS、mark anchors 同步变换，东亚标点由地区底本保留。TC/JP 缺失码位先由寒蝉补入，但不覆盖已有地区字形。各层成品和输入 `.fit.json` 为可复查副产物；韩文后合并、西文最后合并。通用 `build_font` 仍只组合已经准备好的输入，不自动执行视觉适配。旧组合「返回」及数字的源字形差异和 runner 对照见[逐字底边研究](font-metrics.md#逐字底边与旧-sc-组合)。
-
-## 检查候选
-
-在研究环境运行现有检查器，它从 `build.json` 读取实际成品，支持多个地区共用同一文件：
+默认候选成品在 `.cache/font-candidates/kosugi/fonts/`。`build.json` 的 `fonts` 是相对于报告目录的文件名映射，`construction` 来自实际构造，`validation` 指向本机缓存中的详细校验报告。后者不是可移植交付接口；跨机器检查需要保留相应原料和缓存，无法访问时不能宣称源输入一致性已验证。正式发行包只复制字体，不包含这些开发报告。
 
 ```powershell
-research/.venv/Scripts/python.exe research/tools/inspect_merged_fonts.py --font-dir .cache/fonts/recipes/font_recipe
-research/.venv/Scripts/python.exe research/tools/inspect_merged_fonts.py --font-dir .cache/candidates/other-fonts --output research/.cache/font-inspection/other-report.json
+research/.venv/Scripts/python.exe research/tools/inspect_merged_fonts.py --font-dir .cache/font-candidates/kosugi/fonts
+research/.venv/Scripts/python.exe research/tools/inspect_kosugi_build.py
 ```
 
-检查原版中英文 CSV 覆盖、六档 cjk 度量，生成简繁日与西文混排样张。存在可识别的构建报告时，还在 12、16、32 em 像素对完整归属某一输入的样本进行 FreeType/HarfBuzz 对照；跨来源或未覆盖的样本单独记录，不当作源字体一致性检查通过。样张使用实际成品、相同 em 和原生 FreeType 字号，输出到忽略的 research/.cache/specimens/，不是游戏截图。研究环境及 Pillow 不参与正式构建。
-
-成品检查只支持报告记录的输入与尺寸；完整页面、局部缩放和描边仍需分别验收，见[项目状态](project-status.md)。
-
-## 后续项目边界
-
-字体构建已包含下载、格式准备、地区字形、补字、韩文与西文适配，维护量明显超过最初设想。未来可能拆为独立项目，向 better-fonts 提供成品文件；better-fonts 负责文件检查、语言路由和游戏布局适配。
-
-另一项后续方向是在 GMLoader 执行时读取实际字体、自动计算字号、基线和行距，让用户换文件后重跑加载器即可适配。Rust DLL 是候选实现，不是已经确定的依赖。本次仅保留方向，不拆仓库、不迁移计算、不添加 DLL。
+检查器读取实际成品，检查 CSV 覆盖、度量和离线样张。有详细报告时核对输入指纹并执行记录范围内的栅格对照；缺少报告时只检查成品，不将源一致性当作通过。完整页面、局部缩放和描边仍需游戏验收，见[项目状态](project-status.md)。

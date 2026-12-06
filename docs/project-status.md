@@ -17,11 +17,11 @@
 
 | 项目 | 已验证范围 | 证据 |
 | --- | --- | --- |
-| 字体与语言入口 | `sc.ttf`、`tc.ttf`、`jp.ttf` 三份成品，内部名称为 sc/tc/jp，KR/JP 共享文件。TC 为独立粉圆地区底本。配置以真实游戏语言 ID 列出四项 `languages`，其他语言走 `default`；每项仅输出六个有运行时用途的字段。精确路由与共享文件打包通过自动测试，五组布局数值与字体文件保持一致 | [名称核对](../research/evidence/font-names-2026-12-06.json)、[配置结构核对](../research/evidence/font-config-schema-2026-12-06.json) |
-| 字符与原地区字形 | 原版 13 份 CSV 均无缺字；三份字体各有 11172 个非空现代韩文音节。原地区汉字、假名、东亚标点的轮廓与字宽保持；补入的额外字符未据此完成当地笔形审校 | [成品检查](../research/evidence/kosugi-regional-build-2026-12-06.json) |
-| 统一变换与离线栅格 | 韩文和西文整层适配，已测轮廓边界误差小于 1 字体单位。检查 62 个字母/数字；HEILMN 与十个数字在 12/14/16/20/24/32 em px、灰度阈值 128 下的主要墨迹底行一致 | [成品检查](../research/evidence/kosugi-regional-build-2026-12-06.json) |
-| 构建与安装 | 72 项回归、JavaScript 语法、发行构建通过；实际安装七个文件与发行包逐字节一致，GMLoader 重编译完成。此过程未启动游戏 | [配置与安装核对](../research/evidence/font-config-schema-2026-12-06.json) |
-| GMLoader 集成 | 新配置结构的标准与颜色别名两种隔离编译通过；重新读取序列化输出，检查补丁入口与共享 helper。独立 SDF 描边、bitmap 字体构建和滚动 surface 入口在编译产物中存在 | [当前集成结果](../research/evidence/font-config-schema-2026-12-06.json)、[检查工具](../tests/check_gmloader.py) |
+| 字体与语言入口 | TOML 配方生成 `sc.ttf`、`tc.ttf`、`jp.ttf`，内部名称为 sc/tc/jp。配置含简中、繁中、日文三项 `languages` 及一项 TC 西文度量 `default`，韩语与其他语言走默认项。成品与旧配方相比仅名称元数据和对应校验和变化，全部其他字体表、CJK/西文度量和六档布局数值一致 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
+| 字符与原地区字形 | 按当前语言路由检查原版 13 份 CSV 均无缺字；三份字体各含 11172 个非空现代韩文音节。原地区汉字、假名、东亚标点的轮廓与字宽保持；补字未据此完成当地笔形审校 | [TOML 成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json) |
+| 统一变换与离线栅格 | 当前合并的韩文、西文和补字层均核对统一变换，记录样本边界误差不超过 1 字体单位；成品检查记录 62 个字母/数字在六档原生字号的墨迹底行。另有 SC/TC/JP 各 9 组源输入与成品栅格对照通过 | [成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json)、[合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
+| 构建与打包 | 85 项回归通过；实际 TOML 发行构建、ZIP 与目录逐字节一致、真实原料离线缓存复用、本地样张刷新通过。本次未部署到游戏安装目录 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
+| GMLoader 集成 | 当前 TOML 发行包通过标准与颜色别名两种隔离编译，并重新读取序列化输出检查入口、共享 helper、SDF 描边、bitmap 字体构建及滚动 surface。未启动游戏 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json)、[检查工具](../tests/check_gmloader.py) |
 
 ## 支持当前实现的专项证据
 

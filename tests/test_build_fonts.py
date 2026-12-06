@@ -1,6 +1,8 @@
 """Protect character ownership and composite references without downloading fonts."""
 import io
 import json
+import os
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -25,8 +27,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_fonts
 import fonts
 
-import font_recipe
 from tools import font_processing
+from tools.overlays import fit_overlay
 
 
 def source_font(*, donor=False):
@@ -118,6 +120,70 @@ def cff_font():
 
 
 class FontRecipeTests(unittest.TestCase):
+    def setUp(self):
+        cache = tempfile.TemporaryDirectory()
+        self.addCleanup(cache.cleanup)
+        for module in ("build_fonts", "tools.recipe", "tools.font_processing", "tools.fonts"):
+            cache_patch = patch(module + ".CACHE", Path(cache.name))
+            cache_patch.start()
+            self.addCleanup(cache_patch.stop)
+
+    def test_cli_runs_from_another_directory_with_an_external_recipe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "source.ttf").write_bytes(font_bytes())
+            recipe = folder / "external.toml"
+            recipe.write_text('''fonts = { primary = "local", shared = "local" }
+[sources.local]
+path = "source.ttf"
+[specimen]
+sizes = [16, 32]
+texts = ["H水a"]
+''', encoding="utf-8")
+            environment = dict(os.environ)
+            environment.pop("PYTHONPATH", None)
+            command = [sys.executable, str(ROOT / "tools/font_candidates.py"), str(recipe),
+                       "--output", str(folder / "result")]
+            result = subprocess.run(command, cwd=folder, env=environment,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            report = json.loads((folder / "result/fonts/build.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["fonts"], {"primary": "primary.ttf", "shared": "primary.ttf"})
+            self.assertEqual((folder / "result/fonts/primary.ttf").read_bytes(),
+                             (folder / "source.ttf").read_bytes())
+            self.assertEqual({path.name for path in (folder / "result/fonts").iterdir()},
+                             {"primary.ttf", "build.json"})
+            preview = folder / "result/preview"
+            self.assertEqual(len(list(preview.glob("*.png"))), 2)
+            recipe.write_text('''fonts = { primary = "local" }
+[sources.local]
+path = "must-not-read.ttf"
+[specimen]
+sizes = [24]
+texts = ["H"]
+''', encoding="utf-8")
+            refreshed = subprocess.run(command + ["--preview-only"], cwd=folder, env=environment,
+                                       capture_output=True, text=True, timeout=30)
+            self.assertEqual(refreshed.returncode, 0, refreshed.stdout + refreshed.stderr)
+            self.assertEqual([p.name for p in preview.glob("*.png")], ["font-01-24px.png"])
+            self.assertEqual((folder / "result/fonts/primary.ttf").read_bytes(),
+                             (folder / "source.ttf").read_bytes())
+
+    def test_export_failure_preserves_previous_delivery(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "source.ttf").write_bytes(font_bytes())
+            recipe = folder / "candidate.toml"
+            recipe.write_text('fonts = { primary = "local" }\n'
+                              '[sources.local]\npath = "source.ttf"\n', encoding="utf-8")
+            output = folder / "output"
+            output.mkdir()
+            (output / "build.json").write_text("previous successful delivery")
+            with patch("build_fonts.shutil.copyfile", side_effect=OSError("copy failed")):
+                with self.assertRaisesRegex(OSError, "copy failed"):
+                    build_fonts.build_fonts(recipe, output)
+            self.assertEqual((output / "build.json").read_text(), "previous successful delivery")
+
     def test_unicode_subset_does_not_add_a_mirrored_character_owned_by_another_font(self):
         with source_font() as font:
             for table in font["cmap"].tables:
@@ -145,7 +211,7 @@ class FontRecipeTests(unittest.TestCase):
                 base.save(reference)
                 source.save(donor)
             with patch("tools.font_processing.CACHE", folder / "cache"):
-                font_recipe._fit_overlay(donor, reference, output, hangul=False)
+                fit_overlay(donor, reference, output, characters="western", fit="cap-height")
             with TTFont(output) as fitted:
                 for char in "Ha":
                     glyph = fitted["glyf"][fitted.getBestCmap()[ord(char)]]
@@ -255,7 +321,7 @@ class FontRecipeTests(unittest.TestCase):
                 self.assertEqual(font["name"].getDebugName(6), "Donor-Regular")
                 self.assertIn(ord("á"), font.getBestCmap())
 
-    def test_python_recipe_can_share_archive_and_collection_without_overlay(self):
+    def test_recipe_can_share_archive_and_collection_without_overlay(self):
         stream = io.BytesIO()
         with source_font() as base, source_font(donor=True) as donor:
             collection = TTCollection()
@@ -264,42 +330,53 @@ class FontRecipeTests(unittest.TestCase):
         payload = archive_bytes({"fonts/regular.ttc": stream.getvalue()})
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
-            script = folder / "candidate.py"
-            script.write_text("""from tools.fonts import fetch
-from tools.font_processing import prepare_font, build_font
-from pathlib import Path
-
-def build(output_dir, regions, refresh):
-    archive = fetch('https://example.test/fonts.zip', refresh=refresh)
-    base = prepare_font(archive, member='fonts/regular.ttc', face='Base-Regular')
-    result = build_font(base, output_dir / 'original.ttf', recipe=Path(__file__))
-    return {region: result for region in regions}
-""")
+            script = folder / "candidate.toml"
+            script.write_text('''fonts = { primary = "local", shared = "local" }
+[sources.local]
+name = "Test collection"
+url = "https://example.test/fonts.zip"
+member = "fonts/regular.ttc"
+face = "Base-Regular"
+''', encoding="utf-8")
             with patch("tools.fonts._request", return_value=payload) as request, \
                  patch("tools.fonts.CACHE", folder / "cache"), \
                  patch("tools.font_processing.CACHE", folder / "cache"):
                 assets = build_fonts.build_fonts(script, folder / "output")
                 request.assert_called_once()
+                (folder / "output/stale.ttf").write_bytes(b"old font")
+                (folder / "output/inputs").mkdir()
+                (folder / "output/inputs/debug.json").write_text("old report")
                 with patch("tools.fonts._request", side_effect=AssertionError("network")):
                     repeated = build_fonts.build_fonts(script, folder / "output")
                 self.assertEqual(assets, repeated)
-            self.assertEqual(set(assets), {"sc", "tc", "jp", "kr"})
+            self.assertEqual(set(assets), {"primary", "shared"})
             self.assertEqual(len(set(assets.values())), 1)
-            with TTFont(assets["sc"]) as font:
+            with TTFont(assets["primary"]) as font:
                 self.assertIn(ord("水"), font.getBestCmap())
                 self.assertNotIn(ord("á"), font.getBestCmap())
-            self.assertTrue(json.loads(assets["sc"].with_suffix(".json").read_text())[
-                "verification"]["source_font_copied_byte_for_byte"])
+            self.assertEqual({path.name for path in (folder / "output").iterdir()},
+                             {"primary.ttf", "build.json"})
+            delivery = json.loads((folder / "output/build.json").read_text())
+            for label, report_path in delivery["validation"].items():
+                validation = json.loads(Path(report_path).read_text())
+                self.assertEqual(validation["sha256"],
+                                 font_processing.sha(assets[label].read_bytes()))
+            self.assertEqual(delivery["construction"]["bases"],
+                             {"primary": "local", "shared": "local"})
+            self.assertEqual(delivery["construction"]["sources"]["local"], "Test collection")
+            reports = [json.loads(path.read_text()) for path in build_fonts.CACHE.rglob("primary.json")]
+            self.assertTrue(any(report["verification"]["source_font_copied_byte_for_byte"]
+                                for report in reports))
 
     def test_recipe_contract_failure_preserves_previous_manifest(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
-            recipe = folder / "candidate.py"
+            recipe = folder / "candidate.toml"
             output = folder / "output"
             output.mkdir()
             (output / "build.json").write_text("previous successful build")
-            recipe.write_text("def build(**kwargs): return {}\n")
-            with self.assertRaisesRegex(ValueError, "exactly the requested regions"):
+            recipe.write_text("fonts = {}\n")
+            with self.assertRaisesRegex(ValueError, "nonempty mapping"):
                 build_fonts.build_fonts(recipe, output)
             self.assertEqual((output / "build.json").read_text(), "previous successful build")
 

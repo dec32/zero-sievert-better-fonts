@@ -76,8 +76,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"),
                         help="ZERO Sievert directory containing ZS_vanilla")
-    parser.add_argument("--font", type=Path, help="local candidate; otherwise build the Python recipe")
-    parser.add_argument("--recipe", type=Path, help="alternative Python recipe")
+    parser.add_argument("--font", type=Path, help="local candidate; otherwise build the TOML recipe")
+    parser.add_argument("--recipe", type=Path, help="alternative TOML recipe")
     parser.add_argument("--language-id", default="chinese_simplified")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -104,7 +104,7 @@ def main() -> None:
     region, script = font_policy(args.language_id)
     if args.font is None:
         from build_fonts import DEFAULT_RECIPE, build_fonts
-        args.font = build_fonts(args.recipe or DEFAULT_RECIPE, regions=(region,))[region]
+        args.font = build_fonts(args.recipe or DEFAULT_RECIPE)[region]
     font_path = "mods/BetterFonts/fonts/" + args.font.name
     config = calculate_profile(game_dir, languages["english"], args.font,
                                font_path, script)

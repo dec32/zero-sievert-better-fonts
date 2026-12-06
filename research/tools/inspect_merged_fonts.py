@@ -1,4 +1,4 @@
-"""Inspect any built Python font recipe against game CSVs and its input fonts.
+"""Inspect any built TOML font recipe against game CSVs and its input fonts.
 
 Requires research/requirements.txt and Pillow with RAQM. Run at repository root:
 research/.venv/Scripts/python.exe research/tools/inspect_merged_fonts.py
@@ -47,7 +47,7 @@ def raster(path: Path, sample: str, size: int) -> Image.Image:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font-dir", type=Path,
-                        default=ROOT / ".cache/fonts/recipes/font_recipe")
+                        default=ROOT / ".cache/font-candidates/kosugi/fonts")
     parser.add_argument("--game-dir")
     parser.add_argument("--output", type=Path,
                         default=ROOT / "research/.cache/font-inspection/report.json")
@@ -87,13 +87,15 @@ def main() -> None:
     }
     preview_rows = []
     manifest = args.font_dir / "build.json"
-    assets = (json.loads(manifest.read_text(encoding="utf-8"))["fonts"] if manifest.exists() else
+    delivery = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+    assets = (delivery["fonts"] if delivery else
               {region: str(args.font_dir / f"{region}.ttf")
                for region in ("sc", "tc", "jp")})
     for region, asset in assets.items():
-        path = Path(asset)
-        built = (json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
-                 if path.with_suffix(".json").is_file() else
+        path = args.font_dir / asset
+        validation = Path(delivery.get("validation", {}).get(region, path.with_suffix(".json")))
+        built = (json.loads(validation.read_text(encoding="utf-8"))
+                 if validation.is_file() else
                  {"sha256": sha(path.read_bytes()), "inputs": []})
         built = dict(built, requested_region=region, path=str(path))
         if sha(path.read_bytes()) != built["sha256"]:

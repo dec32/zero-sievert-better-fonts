@@ -52,7 +52,7 @@ def main() -> None:
     region, script = font_policy(args.language_id)
     if args.font is None:
         from build_fonts import build_fonts
-        args.font = build_fonts(regions=(region,))[region]
+        args.font = build_fonts()[region]
     reference_metrics = load_font_metrics(reference_path, script)
     custom_metrics = load_font_metrics(args.font.resolve(), script)
     profile_path = ROOT / "dist/better-fonts/mods/BetterFonts/font-config.json"

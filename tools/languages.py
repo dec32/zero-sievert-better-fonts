@@ -1,12 +1,12 @@
 """Fixed font routing for the game's language IDs; no translation-mod aliases."""
 
-CJK_LANGUAGES = ("chinese_simplified", "chinese_traditional", "japanese", "korean")
+CJK_LANGUAGES = ("chinese_simplified", "chinese_traditional", "japanese")
 
 
 def font_policy(language_id: str) -> tuple[str, str]:
     if not isinstance(language_id, str) or not language_id:
         raise ValueError("Language ID must be a nonempty string")
-    region = {"chinese_simplified": "sc", "japanese": "jp", "korean": "kr"}.get(language_id, "tc")
+    region = {"chinese_simplified": "sc", "japanese": "jp"}.get(language_id, "tc")
     return region, "cjk" if language_id in CJK_LANGUAGES else "lgc"
 
 

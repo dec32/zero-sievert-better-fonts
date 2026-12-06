@@ -11,12 +11,12 @@ from pathlib import Path
 import fontTools
 from fontTools.ttLib import TTFont
 
-from tools.font_processing import build_font, prepare_font, sha
-from tools.fonts import CACHE, _atomic_write, download_font, fetch
-from tools.overlays import PROBES, fit_overlay, select_points
-from tools.specimen_settings import _settings
+from tools.fontbuild.overlays import PROBES, fit_overlay, select_points
+from tools.fontbuild.processing import build_font, prepare_font, sha
+from tools.fontbuild.sources import CACHE, _atomic_write, download_font, fetch
+from tools.preview.settings import _settings
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE_FIELDS = {"name", "url", "path", "member", "face", "axes", "truetype", "upem", "drop_hints"}
 LAYER_FIELDS = {"source", "mode", "characters", "fit", "scale", "shift_em", "targets"}
 
@@ -51,8 +51,8 @@ def _sources(values: dict, directory: Path) -> dict:
 
 
 def _engine_key() -> str:
-    files = ("recipe.py", "overlays.py", "font_processing.py", "fonts.py")
-    return sha(b"".join((ROOT / "tools" / file).read_bytes() for file in files)
+    files = ("recipe.py", "overlays.py", "processing.py", "sources.py")
+    return sha(b"".join((Path(__file__).parent / file).read_bytes() for file in files)
                + fontTools.__version__.encode())
 
 

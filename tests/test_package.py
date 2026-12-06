@@ -1,5 +1,7 @@
 """Packaging contract: source files stay intact and generated data stays out of src."""
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -8,12 +10,25 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import build
-from generate_font_config import calculate_profile
+sys.path.insert(0, str(ROOT))
+from tools import build
+from tools.game.profiles import calculate_profile
 
 
 class PackageTests(unittest.TestCase):
+    def test_commands_import_from_outside_the_repository(self):
+        environment = dict(os.environ)
+        environment.pop("PYTHONPATH", None)
+        with tempfile.TemporaryDirectory() as directory:
+            for command in ("build.py", "font_candidates.py", "generate_font_config.py",
+                            "install.py", "uninstall.py"):
+                with self.subTest(command=command):
+                    result = subprocess.run([sys.executable, str(ROOT / "tools" / command), "--help"],
+                                            cwd=directory, env=environment, capture_output=True,
+                                            text=True, timeout=30)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn("usage:", result.stdout)
+
     def test_shared_regional_font_is_packaged_once_and_selected_recipe_is_forwarded(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
@@ -25,11 +40,11 @@ class PackageTests(unittest.TestCase):
             font.write_bytes(b"test font")
             recipe = folder / "candidate.toml"
             output = folder / "package"
-            with patch("build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp"), font)) as builder, \
-                 patch("build.compile_outline", return_value=b"shader"), \
-                 patch("build.calculate_profile", side_effect=lambda _game, _reference, _font,
+            with patch("tools.build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp"), font)) as builder, \
+                 patch("tools.build.compile_outline", return_value=b"shader"), \
+                 patch("tools.build.calculate_profile", side_effect=lambda _game, _reference, _font,
                        path, script: {"font": path}) as calculator, \
-                 patch("build.validate"):
+                 patch("tools.build.validate"):
                 build.build(game, output, recipe)
             builder.assert_called_once_with(recipe)
             self.assertEqual(list((output / "mods/BetterFonts/fonts").iterdir()),
@@ -53,7 +68,7 @@ class PackageTests(unittest.TestCase):
             marker = output / "previous"
             marker.write_bytes(b"successful package")
             for labels in (("sc", "tc"), ("sc", "tc", "jp", "kr"), ("regular",)):
-                with self.subTest(labels=labels), patch("build.build_fonts",
+                with self.subTest(labels=labels), patch("tools.build.build_fonts",
                         return_value=dict.fromkeys(labels, folder / "font.ttf")):
                     with self.assertRaisesRegex(ValueError, "exactly sc, tc and jp"):
                         build.build(folder / "game", output)
@@ -64,7 +79,7 @@ class PackageTests(unittest.TestCase):
         reference = {"font": "silver.ttf", "font_sizes": [13, 15, 18, 27, 36, 68],
                      "font_offset": [{"x": 0, "y": y, "linebreak_height": h}
                                      for y, h in zip([2, 2, 3, 5, 6, 10], [18, 20, 23, 32, 41, 73], strict=True)]}
-        with patch("generate_font_config.load_font_metrics",
+        with patch("tools.game.profiles.load_font_metrics",
                    side_effect=[evidence["reference"], evidence["custom"]]):
             result = calculate_profile(Path("."), reference, Path("font.ttf"), "font.ttf")
         expected = [8.240937411840427, 9.508773936738955, 11.410528724086747,
@@ -92,11 +107,11 @@ class PackageTests(unittest.TestCase):
             for font in assets.values():
                 font.write_bytes(b"test asset")
             output = base / "package"
-            with patch("build.build_fonts", return_value=assets) as font_builder, \
-                 patch("build.compile_outline", return_value=b"test shader"), \
-                 patch("build.calculate_profile", side_effect=lambda _game, _reference, _font,
+            with patch("tools.build.build_fonts", return_value=assets) as font_builder, \
+                 patch("tools.build.compile_outline", return_value=b"test shader"), \
+                 patch("tools.build.calculate_profile", side_effect=lambda _game, _reference, _font,
                        font_path, script: {"font": font_path}), \
-                 patch("build.validate"):
+                 patch("tools.build.validate"):
                 build.build(game, output)
                 font_builder.assert_called_once_with(build.DEFAULT_RECIPE)
                 first_generated = (output / "mods/BetterFonts/font-config.json").read_bytes()
@@ -123,13 +138,13 @@ class PackageTests(unittest.TestCase):
                         self.assertEqual(release.read(name), content)
                     self.assertEqual(release.read("INSTALL.md"),
                                      (ROOT / "INSTALL.md").read_bytes())
-                with patch("build.ZipFile", side_effect=OSError("archive failed")):
+                with patch("tools.build.ZipFile", side_effect=OSError("archive failed")):
                     with self.assertRaisesRegex(OSError, "archive failed"):
                         build.build(game, output)
                 self.assertEqual(archive.read_bytes(), first_archive)
                 self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
                 for compiler in ("compile_outline",):
-                    with self.subTest(compiler=compiler), patch("build." + compiler,
+                    with self.subTest(compiler=compiler), patch("tools.build." + compiler,
                             side_effect=ValueError("shader compile failed")):
                         with self.assertRaisesRegex(ValueError, "shader compile failed"):
                             build.build(game, output)
@@ -146,7 +161,7 @@ class PackageTests(unittest.TestCase):
             self.assertFalse((output / "mods/BetterFonts/bitmap.bin").exists())
             generated = output / "mods/BetterFonts/font-config.json"
             previous = generated.read_bytes()
-            with patch("build.build_fonts", side_effect=ValueError("missing font")):
+            with patch("tools.build.build_fonts", side_effect=ValueError("missing font")):
                 with self.assertRaisesRegex(ValueError, "missing font"):
                     build.build(game, output)
             self.assertEqual(generated.read_bytes(), previous)

@@ -1,6 +1,6 @@
 # 补丁实现
 
-实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体来源](../recipes/kosugi.toml) 与[固定语言策略](../tools/languages.py) 为准。适用输入及验收范围见 [状态](project-status.md)。
+实现以 [CSX](../src/better_fonts.csx)、[GML helper](../src/runtime.gml) 和 [字体来源](../recipes/kosugi.toml) 与[固定语言策略](../tools/game/languages.py) 为准。适用输入及验收范围见 [状态](project-status.md)。
 
 ## 构建与加载
 
@@ -138,6 +138,6 @@ SDF 纹理中的外扩距离 = abs(o / (s × sdf_scale))
 
 NPC 淡出仍保留正文 `bark_alpha`、描边 `bark_alpha*0.5` 的关系。描边只绘制一次，不再重复叠加半透明黑字。
 
-[构建器](../tools/shader.py) 在 Windows 调用系统 `d3dcompiler_47.dll` 编译像素阶段，并写入 GameMaker HLSL11 参数绑定表。CSX 从匹配游戏的 `shd_full_alpha` 复用标准透传顶点阶段及其语言/矩阵约定，追加独立 shader；发行包不包含游戏 shader 字节码。
+[构建器](../tools/game/shader.py) 在 Windows 调用系统 `d3dcompiler_47.dll` 编译像素阶段，并写入 GameMaker HLSL11 参数绑定表。CSX 从匹配游戏的 `shd_full_alpha` 复用标准透传顶点阶段及其语言/矩阵约定，追加独立 shader；发行包不包含游戏 shader 字节码。
 
 绘制前暂时开启线性过滤，结束后恢复字体、过滤和默认 shader，颜色、alpha、对齐及语言偏移不变。非目标语言、未知字体、零缩放、过大半径、shader 不可用或调用者已有自定义 shader 时，使用 bitmap 回退；不覆盖调用者的裁剪或其他自定义 shader。Bitmap 正文隔离与新增描边路径通过离线逻辑、内存编译，以及真实 GMLoader 的标准/颜色别名两种隔离流程；写出后重新读取数据检查六个接入调用。已完成主菜单 SDF 性能对照和截图检查，未完成全部新增描边入口的 runner 验收，见 [GMLoader 测试流程](build-install-and-test.md#3-检查-gmloader-编译)。

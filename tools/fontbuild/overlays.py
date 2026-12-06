@@ -17,8 +17,8 @@ from fontTools.ttLib.tables import otTables
 from fontTools.ttLib.ttVisitor import TTVisitor
 from fontTools.unicodedata import script
 
-from tools.font_processing import _subset, prepare_font, sha
-from tools.fonts import _atomic_write
+from tools.fontbuild.processing import _subset, prepare_font, sha
+from tools.fontbuild.sources import _atomic_write
 
 HAN = "水中日月田国木永人大小"
 PROBES = {"han": (HAN, HAN), "hangul": ("가나다라마바사아자차카타파하", HAN),

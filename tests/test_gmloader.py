@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from check_gmloader import isolated_config, prepare
-from gmloader import run_gmloader, validate_log, without_autostart
+from tools.game.gmloader import run_gmloader, validate_log, without_autostart
 
 SUCCESS = "\n".join([
     "[INF] Attempting to execute 'better_fonts.csx'",
@@ -130,7 +130,7 @@ class GmloaderGateTests(unittest.TestCase):
                         output = SUCCESS if outcome == 'success' else SUCCESS + '\n[ERR] broken patch'
                         return SimpleNamespace(stdout=output, stderr='', returncode=0)
 
-                    with patch('gmloader.subprocess.run', side_effect=execute):
+                    with patch('tools.game.gmloader.subprocess.run', side_effect=execute):
                         if outcome == 'success':
                             self.assertIn('Finished executing', run_gmloader(game))
                         else:

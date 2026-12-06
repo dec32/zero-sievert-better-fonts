@@ -9,8 +9,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-import fonts
+sys.path.insert(0, str(ROOT))
+from tools.fontbuild import sources as fonts
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
@@ -41,7 +41,7 @@ class FontDownloadTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="better-fonts-download-")
         self.addCleanup(self.temp.cleanup)
         self.cache = Path(self.temp.name)
-        self.patch_cache = patch("fonts.CACHE", self.cache)
+        self.patch_cache = patch("tools.fontbuild.sources.CACHE", self.cache)
         self.patch_cache.start()
         self.addCleanup(self.patch_cache.stop)
         self.data = static_font()
@@ -54,7 +54,7 @@ class FontDownloadTests(unittest.TestCase):
         self.declaration = {"family": "Test Font"}
 
     def download(self):
-        with patch("fonts._request", side_effect=[json.dumps(self.metadata).encode(), self.data]) as request:
+        with patch("tools.fontbuild.sources._request", side_effect=[json.dumps(self.metadata).encode(), self.data]) as request:
             result = fonts.cached_font(self.declaration)
             self.assertEqual(request.call_count, 2)
             self.assertTrue(request.call_args.args[0].endswith("/sources/" + self.digest))
@@ -65,13 +65,13 @@ class FontDownloadTests(unittest.TestCase):
         self.assertEqual(asset, "test-font/400-normal")
         self.assertEqual(font.read_bytes(), self.data)
         self.assertEqual({p.suffix for p in self.cache.rglob("*") if p.is_file()}, {".json", ".ttf"})
-        with patch("fonts._request", side_effect=AssertionError("must work offline")):
+        with patch("tools.fontbuild.sources._request", side_effect=AssertionError("must work offline")):
             self.assertEqual(fonts.cached_font(self.declaration), (font, asset))
 
     def test_corrupt_instance_recovers_from_verified_source_cache(self):
         font, _ = self.download()
         font.write_bytes(b"interrupted or corrupted file")
-        with patch("fonts._request", return_value=json.dumps(self.metadata).encode()) as request:
+        with patch("tools.fontbuild.sources._request", return_value=json.dumps(self.metadata).encode()) as request:
             fonts.cached_font(self.declaration)
         self.assertEqual(request.call_count, 1)
         self.assertEqual(font.read_bytes(), self.data)
@@ -82,20 +82,20 @@ class FontDownloadTests(unittest.TestCase):
         changed = json.loads(json.dumps(self.metadata))
         changed["sources"][0]["sha256"] = "a" * 64
         changed["distribution"]["static"][0]["source"] = "a" * 64
-        with patch("fonts._request", side_effect=[json.dumps(changed).encode(), b"bad download"]):
+        with patch("tools.fontbuild.sources._request", side_effect=[json.dumps(changed).encode(), b"bad download"]):
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 fonts.cached_font(self.declaration, refresh=True)
         self.assertEqual(font.read_bytes(), before)
         self.assertFalse((self.cache / "sources" / ("a" * 64 + ".ttf")).exists())
 
     def test_missing_style_is_not_silently_replaced(self):
-        with patch("fonts._request", return_value=json.dumps(self.metadata).encode()) as request:
+        with patch("tools.fontbuild.sources._request", return_value=json.dumps(self.metadata).encode()) as request:
             with self.assertRaisesRegex(ValueError, "no supported TTF"):
                 fonts.cached_font({"family": "Test Font", "style": "italic"})
         self.assertEqual(request.call_count, 1)
 
     def test_invalid_declaration_is_rejected_before_network(self):
-        with patch("fonts._request", side_effect=AssertionError("no request expected")):
+        with patch("tools.fontbuild.sources._request", side_effect=AssertionError("no request expected")):
             for declaration in ({"family": "../escape"}, {"family": "Test Font", "weight": True},
                                 {"family": "Test Font", "provider": "other"}):
                 with self.subTest(declaration=declaration), self.assertRaises(ValueError):

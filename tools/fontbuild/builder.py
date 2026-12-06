@@ -3,19 +3,15 @@ from __future__ import annotations
 
 import json
 import shutil
-import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 from fontTools.ttLib import TTFont, TTLibError
 
-from tools.fonts import CACHE, _atomic_write
-from tools.recipe import load_recipe
+from tools.fontbuild.recipe import load_recipe
+from tools.fontbuild.sources import CACHE, _atomic_write
 
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RECIPE = ROOT / "recipes/kosugi.toml"
 
 
@@ -67,7 +63,7 @@ def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *
                       (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())
         publish_directory(ready, output_dir)
     if preview_dir is not None:
-        from tools.specimens import render_previews
+        from tools.preview.render import render_previews
         render_previews(output_dir, preview_dir, definition.specimen)
     return {label: output_dir / path.name for label, path in assets.items()}
 
@@ -83,8 +79,3 @@ def publish_directory(ready: Path, target: Path) -> None:
         if previous.exists():
             previous.rename(target)
         raise
-
-
-if __name__ == "__main__":
-    from tools.font_candidates import main
-    main()

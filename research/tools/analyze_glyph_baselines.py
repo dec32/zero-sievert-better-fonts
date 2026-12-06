@@ -27,10 +27,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont, features
 from research_paths import artifact_reference, specimen_path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from font_metrics import load_font_metrics
-from game_paths import game_directory
-from languages import config_key, font_policy
+sys.path.insert(0, str(ROOT))
+from tools.game.metrics import load_font_metrics
+from tools.game.paths import game_directory
+from tools.game.languages import config_key, font_policy
 
 CHARACTERS = ("返回口日目田由甲申国國囗中水上下人三因囚囤园圃圆圓围圍固团團困四西白自且里冒昌品"
               "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")

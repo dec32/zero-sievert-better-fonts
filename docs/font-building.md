@@ -2,6 +2,14 @@
 
 字体原料由 [sources.toml](../sources.toml) 定义，组合由 [recipes/](../recipes/) 中的 TOML 配方定义；默认使用 [kosugi.toml](../recipes/kosugi.toml)。字体选择见[选型依据](font-selection.md)，游戏语言路由见[字体配置](font-configuration.md)。构建和测试使用根目录 `.venv/` 与 `requirements.txt`，不依赖研究环境。
 
+## 工具职责
+
+`tools/` 顶层保留发行构建、候选比较、配置生成、安装和卸载五个命令；`json_format.py` 是它们使用的 JSON 排版函数。内部 API 使用完整包路径导入，命令直接按文件路径运行时自行定位仓库，不依赖当前工作目录。
+
+- [fontbuild/](../tools/fontbuild/)：原料下载、格式准备、覆盖层适配、TOML 配方及成品校验和导出；不依赖游戏安装或样张渲染器。构建 API 为 `tools.fontbuild.builder.build_fonts`。
+- [game/](../tools/game/)：游戏定位、语言策略、字体度量、六档布局配置、shader 与 GMLoader。布局计算位于 `tools.game.profiles`，供发行构建、配置命令和研究工具共同使用。
+- [preview/](../tools/preview/)：样张参数、离线渲染及候选比较。参数校验不导入 Pillow，实际渲染才加载图像库。
+
 ## 构建与比较
 
 在仓库根目录先执行 `just setup`：
@@ -17,7 +25,7 @@
 .venv/Scripts/python.exe tools/build.py --recipe recipes/kosugi.toml
 ```
 
-`tools/build_fonts.py` 也可执行同一候选命令。候选命令的 `--output` 在单配方时指定完整候选目录（内含 `fonts/` 和 `preview/`），多配方时指定各候选的父目录；`--refresh` 重新取得网络原料。候选目录由工具管理，成功后整体替换，失败保留上一份完整字体和样张，不存放手工文件。多配方还生成 `compare/`；比较页使用统一文本和像素字号。
+候选命令的 `--output` 在单配方时指定完整候选目录（内含 `fonts/` 和 `preview/`），多配方时指定各候选的父目录；`--refresh` 重新取得网络原料。候选目录由工具管理，成功后整体替换，失败保留上一份完整字体和样张，不存放手工文件。多配方还生成 `compare/`；比较页使用统一文本和像素字号。
 
 字体引擎支持任意标签；本项目交给游戏打包的配方必须恰好定义 `sc/tc/jp` 三个成品入口。单一底本可将三个标签都指向同一个原料，工具会复用同一文件，发行包只复制一次。不定义独立韩文成品；韩文与西文都是普通覆盖层。
 
@@ -72,7 +80,7 @@ path = "inputs/custom.ttf"
 
 ## 缓存、报告与检查
 
-下载、准备、适配、合并和详细校验报告留在忽略的 `.cache/fonts/`。合并缓存按实际输入、规则、处理代码与 FontTools 版本复用；配方改名或仅改样张不会使合并缓存失效。字体二进制、依赖和缓存不提交。部分来源 URL 跟随分支，不能据此保证未来下载内容相同。
+下载、准备、适配、合并和详细校验报告留在忽略的 `.cache/fonts/`。合并缓存按实际输入、规则、处理代码与 FontTools 版本复用；配方改名或仅改样张不会使合并缓存失效。处理代码移动或修改会改变指纹并重新生成中间产物，下载缓存仍可复用。字体二进制、依赖和缓存不提交。部分来源 URL 跟随分支，不能据此保证未来下载内容相同。
 
 默认候选成品在 `.cache/font-candidates/kosugi/fonts/`。`build.json` 的 `fonts` 是相对于报告目录的文件名映射，`construction` 来自实际构造，`validation` 指向本机缓存中的详细校验报告。后者不是可移植交付接口；跨机器检查需要保留相应原料和缓存，无法访问时不能宣称源输入一致性已验证。正式发行包只复制字体，不包含这些开发报告。
 

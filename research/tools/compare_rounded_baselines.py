@@ -19,8 +19,8 @@ from PIL import Image, ImageDraw, ImageFont, features
 from research_paths import artifact_reference, specimen_path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from game_paths import game_directory
+sys.path.insert(0, str(ROOT))
+from tools.game.paths import game_directory
 
 PROBES = "返回国园圆围困口日目田中水上下人0123456789"
 BOXES = "回国园圆围困"

@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-from languages import config_key, font_policy
+sys.path.insert(0, str(ROOT))
+from tools.game.languages import config_key, font_policy
 
 
 class LanguagePolicyTests(unittest.TestCase):

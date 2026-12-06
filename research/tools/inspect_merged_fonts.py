@@ -2,7 +2,7 @@
 
 Requires research/requirements.txt and Pillow with RAQM. Run at repository root:
 research/.venv/Scripts/python.exe research/tools/inspect_merged_fonts.py
-First generate fonts with the production environment's tools/build_fonts.py.
+First generate fonts with the production environment's tools/font_candidates.py recipes/kosugi.toml.
 This reads the game but does not build, install or launch the mod.
 """
 from __future__ import annotations
@@ -21,10 +21,10 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFont, __version__, features
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from font_metrics import load_font_metrics
-from game_paths import game_directory
-from generate_font_config import calculate_profile
+sys.path.insert(0, str(ROOT))
+from tools.game.metrics import load_font_metrics
+from tools.game.paths import game_directory
+from tools.game.profiles import calculate_profile
 from research_paths import specimen_path
 
 SIZES = [12, 16, 32]

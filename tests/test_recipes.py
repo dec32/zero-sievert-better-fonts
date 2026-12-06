@@ -12,7 +12,7 @@ from unittest.mock import patch
 from fontTools.ttLib import TTFont
 from test_build_fonts import cff_font, font_bytes
 
-from tools.recipe import load_recipe
+from tools.fontbuild.recipe import load_recipe
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,7 +22,7 @@ class DeclarativeRecipeTests(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
-        for module in ("tools.recipe", "tools.font_processing", "tools.fonts"):
+        for module in ("tools.fontbuild.recipe", "tools.fontbuild.processing", "tools.fontbuild.sources"):
             cache_patch = patch(module + ".CACHE", self.folder / "cache")
             cache_patch.start()
             self.addCleanup(cache_patch.stop)
@@ -65,8 +65,8 @@ class DeclarativeRecipeTests(unittest.TestCase):
         layer = '[[overlays]]\nsource = "donor"\ncharacters = "western"\nfit = "cap-height"\n'
         first, _ = load_recipe(self.recipe(layer)).construct()
         clone = self.recipe(layer, name="another", extra='[specimen]\nsizes = [24]\ntexts = ["H"]\n')
-        with patch("tools.recipe.fit_overlay", side_effect=AssertionError("fit cache missed")), \
-             patch("tools.font_processing.merge_fonts", side_effect=AssertionError("merge cache missed")):
+        with patch("tools.fontbuild.recipe.fit_overlay", side_effect=AssertionError("fit cache missed")), \
+             patch("tools.fontbuild.processing.merge_fonts", side_effect=AssertionError("merge cache missed")):
             repeated, _ = load_recipe(clone).construct()
         self.assertEqual(first, repeated)
         changed, _ = load_recipe(self.recipe(layer + 'scale = 0.95\n')).construct()

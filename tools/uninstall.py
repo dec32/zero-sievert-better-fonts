@@ -5,9 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 
-from game_paths import game_directory
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.game.paths import game_directory
 
 ENTRY = "mods/csx/post/better_fonts.csx"
 PRIVATE = "mods/BetterFonts"

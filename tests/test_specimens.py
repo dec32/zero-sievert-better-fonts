@@ -9,7 +9,7 @@ from PIL import Image, ImageChops
 from test_build_fonts import font_bytes
 
 from tools.font_candidates import build
-from tools.specimens import render_previews
+from tools.preview.render import render_previews
 
 
 class SpecimenTests(unittest.TestCase):
@@ -46,7 +46,7 @@ class SpecimenTests(unittest.TestCase):
             (output / "preview").mkdir()
             (output / "fonts/old.ttf").write_bytes(b"previous font")
             (output / "preview/index.html").write_text("previous preview")
-            with patch("tools.build_fonts.CACHE", folder / "cache"):
+            with patch("tools.fontbuild.builder.CACHE", folder / "cache"):
                 with self.assertRaisesRegex(ValueError, "specimen sizes"):
                     build(recipe, output)
             self.assertEqual((output / "fonts/old.ttf").read_bytes(), b"previous font")

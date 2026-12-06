@@ -12,9 +12,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from game_paths import game_directory
-from gmloader import run_gmloader
+sys.path.insert(0, str(ROOT))
+from tools.game.paths import game_directory
+from tools.game.gmloader import run_gmloader
 from probe_errors import capture_script, check_exit, clear_crash, copy_crash
 
 

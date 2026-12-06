@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-import game_paths
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.game import paths as game_paths
 
 
 class GamePathTests(unittest.TestCase):
@@ -21,7 +21,7 @@ class GamePathTests(unittest.TestCase):
         self.env_patch = patch.dict(os.environ, {"ZS_GAME_DIR": ""})
         self.env_patch.start()
         self.addCleanup(self.env_patch.stop)
-        self.roots_patch = patch("game_paths._steam_roots", return_value=[self.steam])
+        self.roots_patch = patch("tools.game.paths._steam_roots", return_value=[self.steam])
         self.roots_patch.start()
         self.addCleanup(self.roots_patch.stop)
 
@@ -38,7 +38,7 @@ class GamePathTests(unittest.TestCase):
 
     def test_primary_library_and_duplicate_roots_resolve_once(self):
         expected = self.game(self.steam)
-        with patch("game_paths._steam_roots", return_value=[self.steam, self.steam]):
+        with patch("tools.game.paths._steam_roots", return_value=[self.steam, self.steam]):
             self.assertEqual(game_paths.game_directory(require_data=True), expected)
 
     def test_secondary_library_supports_modern_and_legacy_vdf(self):
@@ -55,7 +55,7 @@ class GamePathTests(unittest.TestCase):
         explicit = self.base / "test-copy"
         explicit.mkdir()
         with patch.dict(os.environ, {"ZS_GAME_DIR": "invalid"}), \
-             patch("game_paths._steam_games", side_effect=AssertionError("must not discover")):
+             patch("tools.game.paths._steam_games", side_effect=AssertionError("must not discover")):
             self.assertEqual(game_paths.game_directory(str(explicit)), explicit)
 
     def test_invalid_env_does_not_silently_fall_back_to_real_installation(self):

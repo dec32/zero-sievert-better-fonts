@@ -18,9 +18,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from game_paths import game_directory
-from gmloader import run_gmloader
+sys.path.insert(0, str(ROOT))
+from tools.game.paths import game_directory
+from tools.game.gmloader import run_gmloader
 from probe_errors import capture_script, check_exit, clear_crash, copy_crash
 from run_sdf_menu_probe import hashes
 
@@ -61,8 +61,8 @@ def validate(result: dict) -> None:
 def prepare_candidate(isolated: Path, output: Path, font: Path, language: str) -> str:
     """Override only the isolated package and create metadata controls for the runner."""
     from fontTools.ttLib import TTFont
-    from generate_font_config import calculate_profile
-    from languages import config_key, font_policy
+    from tools.game.profiles import calculate_profile
+    from tools.game.languages import config_key, font_policy
 
     game = game_directory(require_data=True)
     reference = json.loads((game / "ZS_vanilla/gamedata/languages.json").read_text(
@@ -213,7 +213,7 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
                     raise RuntimeError("Glyph baseline probe failed: " + str(result))
                 print(f"Captured {len(result['rows'])} glyph baseline rows", flush=True)
             elif routing:
-                from languages import config_key
+                from tools.game.languages import config_key
                 config = json.loads((isolated / "mods/BetterFonts/font-config.json").read_text())
                 profiles = {**config["languages"], "default": config["default"]}
                 if not result["empty_profile"] or len(result["samples"]) != 8:

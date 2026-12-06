@@ -48,6 +48,7 @@ const ctx = {
     draw_get_font: () => state.font, draw_set_font: x => { state.font = x; },
     draw_get_color: () => state.color, draw_get_alpha: () => state.alpha,
     draw_get_valign: () => state.valign,
+    draw_set_valign: value => { state.valign = value; },
     color_get_red: c => c & 255, color_get_green: c => (c >>> 8) & 255,
     color_get_blue: c => (c >>> 16) & 255,
     make_color_rgb: (r, g, b) => Math.floor(r) | Math.floor(g) << 8 | Math.floor(b) << 16,
@@ -201,6 +202,36 @@ check('native local text preserves glyph AA without interpolating it a second ti
     assert.equal(draws[0].state.font, 100);
     assert.equal(draws[0].args[0], 10.5);
     assert.equal(profile.antialias, true);
+    assert.deepEqual(state, before);
+});
+check('native bitmap text snaps its top origin after middle and bottom alignment', () => {
+    state.target = 600;
+    profile.font_vertical[0].line_height = 21;
+    for (const valign of [0, 1, 2]) {
+        state.valign = valign;
+        const before = { ...state };
+        ctx.bf_draw_text(10.5, 20.25, '581167');
+        const draw = draws.at(-1);
+        assert.equal(draw.state.valign, 0);
+        assert.equal(draw.args[0], 10.5);
+        assert.equal(draw.args[1], Math.round(20.25 - 1.75 - 21 * valign / 2));
+        assert.deepEqual(state, before);
+    }
+});
+check('wrapped bitmap alignment uses all lines before snapping output pixels', () => {
+    state.windowHeight = 720;
+    state.valign = 1;
+    const original = ctx.string_height_ext, before = { ...state };
+    ctx.string_height_ext = (_text, sep) => 80 + 2 * sep;
+    try {
+        ctx.bf_draw_text_ext_transformed_color(10, 20.25, 'three lines', 21, 50,
+            1, 1, 0, ...corners, 0.4);
+    } finally { ctx.string_height_ext = original; }
+    const draw = draws[0], nativeScale = draw.args[6], sep = draw.args[3];
+    const render = ctx.bf_bitmap_font(0, 1, 1);
+    const origin = 20.25 + render.baseline_shift - 3 * sep * nativeScale / 2;
+    assert.equal(draw.state.valign, 0);
+    assert.equal(draw.args[1], Math.round(origin * (2 / 3)) / (2 / 3));
     assert.deepEqual(state, before);
 });
 check('anisotropic and rotated local text still receives linear filtering', () => {
@@ -375,8 +406,13 @@ for (const [name, setup] of [
     });
 }
 check('explicit ext aligns last cell once', () => {
-    ctx.bf_draw_text_ext(10, 20, 'two\nlines', 30, 12);
-    assert.equal(draws[0].args[1], 28.25);
+    const original = ctx.string_height_ext;
+    ctx.string_height_ext = (_text, sep) => 80 + sep;
+    try { ctx.bf_draw_text_ext(10, 20, 'two\nlines', 30, 12); }
+    finally { ctx.string_height_ext = original; }
+    // Original 28.25 bottom anchor minus the two 30px line steps, snapped.
+    assert.equal(draws[0].args[1], -32);
+    assert.equal(draws[0].state.valign, 0);
     assert.equal(draws[0].args[3], 30);
     assert.equal(draws[0].args[4], 12);
 });

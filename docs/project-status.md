@@ -20,8 +20,9 @@
 | 字体与语言入口 | TOML 配方生成 `sc.ttf`、`tc.ttf`、`jp.ttf`，内部名称为 sc/tc/jp。配置含简中、繁中、日文三项 `languages` 及一项 TC 西文度量 `default`，韩语与其他语言走默认项。成品与旧配方相比仅名称元数据和对应校验和变化，全部其他字体表、CJK/西文度量和六档布局数值一致 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
 | 字符与原地区字形 | 按当前语言路由检查原版 13 份 CSV 均无缺字；三份字体各含 11172 个非空现代韩文音节。原地区汉字、假名、东亚标点的轮廓与字宽保持；补字未据此完成当地笔形审校 | [TOML 成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json) |
 | 统一变换与离线栅格 | 当前合并的韩文、西文和补字层均核对统一变换，记录样本边界误差不超过 1 字体单位；成品检查记录 62 个字母/数字在六档原生字号的墨迹底行。另有 SC/TC/JP 各 9 组源输入与成品栅格对照通过 | [成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json)、[合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
-| 构建与打包 | 按职责分组后的工具通过 86 项回归；五个顶层命令可从仓库外运行，十个研究模块导入通过。真实重建的八个发行文件与提交 `87524c7` 逐字节一致；ZIP 与目录一致，真实离线缓存复用、样张刷新和 27 组栅格对照通过。本次未部署到游戏安装目录 | [工具分组验证](../research/evidence/tools-package-grouping-2026-12-06.json) |
-| GMLoader 集成 | 分组后重建的 TOML 发行包通过标准与颜色别名两种隔离编译，并重新读取序列化输出检查入口、共享 helper、SDF 描边、bitmap 字体构建及滚动 surface。未启动游戏 | [工具分组验证](../research/evidence/tools-package-grouping-2026-12-06.json)、[检查工具](../tests/check_gmloader.py) |
+| 库存金额逐位对齐 | 在隔离 runner 读取同一 1 号存档，调用真实库存入口打开完整窗口，捕获 `class_ui_text` 和最终 native draw。旧路径逐位像素边界与用户截图平移后完全对应；新路径六个 digit 底边对齐。同一库存字体句柄的整数/小数原点、原生 sep 居中对照支持最终采样原点归因，字形内容未改 | [真实库存路径](../research/evidence/inventory-currency-path-2026-12-07.json) |
+| 构建与打包 | 86 项回归与 64 条渲染宿主契约通过，修复后的真实发行构建完成。字体内容未变；普通 bitmap 统一垂直栅格原点，实际游戏目录尚未部署此修复 | [金额栅格原点验证](../research/evidence/currency-raster-origin-2026-12-07.json) |
+| GMLoader 集成 | 当前修复包通过标准与颜色别名两种隔离编译，重新读取序列化输出检查入口。库存实景探针加载 1 号存档并打开原始 inventory_player.ui，全部玩家文件备份恢复通过指纹核对；真实安装的 data.win 仍为旧绘字函数，尚未部署新运行时 | [真实库存路径](../research/evidence/inventory-currency-path-2026-12-07.json)、[隔离编译](../research/evidence/currency-raster-origin-2026-12-07.json) |
 
 ## 支持当前实现的专项证据
 

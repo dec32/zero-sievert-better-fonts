@@ -75,7 +75,7 @@ Python 代码由回归测试执行；JavaScript 测试宿主随 Node.js 回归�
 
 普通正文的同一回归还检查原生 bitmap 的字号/基线补偿、GUI 与局部 surface 分流、倍率缓存复用/淘汰/释放、过滤恢复、非目标字体与自定义 shader 回退、字体页预算，以及滚动框预乘写入/合成、嵌套和整体透明度。CSX 夹具检查基础、Credits、Map 三种滚动框均须通过同一个适配器成对接入，透明黑颜色的具名/十六进制写法可接受，结构改变时拒绝。
 
-公共像素策略另检查 GUI 输出区域/client 高度不一致、带黑边的输出尺度、原生 AA 点采样、surface 栅格原点对齐和状态恢复；实际缩放及旋转仍为线性过滤。采样探针还输出 `bf-bitmap-sharpness.png`：左右分别为原生 AA 字形的线性/点采样，八行对应局部 0/0.25/0.5/0.75 像素位置，前四行整数合成、后四行半像素合成。`bf-bitmap-phase-*-{linear,point,production}.png` 保存中间目标；分析工具要求生产输出与点采样参考逐像素相同，且保留半透明 alpha。梯度能量只是固定像素对照的边缘变化指标，不是可读性评分。完整任务页仍需玩家验收。
+公共像素策略另检查 GUI 输出区域/client 高度不一致、带黑边的输出尺度、原生 AA 点采样、surface 栅格原点对齐和状态恢复；实际缩放及旋转仍为线性过滤。采样探针还输出 `bf-bitmap-sharpness.png`：左右分别为原生 AA 字形的线性/点采样，八行对应局部 0/0.25/0.5/0.75 像素位置，前四行整数合成、后四行半像素合成。`bf-bitmap-phase-*-{linear,point,production}.png` 保存中间目标；点采样参考与生产输出都在最终垂直栅格原点取整，线性对照保留原小数位置；分析工具要求生产输出与这一点采样参考逐像素相同，且保留半透明 alpha。梯度能量只是固定像素对照的边缘变化指标，不是可读性评分。完整任务页仍需玩家验收。
 
 ### 普通正文采样探针
 
@@ -282,6 +282,24 @@ python research/tools/run_ai_until_probe.py --isolated-dir 'D:\isolated-zero-sie
 [驱动](../research/tools/run_ai_until_probe.py)将 [CSX 探针](../research/tools/ai_until_probe.csx)临时追加到隔离副本中的生产入口，直接复用 `PatchUntilMembers` 编译 [GML 回归](../research/tools/ai_until_probe.gml)，再启动游戏。10 项断言覆盖实际 `__ai_human_can_search` 的截止时间前/等于/后、阻塞及知识条件，以及嵌套字段和数组内结构体的读取、赋值、比较和原字段更新。结果保存到隔离目录的 `ai-until-result.json`；失败、超时或缺失结果均报错。测试不加载玩家存档，运行前备份玩家目录并在结束时恢复文件。
 
 驱动会在结束时移除 CSX 中的测试钩子，但已生成的隔离 `data.win` 仍含探针，必须重新编译后才能用于其他测试。不要将其复制回正式游戏或发行包。该检查需要真实 Windows runner 与游戏数据，不属于普通离线 unittest。旧 accessor 实现会在第一个断言前复现 `unable to convert string "until" to int64`；修复版通过 10 项，见 [原始结果](../research/evidence/windows-ai-until-2026-12-05.json)。此证据不代替完整战局与全部 AI 分支验收。
+
+### 逐字基线与金额原点检查
+
+`run_text_sampling_probe.py --glyph-baselines` 除原生、合并与包装对照外，还记录金额 `581167` 在四种输出倍率、独立 x/y 小数位置和 top/middle/bottom 对齐下的像素。`analyze_glyph_baselines.py <输出目录>` 的 `currency` 字段按阈值 128 分割数字，报告各字可见底边和最大高低差；检查样本与源字体覆盖保持分开，不能把源一致性当成所有绘制坐标已通过。
+
+A/B 可以通过 `--runtime-source research/.cache/old-runtime.gml` 指定保存的旧运行时，覆盖仅发生在隔离副本中。报告记录运行时指纹和玩家文件恢复结果。比较时保持配方、字体、配置、probe 及倍率/坐标条件相同；已生成的隔离 `data.win` 含研究钩子，不作为发行包。
+
+#### 实际库存金额路径
+
+在完整仓库外副本、Steam 可初始化且无其他游戏进程时运行：
+
+```powershell
+research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py --isolated-dir 'C:/external/game-copy' --output research/.cache/inventory-actual --inventory-currency
+```
+
+此模式明确加载本地 1 号存档、进入真实地堡，再调用 `player_action_open_inventory()` 打开原始 `inventory_player.ui`。探针记录金额控件的类型、bounds、对齐、字体档位、GUI 矩阵和最终原生绘制参数，并复用它正在使用的字体句柄做小数原点与 sep 对照。测试时仅在副本中强制逻辑焦点并禁用云存档，结束后恢复并核对玩家文件。不要与“不加载存档”的合成字形探针混为同一种验证。
+
+A/B 用 `--runtime-source` 指定旧运行时；可选 `--font` 只改变副本中的候选字体配置。用 `analyze_inventory_currency.py <旧输出> <新输出> --screenshot <原截图> --evidence <JSON路径>` 生成真实库存前后比较。该分析器针对本次 1280×720、金额 581167 的固定复现条件；图片仅放研究缓存。
 
 ## 6. 证据与文档更新
 

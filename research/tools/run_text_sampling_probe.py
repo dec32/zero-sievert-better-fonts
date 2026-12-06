@@ -1,7 +1,8 @@
 """Run bitmap/surface checks in a prepared external game copy, restoring player files.
 
 Requires the production build, a matching backup.win, AutoGameStart=false and
-CheckHash=true. Never runs a save. Refuses to coexist with another game process.
+CheckHash=true. Default probes never load a save; --inventory-currency explicitly
+loads slot 1 to exercise the real inventory UI. Refuses to coexist with another game process.
 Example: research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py
   --isolated-dir C:/external/game-copy --output research/.cache/text-sampling-runtime
 """
@@ -107,11 +108,16 @@ def prepare_candidate(isolated: Path, output: Path, font: Path, language: str) -
 
 
 def run(isolated: Path, output: Path, language: str, font: Path | None = None,
-        routing: bool = False, glyph_baselines: bool = False) -> None:
+        routing: bool = False, glyph_baselines: bool = False,
+        runtime_source: Path | None = None, inventory_currency: bool = False) -> None:
     game = game_directory(require_data=True).resolve()
     isolated, output = isolated.resolve(), output.resolve()
     if isolated == game or isolated.is_relative_to(ROOT) or output.is_relative_to(isolated):
         raise ValueError("Use a prepared external game copy and a separate output directory")
+    if runtime_source is not None:
+        runtime_source = runtime_source.resolve()
+        if not runtime_source.is_file() or runtime_source.is_relative_to(isolated):
+            raise ValueError("The runtime comparison source must be a separate readable GML file")
     config = (isolated / "GMLoader.ini").read_text(encoding="utf-8-sig")
     if "CheckHash=true" not in config or "AutoGameStart=false" not in config:
         raise ValueError("Require hash checking and disabled automatic game launch")
@@ -134,7 +140,7 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
         shutil.copytree(player, backup)
         before = hashes(player)
         status = {"started_utc": datetime.now(timezone.utc).isoformat(),
-                  "probe": "glyph-baselines" if glyph_baselines else "language" if routing else "sampling",
+                  "probe": "inventory-currency" if inventory_currency else "glyph-baselines" if glyph_baselines else "language" if routing else "sampling",
                   "language": language, "state": "running", "player_files": len(before)}
         try:
             clear_crash(player)
@@ -145,7 +151,22 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
                 from analyze_glyph_baselines import prepare_assets
                 candidate_globals += prepare_assets(isolated, output, language)
             runtime = isolated / "mods/BetterFonts/runtime.gml"
+            if runtime_source is not None:
+                runtime.write_bytes(runtime_source.read_bytes())
             source = runtime.read_text()
+            status["runtime_sha256"] = hashlib.sha256(runtime.read_bytes()).hexdigest()
+            if inventory_currency:
+                import re
+                inventory_source = Path(__file__).with_name("inventory_currency_probe.gml").read_text(encoding="utf-8")
+                tap_start = inventory_source.index("function bf_inventory_native_draw(")
+                tap_end = inventory_source.index("\nfunction bf_inventory_after_draw()", tap_start)
+                native_tap = inventory_source[tap_start:tap_end]
+                start = source.index("function bf_draw_text_ext_transformed_color(")
+                end = source.index("\nfunction bf_draw_text(", start)
+                body = re.sub(r"(?<![\w])draw_text_ext_transformed_color\(",
+                              "bf_inventory_native_draw(", source[start:end])
+                source = source[:start] + body + source[end:]
+                source += "\n" + native_tap + "\n"
             needle = "_sample && shader_is_compiled(shd_better_fonts_bitmap)"
             condition = "(!variable_global_exists(\"bf_bitmap_probe_area\") || global.bf_bitmap_probe_area)"
             if source.count(needle) == 1:
@@ -166,14 +187,16 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
                 if path.name not in ("better_fonts.csx", "SanityCheck.csx"):
                     path.write_text("// Disabled during the sampling probe.\n")
             hook.write_bytes(Path(__file__).with_name(
-                "language_probe.csx" if routing else "text_sampling_probe.csx").read_bytes()
+                "inventory_currency_probe.csx" if inventory_currency else "language_probe.csx" if routing else "text_sampling_probe.csx").read_bytes()
                 + b"\n" + capture_script().encode("utf-8"))
             probe = output / "probe.gml"
             policy = "target_pixels" if "function bf_texfilter(" in source else "legacy"
             probe_source = Path(__file__).with_name(
-                "glyph_baseline_probe.gml" if glyph_baselines else
+                "inventory_currency_probe.gml" if inventory_currency else "glyph_baseline_probe.gml" if glyph_baselines else
                 "language_probe.gml" if routing else "text_sampling_probe.gml").read_text(encoding="utf-8")
-            if font:
+            if inventory_currency:
+                probe_source = probe_source.replace(native_tap, "")
+            if font and not inventory_currency:
                 if probe_source.count("bf_bitmap_layout_checks();") != 1:
                     raise ValueError("Candidate conversion hook no longer matches")
                 probe_source = probe_source.replace("bf_bitmap_layout_checks();",
@@ -208,7 +231,11 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
                 returncode = process.wait(timeout=120)
                 check_exit(player, returncode)
             result = json.loads((player / (prefix + "result.json")).read_text())
-            if glyph_baselines:
+            if inventory_currency:
+                if result.get("error") or not result.get("completed") or not result.get("samples"):
+                    raise RuntimeError("Actual inventory currency capture failed: " + str(result))
+                print(f"Captured actual inventory UiText: {len(result['samples'])} draws", flush=True)
+            elif glyph_baselines:
                 if "error" in result or not result.get("completed") or not result.get("rows"):
                     raise RuntimeError("Glyph baseline probe failed: " + str(result))
                 print(f"Captured {len(result['rows'])} glyph baseline rows", flush=True)
@@ -274,10 +301,16 @@ if __name__ == "__main__":
     parser.add_argument("--routing", action="store_true", help="check the fixed language policy instead of sampling")
     parser.add_argument("--glyph-baselines", action="store_true",
                         help="compare source, merged and control glyphs instead of sampling")
+    parser.add_argument("--runtime-source", type=Path,
+                        help="test-only runtime.gml override for isolated before/after comparisons")
+    parser.add_argument("--inventory-currency", action="store_true",
+                        help="load saved slot 1 and capture the actual inventory UiText draw path")
     args = parser.parse_args()
     if args.routing and args.font:
         parser.error("--routing uses the production profiles; omit --font")
     if args.glyph_baselines and (args.routing or args.font):
         parser.error("--glyph-baselines supplies its own source/control fonts")
+    if args.inventory_currency and (args.routing or args.glyph_baselines):
+        parser.error("--inventory-currency uses the actual saved inventory")
     run(args.isolated_dir, args.output, args.language_id, args.font, args.routing,
-        args.glyph_baselines)
+        args.glyph_baselines, args.runtime_source, args.inventory_currency)

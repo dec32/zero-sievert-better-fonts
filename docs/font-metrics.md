@@ -171,4 +171,6 @@ linebreak_height = max(reference_linebreak_height, safe_ink_height)
 
 旧狮尾输入中「回」比「返」的包围框中心低约 24/1000 em；Titillium 的平底数字和曲线数字也有设计边界差异。源字体与合并、原生绘制与公共包装在测得样本中一致，说明这些逐字差异已存在于源字形。完整测量和实验条件见[简中诊断](../research/evidence/glyph-baseline-diagnosis-2026-12-06.json)与[英文诊断](../research/evidence/glyph-baseline-diagnosis-tc-lgc-2026-12-06.json)。
 
+同一字形在 runner 中也可能因采样原点而出现相对高低：当前成品在整数原点对齐的数字，在半像素原点与点采样组合下出现过一像素错位。因此，源字体归属一致、整数 FreeType 样张一致，均不能排除最终绘制问题。普通 bitmap 绘制现按[栅格原点规则](font-patching-and-rendering.md#原生字号正文)统一对齐整行，真实库存的调用链和 sep 居中取整对照见[实景验证](../research/evidence/inventory-currency-path-2026-12-07.json)。真实金额绘制中各数字的原生字形 cell 高度均为 18、yoffset 均为 0；改变同一缓存的绘制原点可以触发或消除截图的逐位错行，不能将其归因于数字采用了不同的字体基线。
+
 整行 baseline_shift 只能共同移动字符，不能纠正字体内部的相对高低。当前配方按输入层统一适配；不把所有字的 yMin 强制归零，也不据旧字体的像素一致性追认新成品通过。当前选型见[字体选型](font-selection.md)，验收范围见[项目状态](project-status.md)。

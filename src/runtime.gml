@@ -75,7 +75,7 @@ function bf_target_scale() {
 }
 
 // One sampler policy for glyphs and UI composites. Point sampling retains the
-// rasterizer's AA at native pixel size, including fractional UI positions.
+// rasterizer's AA at native pixel size. Bitmap origins are snapped separately.
 // Keep interpolation for resizes, rotation and camera-dependent world drawing.
 function bf_texfilter(_xscale, _yscale, _angle) {
     var _target = bf_target_scale();
@@ -422,11 +422,33 @@ function bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width,
         : {font: _oldfont, scale: 1, baseline_shift: _layout.baseline_shift};
     var _scale = _render.scale;
     var _shift = _render.baseline_shift * _yscale;
-    if (_sample) gpu_set_texfilter(bf_texfilter(_xscale * _scale, _yscale * _scale, _angle));
+    var _draw_y = _y + _shift * dcos(_angle);
+    var _native_sep = ((_sep < 0) ? _layout.line_height : _sep) / _scale;
+    var _native_width = bf_text_extent(_width, _scale);
+    var _valign = draw_get_valign();
     draw_set_font(_render.font);
-    draw_text_ext_transformed_color(_x + _shift * dsin(_angle), _y + _shift * dcos(_angle),
-        _text, ((_sep < 0) ? _layout.line_height : _sep) / _scale, bf_text_extent(_width, _scale),
+    if (_sample) {
+        var _linear = bf_texfilter(_xscale * _scale, _yscale * _scale, _angle);
+        gpu_set_texfilter(_linear);
+        if (!_linear) {
+            // At half-pixel origins, point sampling can choose opposite atlas
+            // rows for different glyphs. Rebase valign before snapping the
+            // shared top origin; rounding the alignment anchor alone is wrong
+            // for odd-height centered text and wrapped/multiline blocks.
+            if (_valign != 0) {
+                var _height = string_height_ext(_text, _native_sep, _native_width)
+                    - string_height("M") + _native_sep;
+                _draw_y -= _height * _yscale * _scale * _valign * 0.5;
+                draw_set_valign(0);
+            }
+            var _target = bf_target_scale();
+            _draw_y = round(_draw_y * _target[1]) / _target[1];
+        }
+    }
+    draw_text_ext_transformed_color(_x + _shift * dsin(_angle), _draw_y,
+        _text, _native_sep, _native_width,
         _xscale * _scale, _yscale * _scale, _angle, _c1, _c2, _c3, _c4, _alpha);
+    draw_set_valign(_valign);
     draw_set_font(_oldfont);
     gpu_set_texfilter(_filter);
 }

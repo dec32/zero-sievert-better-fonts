@@ -158,7 +158,7 @@ draw_surface(__surface, __drawLeft, __drawTop);
 | 层次 | 公共实现 | 覆盖与边界 |
 | --- | --- | --- |
 | 输出像素尺度 | `bf_target_scale`：局部 surface 为 1:1，GUI 取 application 输出区域与逻辑 GUI 的比例 | 菜单、按钮、tooltip、物品/PDA 数字和 270p HUD 共用；16:9、16:10 窗口已用定位色块验证。窗口高度 1061 与实际 GUI 绘制缓冲 1080 的差异不再触发错误缩放 |
-| 普通字形 | `bf_bitmap_density` 逐轴计算字号，`bf_texfilter` 判断实际源纹素到目标像素的比例 | 原生 1:1 保留 AA 点采样，缩放/非等比/旋转保留线性；直接 GUI 与局部文字采用同一规则。已有自定义 shader、非目标语言和未知字体保留原行为 |
+| 普通字形 | `bf_bitmap_density` 逐轴计算字号，`bf_texfilter` 判断实际源纹素到目标像素的比例 | 原生 1:1 保留 AA 点采样，并在垂直对齐换算后对齐整行栅格原点；缩放/非等比/旋转保留线性；直接 GUI 与局部文字采用同一规则。已有自定义 shader、非目标语言和未知字体保留原行为 |
 | UI surface | 三个已审计容器经同一结构适配器接入 PMA 与公共采样 | 基础 ScrollBox、Credits、Map 共用；原生 1:1 合成对齐栅格原点并点采样，避免半像素复制的插值和取样 tie；真正缩放保留线性过滤 |
 | SDF 描边 | 原有独立四倍 SDF 与描边 shader | 距离场、轮廓宽度及原有缩放不变；进入 UI surface 后，其已栅格化的输出也按公共合成规则处理 |
 | 世界绘制 | 稳定四倍 bitmap 源与原有世界后处理 | 相机、夜视、色差、resolution scaling 属于世界路径；采样策略保留其必要的过滤，不将世界图像 surface 当作 UI 字体 surface 改写 |

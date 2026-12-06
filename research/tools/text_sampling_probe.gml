@@ -288,7 +288,9 @@ function bf_bitmap_sharpness_checks() {
             draw_clear_alpha(c_black, 0);
             gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
             gpu_set_texfilter(_column == 0);
-            draw_text_ext_transformed_color(2 + _phase, 2 + _phase + _bf.font_vertical[4].baseline_shift,
+            var _raster_y = 2 + _phase + _bf.font_vertical[4].baseline_shift;
+            if (_column == 1) _raster_y = round(_raster_y);
+            draw_text_ext_transformed_color(2 + _phase, _raster_y,
                 _text, _bf.font_vertical[4].line_height, -1, 1, 1, 0,
                 c_white, c_white, c_white, c_white, 1);
             surface_reset_target();

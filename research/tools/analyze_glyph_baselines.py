@@ -191,6 +191,32 @@ def glyph_pixels(path: Path, characters: str, cell_width: int = 128, columns: in
         return result
 
 
+def currency_pixels(path: Path, text: str, region: tuple[int, int, int, int] | None = None) -> dict:
+    """Measure separated currency digits, preserving their shared raster origin."""
+    with Image.open(path) as image:
+        offset_x, offset_y = (region[0], region[1]) if region is not None else (0, 0)
+        if region is not None:
+            image = image.crop(region)
+        mask = image.convert("L").point(lambda value: 255 if value >= 128 else 0)
+        spans = []
+        for x in range(mask.width):
+            if mask.crop((x, 0, x + 1, mask.height)).getbbox() is not None:
+                if spans and spans[-1][1] == x:
+                    spans[-1][1] = x + 1
+                else:
+                    spans.append([x, x + 1])
+        if len(spans) != len(text):
+            raise ValueError(f"Expected {len(text)} separated currency digits: {path}")
+        boxes = []
+        for char, (left, right) in zip(text, spans, strict=True):
+            box = mask.crop((left, 0, right, mask.height)).getbbox()
+            boxes.append({"character": char, "bbox": [left + offset_x, box[1] + offset_y,
+                                                       right + offset_x, box[3] + offset_y]})
+        bottoms = [row["bbox"][3] for row in boxes]
+        return {"digits": boxes, "bottom_spread": max(bottoms) - min(bottoms),
+                "image_sha256": digest(path)}
+
+
 def analyze(output: Path) -> dict:
     inputs = json.loads((output / "glyph-inputs.json").read_text(encoding="utf-8"))
     runtime = json.loads((output / "bf-bitmap-result.json").read_text(encoding="utf-8"))
@@ -223,6 +249,8 @@ def analyze(output: Path) -> dict:
               "production": [dict(row, pixels=glyph_pixels(output / row["image"], row["characters"]))
                              for row in runtime["production"]],
               "phrase_checks": phrase_checks,
+              "currency": [dict(row, pixels=currency_pixels(output / row["image"], row["text"]))
+                           for row in runtime.get("currency", [])],
               "design_survey": design_survey(inputs),
               "freetype_version": features.version("freetype2")}
     (output / "glyph-analysis.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)
@@ -247,7 +275,7 @@ def figure(output: Path, report: dict, destination: Path) -> None:
     canvas = Image.new("RGB", (1480, 1000), "#10151d")
     draw = ImageDraw.Draw(canvas)
     white, muted, red, cyan = "#ecf1f7", "#a9bacd", "#ff7f86", "#86dbe3"
-    draw.text((36, 24), "「返回」与数字：源字形设计如何变成可见的高低差", font=title_font, fill=white)
+    draw.text((36, 24), "「返回」与数字：源字形、基线与实际像素", font=title_font, fill=white)
     region = report["inputs"].get("region", "sc").upper()
     mode = report["inputs"].get("metrics_mode", "cjk")
     draw.text((36, 66), f"ZERO Sievert 1.4.13 / runner 2026.0.0.23 / 当前 {region} 成品 · {mode} / 原生 surface 像素", font=label_font, fill=muted)
@@ -288,7 +316,7 @@ def figure(output: Path, report: dict, destination: Path) -> None:
             strip = image.convert("RGB").crop((0, 96, 700, 150))
         canvas.paste(strip.resize((1400, 108), Image.Resampling.NEAREST), (36, top + 37))
         draw.line((25, top + 37 + 64, 34, top + 37 + 64), fill=red, width=2)
-    draw.text((36, 899), "源字体 → 合并字体：同源字形的游戏像素全部一致；整体基线补偿不能消除单字之间的轮廓差。",
+    draw.text((36, 899), "同源字形的整数原点像素一致；小数原点的采样错位另看 currency 对照，不能据此排除。",
               font=label_font, fill=white)
     draw.text((36, 934), "方法与输入指纹见同次实验的 diagnosis JSON。这里展示实测样本，不代表所有页面。",
               font=small_font, fill=muted)

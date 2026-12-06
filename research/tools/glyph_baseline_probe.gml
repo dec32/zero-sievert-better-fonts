@@ -91,6 +91,27 @@ function bf_glyph_phrase(_slot, _mode) {
     return {slot: _slot, mode: _mode, image: _name, text: _text, baseline_y: 128};
 }
 
+// Inventory currency is a right-aligned UiText, usually vertically centered.
+// Keep x/y phases independent to distinguish glyph-atlas sampling from outlines.
+function bf_glyph_currency(_scale, _phase_x, _phase_y, _valign) {
+    var _slot = 4;
+    var _surface = surface_create(256, 96);
+    surface_set_target(_surface);
+    draw_clear_alpha(c_black, 1);
+    draw_set_font(global.language_fonts[_slot]);
+    draw_set_halign(fa_right); draw_set_valign(_valign);
+    bf_draw_text_ext_transformed_color(224 + _phase_x, 48 + _phase_y, "581167",
+        bf_settings().font_vertical[_slot].line_height, -1, _scale, _scale, 0,
+        c_white, c_white, c_white, c_white, 1);
+    surface_reset_target();
+    var _name = "bf-bitmap-currency-" + string(_scale) + "-" + string(_phase_x)
+        + "-" + string(_phase_y) + "-" + string(_valign) + ".png";
+    surface_save(_surface, _name); surface_free(_surface);
+    draw_set_halign(fa_left); draw_set_valign(fa_top);
+    return {slot: _slot, scale: _scale, phase_x: _phase_x, phase_y: _phase_y,
+        valign: _valign, image: _name, text: "581167"};
+}
+
 function bf_outline_probe_tick() {
     try {
         if (!variable_global_exists("bf_glyph_frame")) global.bf_glyph_frame = 0;
@@ -129,6 +150,19 @@ function bf_outline_probe_tick() {
             array_push(global.bf_glyph_report.phrases, bf_glyph_phrase(_slot, "native"));
             array_push(global.bf_glyph_report.phrases, bf_glyph_phrase(_slot, "bitmap"));
             array_push(global.bf_glyph_report.phrases, bf_glyph_phrase(_slot, "sdf"));
+        }
+        global.bf_glyph_report.currency = [];
+        var _densities = [1, 2 / 3, 768 / 1080, 5 / 6];
+        for (var _density_index = 0; _density_index < array_length(_densities); _density_index++) {
+            var _density = _densities[_density_index];
+            for (var _vx = 0; _vx <= 1; _vx++) {
+                for (var _vy = 0; _vy <= 3; _vy++) {
+                    for (var _va = 0; _va <= 2; _va++) {
+                        array_push(global.bf_glyph_report.currency,
+                            bf_glyph_currency(_density, _vx * 0.5, _vy * 0.25, _va));
+                    }
+                }
+            }
         }
         draw_set_font(_oldfont); gpu_set_texfilter(_filter);
         font_add_enable_aa(_aa);

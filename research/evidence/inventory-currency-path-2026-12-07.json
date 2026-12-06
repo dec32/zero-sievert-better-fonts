@@ -1,0 +1,1155 @@
+{
+  "scope": "Actual saved bunker and full inventory, not synthesized currency text; source call path, selected font handle, GUI matrices and native arguments were recorded.",
+  "screenshot": {
+    "filename": "Snipaste_2026-12-07_01-20-29.jpg",
+    "pixels": {
+      "digits": [
+        {
+          "character": "5",
+          "bbox": [
+            277,
+            37,
+            287,
+            52
+          ]
+        },
+        {
+          "character": "8",
+          "bbox": [
+            290,
+            38,
+            301,
+            53
+          ]
+        },
+        {
+          "character": "1",
+          "bbox": [
+            304,
+            38,
+            309,
+            53
+          ]
+        },
+        {
+          "character": "1",
+          "bbox": [
+            312,
+            38,
+            317,
+            53
+          ]
+        },
+        {
+          "character": "6",
+          "bbox": [
+            321,
+            38,
+            332,
+            53
+          ]
+        },
+        {
+          "character": "7",
+          "bbox": [
+            334,
+            37,
+            344,
+            52
+          ]
+        }
+      ],
+      "bottom_spread": 1,
+      "image_sha256": "e0f36c12a785bb74e4c2a068e52a17d027969edf1f668ddb07b14b1be7c581a7"
+    }
+  },
+  "screenshot_bounds_match_actual_translation": [
+    80,
+    616
+  ],
+  "before": {
+    "source": "actual inventory_player.ui",
+    "room": "r_hub",
+    "saved_slot": 1.0,
+    "inventory_open_return": true,
+    "sample": {
+      "frame": 55.0,
+      "native": {
+        "valign": 1.0,
+        "size": 15.282074928283691,
+        "shader": -1.0,
+        "x": 638.0,
+        "xscale": 1.4999999545693825,
+        "y": 996.0000008177511,
+        "yscale": 1.4999999545693825,
+        "text": 581167.0,
+        "font": "mods/BetterFonts/fonts/sc.ttf",
+        "filter": 0.0,
+        "glyphs": {
+          "6": {
+            "x": 807.0,
+            "w": 11.0,
+            "h": 18.0,
+            "y": 990.0,
+            "char": 54.0,
+            "shift": 14.0,
+            "yoffset": 0.0,
+            "offset": 2.0
+          },
+          "7": {
+            "x": 784.0,
+            "w": 10.0,
+            "h": 18.0,
+            "y": 990.0,
+            "char": 55.0,
+            "shift": 12.0,
+            "yoffset": 0.0,
+            "offset": 1.0
+          },
+          "8": {
+            "x": 761.0,
+            "w": 11.0,
+            "h": 18.0,
+            "y": 990.0,
+            "char": 56.0,
+            "shift": 15.0,
+            "yoffset": 0.0,
+            "offset": 2.0
+          },
+          "5": {
+            "x": 853.0,
+            "w": 10.0,
+            "h": 18.0,
+            "y": 990.0,
+            "char": 53.0,
+            "shift": 13.0,
+            "yoffset": 0.0,
+            "offset": 2.0
+          },
+          "1": {
+            "x": 968.0,
+            "w": 5.0,
+            "h": 18.0,
+            "y": 990.0,
+            "char": 49.0,
+            "shift": 8.0,
+            "yoffset": 0.0,
+            "offset": 1.0
+          }
+        },
+        "width": 666666.020191366,
+        "sep": 27.333334161180165,
+        "angle": 0.0
+      },
+      "control": {
+        "target": -1.0,
+        "animScale": 1.0,
+        "scale": 1.0,
+        "label_is_string": false,
+        "role": "font_munro_32px",
+        "bounds": [
+          587.0,
+          965.5,
+          689.0,
+          1018.5
+        ],
+        "font_size": 22.923110961914062,
+        "target_scale": [
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "label": 581167.0,
+        "gui": [
+          1920.0,
+          1080.0
+        ],
+        "offset": {
+          "x": 0.0,
+          "linebreak_height": 41.0,
+          "y": 6.0
+        },
+        "application_area": [
+          0.0,
+          0.0,
+          1280.0,
+          720.0
+        ],
+        "world_matrix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hAlign": "right",
+        "view_matrix": [
+          0.6666666865348816,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6666666865348816,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -640.0,
+          -360.0,
+          16000.0,
+          1.0
+        ],
+        "vAlign": "middle",
+        "projection_matrix": [
+          0.0015625000232830644,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0027777778450399637,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.1250976462615654e-05,
+          0.0,
+          0.0,
+          0.0,
+          -3.1250976462615654e-05,
+          1.0
+        ],
+        "identifier": "__uiClassRoot[1] -> uiClassSprite[0] -> uiClassBox[3] -> class_ui_text",
+        "slot": 4.0,
+        "font": "mods/BetterFonts/fonts/sc.ttf"
+      }
+    },
+    "restoration": {
+      "started_utc": "2026-12-06T17:29:05.755762+00:00",
+      "probe": "inventory-currency",
+      "language": "chinese_simplified",
+      "state": "passed",
+      "player_files": 22,
+      "runtime_sha256": "cbb587ca656918c50c9219f2987e1f6e8efe719fa107d3e8b69e3705984cfc04",
+      "player_restored_sha256": true,
+      "finished_utc": "2026-12-06T17:29:35.455123+00:00",
+      "runner_exit_code": 0
+    },
+    "pixels": {
+      "digits": [
+        {
+          "character": "5",
+          "bbox": [
+            357,
+            653,
+            367,
+            668
+          ]
+        },
+        {
+          "character": "8",
+          "bbox": [
+            370,
+            654,
+            381,
+            669
+          ]
+        },
+        {
+          "character": "1",
+          "bbox": [
+            384,
+            654,
+            389,
+            669
+          ]
+        },
+        {
+          "character": "1",
+          "bbox": [
+            392,
+            654,
+            397,
+            669
+          ]
+        },
+        {
+          "character": "6",
+          "bbox": [
+            401,
+            654,
+            412,
+            669
+          ]
+        },
+        {
+          "character": "7",
+          "bbox": [
+            414,
+            653,
+            424,
+            668
+          ]
+        }
+      ],
+      "bottom_spread": 1,
+      "image_sha256": "2bc9686ce3c80a40ae202137ccb11581a19fe2c36a6e0abb9d8f0d3b824f482e"
+    },
+    "image": "research/.cache/inventory-path-2026-12-07/actual-before-2/bf-bitmap-inventory-720.png",
+    "image_sha256": "2bc9686ce3c80a40ae202137ccb11581a19fe2c36a6e0abb9d8f0d3b824f482e",
+    "bottom_controls": []
+  },
+  "after": {
+    "source": "actual inventory_player.ui",
+    "room": "r_hub",
+    "saved_slot": 1.0,
+    "inventory_open_return": true,
+    "sample": {
+      "frame": 55.0,
+      "native": {
+        "valign": 0.0,
+        "size": 15.282074928283691,
+        "shader": -1.0,
+        "x": 638.0,
+        "xscale": 1.4999999545693825,
+        "y": 975.0,
+        "yscale": 1.4999999545693825,
+        "text": 581167.0,
+        "font": "mods/BetterFonts/fonts/sc.ttf",
+        "filter": 0.0,
+        "glyphs": {
+          "6": {
+            "yoffset": 0.0,
+            "x": 807.0,
+            "w": 11.0,
+            "y": 990.0,
+            "h": 18.0,
+            "char": 54.0,
+            "shift": 14.0,
+            "offset": 2.0
+          },
+          "7": {
+            "yoffset": 0.0,
+            "x": 784.0,
+            "w": 10.0,
+            "y": 990.0,
+            "h": 18.0,
+            "char": 55.0,
+            "shift": 12.0,
+            "offset": 1.0
+          },
+          "8": {
+            "yoffset": 0.0,
+            "x": 761.0,
+            "w": 11.0,
+            "y": 990.0,
+            "h": 18.0,
+            "char": 56.0,
+            "shift": 15.0,
+            "offset": 2.0
+          },
+          "5": {
+            "yoffset": 0.0,
+            "x": 853.0,
+            "w": 10.0,
+            "y": 990.0,
+            "h": 18.0,
+            "char": 53.0,
+            "shift": 13.0,
+            "offset": 2.0
+          },
+          "1": {
+            "yoffset": 0.0,
+            "x": 968.0,
+            "w": 5.0,
+            "y": 990.0,
+            "h": 18.0,
+            "char": 49.0,
+            "shift": 8.0,
+            "offset": 1.0
+          }
+        },
+        "width": 666666.020191366,
+        "sep": 27.333334161180165,
+        "angle": 0.0
+      },
+      "control": {
+        "target": -1.0,
+        "animScale": 1.0,
+        "scale": 1.0,
+        "label_is_string": false,
+        "label": 581167.0,
+        "role": "font_munro_32px",
+        "bounds": [
+          587.0,
+          965.5,
+          689.0,
+          1018.5
+        ],
+        "offset": {
+          "x": 0.0,
+          "linebreak_height": 41.0,
+          "y": 6.0
+        },
+        "font_size": 22.923110961914062,
+        "hAlign": "right",
+        "target_scale": [
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "vAlign": "middle",
+        "gui": [
+          1920.0,
+          1080.0
+        ],
+        "application_area": [
+          0.0,
+          0.0,
+          1280.0,
+          720.0
+        ],
+        "world_matrix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "view_matrix": [
+          0.6666666865348816,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6666666865348816,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -640.0,
+          -360.0,
+          16000.0,
+          1.0
+        ],
+        "identifier": "__uiClassRoot[1] -> uiClassSprite[0] -> uiClassBox[3] -> class_ui_text",
+        "projection_matrix": [
+          0.0015625000232830644,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0027777778450399637,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.1250976462615654e-05,
+          0.0,
+          0.0,
+          0.0,
+          -3.1250976462615654e-05,
+          1.0
+        ],
+        "slot": 4.0,
+        "font": "mods/BetterFonts/fonts/sc.ttf"
+      }
+    },
+    "restoration": {
+      "started_utc": "2026-12-06T17:31:01.740593+00:00",
+      "probe": "inventory-currency",
+      "language": "chinese_simplified",
+      "state": "passed",
+      "player_files": 22,
+      "runtime_sha256": "f8ace8b4abafb21da3db26ca9826401c0ee0333c1ea24297c2177cd18041ba38",
+      "player_restored_sha256": true,
+      "finished_utc": "2026-12-06T17:31:31.522414+00:00",
+      "runner_exit_code": 0
+    },
+    "pixels": {
+      "digits": [
+        {
+          "character": "5",
+          "bbox": [
+            357,
+            653,
+            367,
+            668
+          ]
+        },
+        {
+          "character": "8",
+          "bbox": [
+            370,
+            653,
+            381,
+            668
+          ]
+        },
+        {
+          "character": "1",
+          "bbox": [
+            384,
+            653,
+            389,
+            668
+          ]
+        },
+        {
+          "character": "1",
+          "bbox": [
+            392,
+            653,
+            397,
+            668
+          ]
+        },
+        {
+          "character": "6",
+          "bbox": [
+            401,
+            653,
+            412,
+            668
+          ]
+        },
+        {
+          "character": "7",
+          "bbox": [
+            414,
+            653,
+            424,
+            668
+          ]
+        }
+      ],
+      "bottom_spread": 0,
+      "image_sha256": "04fd113a0d51c1261b7bf35a4354193aa70ae344ed42759526f87d02eca74c7a"
+    },
+    "image": "research/.cache/inventory-path-2026-12-07/actual-point-fix/bf-bitmap-inventory-720.png",
+    "image_sha256": "04fd113a0d51c1261b7bf35a4354193aa70ae344ed42759526f87d02eca74c7a",
+    "bottom_controls": [
+      {
+        "size": [
+          161.0,
+          53.0
+        ],
+        "type": "class_ui_text",
+        "identifier": "__uiClassRoot[1] -> uiClassSprite[0] -> uiClassBox[2] -> class_ui_text",
+        "bounds": [
+          95.5,
+          965.5,
+          256.5,
+          1018.5
+        ]
+      },
+      {
+        "size": [
+          102.0,
+          53.0
+        ],
+        "type": "class_ui_text",
+        "identifier": "__uiClassRoot[1] -> uiClassSprite[0] -> uiClassBox[3] -> class_ui_text",
+        "bounds": [
+          587.0,
+          965.5,
+          689.0,
+          1018.5
+        ]
+      },
+      {
+        "size": [
+          20.0,
+          32.0
+        ],
+        "type": "uiClassSprite",
+        "identifier": "__uiClassRoot[1] -> uiClassSprite[0] -> uiClassBox[4] -> uiClassSprite",
+        "sprite": 2553.0,
+        "bounds": [
+          642.0,
+          976.0,
+          662.0,
+          1008.0
+        ]
+      }
+    ]
+  },
+  "figure": {
+    "file": "research/.cache/specimens/inventory-currency-actual-2026-12-07.png",
+    "sha256": "0812904a4d62b3aa253041fad9b22d7e289675dd9a4ba32f22f52b15ddbe3bf1"
+  },
+  "limits": [
+    "The capture uses an isolated copy with focus forced true and cloud saves disabled.",
+    "Slot 1 is loaded; player files are backed up and restored, not edited in place permanently.",
+    "No unrelated page or platform acceptance; live installation is unchanged."
+  ],
+  "same_font_atlas_origin_control": {
+    "font_rebuilt": false,
+    "source": "The exact font handle captured from the actual inventory native draw.",
+    "samples": [
+      {
+        "phase_y": 0.0,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              7,
+              16,
+              22
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              7,
+              30,
+              22
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              7,
+              38,
+              22
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              7,
+              46,
+              22
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              7,
+              61,
+              22
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              7,
+              73,
+              22
+            ]
+          }
+        ],
+        "bottom_spread": 0,
+        "image_sha256": "9b3d63842094e158de7c1ac79d20f3e12bca10627c11e06e27fd0ea53f594b78"
+      },
+      {
+        "phase_y": 0.25,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              31,
+              16,
+              46
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              31,
+              30,
+              46
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              31,
+              38,
+              46
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              31,
+              46,
+              46
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              31,
+              61,
+              46
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              31,
+              73,
+              46
+            ]
+          }
+        ],
+        "bottom_spread": 0,
+        "image_sha256": "9b3d63842094e158de7c1ac79d20f3e12bca10627c11e06e27fd0ea53f594b78"
+      },
+      {
+        "phase_y": 0.5,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              55,
+              16,
+              70
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              56,
+              30,
+              71
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              56,
+              38,
+              71
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              56,
+              46,
+              71
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              56,
+              61,
+              71
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              55,
+              73,
+              70
+            ]
+          }
+        ],
+        "bottom_spread": 1,
+        "image_sha256": "9b3d63842094e158de7c1ac79d20f3e12bca10627c11e06e27fd0ea53f594b78"
+      },
+      {
+        "phase_y": 0.75,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              80,
+              16,
+              95
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              80,
+              30,
+              95
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              80,
+              38,
+              95
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              80,
+              46,
+              95
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              80,
+              61,
+              95
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              80,
+              73,
+              95
+            ]
+          }
+        ],
+        "bottom_spread": 0,
+        "image_sha256": "9b3d63842094e158de7c1ac79d20f3e12bca10627c11e06e27fd0ea53f594b78"
+      }
+    ]
+  },
+  "native_middle_alignment_sep_control": {
+    "valign": 1,
+    "samples": [
+      {
+        "sep": 27,
+        "matches_sep_27_pixels": true,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              7,
+              16,
+              22
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              8,
+              30,
+              23
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              8,
+              38,
+              23
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              8,
+              46,
+              23
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              8,
+              61,
+              23
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              7,
+              73,
+              22
+            ]
+          }
+        ],
+        "bottom_spread": 1,
+        "image_sha256": "17f9749002a7db749238573b6a9f9393227a5860d8aa6e8f3cb9bb3d1610a012"
+      },
+      {
+        "sep": 27.333333333333332,
+        "matches_sep_27_pixels": true,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              31,
+              16,
+              46
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              32,
+              30,
+              47
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              32,
+              38,
+              47
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              32,
+              46,
+              47
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              32,
+              61,
+              47
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              31,
+              73,
+              46
+            ]
+          }
+        ],
+        "bottom_spread": 1,
+        "image_sha256": "17f9749002a7db749238573b6a9f9393227a5860d8aa6e8f3cb9bb3d1610a012"
+      },
+      {
+        "sep": 27.666666666666668,
+        "matches_sep_27_pixels": true,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              55,
+              16,
+              70
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              56,
+              30,
+              71
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              56,
+              38,
+              71
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              56,
+              46,
+              71
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              56,
+              61,
+              71
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              55,
+              73,
+              70
+            ]
+          }
+        ],
+        "bottom_spread": 1,
+        "image_sha256": "17f9749002a7db749238573b6a9f9393227a5860d8aa6e8f3cb9bb3d1610a012"
+      },
+      {
+        "sep": 28,
+        "matches_sep_27_pixels": false,
+        "digits": [
+          {
+            "character": "5",
+            "bbox": [
+              6,
+              79,
+              16,
+              94
+            ]
+          },
+          {
+            "character": "8",
+            "bbox": [
+              19,
+              79,
+              30,
+              94
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              33,
+              79,
+              38,
+              94
+            ]
+          },
+          {
+            "character": "1",
+            "bbox": [
+              41,
+              79,
+              46,
+              94
+            ]
+          },
+          {
+            "character": "6",
+            "bbox": [
+              50,
+              79,
+              61,
+              94
+            ]
+          },
+          {
+            "character": "7",
+            "bbox": [
+              63,
+              79,
+              73,
+              94
+            ]
+          }
+        ],
+        "bottom_spread": 0,
+        "image_sha256": "17f9749002a7db749238573b6a9f9393227a5860d8aa6e8f3cb9bb3d1610a012"
+      }
+    ],
+    "observation": "For these tested positive sep values, 27, 27+1/3 and 27+2/3 produce identical native centered pixels, while 28 changes the centered result.",
+    "inference": "The current runner uses the integer sep value for native vertical alignment. This is scoped to the measured values and runner, not a universal API contract."
+  },
+  "actual_path": {
+    "entry": "player_action_open_inventory -> inventory_player.ui -> inventory_exec_shared.ui -> class_ui_text Draw callback -> bf_draw_text_ext -> bf_draw_text_ext_transformed_color -> native draw_text_ext_transformed_color",
+    "draw_anchor_y": 992,
+    "language_offset_y": 6,
+    "logical_sep": 41,
+    "reference_line_height": 53,
+    "ext_last_cell_compensation": -6.0,
+    "native_y": 996.0000008177511,
+    "native_sep": 27.333334161180165,
+    "effective_output_glyph_scale": 0.9999999697129216,
+    "predicted_native_top_with_integer_sep": 650.5000009540429,
+    "after_native_y": 975.0,
+    "after_valign": 0.0,
+    "after_projected_top": 650.0,
+    "glyph_yoffsets": {
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "5": 0.0,
+      "1": 0.0
+    },
+    "glyph_cell_heights": {
+      "6": 18.0,
+      "7": 18.0,
+      "8": 18.0,
+      "5": 18.0,
+      "1": 18.0
+    }
+  },
+  "installed_data": {
+    "sha256": "f5334586bc0bea4b2f8fb15d9dc71c3f595ecdd191f0c3dbc77bd2b4c17aec46",
+    "runtime_file_sha256": "cbb587ca656918c50c9219f2987e1f6e8efe719fa107d3e8b69e3705984cfc04",
+    "read_only_decompiled_function": "research/.cache/inventory-path-2026-12-07/installed/gml_GlobalScript_better_fonts.gml",
+    "observation": "Installed serialized bf_draw_text_ext_transformed_color still directly submits centered native y; it does not contain the current top-origin snapping code."
+  },
+  "tests": {
+    "python_regressions": 86,
+    "actual_inventory_before_after": true,
+    "same_cached_font_origin_control": true,
+    "native_sep_alignment_control": true
+  }
+}

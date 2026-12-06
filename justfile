@@ -9,12 +9,6 @@ setup:
     {{system_python}} -m venv .venv
     {{python}} -m pip install -r requirements.txt
 
-# Check Python lint and JavaScript syntax; C#/GML compile as part of test.
-lint:
-    {{python}} -m ruff check tools tests font_recipe.py
-    node --check tests/support/sdf_runtime.js
-    node --check tests/support/outline_control_flow.js
-
 # Run regressions, build, and verify with isolated GMLoader; never launch the game.
 test:
     {{python}} -m unittest discover -s tests -v

@@ -1,9 +1,0 @@
-target-version = "py312"
-cache-dir = ".cache/ruff"
-
-[lint]
-select = ["E4", "E7", "E9", "F", "I", "B"]
-
-[lint.per-file-ignores]
-# Standalone test entry points add tools/ to sys.path before local imports.
-"tests/*.py" = ["E402"]

@@ -30,10 +30,10 @@ from research_paths import EVIDENCE
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-import fonts  # noqa: E402
-from font_metrics import load_font_metrics  # noqa: E402
-from game_paths import game_directory  # noqa: E402
-from generate_font_config import calculate_profile  # noqa: E402
+import fonts
+from font_metrics import load_font_metrics
+from game_paths import game_directory
+from generate_font_config import calculate_profile
 
 CANDIDATES = [
     ("Noto Sans SC", 400, "cjk", "中文结构对照"),

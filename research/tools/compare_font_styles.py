@@ -2,9 +2,9 @@
 
 Requires research/requirements.txt and the locally installed game. Run at repo root:
 research/.venv/Scripts/python.exe research/tools/compare_font_styles.py
-Use --font-list research/font-candidates/squared-sans.json --output-dir
-.cache/font-style-study/squared --rows-per-sheet 5 for the squared sans study.
-Downloads and specimen PNGs stay in .cache/font-style-study/. The JSON report
+Use --font-list research/font-candidates/titillium-like-latin.json --output-dir
+research/.cache/font-style-study/titillium-like for an explicit Latin comparison.
+Downloads and specimen PNGs stay in research/.cache/font-style-study/. The JSON report
 records font/CSV hashes, cmap coverage and production six-slot calculations.
 Shape sheets normalize visible face/cap heights; small-text and paired sheets
 use equal em sizes. None simulate GameMaker rendering or produce merged fonts.
@@ -12,38 +12,37 @@ use equal em sizes. None simulate GameMaker rendering or produce merged fonts.
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
+from font_specimens import label_path
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
+from research_paths import EVIDENCE
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-import fonts
-from font_metrics import load_font_metrics
-from game_paths import game_directory
-from generate_font_config import calculate_profile
+import fonts  # noqa: E402
+from font_metrics import load_font_metrics  # noqa: E402
+from game_paths import game_directory  # noqa: E402
+from generate_font_config import calculate_profile  # noqa: E402
 
 CANDIDATES = [
-    ("Noto Sans SC", 400, "cjk", "旧方案 / 阅读基准"),
-    ("LXGW Marker Gothic", 400, "cjk", "霞鹜漫黑 / 马克笔、手绘、略不规则"),
-    ("ZCOOL QingKe HuangYou", 400, "cjk", "站酷庆科黄油体 / 窄身、圆角、切口"),
-    ("Inter", 400, "lgc", "旧方案 / 阅读基准"),
-    ("Chakra Petch", 500, "lgc", "方形骨架、切角 / 工业仪表方向"),
-    ("Barlow Semi Condensed", 500, "lgc", "略圆、低对比 / 标识牌方向"),
-    ("Rajdhani", 500, "lgc", "窄身、方形 / 更紧凑的仪表方向"),
-    ("Tektur", 400, "lgc", "八角轮廓 / 更强的科幻方向"),
+    ("Noto Sans SC", 400, "cjk", "中文结构对照"),
+    ("Titillium Web", 400, "lgc", "西文字母结构参照"),
+    ("Saira", 400, "lgc", "当前西文 / 方化字母与统一曲线超调"),
+    ("Cairo", 400, "lgc", "Titillium 衍生对照"),
+    ("Exo 2", 400, "lgc", "方化字母对照"),
+    ("Maven Pro", 400, "lgc", "方化曲线对照"),
 ]
-
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -119,7 +118,7 @@ def acquire(candidate: tuple, resource: dict | None = None) -> tuple:
         url = f'https://raw.githubusercontent.com/google/fonts/{revision}/{source["path"]}'
         data = fonts._request(url)
         if sha(data) != source["sha256"]:
-            raise ValueError("Pinned upstream also failed SHA-256 verification")
+            raise ValueError("Pinned upstream also failed SHA-256 verification") from error
         path = fonts.CACHE / "upstream" / f'{source["sha256"]}.ttf'
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(fonts._static_ttf(data, weight))
@@ -130,7 +129,7 @@ def acquire(candidate: tuple, resource: dict | None = None) -> tuple:
 
 def specimen(rows: list[dict], output: Path, label_font: Path, script: str,
              mode: str = "shape") -> None:
-    scale, width = 4, 1400
+    scale, width = 1, 1400
     row_height = {"shape": 228, "small-text": 252, "multilingual": 312}[mode]
     image = Image.new("RGB", (width * scale, (120 + row_height * len(rows)) * scale), "#1c211d")
     draw = ImageDraw.Draw(image)
@@ -184,19 +183,19 @@ def specimen(rows: list[dict], output: Path, label_font: Path, script: str,
             ]
         offsets = ((54, 104, 148, 188, 230, 272) if mode == "multilingual" else
                    (54, 110, 154, 196) if mode == "small-text" else (52, 114, 164))
-        for offset, (height, value) in zip(offsets, samples):
+        for offset, (height, value) in zip(offsets, samples, strict=True):
             text(42, y + offset, value, path, height / unit, "#e4e3d4")
-    image.resize((width, image.height // scale), Image.Resampling.LANCZOS).save(output)
+    image.save(output)
 
 
 def paired_specimen(rows: list[dict], cjk_font: Path, label_font: Path, output: Path) -> None:
     """Draw separate fonts on a common em/baseline; do not create a merged font."""
-    scale, width, row_height = 4, 1400, 264
+    scale, width, row_height = 1, 1400, 264
     canvas = Image.new("RGB", (width * scale, (140 + row_height * len(rows)) * scale), "#1c211d")
     draw = ImageDraw.Draw(canvas)
     label = ImageFont.truetype(str(label_font), 18 * scale, layout_engine=ImageFont.Layout.BASIC)
     heading = ImageFont.truetype(str(label_font), 26 * scale, layout_engine=ImageFont.Layout.BASIC)
-    draw.text((32 * scale, 22 * scale), "狮尾圆体 + 方化西文 / 混排比较", font=heading, fill="#d2c494", anchor="lt")
+    draw.text((32 * scale, 22 * scale), "地区圆体 + 方化西文 / 混排比较", font=heading, fill="#d2c494", anchor="lt")
     draw.text((32 * scale, 67 * scale), "相同 em、同基线；未做缩放和粗细校准；分字体绘制，尚非合并字体。", font=label, fill="#a5aa9c", anchor="lt")
 
     def mixed(value: str, latin_path: Path, size: int, baseline: int) -> None:
@@ -224,13 +223,13 @@ def paired_specimen(rows: list[dict], cjk_font: Path, label_font: Path, output: 
         mixed("地堡商人 Bunker trader  |  武器改装 Weapon modding", path, 18, y + 145)
         mixed("急救包 Medkit ×3  ·  耐久 Durability 75/100  ·  7.62×39 mm", path, 14, y + 190)
         mixed("弹药不足 Ammo is running low. 天黑之前返回地堡 Return before nightfall.", path, 12, y + 231)
-    canvas.resize((width, canvas.height // scale), Image.Resampling.LANCZOS).save(output)
+    canvas.save(output)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-dir")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / ".cache/font-style-study")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "research/.cache/font-style-study")
     parser.add_argument("--font-list", type=Path, help="JSON candidate list; optional pinned external resources")
     parser.add_argument("--rows-per-sheet", type=int, default=0, help="split large specimen sheets; 0 keeps one sheet")
     parser.add_argument("--specimen-mode", choices=("shape", "small-text", "multilingual"), default="shape")
@@ -247,6 +246,8 @@ def main() -> None:
         parser.error("--rows-per-sheet must be nonnegative")
     game = game_directory(args.game_dir)
     output = args.output_dir.resolve()
+    if output.is_relative_to(EVIDENCE):
+        parser.error("Use research/.cache for image output; research/evidence is data-only")
     output.mkdir(parents=True, exist_ok=True)
     fonts.CACHE = output / "fonts"
     # Reuse verified production caches for the two controls; all new downloads
@@ -265,7 +266,7 @@ def main() -> None:
     sources.sort(key=lambda item: [c[0] for c in candidates].index(item[0]))
     languages = json.loads((game / "ZS_vanilla/gamedata/languages.json").read_text(encoding="utf-8-sig"))["data"]["languages"]
     report = {
-        "method": "Fontsource verified full TTF or explicitly pinned external research input; fontTools cmap vs non-whitespace CSV Text field; unchanged production calculate_profile; Pillow BASIC layout with 4x rasterization and LANCZOS downsampling.",
+        "method": "Fontsource verified full TTF or explicitly pinned external research input; fontTools cmap vs non-whitespace CSV Text field; production calculate_profile; native-resolution Pillow BASIC layout, no supersampling.",
         "limits": "Offline only; no GameMaker loading, in-game visual acceptance, translation-mod coverage, glyph fallback or GSUB/GPOS behavior verified. Missing symbols are reported separately from CJK ideographs.",
         "fonts": [],
         "specimen_mode": args.specimen_mode,
@@ -298,11 +299,13 @@ def main() -> None:
             "missing_cjk_ideographs": [c for c in missing if 0x3400 <= ord(c) <= 0x9FFF or 0x20000 <= ord(c) <= 0x323AF],
             "script_coverage": cjk_coverage(set(cmap)),
             "metrics": metrics,
-            "profile": calculate_profile(game, languages["english"], path, language, str(path.relative_to(ROOT)), script),
+            "profile": calculate_profile(game, languages["english"], path, str(path.relative_to(ROOT)), script),
         }
         report["fonts"].append(row)
         print(f"{family}: six-slot calculation OK; missing {len(missing)}: {missing[:12]}", flush=True)
-    label = next(ROOT / r["path"] for r in report["fonts"] if r["family"] == "Noto Sans SC")
+    label = next((ROOT / r["path"] for r in report["fonts"] if r["family"] == "Noto Sans SC"), None)
+    if label is None:
+        label = label_path()
     for script in ("cjk", "lgc"):
         rows = [r for r in report["fonts"] if r["script"] == script and r["family"] not in args.exclude_specimen]
         if not rows:

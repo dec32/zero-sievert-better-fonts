@@ -18,6 +18,7 @@ const ctx = {
     dsin: x => Math.sin(x * Math.PI / 180), dcos: x => Math.cos(x * Math.PI / 180),
     variable_global_exists: k => Object.hasOwn(ctx.global, k),
     variable_struct_get: (s, key) => s[key],
+    variable_struct_exists: (s, key) => Object.hasOwn(s, key),
     font_exists: f => fonts.has(f),
     font_get_size: f => fonts.get(f).args[1],
     application_surface: 500, view_camera: [0], ev_draw: 8, event_type: 8, event_number: 64,
@@ -88,15 +89,18 @@ function check(name, fn) {
     try { fn(); checks++; } catch (e) { e.message = name + ': ' + e.message; throw e; }
 }
 for (const [language, expected] of [
-    ['chinese_simplified', 'sc_cjk'], ['japanese', 'jp_cjk'],
-    ['chinese_traditional', 'tc_cjk'], ['korean', 'tc_cjk'],
-    ['english', 'tc_lgc'], ['russian', 'tc_lgc'], ['french', 'tc_lgc'],
-    ['chinese_simplified_modded', 'tc_lgc'], ['mod_japanese', 'tc_lgc'],
-    ['unknown', 'tc_lgc'],
+    ['chinese_simplified', 'chinese_simplified'], ['japanese', 'japanese'],
+    ['chinese_traditional', 'chinese_traditional'], ['korean', 'korean'],
+    ['english', 'default'], ['russian', 'default'], ['french', 'default'],
+    ['chinese_simplified_modded', 'default'], ['mod_japanese', 'default'],
+    ['unknown', 'default'],
 ]) {
     check('fixed language routing ' + language, () => {
-        ctx.global.better_fonts_profiles = Object.fromEntries(
-            ['sc_cjk', 'jp_cjk', 'tc_cjk', 'tc_lgc'].map(id => [id, { id }]));
+        ctx.bf_initialize({
+            languages: Object.fromEntries(['chinese_simplified', 'japanese', 'chinese_traditional', 'korean']
+                .map(id => [id, { id }])),
+            default: { id: 'default' },
+        });
         assert.equal(ctx.bf_profile_for(language).id, expected);
         assert.equal(ctx.bf_profile_for(''), undefined);
     });

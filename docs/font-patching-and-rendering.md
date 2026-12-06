@@ -5,7 +5,7 @@
 ## 构建与加载
 
 ```text
-font_recipe.py + 固定语言策略 + 下载/合并三地区字体 + 本机原版语言/字体度量
+font_recipe.py + 固定语言策略 + 准备小杉谱系地区字体与 Gowun / Saira + 本机原版语言/字体度量
   → tools/build.py 计算配置、原样复制 CSX/GML、编译 HLSL、打包资源与安装说明，并生成 ZIP
   → dist/better-fonts/mods/csx/post/better_fonts.csx
   → dist/better-fonts/mods/BetterFonts/{runtime.gml,font-config.json,outline.bin,fonts/}
@@ -44,7 +44,7 @@ AI 根中包含调试文字，因此字体接入会重新编译同一根中的�
 
 ## 运行时行为
 
-构建按固定语言策略生成四组地区/度量结果，见[字体来源与生成配置](font-configuration.md)。CSX 读取生成 JSON 的 `profiles`，追加 `bf_initialize(json_parse(...))` 调用，GML 主体保持合法且与源码一致。运行时对简中、日文、繁中、韩文的精确 ID 做固定判断，其余非空 ID 使用 tc/lgc；没有正则状态机、冲突处理或翻译 mod 别名推断。
+构建按固定语言策略生成四项语言配置和一项默认配置，见[字体来源与生成配置](font-configuration.md)。CSX 读取含 `languages` 与 `default` 的完整 JSON，追加 `bf_initialize(json_parse(...))` 调用，GML 主体保持合法且与源码一致。运行时以真实游戏语言 ID 查找 `languages`，未列出的非空 ID 使用 `default`；没有正则状态机、冲突处理或翻译 mod 别名推断。
 
 两个语言构建入口扫描已注册条目并应用对应的字体路径、字号和偏移，保留 CSV、ID 和显示名。参数统一以原版 `english` 的 Silver 与布局为基准，字段变化时使语言构建缓存失效；字体创建、删除仍由原版构建器管理。
 
@@ -82,7 +82,7 @@ AI 根中包含调试文字，因此字体接入会重新编译同一根中的�
 
 `bf_texfilter` 为字形与 UI surface 提供同一采样规则：无旋转且源纹素到目标像素为 1:1 时使用点采样，保留原生 AA 灰阶；缩放、非等比变换、旋转或相机相关绘制继续使用线性过滤。判定允许 `font_get_size` 的浮点舍入，不把真正的缩放当成 1:1。绘制结束后恢复调用者设置。surface 的 1:1 合成还把栅格原点对齐目标像素，避免半纹素 tie 舍入导致重复/遗漏像素；布局、滚动值和命中区域保持逻辑坐标。实现与中英文对照见 [统一采样验证](../research/evidence/consistent-text-sampling-2026-12-05.json)。
 
-理想小数字号的中英六档请求、实际字号、surface/SDF 检查及菜单复测见 [理想字号验证](../research/evidence/ideal-font-sizes-2026-12-05.json)。原生字号初版的 720p/1080p 对照、六档布局/surface/SDF 检查及真实菜单计时见 [原生正文证据](../research/evidence/native-bitmap-rendering-2026-12-05.json)。[中文](../research/evidence/native-bitmap-chinese-1080-2026-12-05.png)与[英文](../research/evidence/native-bitmap-english-1080-2026-12-05.png)对照图右列是原生字号初版样张，左/中列为旧四倍字形的最近邻/线性缩小。先前多点采样和分级 surface 实验仅证明“大字号缩小”的采样问题可以改善，不再作为生产前提。纯 GML 分级减半仍是可行备选，计算与限制保留在 [研究证据](../research/evidence/gml-native-downsampling-2026-12-05.json)；当前正文不需要这个中间画布架构。
+理想小数字号的中英六档请求、实际字号、surface/SDF 检查及菜单复测见 [理想字号验证](../research/evidence/ideal-font-sizes-2026-12-05.json)。原生字号初版的 720p/1080p 对照、六档布局/surface/SDF 检查及真实菜单计时见 [原生正文证据](../research/evidence/native-bitmap-rendering-2026-12-05.json)。先前多点采样和分级 surface 实验仅证明“大字号缩小”的采样问题可以改善，不再作为生产前提。纯 GML 分级减半仍是可行备选，计算与限制保留在 [研究证据](../research/evidence/gml-native-downsampling-2026-12-05.json)；当前正文不需要这个中间画布架构。
 
 ### 滚动框的透明合成
 

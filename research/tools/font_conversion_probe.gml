@@ -4,12 +4,13 @@ function bf_conversion_measure(_path, _size) {
     var _font = font_add(_path, _size, false, false, 32, 9467);
     if (_font < 0) throw "Candidate/control font_add failed: " + _path;
     draw_set_font(_font);
-    draw_text(-10000, -10000, "Hxg0水Á");
+    draw_text(-10000, -10000, "Hxg02水Á");
     var _info = font_get_info(_font);
     var _result = {path: _path, requested: _size, actual: font_get_size(_font),
         height: string_height("H"), height2: string_height("H\nH"),
         width: string_width("Hello Hunters! 0123456789"),
-        H: _info.glyphs.H, x: _info.glyphs.x, g: _info.glyphs.g,
+        H: _info.glyphs.H, flat_digit_2: variable_struct_get(_info.glyphs, "2"),
+        x: _info.glyphs.x, g: _info.glyphs.g,
         water: variable_struct_get(_info.glyphs, "水"),
         accented_A: variable_struct_get(_info.glyphs, "Á")};
     draw_set_font(_old);

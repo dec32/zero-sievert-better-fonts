@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-06",
+  "recipe_sha256": "21e7497d4ca5a973b3298b78cbf4d6b8aa27b9b22f7ef696f5ca3393173c7096",
+  "fonts": {
+    "sc": {
+      "file": "sc.ttf",
+      "internal_names": {
+        "1": "sc",
+        "4": "sc",
+        "6": "sc",
+        "16": "sc"
+      },
+      "sha256": "6faa6c39ed6ea2e9d8996fc793d1d5ab31f478cbdb7dfcb7c88f2c0b9b4d50cf",
+      "all_non_name_tables_unchanged": true,
+      "head_unchanged_except_checksum": true,
+      "previous_sha256": "e5ad0b1e36bce60dce236a542bb3632dfb40e23c83f260a3a666436c050ef609"
+    },
+    "tc": {
+      "file": "tc.ttf",
+      "internal_names": {
+        "1": "tc",
+        "4": "tc",
+        "6": "tc",
+        "16": "tc"
+      },
+      "sha256": "7a87a5d543c6644dfe7cf267e7e5021589aa694dff132a8ab6b63e9dc348c039",
+      "all_non_name_tables_unchanged": true,
+      "head_unchanged_except_checksum": true,
+      "previous_sha256": "240a52d1f6dc46ed0b9f9e3e4b65683b0a18bea343fdd5fd8280886b2475b700"
+    },
+    "jp": {
+      "file": "jp.ttf",
+      "internal_names": {
+        "1": "jp",
+        "4": "jp",
+        "6": "jp",
+        "16": "jp"
+      },
+      "sha256": "a690aef2c9e6910fceb33468bffdd20863b17f1f89800ee0c5974b099b6e0971",
+      "all_non_name_tables_unchanged": true,
+      "head_unchanged_except_checksum": true,
+      "previous_sha256": "00bae83264cb748c3f462a7230115e6a39757a88f8400e1dbe867e4342ee994d"
+    }
+  },
+  "regressions_passed": 70,
+  "game_launched": false,
+  "profiles_unchanged_except_font_path": true,
+  "installation": {
+    "files_byte_equal_to_package": {
+      "mods/BetterFonts/font-config.json": "ab94b6cf6aea17dac06e7ede9fae83c34f0ab3774b50234b636268344fbe7ebd",
+      "mods/BetterFonts/outline.bin": "74f3e1ba818844d47f90468ff3c764dce453916accce184ae48337ce77da37cc",
+      "mods/BetterFonts/runtime.gml": "76da36fa4b11697dee8830b119f354f220d8c4ab9d14408eb8de142480899a78",
+      "mods/BetterFonts/fonts/jp.ttf": "a690aef2c9e6910fceb33468bffdd20863b17f1f89800ee0c5974b099b6e0971",
+      "mods/BetterFonts/fonts/sc.ttf": "6faa6c39ed6ea2e9d8996fc793d1d5ab31f478cbdb7dfcb7c88f2c0b9b4d50cf",
+      "mods/BetterFonts/fonts/tc.ttf": "7a87a5d543c6644dfe7cf267e7e5021589aa694dff132a8ab6b63e9dc348c039",
+      "mods/csx/post/better_fonts.csx": "f2a6c8732f89ce6462998ef209eb96eb957253dd89d00071fb33388237801bf0"
+    },
+    "gmloader": "passed",
+    "old_managed_font_names_removed": true
+  }
+}

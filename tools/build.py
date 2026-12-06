@@ -14,7 +14,7 @@ from build_fonts import DEFAULT_RECIPE, build_fonts
 from game_paths import game_directory
 from generate_font_config import calculate_profile
 from json_format import format_json
-from languages import PROFILE_VARIANTS
+from languages import CJK_LANGUAGES, font_policy
 from shader import compile_outline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,8 +56,6 @@ def validate(config: dict) -> None:
             raise ValueError("font_vertical values must be finite numbers")
         if layout["line_height"] <= 0:
             raise ValueError("font_vertical line_height must be positive")
-    if not isinstance(config["language_id"], str) or not config["language_id"]:
-        raise ValueError("language_id is required")
     if type(config["antialias"]) is not bool:
         raise ValueError("antialias must be boolean")
     if (type(config["font_ascent"]) not in (int, float)
@@ -68,7 +66,7 @@ def validate(config: dict) -> None:
 def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE) -> Path:
     languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]
-    profiles = {}
+    config = {"languages": {}}
     assets = build_fonts(recipe)
     packaged = {}
     for font_file in assets.values():
@@ -76,14 +74,17 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE) 
         if key in packaged and packaged[key].read_bytes() != font_file.read_bytes():
             raise ValueError(f"Recipe outputs have conflicting filenames: {font_file.name}")
         packaged[key] = font_file
-    for region, script in PROFILE_VARIANTS:
-        key = f"{region}_{script}"
+    for language in (*CJK_LANGUAGES, "default"):
+        region, script = font_policy(language)
         font_file = assets[region]
         relative = f"fonts/{packaged[font_file.name.casefold()].name}"
         profile = calculate_profile(game_dir, languages["english"], font_file,
-                                    key, "mods/BetterFonts/" + relative, script)
+                                    "mods/BetterFonts/" + relative, script)
         validate(profile)
-        profiles[key] = profile
+        if language == "default":
+            config["default"] = profile
+        else:
+            config["languages"][language] = profile
 
     # Prepare a complete package before replacing the previous successful build.
     staging = output.with_name(output.name + ".staging")
@@ -97,7 +98,7 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE) 
         copy(ROOT / "src/runtime.gml", package / "runtime.gml")
         copy(ROOT / "INSTALL.md", staging / "INSTALL.md")
         (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
-        write_text(package / "font-config.json", format_json({"profiles": profiles}))
+        write_text(package / "font-config.json", format_json(config))
         for font_file in packaged.values():
             copy(font_file, package / "fonts" / font_file.name)
         # Keep INSTALL.md beside mods/ for manual installation and managers.

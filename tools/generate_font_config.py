@@ -10,7 +10,7 @@ from pathlib import Path
 
 from game_paths import game_directory
 from json_format import format_json
-from languages import font_policy, profile_key
+from languages import font_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -28,7 +28,7 @@ except ImportError as error:
 
 
 def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
-                      language_id: str, font_path: str, script: str = "cjk") -> dict:
+                      font_path: str, script: str = "cjk") -> dict:
     """Calculate the production layout with the calibrated, fixed policy."""
     reference_path = game_dir / reference_config["font"]
     custom_path = font.resolve()
@@ -63,14 +63,12 @@ def calculate_profile(game_dir: Path, reference_config: dict, font: Path,
         offset["linebreak_height"] = layout.pop("linebreak_height")
 
     return {
-        "language_id": language_id,
         "font": font_path,
         "font_sizes": logical_sizes,
         "font_offset": offsets,
         "font_vertical": vertical,
         "font_ascent": custom_metrics["vertical"]["ascent"] * 96 / 72 / custom_metrics["units_per_em"],
         "antialias": True,
-        "metrics": script,
     }
 
 
@@ -109,7 +107,7 @@ def main() -> None:
         args.font = build_fonts(args.recipe or DEFAULT_RECIPE, regions=(region,))[region]
     font_path = "mods/BetterFonts/fonts/" + args.font.name
     config = calculate_profile(game_dir, languages["english"], args.font,
-                               profile_key(args.language_id), font_path, script)
+                               font_path, script)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(format_json(config), encoding="utf-8")
     print(f"Wrote {args.output}")

@@ -25,20 +25,22 @@ class PackageTests(unittest.TestCase):
             font.write_bytes(b"test font")
             recipe = folder / "candidate.py"
             output = folder / "package"
-            with patch("build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp"), font)) as builder, \
+            with patch("build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp", "kr"), font)) as builder, \
                  patch("build.compile_outline", return_value=b"shader"), \
                  patch("build.calculate_profile", side_effect=lambda _game, _reference, _font,
-                       key, path, script: {"language_id": key, "font": path, "metrics": script}), \
+                       path, script: {"font": path}) as calculator, \
                  patch("build.validate"):
                 build.build(game, output, recipe)
             builder.assert_called_once_with(recipe)
             self.assertEqual(list((output / "mods/BetterFonts/fonts").iterdir()),
                              [output / "mods/BetterFonts/fonts/single.otf"])
-            profiles = json.loads((output / "mods/BetterFonts/font-config.json").read_text())["profiles"]
-            self.assertEqual(len(profiles), 4)
+            config = json.loads((output / "mods/BetterFonts/font-config.json").read_text())
+            profiles = {**config["languages"], "default": config["default"]}
+            self.assertEqual(len(profiles), 5)
             self.assertEqual({row["font"] for row in profiles.values()},
                              {"mods/BetterFonts/fonts/single.otf"})
-            self.assertEqual(profiles["tc_lgc"]["metrics"], "lgc")
+            self.assertEqual([call.args[-1] for call in calculator.call_args_list],
+                             ["cjk", "cjk", "cjk", "cjk", "lgc"])
 
     def test_generated_profile_matches_calibrated_layout(self):
         evidence = json.loads((ROOT / "research/evidence/font-baseline-metrics-2026-12-04.json").read_text())
@@ -47,13 +49,15 @@ class PackageTests(unittest.TestCase):
                                      for y, h in zip([2, 2, 3, 5, 6, 10], [18, 20, 23, 32, 41, 73], strict=True)]}
         with patch("generate_font_config.load_font_metrics",
                    side_effect=[evidence["reference"], evidence["custom"]]):
-            result = calculate_profile(Path("."), reference, Path("font.ttf"), "test", "font.ttf")
+            result = calculate_profile(Path("."), reference, Path("font.ttf"), "font.ttf")
         expected = [8.240937411840427, 9.508773936738955, 11.410528724086747,
                     17.115793086130118, 22.821057448173498, 43.106441846549956]
         for actual, ideal in zip(result["font_sizes"], expected, strict=True):
             self.assertAlmostEqual(actual, ideal, places=12)
         self.assertNotIn("font_raster_sizes", result)
         self.assertNotIn("font_scale", result)
+        self.assertEqual(set(result), {"font", "font_sizes", "font_offset", "font_vertical",
+                                      "font_ascent", "antialias"})
         build.validate(result)
         self.assertEqual([v["baseline_shift"] for v in result["font_vertical"]],
                          [-2, -2, -2, -4, -5, -9])
@@ -67,25 +71,28 @@ class PackageTests(unittest.TestCase):
             language_file = game / "ZS_vanilla/gamedata/languages.json"
             language_file.parent.mkdir(parents=True)
             language_file.write_text(json.dumps({"data": {"languages": {"chinese_simplified": {}, "english": {}}}}))
-            assets = {region: base / f"font-{region}.ttf" for region in ("sc", "tc", "jp")}
+            assets = {region: base / f"font-{region}.ttf" for region in ("sc", "tc", "jp", "kr")}
             for font in assets.values():
                 font.write_bytes(b"test asset")
             output = base / "package"
             with patch("build.build_fonts", return_value=assets) as font_builder, \
                  patch("build.compile_outline", return_value=b"test shader"), \
                  patch("build.calculate_profile", side_effect=lambda _game, _reference, _font,
-                       language_id, font_path, script: {"language_id": language_id, "font": font_path, "metrics": script}), \
+                       font_path, script: {"font": font_path}), \
                  patch("build.validate"):
                 build.build(game, output)
                 font_builder.assert_called_once_with(build.DEFAULT_RECIPE)
                 first_generated = (output / "mods/BetterFonts/font-config.json").read_bytes()
                 generated = json.loads(first_generated)
-                self.assertEqual(set(generated["profiles"]), {"sc_cjk", "jp_cjk", "tc_cjk", "tc_lgc"})
+                self.assertEqual(set(generated), {"languages", "default"})
+                self.assertEqual(set(generated["languages"]), {"chinese_simplified", "chinese_traditional", "japanese", "korean"})
+                rows = [*generated["languages"].values(), generated["default"]]
+                self.assertTrue(all("language_id" not in row for row in rows))
                 expected_fonts = {f"mods/BetterFonts/fonts/font-{region}.ttf"
-                                  for region in ("sc", "tc", "jp")}
-                self.assertEqual({row["font"] for row in generated["profiles"].values()}, expected_fonts)
-                self.assertEqual(len(list((output / "mods/BetterFonts/fonts").rglob("*.ttf"))), 3)
-                self.assertTrue(all("matcher" not in row for row in generated["profiles"].values()))
+                                  for region in ("sc", "tc", "jp", "kr")}
+                self.assertEqual({row["font"] for row in rows}, expected_fonts)
+                self.assertEqual(len(list((output / "mods/BetterFonts/fonts").rglob("*.ttf"))), 4)
+                self.assertTrue(all("matcher" not in row for row in rows))
                 archive = output.with_name(output.name + ".zip")
                 first_archive = archive.read_bytes()
                 with ZipFile(archive) as release:

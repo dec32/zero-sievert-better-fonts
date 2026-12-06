@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from font_metrics import load_font_metrics  # noqa: E402
 from game_paths import game_directory  # noqa: E402
 from generate_font_config import calculate_profile  # noqa: E402
+from research_paths import specimen_path  # noqa: E402
 
 SIZES = [12, 16, 32]
 LATIN = ["AVATAR To WA  ffi fl  Ammo is running low.  0123456789",
@@ -49,7 +50,7 @@ def main() -> None:
                         default=ROOT / ".cache/fonts/recipes/font_recipe")
     parser.add_argument("--game-dir")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / ".cache/font-style-study/merged-swei-titillium/inspection.json")
+                        default=ROOT / "research/.cache/font-inspection/report.json")
     args = parser.parse_args()
     args.font_dir = args.font_dir.resolve()
     args.output = args.output.resolve()
@@ -87,7 +88,7 @@ def main() -> None:
     preview_rows = []
     manifest = args.font_dir / "build.json"
     assets = (json.loads(manifest.read_text(encoding="utf-8"))["fonts"] if manifest.exists() else
-              {region: str(args.font_dir / f"ZSBetterFonts-{region}-Regular.ttf")
+              {region: str(args.font_dir / f"{region}.ttf")
                for region in ("sc", "tc", "jp")})
     for region, asset in assets.items():
         path = Path(asset)
@@ -97,9 +98,7 @@ def main() -> None:
         built = dict(built, requested_region=region, path=str(path))
         if sha(path.read_bytes()) != built["sha256"]:
             raise ValueError(f"Output hash mismatch: {path}")
-        source_paths = [Path(item["cache_path"]) if "cache_path" in item
-                        else ROOT / f'.cache/fonts/sources/{item["sha256"]}.ttf'
-                        for item in built["inputs"]]
+        source_paths = [Path(item["cache_path"]) for item in built["inputs"]]
         for source, item in zip(source_paths, built["inputs"], strict=True):
             if sha(source.read_bytes()) != item["sha256"]:
                 raise ValueError(f"Source hash mismatch: {source}")
@@ -109,7 +108,6 @@ def main() -> None:
                 lang: sorted(c for c in item["characters"] if ord(c) not in cmap)
                 for lang, item in csv_inputs.items()
             }
-            built["known_missing_probe"] = {"巽": ord("巽") not in cmap}
         pairs = []
         owners = ([(source_paths[1], LATIN + CJK, "overlay"), (source_paths[0], LATIN + CJK, "base")]
                   if len(source_paths) == 2 else
@@ -142,21 +140,21 @@ def main() -> None:
                                   "pixels_equal": True})
         built["raster_pairs"] = pairs
         profile = calculate_profile(game, languages["english"], path,
-                                    f"standalone_{region}", str(path), "cjk")
+                                    str(path), "cjk")
         built["six_slot_font_sizes"] = profile["font_sizes"]
         report["fonts"].append(built)
-        preview_rows.append({"family": f"ZS Better Fonts {region}", "weight": 400,
+        preview_rows.append({"family": region, "weight": 400,
                              "note": f"实际成品 {region} / {path.name}",
                              "path": str(path), "metrics": load_font_metrics(path, "cjk")})
         print(f"{region}: CSV missing {built['csv_missing']}; {len(pairs)} raster pairs match", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    preview = args.output.with_name("cjk-comparison.png")
+    preview = specimen_path("merged-fonts-comparison.png")
     specimen(preview_rows, preview, Path(preview_rows[0]["path"]), "cjk", "multilingual")
     report["preview"] = {"path": (preview.relative_to(ROOT).as_posix()
                                    if preview.is_relative_to(ROOT) else str(preview)),
                          "sha256": sha(preview.read_bytes()),
-                         "method": "Actual recipe outputs, equal em sizes, Pillow BASIC at 4x "
-                                   "resolution then LANCZOS downsampling; not a game screenshot."}
+                         "method": "Actual recipe outputs, equal em sizes, native-resolution "
+                                   "Pillow BASIC; no game rendering or resampling."}
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(args.output)
 

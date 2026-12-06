@@ -9,14 +9,15 @@ var importGroup = new CodeImportGroup(Data, null, defaultDecompSettings)
 string packagePath = Path.Combine(modsPath, "BetterFonts");
 string helperSource = File.ReadAllText(Path.Combine(packagePath, "runtime.gml"));
 var fontConfig = JObject.Parse(File.ReadAllText(Path.Combine(packagePath, "font-config.json")));
-var profiles = fontConfig["profiles"] as JObject;
-if (profiles == null || !profiles.HasValues)
-    throw new InvalidOperationException("[better-fonts] missing generated font profiles");
+var languages = fontConfig["languages"] as JObject;
+var defaultConfig = fontConfig["default"] as JObject;
+if (languages == null || !languages.HasValues || defaultConfig == null || !defaultConfig.HasValues)
+    throw new InvalidOperationException("[better-fonts] missing languages or default font configuration");
 if (String.IsNullOrWhiteSpace(helperSource))
     throw new InvalidOperationException("[better-fonts] missing runtime helper");
 // Generate only the initialization call. The maintained GML is copied unchanged.
-string profileJson = profiles.ToString(Newtonsoft.Json.Formatting.None);
-helperSource += "\nbf_initialize(json_parse(" + JsonConvert.SerializeObject(profileJson) + "));\n";
+string configJson = fontConfig.ToString(Newtonsoft.Json.Formatting.None);
+helperSource += "\nbf_initialize(json_parse(" + JsonConvert.SerializeObject(configJson) + "));\n";
 int fontSelectionPatched = 0;
 int textPatched = 0;
 int measurePatched = 0;

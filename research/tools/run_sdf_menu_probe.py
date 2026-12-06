@@ -5,16 +5,17 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from game_paths import game_directory
-from gmloader import run_gmloader
+from game_paths import game_directory  # noqa: E402
+from gmloader import run_gmloader  # noqa: E402
+from probe_errors import capture_script, check_exit, clear_crash, copy_crash  # noqa: E402
 
 
 def instrument(source: str, language: str, all_text_sdf: bool = False) -> str:
@@ -24,7 +25,7 @@ def instrument(source: str, language: str, all_text_sdf: bool = False) -> str:
             raise ValueError("Performance instrumentation no longer matches runtime.gml: " + old)
         source = source.replace(old, new, 1)
 
-    replace("global.better_fonts_profiles = _profiles;", """global.better_fonts_profiles = _profiles;
+    replace("global.better_fonts_config = _config;", """global.better_fonts_config = _config;
     global.bf_perf = { frame: 0, page: 0, rows: [], creates: [], draws: 0, draw_us: 0,
         counts: array_create(6, 0), times: array_create(6, 0), gui1920: 0, gui480: 0,
         start: 0, language: """ + json.dumps(language) + " };")
@@ -91,13 +92,16 @@ def run(isolated: Path, output: Path, language: str, all_text_sdf: bool = False)
         shutil.copytree(player, backup)
         before = hashes(player)
         try:
+            clear_crash(player)
+            clear_crash(output)
             shutil.copytree(ROOT / "dist/better-fonts/mods", isolated / "mods", dirs_exist_ok=True)
             shutil.copytree(game / "GameSpecificData", isolated / "GameSpecificData", dirs_exist_ok=True)
             (isolated / "mods/BetterFonts/runtime.gml").write_text(
                 instrument((ROOT / "src/runtime.gml").read_text(), language, all_text_sdf))
             (isolated / "mods/csx/post/better_fonts.csx").write_text(
                 (ROOT / "src/better_fonts.csx").read_text() + "\n"
-                + Path(__file__).with_name("sdf_menu_probe.csx").read_text())
+                + Path(__file__).with_name("sdf_menu_probe.csx").read_text()
+                + "\n" + capture_script())
             if hook_source is not None:
                 hook.write_text('// Disabled only during the test-only runtime probe.\n')
             os.environ["ZS_SDF_PERF_PROBE_GML"] = str(Path(__file__).with_name("sdf_menu_probe.gml"))
@@ -108,9 +112,11 @@ def run(isolated: Path, output: Path, language: str, all_text_sdf: bool = False)
             result.unlink(missing_ok=True)
             env = os.environ.copy()
             env.update(SteamAppId="1782120", SteamGameId="1782120")
-            process = subprocess.Popen([str(isolated / "ZERO Sievert.exe")], cwd=isolated, env=env)
-            print(f"Started isolated menu probe, PID {process.pid}", flush=True)
-            process.wait(timeout=180)
+            with (output / "runner-console.log").open("wb") as console:
+                process = subprocess.Popen([str(isolated / "ZERO Sievert.exe")], cwd=isolated,
+                                           env=env, stdout=console, stderr=subprocess.STDOUT)
+                print(f"Started isolated menu probe, PID {process.pid}", flush=True)
+                check_exit(player, process.wait(timeout=180))
             report = json.loads(result.read_text())
             if len(report["rows"]) != 120:
                 raise RuntimeError("Menu probe did not complete all timing stages")
@@ -118,6 +124,7 @@ def run(isolated: Path, output: Path, language: str, all_text_sdf: bool = False)
             if process is not None and process.poll() is None:
                 process.kill()
                 process.wait()
+            copy_crash(player, output)
             for name in ("bf-sdf-perf-result.json", "bf-sdf-perf-baseline.png", "bf-sdf-perf-fixed.png"):
                 if (player / name).exists():
                     shutil.copy2(player / name, output / name)

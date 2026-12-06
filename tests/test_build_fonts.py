@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_fonts
 import fonts
 
+import font_recipe
 from tools import font_processing
 
 
@@ -117,6 +118,48 @@ def cff_font():
 
 
 class FontRecipeTests(unittest.TestCase):
+    def test_unicode_subset_does_not_add_a_mirrored_character_owned_by_another_font(self):
+        with source_font() as font:
+            for table in font["cmap"].tables:
+                if table.isUnicode() and table.format != 14:
+                    table.cmap.update({0x2215: "H", 0x29F5: "water"})
+            font_processing._subset(font, {ord("水"), 0x29F5})
+            self.assertEqual(set(font.getBestCmap()), {ord("水"), 0x29F5})
+
+    def test_whole_script_fit_preserves_relative_baselines_and_scales_positioning(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            reference, donor, output = folder / "base.ttf", folder / "donor.ttf", folder / "fit.ttf"
+            with source_font() as base, source_font(donor=True) as source:
+                for table in source["cmap"].tables:
+                    if table.isUnicode():
+                        table.cmap[0x301] = "acute"
+                coordinates = base["glyf"]["H"].coordinates
+                for i, (x, y) in enumerate(coordinates):
+                    coordinates[i] = (x, y * 2 + 80)
+                addOpenTypeFeaturesFromString(source, """
+                    markClass acute <anchor 10 20> @marks;
+                    feature mark { pos base a <anchor 100 600> mark @marks; } mark;
+                    feature kern { pos H a -40; } kern;
+                """)
+                base.save(reference)
+                source.save(donor)
+            with patch("tools.font_processing.CACHE", folder / "cache"):
+                font_recipe._fit_overlay(donor, reference, output, hangul=False)
+            with TTFont(output) as fitted:
+                for char in "Ha":
+                    glyph = fitted["glyf"][fitted.getBestCmap()[ord(char)]]
+                    self.assertEqual((glyph.yMin, glyph.yMax), (80, 1280))
+                self.assertEqual(fitted["hmtx"]["H"][0], 1000)
+                lookups = fitted["GPOS"].table.LookupList.Lookup
+                pair = next(x for x in lookups if x.LookupType == 2).SubTable[0]
+                self.assertEqual(pair.PairSet[0].PairValueRecord[0].Value1.XAdvance, -80)
+                mark = next(x for x in lookups if x.LookupType == 4).SubTable[0]
+                anchor = mark.BaseArray.BaseRecord[0].BaseAnchor[0]
+                self.assertEqual((anchor.XCoordinate, anchor.YCoordinate), (200, 1280))
+                anchor = mark.MarkArray.MarkRecord[0].MarkAnchor
+                self.assertEqual((anchor.XCoordinate, anchor.YCoordinate), (20, 120))
+
     def test_variable_recipe_input_selects_weight_and_pins_other_axes(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
@@ -240,7 +283,7 @@ def build(output_dir, regions, refresh):
                 with patch("tools.fonts._request", side_effect=AssertionError("network")):
                     repeated = build_fonts.build_fonts(script, folder / "output")
                 self.assertEqual(assets, repeated)
-            self.assertEqual(set(assets), {"sc", "tc", "jp"})
+            self.assertEqual(set(assets), {"sc", "tc", "jp", "kr"})
             self.assertEqual(len(set(assets.values())), 1)
             with TTFont(assets["sc"]) as font:
                 self.assertIn(ord("水"), font.getBestCmap())
@@ -306,7 +349,8 @@ def build(output_dir, regions, refresh):
             self.assertEqual(output["OS/2"].sTypoAscender, 880)
             self.assertEqual(output["hmtx"].metrics[output.getBestCmap()[ord("H")]][0], 500)
             self.assertEqual(output["hmtx"].metrics[output.getBestCmap()[ord("水")]][0], 1000)
-            self.assertEqual(output["name"].getDebugName(1), "ZS Better Fonts sc")
+            for name_id in (1, 4, 6, 16):
+                self.assertEqual(output["name"].getDebugName(name_id), "sc")
             self.assertIn("GPOS", output)
             pair = output["GPOS"].table.LookupList.Lookup[0].SubTable[0]
             self.assertEqual(pair.PairSet[0].PairValueRecord[0].Value1.XAdvance, -40)

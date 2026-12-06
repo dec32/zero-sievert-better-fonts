@@ -2,8 +2,8 @@
 
 Requires research/requirements.txt and 7-Zip. At the repository root:
 research/.venv/Scripts/python.exe research/tools/measure_regional_font_storage.py
-  --inputs .cache/font-style-study/regional-storage/inputs.json
-  --output-dir .cache/font-style-study/regional-storage/results
+  --inputs research/.cache/font-style-study/regional-storage/inputs.json
+  --output-dir research/.cache/font-style-study/regional-storage/results
 The input JSON lists region, path, url and pinned sha256 for each local font.
 TTC conversion only shares identical complete tables; it does not unify glyph IDs.
 """

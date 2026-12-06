@@ -28,6 +28,7 @@ def sha(data: bytes) -> str:
 
 def _subset(font: TTFont, codepoints: set[int]) -> None:
     options = subset.Options(layout_features=["*"], notdef_outline=True, glyph_names=True,
+                             bidi_closure=False,
                              retain_all_variation_sequences=True)
     options.drop_tables += ["FFTM", "DSIG"]
     worker = subset.Subsetter(options=options)
@@ -46,16 +47,16 @@ def _has_hints(font: TTFont) -> bool:
 
 def _rename(font: TTFont, region: str, copyrights: list[str], license_text: str,
             source_names: list[str]) -> None:
-    family = f"ZS Better Fonts {region}"
+    family = region
     font["name"] = newTable("name")
     records = {
         0: "\n".join(dict.fromkeys(copyrights)),
         1: family,
         2: "Regular",
-        3: f"0.001;ZSBFonts;ZSBetterFonts-{region}-Regular",
-        4: f"{family} Regular",
+        3: f"0.001;ZSBFonts;{region}",
+        4: family,
         5: "Version 0.001",
-        6: f"ZSBetterFonts-{region}-Regular",
+        6: region,
         10: "Derived from " + " and ".join(source_names) + ". "
             "The overlay input owns its mapped characters; the base supplies the remainder. "
             "Original outline scale and horizontal advances are retained.",

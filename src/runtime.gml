@@ -1,12 +1,12 @@
 // The CSX reads generated JSON and calls this initializer during script setup.
-function bf_initialize(_profiles) {
-    global.better_fonts_profiles = _profiles;
+function bf_initialize(_config) {
+    global.better_fonts_config = _config;
     global.better_fonts_outline_fonts = array_create(6, -1);
     global.better_fonts_bitmap_banks = [];
 }
 
 function bf_settings() {
-    if (!variable_global_exists("better_fonts_profiles")) return undefined;
+    if (!variable_global_exists("better_fonts_config")) return undefined;
     if (!variable_global_exists("language_current")) return undefined;
     return bf_profile_for(global.language_current);
 }
@@ -14,11 +14,10 @@ function bf_settings() {
 // Exact game language IDs only. Other IDs take the TC/Latin default.
 function bf_profile_for(_language) {
     if (_language == "") return undefined;
-    var _key = "tc_lgc";
-    if (_language == "chinese_simplified") _key = "sc_cjk";
-    else if (_language == "japanese") _key = "jp_cjk";
-    else if (_language == "chinese_traditional" || _language == "korean") _key = "tc_cjk";
-    return variable_struct_get(global.better_fonts_profiles, _key);
+    var _config = global.better_fonts_config;
+    if (variable_struct_exists(_config.languages, _language))
+        return variable_struct_get(_config.languages, _language);
+    return variable_struct_get(_config, "default");
 }
 
 // Font construction and runtime diagnostics.
@@ -43,7 +42,7 @@ function bf_report_fonts() {
         array_push(_fonts, {handle: _font, exists: font_exists(_font),
             name: font_get_fontname(_font), size: font_get_size(_font)});
     }
-    bf_log("built " + json_stringify({language: _language, target: _bf.language_id,
+    bf_log("built " + json_stringify({language: _language,
         path: _entry.font, file_exists: file_exists(_entry.font),
         sizes: _bf.font_sizes, vertical: _bf.font_vertical, fonts: _fonts}));
 }
@@ -137,7 +136,7 @@ function bf_bitmap_font(_slot, _xscale, _yscale) {
 }
 
 function bf_apply_font_config() {
-    if (!variable_global_exists("better_fonts_profiles")) return;
+    if (!variable_global_exists("better_fonts_config")) return;
     if (!variable_global_exists("language_data")) return;
     if (!is_struct(global.language_data)) return;
     if (!variable_struct_exists(global.language_data, "languages")) return;
@@ -166,7 +165,7 @@ function bf_apply_language_config(_languages, _language, _bf) {
         _entry.font_sizes = _bf.font_sizes;
         _entry.font_offset = _bf.font_offset;
         global.languages_last_compiled = "";
-        bf_log("configured " + _language + " via " + _bf.language_id + " -> " + _bf.font);
+        bf_log("configured " + _language + " -> " + _bf.font);
     }
 }
 

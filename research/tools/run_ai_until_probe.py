@@ -15,6 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from game_paths import game_directory
+from probe_errors import capture_script, check_exit, clear_crash, copy_crash
 
 
 def run(isolated):
@@ -35,10 +36,13 @@ def run(isolated):
         process = None
         try:
             result.unlink(missing_ok=True)
+            clear_crash(player)
+            clear_crash(isolated)
             shutil.copytree(ROOT / "dist/better-fonts/mods", isolated / "mods", dirs_exist_ok=True)
             post = isolated / "mods/csx/post/better_fonts.csx"
             post.write_text((ROOT / "src/better_fonts.csx").read_text()
-                            + "\n" + Path(__file__).with_name("ai_until_probe.csx").read_text())
+                            + "\n" + Path(__file__).with_name("ai_until_probe.csx").read_text()
+                            + "\n" + capture_script())
             env = os.environ.copy()
             env["ZS_AI_UNTIL_PROBE_GML"] = str(Path(__file__).with_name("ai_until_probe.gml"))
             compiled = subprocess.run([str(isolated / "GMLoader.exe")], cwd=isolated,
@@ -53,8 +57,10 @@ def run(isolated):
                     or "Game Data has been recompiled" not in log):
                 raise RuntimeError("Compilation failed; see ai-until-compile.txt")
             env.update(SteamAppId="1782120", SteamGameId="1782120")
-            process = subprocess.Popen([str(isolated / "ZERO Sievert.exe")], cwd=isolated, env=env)
-            process.wait(timeout=45)
+            with (isolated / "runner-console.log").open("wb") as console:
+                process = subprocess.Popen([str(isolated / "ZERO Sievert.exe")], cwd=isolated,
+                                           env=env, stdout=console, stderr=subprocess.STDOUT)
+                check_exit(player, process.wait(timeout=45))
             report = json.loads(result.read_text())
             (isolated / "ai-until-result.json").write_text(json.dumps(report, indent=2))
             if not report.get("passed") or report.get("checks") != 10:
@@ -64,6 +70,7 @@ def run(isolated):
             if process is not None and process.poll() is None:
                 process.kill()
                 process.wait()
+            copy_crash(player, isolated)
             # Only files created during this no-save menu probe are removed.
             for file in player.rglob("*"):
                 if file.is_file() and not (backup / file.relative_to(player)).exists():

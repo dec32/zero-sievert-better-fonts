@@ -1,9 +1,9 @@
 """Map exported rendering code and UI declarations to text resampling routes.
 
 Run inspect_text_sampling.ps1 with -ExportDirectory first, then:
-  python research/tools/audit_text_resampling.py --audit .cache/resampling-audit/original.json \
-    --sources .cache/resampling-audit/original --ui-dir GAME/ZS_vanilla/ui \
-    --output .cache/resampling-audit/review
+  python research/tools/audit_text_resampling.py --audit research/.cache/resampling-audit/original.json \
+    --sources research/.cache/resampling-audit/original --ui-dir GAME/ZS_vanilla/ui \
+    --output research/.cache/resampling-audit/review
 Uses the standard library. Does not launch a game, modify game data or infer
 dynamic UI reachability from direct bytecode calls alone.
 """

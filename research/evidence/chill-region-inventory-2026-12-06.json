@@ -1,0 +1,2522 @@
+{
+  "date": "2026-12-06",
+  "method": "Official repository tree and release inventory, font names, cmap plus nonempty BoundsPen outlines, and hani/locl language records. No game launch or font merging.",
+  "repositories": {
+    "ChillRound": {
+      "url": "https://github.com/Warren2060/ChillRound",
+      "tree_sha": "46dda1602729b58de96e3fdee9f918d7aaa64727",
+      "tree_truncated": false,
+      "font_paths": [
+        "ChillRound/ChillRoundF.ttf",
+        "ChillRound/ChillRoundM.ttf",
+        "ChillRoundF v3.0.ttf",
+        "ChillRoundF_v1.500.ttf"
+      ],
+      "releases": [
+        {
+          "tag": "v1.805",
+          "assets": [
+            {
+              "name": "ChillRoundM_v1.805.zip",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.805/ChillRoundM_v1.805.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v1.800",
+          "assets": [
+            {
+              "name": "ChillRoundM_v1.800.zip",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.800/ChillRoundM_v1.800.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v1.750",
+          "assets": [
+            {
+              "name": "ChillRoundM_v1.750.zip",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.750/ChillRoundM_v1.750.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v1.72",
+          "assets": [
+            {
+              "name": "ChillRoundM_v1.7.zip",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.72/ChillRoundM_v1.7.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v3.200",
+          "assets": [
+            {
+              "name": "ChillRoundF_v3.200.zip",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip"
+            }
+          ]
+        },
+        {
+          "tag": "M.v1.502",
+          "assets": [
+            {
+              "name": "ChillRoundM.otf",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/M.v1.502/ChillRoundM.otf"
+            }
+          ]
+        },
+        {
+          "tag": "v3.102",
+          "assets": [
+            {
+              "name": "ChillRoundF_v3.102.zip",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.102/ChillRoundF_v3.102.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v3.100",
+          "assets": [
+            {
+              "name": "ChillRoundF_v3.100.zip",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.100/ChillRoundF_v3.100.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v3.000",
+          "assets": [
+            {
+              "name": "ChillRoundF.ttf",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.000/ChillRoundF.ttf"
+            },
+            {
+              "name": "ChillRoundM.ttf",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.000/ChillRoundM.ttf"
+            }
+          ]
+        },
+        {
+          "tag": "v1.5.0",
+          "assets": [
+            {
+              "name": "ChillRoundF.ttf",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.5.0/ChillRoundF.ttf"
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.0",
+          "assets": [
+            {
+              "name": "ChillRoundF.ttf",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.0.0/ChillRoundF.ttf"
+            },
+            {
+              "name": "ChillRoundM.ttf",
+              "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.0.0/ChillRoundM.ttf"
+            }
+          ]
+        }
+      ]
+    },
+    "ChillRoundGothic": {
+      "url": "https://github.com/Warren2060/ChillRoundGothic",
+      "tree_sha": "53505f0818983d2fcdda00dc66e051ad13e81ffb",
+      "tree_truncated": false,
+      "font_paths": [
+        "ChillRoundGothic/ChillRoundGothic_Bold.otf",
+        "ChillRoundGothic/ChillRoundGothic_ExtraLight.otf",
+        "ChillRoundGothic/ChillRoundGothic_Heavy.otf",
+        "ChillRoundGothic/ChillRoundGothic_Light.otf",
+        "ChillRoundGothic/ChillRoundGothic_Medium.otf",
+        "ChillRoundGothic/ChillRoundGothic_Normal.otf",
+        "ChillRoundGothic/ChillRoundGothic_Regular.otf",
+        "ttf/ChillRoundGothic_Bold.ttf",
+        "ttf/ChillRoundGothic_ExtraLight.ttf",
+        "ttf/ChillRoundGothic_Heavy.ttf",
+        "ttf/ChillRoundGothic_Light.ttf",
+        "ttf/ChillRoundGothic_Medium.ttf",
+        "ttf/ChillRoundGothic_Normal.ttf",
+        "ttf/ChillRoundGothic_Regular.ttf"
+      ],
+      "releases": [
+        {
+          "tag": "v3.750",
+          "assets": [
+            {
+              "name": "ChillRoundGothic.v3.75.zip",
+              "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "archives": [
+    {
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip",
+      "sha256": "7a061e39cc8f377ce122f0ae68d1fe3ef43d78431388362c61ea8d695722d267",
+      "members": [
+        "ChillRoundF_v3.200/",
+        "ChillRoundF_v3.200/ChillRoundFBold.ttf",
+        "ChillRoundF_v3.200/ChillRoundFRegular.otf",
+        "ChillRoundF_v3.200/ChillRoundFBold.otf",
+        "ChillRoundF_v3.200/ChillRoundFRegular.ttf",
+        "ChillRoundF_v3.200/ChillRoundF_Update.pdf",
+        "ChillRoundF_v3.200/LICENSE.txt"
+      ]
+    },
+    {
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.805/ChillRoundM_v1.805.zip",
+      "sha256": "197018fdce5436fc99d8874d32c5b4702b2cc595006d2d341fb3542b6b5779bd",
+      "members": [
+        "ChillRoundM_v1.805/",
+        "ChillRoundM_v1.805/ChillRoundM.otf",
+        "ChillRoundM_v1.805/ChillRoundM.ttf",
+        "ChillRoundM_v1.805/LICENSE.txt"
+      ]
+    },
+    {
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "sha256": "41a19d998d59948e5045278bec224b0e541b88ab4a054beb5b3ba5fe1b639917",
+      "members": [
+        "ChillRoundGothic/",
+        "ChillRoundGothic/ChillRoundGothic_Light.otf",
+        "ChillRoundGothic/ChillRoundGothic_Bold.otf",
+        "ChillRoundGothic/ChillRoundGothic_Heavy.otf",
+        "ChillRoundGothic/ChillRoundGothic_ExtraLight.otf",
+        "ChillRoundGothic/ChillRoundGothic_Normal.otf",
+        "ChillRoundGothic/ChillRoundGothic_Medium.otf",
+        "ChillRoundGothic/License.txt",
+        "ChillRoundGothic/ChillRoundGothic_Regular.otf"
+      ]
+    }
+  ],
+  "fonts": [
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundFBold.ttf",
+      "sha256": "f2c4f9295d9d04a1eb6392ae3c51ecf2a9ffab355a45c6686eeec5eede3381ec",
+      "family": "寒蝉全圆体 Bold",
+      "style": "Regular",
+      "version": "Version 3.200",
+      "cmap_count": 14304,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 80,
+          "unmapped": "가각간갇갈감값갔강갖같개객걀거걱건걸검겁것게겐겟겠겨격겪견결겼경계고곡곤곧골곱곳공과관광괜괴굉교구국군굳굴굵굶궁궂권궤귀규균그극근글금급긋긍기긴길김깊까깔깜깡깥깨깰꺼껏께껴꼬꼭꼴꼼꽉꽤꾸꾼꿈꿔꿨뀌끄끊끌끓끔끗끙끝끼낌나난날남납낫났낭낮낯낱내낸낼냄냅냈냉냐냥너넉넌널넓넘넣네넷녀년념녕노녹놀놈농높놓놔놨뇌누눈눌뉴느늑는늘늙능늦늪늬니닌닐님닙닛다닥단닫달닳담답당대댁더덕던덜덤덩덮데델뎌도독돈돌돕동돼됐되된될됨됩두둑둔둘둠둬뒀뒤듀듈드득든듣들듭듯등디딘딤딩딪따딱땅때땠떠떤떨떻또똑똥뚜뚫뛰뜻라락란랄람랍랐랑래랙랜램랩랫랬략량러럭런럴럼렀렇레렉렌렐려력련렬렵렷렸령례로록론롤롭롯롱뢰료루룸룹뤘류률륨륭르른를름리릭린릴림립릿링마막만많말맘맙맛망맞맡매맥맨맵맺머먹먼멀멈멍메멘멧며면멸명몇모목몫몬몰몸못무묵문물뭐뭔뭘뭣뮤므미민믿밀밌밍및밑바박밖반받발밝밤방배백밸버벅번벌범법벗벙베벤벨벽변별볍병보복본볼봉봐봤부북분불붕붙뷰브블비빅빈빌빗빛빠빡빨빵빼뻔뼈뽑뿐쁘쁜사삭산살삶삽상샅새색샌샘생샤샴샵샷서석선설섬섭섯성세섹센셀셈셋셔셕션셜셰소속손솔송쇄쇠쇼숀숏수숙순숟술숨숫숯숲쉬쉽슈스슨슬습슷승시식신싣실심십싱싶싸쌍쌔썩썰썼쎄쏘쏜쏠쐬쓰쓴쓸씌씨씩씬아악안않알암압았앙앞애액앤야약양얘어억언얻얼엄업없엇었엌에엑엔엘엣여역연열염엿였영옆예옛오옥온올옮옵와완왈왔왕왜외왼요욕용우욱운울움웁워원월웩위윌유육윤율융으윽은을음응의이익인일읽잃임입잇있잉잊자작잔잖잘잠잡장재잼쟁저적전절점접정제젝젠젤젯져졌조족존졸좀종좋좌주죽준줄줍중줘줬쥐즈즉즌즐즘증지직진질짐집짓짜짝짢짧짱째쨌쩌쩔쩡쪽쫓쯤찌찍찢차착찬찮찰참찼창찾채책챘챙처척천철첩첫청체첼쳐쳤초촉총최추축출충춰췄취츠측층치칙친칠침칩칭카칸칼캐캠커컨컬케켓켜켰코콘콜콩쿠퀘퀴퀵크큰클큼키킥킨킬킴킵킹타탁탄탈탐탑탕태택탭탯탱터텀테텐텔템토톡톤톨톱통투툴튜튬트특튼틀티틱틴팀팁팅파판팔팝패팬팽퍼퍽페펜펴편펼평폐포폭폰폴표푸풀품풋풍프플픔피픽핀필핑하학한할함합항해핵핸햄햅했행향허헌험헤헨헬혀혁현혈협혔형호혹혼홀홍화확환활황회획횟효후훈훌훔훤훨휘휠휩휴흑흔흡흥희흰히힌힘",
+          "empty": ""
+        }
+      },
+      "hani_locl": {},
+      "gsub_languages": [
+        "AZE",
+        "CAT",
+        "CRT",
+        "IWR",
+        "KAZ",
+        "MOL",
+        "NLD",
+        "ROM",
+        "TAT",
+        "TRK"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "hebr",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip",
+      "member": "ChillRoundF_v3.200/ChillRoundFBold.ttf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundFRegular.otf",
+      "sha256": "f017ad472e2a90092dbdb731421962327fb39281ceb61aad98c86d684d7ce53e",
+      "family": "寒蝉全圆体",
+      "style": "Regular",
+      "version": "Version 3.200;Glyphs 3.1.1 (3135)",
+      "cmap_count": 14304,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 80,
+          "unmapped": "가각간갇갈감값갔강갖같개객걀거걱건걸검겁것게겐겟겠겨격겪견결겼경계고곡곤곧골곱곳공과관광괜괴굉교구국군굳굴굵굶궁궂권궤귀규균그극근글금급긋긍기긴길김깊까깔깜깡깥깨깰꺼껏께껴꼬꼭꼴꼼꽉꽤꾸꾼꿈꿔꿨뀌끄끊끌끓끔끗끙끝끼낌나난날남납낫났낭낮낯낱내낸낼냄냅냈냉냐냥너넉넌널넓넘넣네넷녀년념녕노녹놀놈농높놓놔놨뇌누눈눌뉴느늑는늘늙능늦늪늬니닌닐님닙닛다닥단닫달닳담답당대댁더덕던덜덤덩덮데델뎌도독돈돌돕동돼됐되된될됨됩두둑둔둘둠둬뒀뒤듀듈드득든듣들듭듯등디딘딤딩딪따딱땅때땠떠떤떨떻또똑똥뚜뚫뛰뜻라락란랄람랍랐랑래랙랜램랩랫랬략량러럭런럴럼렀렇레렉렌렐려력련렬렵렷렸령례로록론롤롭롯롱뢰료루룸룹뤘류률륨륭르른를름리릭린릴림립릿링마막만많말맘맙맛망맞맡매맥맨맵맺머먹먼멀멈멍메멘멧며면멸명몇모목몫몬몰몸못무묵문물뭐뭔뭘뭣뮤므미민믿밀밌밍및밑바박밖반받발밝밤방배백밸버벅번벌범법벗벙베벤벨벽변별볍병보복본볼봉봐봤부북분불붕붙뷰브블비빅빈빌빗빛빠빡빨빵빼뻔뼈뽑뿐쁘쁜사삭산살삶삽상샅새색샌샘생샤샴샵샷서석선설섬섭섯성세섹센셀셈셋셔셕션셜셰소속손솔송쇄쇠쇼숀숏수숙순숟술숨숫숯숲쉬쉽슈스슨슬습슷승시식신싣실심십싱싶싸쌍쌔썩썰썼쎄쏘쏜쏠쐬쓰쓴쓸씌씨씩씬아악안않알암압았앙앞애액앤야약양얘어억언얻얼엄업없엇었엌에엑엔엘엣여역연열염엿였영옆예옛오옥온올옮옵와완왈왔왕왜외왼요욕용우욱운울움웁워원월웩위윌유육윤율융으윽은을음응의이익인일읽잃임입잇있잉잊자작잔잖잘잠잡장재잼쟁저적전절점접정제젝젠젤젯져졌조족존졸좀종좋좌주죽준줄줍중줘줬쥐즈즉즌즐즘증지직진질짐집짓짜짝짢짧짱째쨌쩌쩔쩡쪽쫓쯤찌찍찢차착찬찮찰참찼창찾채책챘챙처척천철첩첫청체첼쳐쳤초촉총최추축출충춰췄취츠측층치칙친칠침칩칭카칸칼캐캠커컨컬케켓켜켰코콘콜콩쿠퀘퀴퀵크큰클큼키킥킨킬킴킵킹타탁탄탈탐탑탕태택탭탯탱터텀테텐텔템토톡톤톨톱통투툴튜튬트특튼틀티틱틴팀팁팅파판팔팝패팬팽퍼퍽페펜펴편펼평폐포폭폰폴표푸풀품풋풍프플픔피픽핀필핑하학한할함합항해핵핸햄햅했행향허헌험헤헨헬혀혁현혈협혔형호혹혼홀홍화확환활황회획횟효후훈훌훔훤훨휘휠휩휴흑흔흡흥희흰히힌힘",
+          "empty": ""
+        }
+      },
+      "hani_locl": {},
+      "gsub_languages": [
+        "AZE",
+        "CAT",
+        "CRT",
+        "IWR",
+        "KAZ",
+        "MOL",
+        "NLD",
+        "ROM",
+        "TAT",
+        "TRK"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "hebr",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip",
+      "member": "ChillRoundF_v3.200/ChillRoundFRegular.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundFBold.otf",
+      "sha256": "19416064962aa786fe8bac00473d3ad6cbc4a0ff5c8ab852c0e4b1d6c7f320b5",
+      "family": "寒蝉全圆体 Bold",
+      "style": "Regular",
+      "version": "Version 3.200;Glyphs 3.1.1 (3135)",
+      "cmap_count": 14304,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 80,
+          "unmapped": "가각간갇갈감값갔강갖같개객걀거걱건걸검겁것게겐겟겠겨격겪견결겼경계고곡곤곧골곱곳공과관광괜괴굉교구국군굳굴굵굶궁궂권궤귀규균그극근글금급긋긍기긴길김깊까깔깜깡깥깨깰꺼껏께껴꼬꼭꼴꼼꽉꽤꾸꾼꿈꿔꿨뀌끄끊끌끓끔끗끙끝끼낌나난날남납낫났낭낮낯낱내낸낼냄냅냈냉냐냥너넉넌널넓넘넣네넷녀년념녕노녹놀놈농높놓놔놨뇌누눈눌뉴느늑는늘늙능늦늪늬니닌닐님닙닛다닥단닫달닳담답당대댁더덕던덜덤덩덮데델뎌도독돈돌돕동돼됐되된될됨됩두둑둔둘둠둬뒀뒤듀듈드득든듣들듭듯등디딘딤딩딪따딱땅때땠떠떤떨떻또똑똥뚜뚫뛰뜻라락란랄람랍랐랑래랙랜램랩랫랬략량러럭런럴럼렀렇레렉렌렐려력련렬렵렷렸령례로록론롤롭롯롱뢰료루룸룹뤘류률륨륭르른를름리릭린릴림립릿링마막만많말맘맙맛망맞맡매맥맨맵맺머먹먼멀멈멍메멘멧며면멸명몇모목몫몬몰몸못무묵문물뭐뭔뭘뭣뮤므미민믿밀밌밍및밑바박밖반받발밝밤방배백밸버벅번벌범법벗벙베벤벨벽변별볍병보복본볼봉봐봤부북분불붕붙뷰브블비빅빈빌빗빛빠빡빨빵빼뻔뼈뽑뿐쁘쁜사삭산살삶삽상샅새색샌샘생샤샴샵샷서석선설섬섭섯성세섹센셀셈셋셔셕션셜셰소속손솔송쇄쇠쇼숀숏수숙순숟술숨숫숯숲쉬쉽슈스슨슬습슷승시식신싣실심십싱싶싸쌍쌔썩썰썼쎄쏘쏜쏠쐬쓰쓴쓸씌씨씩씬아악안않알암압았앙앞애액앤야약양얘어억언얻얼엄업없엇었엌에엑엔엘엣여역연열염엿였영옆예옛오옥온올옮옵와완왈왔왕왜외왼요욕용우욱운울움웁워원월웩위윌유육윤율융으윽은을음응의이익인일읽잃임입잇있잉잊자작잔잖잘잠잡장재잼쟁저적전절점접정제젝젠젤젯져졌조족존졸좀종좋좌주죽준줄줍중줘줬쥐즈즉즌즐즘증지직진질짐집짓짜짝짢짧짱째쨌쩌쩔쩡쪽쫓쯤찌찍찢차착찬찮찰참찼창찾채책챘챙처척천철첩첫청체첼쳐쳤초촉총최추축출충춰췄취츠측층치칙친칠침칩칭카칸칼캐캠커컨컬케켓켜켰코콘콜콩쿠퀘퀴퀵크큰클큼키킥킨킬킴킵킹타탁탄탈탐탑탕태택탭탯탱터텀테텐텔템토톡톤톨톱통투툴튜튬트특튼틀티틱틴팀팁팅파판팔팝패팬팽퍼퍽페펜펴편펼평폐포폭폰폴표푸풀품풋풍프플픔피픽핀필핑하학한할함합항해핵핸햄햅했행향허헌험헤헨헬혀혁현혈협혔형호혹혼홀홍화확환활황회획횟효후훈훌훔훤훨휘휠휩휴흑흔흡흥희흰히힌힘",
+          "empty": ""
+        }
+      },
+      "hani_locl": {},
+      "gsub_languages": [
+        "AZE",
+        "CAT",
+        "CRT",
+        "IWR",
+        "KAZ",
+        "MOL",
+        "NLD",
+        "ROM",
+        "TAT",
+        "TRK"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "hebr",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip",
+      "member": "ChillRoundF_v3.200/ChillRoundFBold.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundFRegular.ttf",
+      "sha256": "7ccfc2cd0e971edeac7f65516df8db379f0f84d0d8ff79ee4dfe377956418d3b",
+      "family": "寒蝉全圆体",
+      "style": "Regular",
+      "version": "Version 3.200",
+      "cmap_count": 14304,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 80,
+          "unmapped": "가각간갇갈감값갔강갖같개객걀거걱건걸검겁것게겐겟겠겨격겪견결겼경계고곡곤곧골곱곳공과관광괜괴굉교구국군굳굴굵굶궁궂권궤귀규균그극근글금급긋긍기긴길김깊까깔깜깡깥깨깰꺼껏께껴꼬꼭꼴꼼꽉꽤꾸꾼꿈꿔꿨뀌끄끊끌끓끔끗끙끝끼낌나난날남납낫났낭낮낯낱내낸낼냄냅냈냉냐냥너넉넌널넓넘넣네넷녀년념녕노녹놀놈농높놓놔놨뇌누눈눌뉴느늑는늘늙능늦늪늬니닌닐님닙닛다닥단닫달닳담답당대댁더덕던덜덤덩덮데델뎌도독돈돌돕동돼됐되된될됨됩두둑둔둘둠둬뒀뒤듀듈드득든듣들듭듯등디딘딤딩딪따딱땅때땠떠떤떨떻또똑똥뚜뚫뛰뜻라락란랄람랍랐랑래랙랜램랩랫랬략량러럭런럴럼렀렇레렉렌렐려력련렬렵렷렸령례로록론롤롭롯롱뢰료루룸룹뤘류률륨륭르른를름리릭린릴림립릿링마막만많말맘맙맛망맞맡매맥맨맵맺머먹먼멀멈멍메멘멧며면멸명몇모목몫몬몰몸못무묵문물뭐뭔뭘뭣뮤므미민믿밀밌밍및밑바박밖반받발밝밤방배백밸버벅번벌범법벗벙베벤벨벽변별볍병보복본볼봉봐봤부북분불붕붙뷰브블비빅빈빌빗빛빠빡빨빵빼뻔뼈뽑뿐쁘쁜사삭산살삶삽상샅새색샌샘생샤샴샵샷서석선설섬섭섯성세섹센셀셈셋셔셕션셜셰소속손솔송쇄쇠쇼숀숏수숙순숟술숨숫숯숲쉬쉽슈스슨슬습슷승시식신싣실심십싱싶싸쌍쌔썩썰썼쎄쏘쏜쏠쐬쓰쓴쓸씌씨씩씬아악안않알암압았앙앞애액앤야약양얘어억언얻얼엄업없엇었엌에엑엔엘엣여역연열염엿였영옆예옛오옥온올옮옵와완왈왔왕왜외왼요욕용우욱운울움웁워원월웩위윌유육윤율융으윽은을음응의이익인일읽잃임입잇있잉잊자작잔잖잘잠잡장재잼쟁저적전절점접정제젝젠젤젯져졌조족존졸좀종좋좌주죽준줄줍중줘줬쥐즈즉즌즐즘증지직진질짐집짓짜짝짢짧짱째쨌쩌쩔쩡쪽쫓쯤찌찍찢차착찬찮찰참찼창찾채책챘챙처척천철첩첫청체첼쳐쳤초촉총최추축출충춰췄취츠측층치칙친칠침칩칭카칸칼캐캠커컨컬케켓켜켰코콘콜콩쿠퀘퀴퀵크큰클큼키킥킨킬킴킵킹타탁탄탈탐탑탕태택탭탯탱터텀테텐텔템토톡톤톨톱통투툴튜튬트특튼틀티틱틴팀팁팅파판팔팝패팬팽퍼퍽페펜펴편펼평폐포폭폰폴표푸풀품풋풍프플픔피픽핀필핑하학한할함합항해핵핸햄햅했행향허헌험헤헨헬혀혁현혈협혔형호혹혼홀홍화확환활황회획횟효후훈훌훔훤훨휘휠휩휴흑흔흡흥희흰히힌힘",
+          "empty": ""
+        }
+      },
+      "hani_locl": {},
+      "gsub_languages": [
+        "AZE",
+        "CAT",
+        "CRT",
+        "IWR",
+        "KAZ",
+        "MOL",
+        "NLD",
+        "ROM",
+        "TAT",
+        "TRK"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "hebr",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v3.200/ChillRoundF_v3.200.zip",
+      "member": "ChillRoundF_v3.200/ChillRoundFRegular.ttf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundM.otf",
+      "sha256": "2c8da065414e3cab951744f15c25b17a9ab4ae93e48def22004bc917550d1219",
+      "family": "ChillRoundM",
+      "style": "Regular",
+      "version": "Version 1.805;Glyphs 3.3.1 (3343)",
+      "cmap_count": 12329,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 80,
+          "unmapped": "가각간갇갈감값갔강갖같개객걀거걱건걸검겁것게겐겟겠겨격겪견결겼경계고곡곤곧골곱곳공과관광괜괴굉교구국군굳굴굵굶궁궂권궤귀규균그극근글금급긋긍기긴길김깊까깔깜깡깥깨깰꺼껏께껴꼬꼭꼴꼼꽉꽤꾸꾼꿈꿔꿨뀌끄끊끌끓끔끗끙끝끼낌나난날남납낫났낭낮낯낱내낸낼냄냅냈냉냐냥너넉넌널넓넘넣네넷녀년념녕노녹놀놈농높놓놔놨뇌누눈눌뉴느늑는늘늙능늦늪늬니닌닐님닙닛다닥단닫달닳담답당대댁더덕던덜덤덩덮데델뎌도독돈돌돕동돼됐되된될됨됩두둑둔둘둠둬뒀뒤듀듈드득든듣들듭듯등디딘딤딩딪따딱땅때땠떠떤떨떻또똑똥뚜뚫뛰뜻라락란랄람랍랐랑래랙랜램랩랫랬략량러럭런럴럼렀렇레렉렌렐려력련렬렵렷렸령례로록론롤롭롯롱뢰료루룸룹뤘류률륨륭르른를름리릭린릴림립릿링마막만많말맘맙맛망맞맡매맥맨맵맺머먹먼멀멈멍메멘멧며면멸명몇모목몫몬몰몸못무묵문물뭐뭔뭘뭣뮤므미민믿밀밌밍및밑바박밖반받발밝밤방배백밸버벅번벌범법벗벙베벤벨벽변별볍병보복본볼봉봐봤부북분불붕붙뷰브블비빅빈빌빗빛빠빡빨빵빼뻔뼈뽑뿐쁘쁜사삭산살삶삽상샅새색샌샘생샤샴샵샷서석선설섬섭섯성세섹센셀셈셋셔셕션셜셰소속손솔송쇄쇠쇼숀숏수숙순숟술숨숫숯숲쉬쉽슈스슨슬습슷승시식신싣실심십싱싶싸쌍쌔썩썰썼쎄쏘쏜쏠쐬쓰쓴쓸씌씨씩씬아악안않알암압았앙앞애액앤야약양얘어억언얻얼엄업없엇었엌에엑엔엘엣여역연열염엿였영옆예옛오옥온올옮옵와완왈왔왕왜외왼요욕용우욱운울움웁워원월웩위윌유육윤율융으윽은을음응의이익인일읽잃임입잇있잉잊자작잔잖잘잠잡장재잼쟁저적전절점접정제젝젠젤젯져졌조족존졸좀종좋좌주죽준줄줍중줘줬쥐즈즉즌즐즘증지직진질짐집짓짜짝짢짧짱째쨌쩌쩔쩡쪽쫓쯤찌찍찢차착찬찮찰참찼창찾채책챘챙처척천철첩첫청체첼쳐쳤초촉총최추축출충춰췄취츠측층치칙친칠침칩칭카칸칼캐캠커컨컬케켓켜켰코콘콜콩쿠퀘퀴퀵크큰클큼키킥킨킬킴킵킹타탁탄탈탐탑탕태택탭탯탱터텀테텐텔템토톡톤톨톱통투툴튜튬트특튼틀티틱틴팀팁팅파판팔팝패팬팽퍼퍽페펜펴편펼평폐포폭폰폴표푸풀품풋풍프플픔피픽핀필핑하학한할함합항해핵핸햄햅했행향허헌험헤헨헬혀혁현혈협혔형호혹혼홀홍화확환활황회획횟효후훈훌훔훤훨휘휠휩휴흑흔흡흥희흰히힌힘",
+          "empty": ""
+        }
+      },
+      "hani_locl": {},
+      "gsub_languages": [
+        "CAT",
+        "IWR",
+        "MOL",
+        "NLD",
+        "TRK"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "hebr",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.805/ChillRoundM_v1.805.zip",
+      "member": "ChillRoundM_v1.805/ChillRoundM.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundM.ttf",
+      "sha256": "a7d2fb200b7336cbf7171c2205b7e4d75fdcf11f936da8a8e645cb061e7f0024",
+      "family": "ChillRoundM",
+      "style": "Regular",
+      "version": "Version 1.805",
+      "cmap_count": 12329,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 0,
+          "empty": 0,
+          "drawn": 0
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 80,
+          "unmapped": "가각간갇갈감값갔강갖같개객걀거걱건걸검겁것게겐겟겠겨격겪견결겼경계고곡곤곧골곱곳공과관광괜괴굉교구국군굳굴굵굶궁궂권궤귀규균그극근글금급긋긍기긴길김깊까깔깜깡깥깨깰꺼껏께껴꼬꼭꼴꼼꽉꽤꾸꾼꿈꿔꿨뀌끄끊끌끓끔끗끙끝끼낌나난날남납낫났낭낮낯낱내낸낼냄냅냈냉냐냥너넉넌널넓넘넣네넷녀년념녕노녹놀놈농높놓놔놨뇌누눈눌뉴느늑는늘늙능늦늪늬니닌닐님닙닛다닥단닫달닳담답당대댁더덕던덜덤덩덮데델뎌도독돈돌돕동돼됐되된될됨됩두둑둔둘둠둬뒀뒤듀듈드득든듣들듭듯등디딘딤딩딪따딱땅때땠떠떤떨떻또똑똥뚜뚫뛰뜻라락란랄람랍랐랑래랙랜램랩랫랬략량러럭런럴럼렀렇레렉렌렐려력련렬렵렷렸령례로록론롤롭롯롱뢰료루룸룹뤘류률륨륭르른를름리릭린릴림립릿링마막만많말맘맙맛망맞맡매맥맨맵맺머먹먼멀멈멍메멘멧며면멸명몇모목몫몬몰몸못무묵문물뭐뭔뭘뭣뮤므미민믿밀밌밍및밑바박밖반받발밝밤방배백밸버벅번벌범법벗벙베벤벨벽변별볍병보복본볼봉봐봤부북분불붕붙뷰브블비빅빈빌빗빛빠빡빨빵빼뻔뼈뽑뿐쁘쁜사삭산살삶삽상샅새색샌샘생샤샴샵샷서석선설섬섭섯성세섹센셀셈셋셔셕션셜셰소속손솔송쇄쇠쇼숀숏수숙순숟술숨숫숯숲쉬쉽슈스슨슬습슷승시식신싣실심십싱싶싸쌍쌔썩썰썼쎄쏘쏜쏠쐬쓰쓴쓸씌씨씩씬아악안않알암압았앙앞애액앤야약양얘어억언얻얼엄업없엇었엌에엑엔엘엣여역연열염엿였영옆예옛오옥온올옮옵와완왈왔왕왜외왼요욕용우욱운울움웁워원월웩위윌유육윤율융으윽은을음응의이익인일읽잃임입잇있잉잊자작잔잖잘잠잡장재잼쟁저적전절점접정제젝젠젤젯져졌조족존졸좀종좋좌주죽준줄줍중줘줬쥐즈즉즌즐즘증지직진질짐집짓짜짝짢짧짱째쨌쩌쩔쩡쪽쫓쯤찌찍찢차착찬찮찰참찼창찾채책챘챙처척천철첩첫청체첼쳐쳤초촉총최추축출충춰췄취츠측층치칙친칠침칩칭카칸칼캐캠커컨컬케켓켜켰코콘콜콩쿠퀘퀴퀵크큰클큼키킥킨킬킴킵킹타탁탄탈탐탑탕태택탭탯탱터텀테텐텔템토톡톤톨톱통투툴튜튬트특튼틀티틱틴팀팁팅파판팔팝패팬팽퍼퍽페펜펴편펼평폐포폭폰폴표푸풀품풋풍프플픔피픽핀필핑하학한할함합항해핵핸햄햅했행향허헌험헤헨헬혀혁현혈협혔형호혹혼홀홍화확환활황회획횟효후훈훌훔훤훨휘휠휩휴흑흔흡흥희흰히힌힘",
+          "empty": ""
+        }
+      },
+      "hani_locl": {},
+      "gsub_languages": [
+        "CAT",
+        "IWR",
+        "MOL",
+        "NLD",
+        "TRK"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "hebr",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRound/releases/download/v1.805/ChillRoundM_v1.805.zip",
+      "member": "ChillRoundM_v1.805/ChillRoundM.ttf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic_Light.otf",
+      "sha256": "a865a6fd216a90dfd57742a9fe1e0ce3f9aa0b6dce9130959f439a07c23b6e19",
+      "family": "Chill Round Gothic Light",
+      "style": "Regular",
+      "version": "Version 3.750;Glyphs 3.1.1 (3135)",
+      "cmap_count": 27148,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "member": "ChillRoundGothic/ChillRoundGothic_Light.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic_Bold.otf",
+      "sha256": "7786713cbc1bde2ec2a4161fbb552e2a7d3e187737eeb581a48485d352a14caa",
+      "family": "Chill Round Gothic Bold",
+      "style": "Regular",
+      "version": "Version 3.750;Glyphs 3.1.1 (3135)",
+      "cmap_count": 27148,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "member": "ChillRoundGothic/ChillRoundGothic_Bold.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic_Heavy.otf",
+      "sha256": "619842e6ffa1de837de443dd12b143513878a9145dad95d4f2b32e4a470c5e76",
+      "family": "Chill Round Gothic Heavy",
+      "style": "Regular",
+      "version": "Version 3.750;Glyphs 3.1.1 (3135)",
+      "cmap_count": 27148,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "member": "ChillRoundGothic/ChillRoundGothic_Heavy.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic_ExtraLight.otf",
+      "sha256": "db6a10df39eb21f3d25e5647655a49734bf8d0c88c34a92ebcfa123c5931662a",
+      "family": "Chill Round Gothic ExtraLight",
+      "style": "Regular",
+      "version": "Version 3.750;Glyphs 3.1.1 (3135)",
+      "cmap_count": 27148,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "member": "ChillRoundGothic/ChillRoundGothic_ExtraLight.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic_Normal.otf",
+      "sha256": "7f9972b3b052ef12811415fd8e3370ae4df2adf2979d91c8ce5dbcc2890f0003",
+      "family": "Chill Round Gothic Normal",
+      "style": "Regular",
+      "version": "Version 3.750;Glyphs 3.1.1 (3135)",
+      "cmap_count": 27148,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "member": "ChillRoundGothic/ChillRoundGothic_Normal.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic_Medium.otf",
+      "sha256": "401edab0771f03bd9a5fcdb51d9850c08ac2417c9dacc7843ac4dc6342838253",
+      "family": "Chill Round Gothic Medium",
+      "style": "Regular",
+      "version": "Version 3.750;Glyphs 3.1.1 (3135)",
+      "cmap_count": 27148,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "member": "ChillRoundGothic/ChillRoundGothic_Medium.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic_Regular.otf",
+      "sha256": "d09f8e91919dfe70ee1174e6a917f84fef4e13f95e5e4db9d692bc551472753d",
+      "family": "Chill Round Gothic",
+      "style": "Regular",
+      "version": "Version 3.750;Glyphs 3.1.1 (3135)",
+      "cmap_count": 27148,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            12
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ],
+            "户": [
+              "cid06941",
+              "cid06942"
+            ],
+            "胊": [
+              "cid14737",
+              "cid14736"
+            ],
+            "龜": [
+              "cid22601",
+              "cid22600"
+            ]
+          },
+          "probes": {
+            "令": [
+              "cid02022",
+              "cid02021"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://github.com/Warren2060/ChillRoundGothic/releases/download/v3.750/ChillRoundGothic.v3.75.zip",
+      "member": "ChillRoundGothic/ChillRoundGothic_Regular.otf"
+    },
+    {
+      "path": "research\\.cache\\kosugi-study\\ChillRoundGothic-repo-Regular.ttf",
+      "sha256": "b73776f591bae1b64a949ff9b527614919bfff7c6987367e68e57ad0af6468cc",
+      "family": "Chill Round Gothic",
+      "style": "Regular",
+      "version": "Version 3.700",
+      "cmap_count": 27183,
+      "coverage": {
+        "modern_hangul": {
+          "range": [
+            "0xac00",
+            "0xd7a3"
+          ],
+          "total": 11172,
+          "mapped": 2780,
+          "empty": 0,
+          "drawn": 2780
+        },
+        "jamo": {
+          "range": [
+            "0x1100",
+            "0x11ff"
+          ],
+          "total": 256,
+          "mapped": 67,
+          "empty": 0,
+          "drawn": 67
+        },
+        "compatibility_jamo": {
+          "range": [
+            "0x3131",
+            "0x318e"
+          ],
+          "total": 94,
+          "mapped": 51,
+          "empty": 0,
+          "drawn": 51
+        },
+        "korean_csv": {
+          "total": 973,
+          "drawn": 973,
+          "unmapped": "",
+          "empty": ""
+        }
+      },
+      "hani_locl": {
+        "JAN": {
+          "lookup_indices": [
+            13
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ],
+            "户": [
+              "uni2F3E",
+              "uni6238"
+            ],
+            "胊": [
+              "uni80CA",
+              "uni6710"
+            ],
+            "龜": [
+              "uni2EF1",
+              "uni2FD4"
+            ]
+          },
+          "probes": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "KOR": {
+          "lookup_indices": [
+            13
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ],
+            "户": [
+              "uni2F3E",
+              "uni6238"
+            ],
+            "胊": [
+              "uni80CA",
+              "uni6710"
+            ],
+            "龜": [
+              "uni2EF1",
+              "uni2FD4"
+            ]
+          },
+          "probes": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHH": {
+          "lookup_indices": [
+            13
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ],
+            "户": [
+              "uni2F3E",
+              "uni6238"
+            ],
+            "胊": [
+              "uni80CA",
+              "uni6710"
+            ],
+            "龜": [
+              "uni2EF1",
+              "uni2FD4"
+            ]
+          },
+          "probes": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHS": {
+          "lookup_indices": [
+            13
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ],
+            "户": [
+              "uni2F3E",
+              "uni6238"
+            ],
+            "胊": [
+              "uni80CA",
+              "uni6710"
+            ],
+            "龜": [
+              "uni2EF1",
+              "uni2FD4"
+            ]
+          },
+          "probes": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        },
+        "ZHT": {
+          "lookup_indices": [
+            13
+          ],
+          "lookup_types": [
+            1
+          ],
+          "single_substitution_entries": 16,
+          "encoded_han_changed": 4,
+          "changed_samples": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ],
+            "户": [
+              "uni2F3E",
+              "uni6238"
+            ],
+            "胊": [
+              "uni80CA",
+              "uni6710"
+            ],
+            "龜": [
+              "uni2EF1",
+              "uni2FD4"
+            ]
+          },
+          "probes": {
+            "令": [
+              "uni4EE4",
+              "uniF9A8"
+            ]
+          },
+          "limit": "Only SingleSubst chains evaluated; no claim of complete shaping or region conformance."
+        }
+      },
+      "gsub_languages": [
+        "JAN",
+        "KOR",
+        "ZHH",
+        "ZHS",
+        "ZHT"
+      ],
+      "gsub_scripts": [
+        "DFLT",
+        "cyrl",
+        "grek",
+        "hang",
+        "hani",
+        "kana",
+        "latn"
+      ],
+      "url": "https://raw.githubusercontent.com/Warren2060/ChillRoundGothic/53505f0818983d2fcdda00dc66e051ad13e81ffb/ttf/ChillRoundGothic_Regular.ttf"
+    }
+  ],
+  "korean_csv": {
+    "sha256": "f9db416ddd4ef9c1017b508b9c1c35eb8314bc671cf6954083e90f331d1222ca",
+    "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ZERO Sievert\\ZS_vanilla\\languages\\korean\\korean.csv"
+  },
+  "limits": "No independent regional filename found is an inventory observation, not a universal claim about all forks. locl tags alone do not prove full region variants. No modern Hangul does not imply no Korean symbols or compatibility jamo.",
+  "specimen": {
+    "file": "chill-korean-native-2026-12-06.png",
+    "sha256": "a8e797370b9ef4e6b2f1537d6c1f4ee4846d6b289c278e318c13447495dfced7"
+  }
+}

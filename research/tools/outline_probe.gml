@@ -8,18 +8,17 @@ function bf_outline_probe_write(_name, _data) {
 function bf_outline_probe_tick() {
     if (!variable_global_exists("bf_outline_probe_frame")) {
         global.bf_outline_probe_frame = 0;
-        var _rules = variable_struct_get_names(global.better_fonts_profiles);
+        var _configured = global.better_fonts_config.languages;
         var _languages = variable_struct_get_names(global.language_data.languages);
         global.bf_outline_probe_language = "";
         for (var _i = 0; _i < array_length(_languages); _i++) {
-            var _profile = bf_profile_for(_languages[_i]);
-            if (!is_undefined(_profile) && _profile.language_id == _rules[0]) {
+            if (variable_struct_exists(_configured, _languages[_i])) {
                 global.bf_outline_probe_language = _languages[_i];
                 break;
             }
         }
         if (global.bf_outline_probe_language == "")
-            throw "No registered language matches the first font rule";
+            throw "No configured language is registered in the game";
     }
     global.bf_outline_probe_frame++;
     var _frame = global.bf_outline_probe_frame;

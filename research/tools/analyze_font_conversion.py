@@ -1,9 +1,9 @@
 """Audit a local CJK candidate's production sizing and isolated runner results.
 
 Run with research/.venv/Scripts/python.exe research/tools/analyze_font_conversion.py
- --font .cache/fonts/recipes/font_recipe/ZSBetterFonts-sc-Regular.ttf
- --runtime .cache/merged-sc-runtime/chinese/bf-bitmap-result.json
- --isolated-dir <external-game-copy> --output .cache/merged-sc-runtime/chinese/analysis.json
+ --font .cache/fonts/recipes/font_recipe/sc.ttf
+ --runtime research/.cache/merged-sc-runtime/chinese/bf-bitmap-result.json
+ --isolated-dir <external-game-copy> --output research/.cache/merged-sc-runtime/chinese/analysis.json
 Uses the unchanged production metric functions; reads but never edits game/mod files.
 """
 from __future__ import annotations
@@ -26,12 +26,26 @@ from game_paths import game_directory  # noqa: E402
 from generate_font_config import calculate_profile  # noqa: E402
 
 
+def measured_baseline(row: dict, path: Path) -> tuple[str, float]:
+    """A cell bottom is a baseline only if that glyph really ends at y=0."""
+    with TTFont(path) as font:
+        glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
+        for char, key in (("H", "H"), ("2", "flat_digit_2")):
+            pen = BoundsPen(glyphs)
+            glyphs[cmap[ord(char)]].draw(pen)
+            if pen.bounds[1] == 0 and key in row:
+                return char, row[key]["h"] + row[key]["yoffset"]
+    raise ValueError("No measured yMin=0 anchor; rerun the updated conversion probe")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--isolated-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--compare-font", action="append", default=[], metavar="NAME=PATH",
+                        help="optional comparison input; no historical fonts are required")
     args = parser.parse_args()
     game = game_directory(require_data=True)
     languages = json.loads((game / "ZS_vanilla/gamedata/languages.json").read_text(
@@ -39,12 +53,18 @@ def main() -> None:
     reference = languages["english"]
     runtime = json.loads(args.runtime.read_text(encoding="utf-8"))
     actual_profile = json.loads(args.runtime.with_name("candidate-profile.json").read_text())
-    mode = actual_profile["metrics"]
-    paths = {"silver": game / reference["font"], "merged": args.font,
-             "swei": ROOT / ".cache/fonts/sources/c2a7116ac53c3921f8656e8ede999d41802e2e0406a184a1924f0ef4f47279fc.ttf",
-             "noto": ROOT / ".cache/fonts/noto-sans-sc/400-normal/noto-sans-sc-400-normal.ttf"}
+    # Accept the metadata field in reports captured before the config cleanup.
+    mode = actual_profile.get("metrics_mode", actual_profile.get("metrics"))
+    if mode not in ("cjk", "lgc"):
+        parser.error("candidate-profile.json needs research metrics_mode metadata")
+    paths = {"silver": game / reference["font"], "merged": args.font}
+    for comparison in args.compare_font:
+        name, separator, filename = comparison.partition("=")
+        if not separator or not name or not filename or name in paths:
+            parser.error("--compare-font must use a unique NAME=PATH")
+        paths[name] = Path(filename)
     metrics = {name: load_font_metrics(path, mode) for name, path in paths.items()}
-    profiles = {name: calculate_profile(game, reference, path, "candidate", str(path), mode)
+    profiles = {name: calculate_profile(game, reference, path, str(path), mode)
                 for name, path in paths.items()}
     sizing = estimate_size(reference["font_sizes"][0], metrics["silver"], metrics["merged"], mode)
     ratio = sizing["continuous_size"] / sizing["reference_size"]
@@ -53,10 +73,9 @@ def main() -> None:
                 for key in sizing["metric_sizes"]}
     report = {"metrics_mode": mode, "metrics": metrics, "profiles": profiles,
               "first_slot_sizing": sizing, "relative_metric_residuals": residuals,
-              "merged_size_change_from_swei": profiles["merged"]["font_sizes"][0]
-                  / profiles["swei"]["font_sizes"][0] - 1,
-              "merged_size_change_from_noto": profiles["merged"]["font_sizes"][0]
-                  / profiles["noto"]["font_sizes"][0] - 1,
+              "size_change_from_comparisons": {
+                  name: profiles["merged"]["font_sizes"][0] / profiles[name]["font_sizes"][0] - 1
+                  for name in paths if name not in ("silver", "merged")},
               "csv_ink_envelopes": {}, "native_checks": [], "control_checks": [],
               "wrapper_checks": [], "limits": "Controlled menu/surface/outline samples only; "
                   "does not accept all NPC, PDA, tooltip or arbitrary mod text layouts."}
@@ -89,26 +108,29 @@ def main() -> None:
                                             for height, layout in zip(heights, actual_profile["font_vertical"], strict=True)],
             }
     for row in runtime["conversion"]["rows"]:
+        anchor, baseline = measured_baseline(row, args.font)
         expected = windows_vertical_metrics(metrics["merged"], row["requested"])
         ref_expected = windows_vertical_metrics(metrics["silver"], row["reference"]["requested"])
         report["native_checks"].append({
             "slot": row["slot"], "multiple": row["multiple"], "requested": row["requested"],
             "actual": row["actual"], "predicted": expected,
-            "height": row["height"], "baseline_from_H": row["H"]["h"],
+            "height": row["height"], "baseline_character": anchor, "measured_baseline": baseline,
             "line_height_matches": row["height"] == expected["line_height"],
-            "baseline_matches": row["H"]["h"] == expected["baseline"],
+            "baseline_matches": baseline == expected["baseline"],
             "reference_matches": row["reference"]["height"] == ref_expected["line_height"]
                 and row["reference"]["H"]["h"] == ref_expected["baseline"],
             "aligned_baseline": (actual_profile["font_vertical"][int(row["slot"])]["baseline_shift"]
-                + row["H"]["h"]) if row["multiple"] == 1 else None,
+                + baseline) if row["multiple"] == 1 else None,
             "reference_baseline": ref_expected["baseline"],
         })
     for row in runtime["conversion"]["controls"]:
+        anchor, baseline = measured_baseline(row, args.isolated_dir / row["path"])
         control = load_font_metrics(args.isolated_dir / row["path"], mode)
         expected = windows_vertical_metrics(control, row["requested"])
         report["control_checks"].append({"kind": row["kind"], "vertical": control["vertical"],
-            "predicted": expected, "height": row["height"], "baseline_from_H": row["H"]["h"],
-            "matches": row["height"] == expected["line_height"] and row["H"]["h"] == expected["baseline"]})
+            "predicted": expected, "height": row["height"], "baseline_character": anchor,
+            "measured_baseline": baseline,
+            "matches": row["height"] == expected["line_height"] and baseline == expected["baseline"]})
     for row in runtime["layout_checks"]:
         line = row["expected_wrapper_height"]
         report["wrapper_checks"].append({

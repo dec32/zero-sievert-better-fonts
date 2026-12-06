@@ -170,7 +170,7 @@ draw_surface(__surface, __drawLeft, __drawTop);
 
 ### 受控像素验证
 
-中英文实验包含 720p、1080p 和 1440×900 窗口。1080p 生产 GUI wrapper 与同字号、同几何的原生 AA 点采样参考逐像素一致；对照中的 SDF 正文采用不同源字号与栅格化方式，不要求和 bitmap 字形逐像素相同。见 [统一采样证据](../research/evidence/consistent-text-sampling-2026-12-05.json)及[当前 GUI 对照](../research/evidence/consistent-text-direct-gui-2026-12-05.png)。
+中英文实验包含 720p、1080p 和 1440×900 窗口。1080p 生产 GUI wrapper 与同字号、同几何的原生 AA 点采样参考逐像素一致；对照中的 SDF 正文采用不同源字号与栅格化方式，不要求和 bitmap 字形逐像素相同。见 [统一采样证据](../research/evidence/consistent-text-sampling-2026-12-05.json)。
 
 bitmap 与 SDF 输出分别经过 0–3 次原生 1:1 合成，包括半像素调用位置。公共 helper 对齐栅格后，各次输出的覆盖率分布及梯度能量保持不变。单独关闭线性过滤而不对齐原点仍可能在半纹素位置重复/遗漏像素，因此像素对齐属于公共合成规则的一部分。真正的尺寸缩放仍需要重采样；它与重复软化是不同情形。
 

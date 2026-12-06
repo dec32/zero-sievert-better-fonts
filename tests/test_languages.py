@@ -5,18 +5,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from languages import font_policy, profile_key
+from languages import config_key, font_policy
 
 
 class LanguagePolicyTests(unittest.TestCase):
     def test_cjk_languages(self):
         for language, region in [("chinese_simplified", "sc"), ("japanese", "jp"),
-                                 ("chinese_traditional", "tc"), ("korean", "tc")]:
+                                 ("chinese_traditional", "tc"), ("korean", "kr")]:
             with self.subTest(language=language):
                 self.assertEqual(font_policy(language), (region, "cjk"))
-                self.assertEqual(profile_key(language), f"{region}_cjk")
+                self.assertEqual(config_key(language), language)
 
-    def test_other_official_languages_use_tc_lgc(self):
+    def test_other_official_languages_use_default(self):
         for language in ("english", "spanish_es", "spanish_latam", "pt_br", "german",
                          "french", "italian", "russian", "turkish", "polish"):
             with self.subTest(language=language):
@@ -26,7 +26,7 @@ class LanguagePolicyTests(unittest.TestCase):
         for language in ("chinese_simplified_modded", "mod_japanese", "not_english",
                          "CHINESE_SIMPLIFIED", "zh-CN", "unknown"):
             with self.subTest(language=language):
-                self.assertEqual(profile_key(language), "tc_lgc")
+                self.assertEqual(config_key(language), "default")
 
     def test_empty_or_nonstring_id_is_rejected_by_cli_policy(self):
         for language in ("", None, 1):

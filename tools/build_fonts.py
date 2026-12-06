@@ -17,7 +17,7 @@ from fontTools.ttLib import TTFont, TTLibError  # noqa: E402
 from tools.fonts import CACHE, _atomic_write  # noqa: E402
 
 DEFAULT_RECIPE = ROOT / "font_recipe.py"
-REGIONS = ("sc", "tc", "jp")
+REGIONS = ("sc", "tc", "jp", "kr")
 
 
 def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *,
@@ -25,7 +25,7 @@ def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *
     recipe = Path(recipe).resolve()
     regions = tuple(dict.fromkeys(regions))
     if not regions or set(regions) - set(REGIONS):
-        raise ValueError("Choose one or more regions: sc, tc, jp")
+        raise ValueError("Choose one or more regions: sc, tc, jp, kr")
     output_dir = (Path(output_dir) if output_dir is not None
                   else CACHE / "recipes" / recipe.stem).resolve()
     namespace = runpy.run_path(str(recipe))

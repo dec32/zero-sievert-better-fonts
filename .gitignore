@@ -5,3 +5,13 @@ dist/
 __pycache__/
 *.win
 *.ttf
+# Specimens are generated locally; evidence retains measurements, never images.
+/research/evidence/**/*.png
+/research/evidence/**/*.jpg
+/research/evidence/**/*.jpeg
+/research/evidence/**/*.webp
+/research/evidence/**/*.gif
+/research/evidence/**/*.bmp
+/research/evidence/**/*.tif
+/research/evidence/**/*.tiff
+/research/evidence/**/*.svg

@@ -3,7 +3,7 @@
 Requires the production build, a matching backup.win, AutoGameStart=false and
 CheckHash=true. Never runs a save. Refuses to coexist with another game process.
 Example: research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py
-  --isolated-dir C:/external/game-copy --output .cache/text-sampling-runtime
+  --isolated-dir C:/external/game-copy --output research/.cache/text-sampling-runtime
 """
 from __future__ import annotations
 
@@ -14,12 +14,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from game_paths import game_directory  # noqa: E402
 from gmloader import run_gmloader  # noqa: E402
+from probe_errors import capture_script, check_exit, clear_crash, copy_crash  # noqa: E402
 from run_sdf_menu_probe import hashes  # noqa: E402
 
 
@@ -60,24 +62,25 @@ def prepare_candidate(isolated: Path, output: Path, font: Path, language: str) -
     """Override only the isolated package and create metadata controls for the runner."""
     from fontTools.ttLib import TTFont
     from generate_font_config import calculate_profile
-    from languages import profile_key
+    from languages import config_key, font_policy
 
     game = game_directory(require_data=True)
     reference = json.loads((game / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]["english"]
     config_path = isolated / "mods/BetterFonts/font-config.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    key = profile_key(language)
+    selected = config["default"] if config_key(language) == "default" else config["languages"][language]
     folder = isolated / "mods/BetterFonts/fonts/conversion-probe"
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / font.name
     shutil.copy2(font, target)
     relative = target.relative_to(isolated).as_posix()
-    profile = calculate_profile(game, reference, font, key, relative,
-                                config["profiles"][key]["metrics"])
-    config["profiles"][key].update(profile)
+    _, script = font_policy(language)
+    profile = calculate_profile(game, reference, font, relative, script)
+    selected.update(profile)
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
-    (output / "candidate-profile.json").write_text(json.dumps(profile, indent=2), encoding="utf-8")
+    (output / "candidate-profile.json").write_text(json.dumps(
+        {**profile, "language": language, "metrics_mode": script}, indent=2), encoding="utf-8")
     controls = [{"kind": "unchanged", "path": relative}]
     for kind in ("win", "hhea", "typo"):
         path = folder / f"control-{kind}.ttf"
@@ -104,7 +107,7 @@ def prepare_candidate(isolated: Path, output: Path, font: Path, language: str) -
 
 
 def run(isolated: Path, output: Path, language: str, font: Path | None = None,
-        routing: bool = False) -> None:
+        routing: bool = False, glyph_baselines: bool = False) -> None:
     game = game_directory(require_data=True).resolve()
     isolated, output = isolated.resolve(), output.resolve()
     if isolated == game or isolated.is_relative_to(ROOT) or output.is_relative_to(isolated):
@@ -130,9 +133,17 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
         backup = Path(temp) / "player"
         shutil.copytree(player, backup)
         before = hashes(player)
+        status = {"started_utc": datetime.now(timezone.utc).isoformat(),
+                  "probe": "glyph-baselines" if glyph_baselines else "language" if routing else "sampling",
+                  "language": language, "state": "running", "player_files": len(before)}
         try:
+            clear_crash(player)
+            clear_crash(output)
             shutil.copytree(ROOT / "dist/better-fonts/mods", isolated / "mods", dirs_exist_ok=True)
             candidate_globals = prepare_candidate(isolated, output, font.resolve(), language) if font else ""
+            if glyph_baselines:
+                from analyze_glyph_baselines import prepare_assets
+                candidate_globals += prepare_assets(isolated, output, language)
             runtime = isolated / "mods/BetterFonts/runtime.gml"
             source = runtime.read_text()
             needle = "_sample && shader_is_compiled(shd_better_fonts_bitmap)"
@@ -155,10 +166,12 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
                 if path.name not in ("better_fonts.csx", "SanityCheck.csx"):
                     path.write_text("// Disabled during the sampling probe.\n")
             hook.write_bytes(Path(__file__).with_name(
-                "language_probe.csx" if routing else "text_sampling_probe.csx").read_bytes())
+                "language_probe.csx" if routing else "text_sampling_probe.csx").read_bytes()
+                + b"\n" + capture_script().encode("utf-8"))
             probe = output / "probe.gml"
             policy = "target_pixels" if "function bf_texfilter(" in source else "legacy"
             probe_source = Path(__file__).with_name(
+                "glyph_baseline_probe.gml" if glyph_baselines else
                 "language_probe.gml" if routing else "text_sampling_probe.gml").read_text(encoding="utf-8")
             if font:
                 if probe_source.count("bf_bitmap_layout_checks();") != 1:
@@ -192,19 +205,23 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
                                            env=env, startupinfo=startup,
                                            stdout=console, stderr=subprocess.STDOUT)
                 print(f"Sampling probe PID {process.pid}", flush=True)
-                if process.wait(timeout=120) != 0:
-                    raise RuntimeError("Isolated runner did not exit normally; see runner-console.log")
+                returncode = process.wait(timeout=120)
+                check_exit(player, returncode)
             result = json.loads((player / (prefix + "result.json")).read_text())
-            if routing:
-                from languages import font_policy, profile_key
-                profiles = json.loads((isolated / "mods/BetterFonts/font-config.json").read_text())["profiles"]
+            if glyph_baselines:
+                if "error" in result or not result.get("completed") or not result.get("rows"):
+                    raise RuntimeError("Glyph baseline probe failed: " + str(result))
+                print(f"Captured {len(result['rows'])} glyph baseline rows", flush=True)
+            elif routing:
+                from languages import config_key
+                config = json.loads((isolated / "mods/BetterFonts/font-config.json").read_text())
+                profiles = {**config["languages"], "default": config["default"]}
                 if not result["empty_profile"] or len(result["samples"]) != 8:
                     raise RuntimeError("Language routing probe did not complete")
                 for sample in result["samples"]:
-                    _, metrics = font_policy(sample["language"])
-                    if (sample["rule"] != profile_key(sample["language"])
-                            or sample["metrics"] != metrics or len(sample["rows"]) != 6
-                            or not all(profiles[profile_key(sample["language"])]["font"].replace("\\", "/")
+                    if (sample["configuration"] != config_key(sample["language"])
+                            or len(sample["rows"]) != 6
+                            or not all(profiles[config_key(sample["language"])]["font"].replace("\\", "/")
                                        == row["path"].replace("\\", "/") for row in sample["rows"])):
                         raise RuntimeError("Fixed language routing mismatch: " + sample["language"])
                 print("Fixed routing and six font handles passed for eight language IDs", flush=True)
@@ -214,6 +231,10 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
                 "native": result["native"], "menu_samples": len(result["menu"]),
                 "bitmap_shader_compiled": result["bitmap_shader_compiled"],
                 "sdf_fonts": result["sdf_fonts"]}, ensure_ascii=False), flush=True)
+            status["state"] = "passed"
+        except Exception as error:
+            status.update(state="failed", error_type=type(error).__name__, error=str(error))
+            raise
         finally:
             if process is not None and process.poll() is None:
                 process.kill()
@@ -222,18 +243,25 @@ def run(isolated: Path, output: Path, language: str, font: Path | None = None,
             for file in player.glob("bf-language-*" if routing else "bf-bitmap-*"):
                 if file.is_file():
                     shutil.copy2(file, output / file.name)
+            copy_crash(player, output)
             for file in player.rglob("*"):
                 if file.is_file() and file.relative_to(player).as_posix() not in before:
                     if not file.resolve().is_relative_to(player.resolve()):
                         raise ValueError("Player cleanup escaped the save directory")
                     file.unlink()
             shutil.copytree(backup, player, dirs_exist_ok=True)
-            if hashes(player) != before:
-                raise RuntimeError("Player restoration failed hash verification")
+            status["player_restored_sha256"] = hashes(player) == before
+            status["finished_utc"] = datetime.now(timezone.utc).isoformat()
+            if process is not None:
+                status["runner_exit_code"] = process.poll()
+            (output / "run-status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2)
+                                                   + "\n", encoding="utf-8")
             hook.unlink(missing_ok=True)
             for path, content in originals.items():
                 path.write_bytes(content)
             shutil.copy2(ROOT / "src/runtime.gml", isolated / "mods/BetterFonts/runtime.gml")
+            if not status["player_restored_sha256"]:
+                raise RuntimeError("Player restoration failed hash verification")
             print(f"Restored and SHA256-verified {len(before)} player files", flush=True)
 
 
@@ -244,7 +272,12 @@ if __name__ == "__main__":
     parser.add_argument("--language-id", default="chinese_simplified")
     parser.add_argument("--font", type=Path, help="local TTF; overrides the isolated package only and enables conversion checks")
     parser.add_argument("--routing", action="store_true", help="check the fixed language policy instead of sampling")
+    parser.add_argument("--glyph-baselines", action="store_true",
+                        help="compare source, merged and control glyphs instead of sampling")
     args = parser.parse_args()
     if args.routing and args.font:
         parser.error("--routing uses the production profiles; omit --font")
-    run(args.isolated_dir, args.output, args.language_id, args.font, args.routing)
+    if args.glyph_baselines and (args.routing or args.font):
+        parser.error("--glyph-baselines supplies its own source/control fonts")
+    run(args.isolated_dir, args.output, args.language_id, args.font, args.routing,
+        args.glyph_baselines)

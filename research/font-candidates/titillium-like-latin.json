@@ -1,0 +1,10 @@
+[
+  {"family": "Titillium Web", "weight": 400, "script": "lgc", "note": "字母结构参照；数字和字母基线另行检查"},
+  {"family": "Cairo", "weight": 400, "script": "lgc", "note": "Titillium 衍生；核对数字与平底字母"},
+  {"family": "Saira", "weight": 400, "script": "lgc", "note": "方化曲线、常规宽度"},
+  {"family": "Exo 2", "weight": 400, "script": "lgc", "note": "方化字母、圆弧连接"},
+  {"family": "Maven Pro", "weight": 400, "script": "lgc", "note": "方化曲线与开放字腔"},
+  {"family": "Mina", "weight": 400, "script": "lgc", "note": "方化字母与数字"},
+  {"family": "Armata", "weight": 400, "script": "lgc", "note": "低对比正文参照"},
+  {"family": "Barlow", "weight": 400, "script": "lgc", "note": "略圆的常规宽度正文参照"}
+]

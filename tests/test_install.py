@@ -38,7 +38,7 @@ class InstallTests(unittest.TestCase):
         self.put(self.package, uninstall.PRIVATE + "/runtime.gml")
         self.put(self.package, uninstall.PRIVATE + "/outline.bin")
         self.put(self.package, uninstall.PRIVATE + "/font-config.json",
-                 json.dumps({"profiles": {"test": {"font": font}}}))
+                 json.dumps({"languages": {"chinese_simplified": {"font": font}}, "default": {"font": font}}))
         self.put(self.package, font)
 
     def test_command_preflights_loader_then_installs_and_compiles(self):
@@ -101,6 +101,28 @@ class InstallTests(unittest.TestCase):
             install.install(self.game, self.package)
         self.assertTrue((self.game / self.font).is_file())
         self.assertTrue((self.game / uninstall.MANIFEST).is_file())
+
+    def test_missing_default_does_not_remove_previous_installation(self):
+        install.install(self.game, self.package)
+        self.put(self.package, uninstall.PRIVATE + "/font-config.json",
+                 json.dumps({"languages": {"chinese_simplified": {"font": self.font}}}))
+        with self.assertRaisesRegex(ValueError, "default font configuration"):
+            install.install(self.game, self.package)
+        self.assertTrue((self.game / self.font).is_file())
+        self.assertEqual(json.loads((self.game / uninstall.MANIFEST).read_text())["state"], "complete")
+
+    def test_uninstall_without_manifest_includes_default_font(self):
+        default_font = uninstall.PRIVATE + "/fonts/default.ttf"
+        self.put(self.package, default_font)
+        self.put(self.package, uninstall.PRIVATE + "/font-config.json", json.dumps({
+            "languages": {"chinese_simplified": {"font": self.font}},
+            "default": {"font": default_font},
+        }))
+        install.install(self.game, self.package)
+        (self.game / uninstall.MANIFEST).unlink()
+        self.assertEqual(uninstall.uninstall(self.game), 6)
+        self.assertFalse((self.game / default_font).exists())
+        self.assertFalse((self.game / self.font).exists())
 
     def test_package_instructions_do_not_own_game_root_files(self):
         self.put(self.package, "INSTALL.md", "package instructions")

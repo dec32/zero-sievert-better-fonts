@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-06",
+  "scope": "Isolated ZERO Sievert 1.4.13 / Windows runner 2026.0.0.23 startup with Steam not running; no saved-game entry.",
+  "capture_method": "exception_unhandled_handler installed before Data.GlobalInitScripts[0].Code. Original trace_error and show_error retained unchanged.",
+  "captured_exception": {
+    "message": "No store platform detected (Steam not running)\n ",
+    "script": "gml_Script_trace_error",
+    "longMessage": "ERROR in action number 1\nof Create Event for object <undefined>:\nNo store platform detected (Steam not running)\n \nat gml_Script_trace_error\n",
+    "stacktrace": [
+      "gml_Script_trace_error (line -1)",
+      "gml_GlobalScript___db_init"
+    ],
+    "line": 0.0
+  },
+  "observed_result": {
+    "structured_json_and_readable_txt_saved": true,
+    "driver_raised_runtime_error": true,
+    "process_exited_without_manual_dialog_action": true,
+    "player_files_sha256_restored": 22
+  },
+  "driver_exception": "Runner error captured in bf-probe-crash.json/.txt: No store platform detected (Steam not running)",
+  "configured_handler_exit_code": 73,
+  "limitations": [
+    "This failure predates the run-status.json addition; restoration count was emitted by the driver after its per-file SHA256 comparison.",
+    "Only this early show_error failure and normal glyph probes were exercised. Shared SDF-menu and AI drivers use the same capture hook but were not separately run in this investigation.",
+    "Native process crashes, hangs and later replacement of the unhandled handler are not established as captured. Console output and timeouts remain separate diagnostics."
+  ],
+  "api_reference": "https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Debugging/exception_unhandled_handler.htm"
+}

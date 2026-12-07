@@ -36,6 +36,7 @@
 | 主菜单、设置、语言页、存档选择、暂停菜单 | **1920×1080 GUI** | 多数普通文本不额外放大；控件可能有阴影或描边 | `obj_main_menu_Draw_64` 明确设置后调用默认 onion；`mm_root.ui` 声明同尺寸根框 |
 | 背包、仓库、交易、制作、武器改装窗口 | **1920×1080 UI 宿主** | 图标与文字独立；图标经常乘 4，不能推断文字也乘 4 | controller Draw GUI 的 onion 区段；`inventory_*.ui`、`crafting.ui`、`modding.ui` |
 | 物品堆叠数量、制作需求数量、搜索百分比 | **1920×1080 UI 宿主** | 自定义物品类直接画文字，部分有相差 4 单位的黑色副本 | `class_ui_item`、`__class_ui_loot_button_shared`、`class_ui_loot_*`；不是旧 HUD 的档位 0 路径 |
+| 库存金额中的 ₽ 符号 | **1920×1080 UI 宿主** | 金额数字是 `class_ui_text` 的档位 4；₽ 是独立的 `s_roubles_8x8` sprite | `inventory_exec_shared.ui` 的金额 `UiText` 只负责数字；符号不在文本字符串中，不经过 Better Fonts 的字体选择、测量或绘字 wrapper |
 | NPC 对话窗口的名字、正文、选项、任务和奖励 | **1920×1080 UI 宿主** | 由具体文本类和字体角色决定；部分内容可经滚动框 | `npc.ui` 根框为 1920×1080，子页面进入 onion；与世界中的 NPC 标记分开 |
 | PDA 的任务、派系、属性、技能与基地说明 | **1920×1080 UI 宿主** | 使用 UI 字体档位；基地预览等子根框可能只占局部区域 | `pda.ui` 根框为 1920×1080；局部根框大小不等于更换整个 GUI |
 | 物品 tooltip、右键菜单、确认框、各类 modal | **1920×1080 UI 宿主** | 内容框尺寸各异；文本字体也各异 | `tooltip_item.ui`、`context_menu*.ui`、`modal_*.ui` 等；不含旧式 toast |
@@ -62,7 +63,23 @@
 | Steam 创意工坊安装状态、手柄输入示例调试窗口 | **GUI 继承状态，待实测** | 无独立 GUI 设置；工坊使用 `font_death_screen` | `ugc_steamworks_installer_Draw_75`、`obj_example_gamepadInputs_supplied_by_yoyo_Draw_75` |
 | 旧 PDA 技能、盖革计数器、文本条等遗留 helper | **调用者决定或局部 surface；入口未确认** | `scr_barra_testo_draw` 明确创建局部文本 surface；其他保留当前目标 | 全量直接调用扫描未找到这些 helper 的直接调用点；不等于排除动态调用，也不证明仍是玩家可见路径 |
 
-## surface 与采样
+## 其他 sprite 与文字的边界
+
+对固定原版反编译证据中的全部 `draw_sprite*` 调用按是否承担可读文字语义进行了筛选。当前确认的类别如下：
+
+| 类别 | 入口/资源形态 | 结论 |
+| --- | --- | --- |
+| 货币标识 | `inventory_exec_shared.ui` 金额旁的 `s_roubles_8x8` | 与金额数字分离的固定像素 ₽ 图标；这是当前唯一确认的“文字语义标识完全由独立 sprite 承担”的库存案例 |
+| 手柄/输入提示 | `draw_text_outlined_with_control`、`draw_gamepad_action_button`、`gamepad_glyphs` | 手柄模式画厂商/按键 glyph sprite；键盘模式把按键写成 `[按键]` 文本。sprite 替代的是按键表示，不替代提示正文；这是一种有条件的文本/图标切换 |
+| 状态与技能图标 | `scr_draw_skill` 的 `s_hud_inv_stat`、玩家状态的 `status_sprite`、流血/准星等 sprite | 图标旁边仍有数值或说明文字，属于图标 + 文本，不是字体替代路径 |
+| 数值条与仪表 | `uiClassTooltipMeter`、玩家 HUD 的血量/耐力/流血条 | sprite 或 sprite 分片表达连续数值，不能改成单个字体字符 |
+| 文字框与加载/页面图像 | `scr_testo_con_box` 的 `s_testo_box`、加载图、logo/UGC 页面图像 | sprite 是背景、边框或页面内容；前景文字仍由 `draw_text*` 绘制 |
+| 角色与世界对象 | NPC 背包、武器、伤害/命中特效、地图/场景图像 | 视觉对象或特效，不承载可读字符串 |
+
+这次筛选覆盖仓库保存的原版 CODE 反编译摘录、文字调用清单和 UI 控件清单。它不能证明动态加载的其他 mod、新版本数据或未导出的资源没有类似实现；但在当前固定输入中，没有发现第二个像 ₽ 一样把普通可读标签完全改成独立 sprite 的已确认案例。
+
+
+普通文字替换不能改变精灵、预制贴图或直接使用 `draw_sprite*` 的符号。库存金额是一个容易误判的实例：`inventory_exec_shared.ui` 中的金额数字由 `UiText` 绘制，实际进入档位 4 的 `sc.ttf`；旁边的 ₽ 则是独立的 `s_roubles_8x8` sprite，不属于文本字符串，因此不经过 `bf_draw_set_font`、`bf_draw_text_*` 或 `bf_string_*`。从资源命名和 8×8 尺寸看，它更像一个固定的像素 UI 图标，用来保持货币标识的形状、占位和语言独立性；仓库没有找到作者注释或设计文档，不能把这个推断当成已证实的动机。若要替换它，需要单独替换/重绘该 sprite，或补丁化实际的 sprite 绘制入口并提供新的纹理资源。已有库存探针捕获了数字的真实 `class_ui_text` 调用；符号来源和排除关系见[货币绘制证据](../research/evidence/currency-raster-origin-2026-12-07.json)。
 
 480×270 和 1920×1080 是 GUI 虚拟坐标范围，不是字体纹理或 surface 尺寸。普通世界文字经过相机和动态 application surface，不能统一描述为固定四倍放大。
 

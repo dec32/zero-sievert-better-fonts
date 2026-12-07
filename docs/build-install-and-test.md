@@ -25,6 +25,8 @@
 
 发布渠道共用同一套内容：Nexus Mods / GitHub Releases 分发 ZIP，Workshop 使用对应目录内容或 ZIP 作为下载载荷；当前不生成 Workshop 原生模组入口，也不自动上传。各发布页开头使用玩家安装说明中的依赖提示，明确订阅后仍需部署和运行 GMLoader。玩家安装说明只保留基本操作；管理器的路径与生成文件处理见下节。本页的清单安装器用于开发测试，不与管理器混用。Workshop 上传/订阅、MO2 和 Vortex 的实际流程尚未验收，不能仅凭 ZIP 结构宣称完整兼容。
 
+工坊安装器、GMLoader 自动下载和自动更新的拟议方案见[工坊发布与自动更新设计](workshop-auto-update-design.md)，尚未实现。
+
 ## 管理器部署与排查
 
 按 [GMLoader 上游指南](https://github.com/Senjay-id/GMLoader/wiki/Users-guide)配置 ZERO Sievert 的 MO2 插件或 Vortex 扩展。MO2 要求将 GMLoader 本体手动安装在游戏目录，再从 MO2 运行 GMLoader 和游戏，让补丁输入和运行时字体资源都可见；Vortex 需先启用并部署模组，再运行其 GMLoader 工具入口。不要从下载目录、Workshop 条目目录或管理器暂存目录运行 GMLoader，也不要将管理器部署与手动复制、清单安装器叠加使用。

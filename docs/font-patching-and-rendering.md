@@ -5,7 +5,7 @@
 ## 构建与加载
 
 ```text
-sources.toml + recipes/kosugi.toml + 固定语言策略 + 准备小杉谱系地区字体与 Gowun / Saira + 本机原版语言/字体度量
+sources.toml + recipes/kosugi.toml + 固定语言策略 + 准备小杉谱系地区字体与 Gowun / Titillium Web + 本机原版语言/字体度量
   → tools/build.py 计算配置、原样复制 CSX/GML、编译 HLSL、打包资源与安装说明，并生成 ZIP
   → dist/better-fonts/mods/csx/post/better_fonts.csx
   → dist/better-fonts/mods/BetterFonts/{runtime.gml,font-config.json,outline.bin,fonts/}

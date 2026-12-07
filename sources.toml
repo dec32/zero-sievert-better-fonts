@@ -20,6 +20,10 @@ name = "Saira"
 url = "https://raw.githubusercontent.com/google/fonts/main/ofl/saira/Saira%5Bwdth,wght%5D.ttf"
 axes = { wght = 400, wdth = 100 }
 
+[titillium]
+name = "Titillium Web Regular"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/titilliumweb/TitilliumWeb-Regular.ttf"
+
 [wenyuan]
 name = "WenYuan Rounded SC 1.110"
 url = "https://github.com/takushun-wu/WenYuanFonts/releases/download/v1.110/WenYuanRoundedSCVF.ttf"

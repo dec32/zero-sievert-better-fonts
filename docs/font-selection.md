@@ -4,7 +4,7 @@
 
 目标是西文方化、中文圆化。西文字母保留较方正的轮廓和开阔字腔，中文采用圆润笔画与规整字框；两者用于小字号正文时，需要清楚、稳定的基线和相近的视觉重量。经过样张比较，我们认为这种组合与原版美术风格契合。
 
-Titillium Web 是西文字母结构的参照。选型重点是字形、数字、正文节奏和混排效果，不以装饰性或主题标签排序候选。
+Titillium Web 用作西文覆盖层。选型重点是字形、数字、正文节奏和混排效果，不以装饰性或主题标签排序候选。
 
 ## 从思源衍生圆体转向小杉家族
 
@@ -22,13 +22,13 @@ Titillium Web 是西文字母结构的参照。选型重点是字形、数字、
 | TC | jf open 粉圆 2.1 | 同谱系、面向台湾的独立地区字形与标点 |
 | SC | 寒蝉全圆 / ChillRoundF 3.200 Regular | 同谱系的简体扩充及修订 |
 | 韩文覆盖层 | Gowun Dodum 2.000 Regular | 独立设计的圆润无衬线；正文节奏较规整，全部 11172 个现代韩文音节有轮廓 |
-| 西文 | Saira 1.101，Regular / 常规宽度 | 接近 Titillium 的方化字母，所查平底字母与数字对齐，曲线超调一致 |
+| 西文 | Titillium Web Regular | 方化字母与正文节奏；按 H 高度统一适配，当前组合的游戏效果待验收 |
 
-来源：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum)、[Saira](https://github.com/Omnibus-Type/Saira)。准确下载路径、成员和可变轴由 [sources.toml](../sources.toml) 定义。
+来源：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum)、[Titillium Web](https://github.com/googlefonts/titilliumweb)。准确下载路径、成员和可变轴由 [sources.toml](../sources.toml) 定义。
 
 TC 必须有独立地区底本；包含繁体字符不能代替当地字形。寒蝉全圆没有独立 TC 发行，本方案以粉圆构造 TC 成品。Gowun 与小杉不属同一谱系，是按韩文正文效果选择的搭配；寒蝉圆黑属于思源体系，不参与当前组合。
 
-Saira 的所查平底大写与数字位于同一设计基线，曲线数字保留统一的 8/1000 em 超调；下伸字母按正常设计伸出。稳定性不等于把每个字符的可见底边强制拉平。[候选测量](../research/evidence/kosugi-companion-selection-2026-12-06.json)保留源字体比较，[成品检查](../research/evidence/kosugi-regional-build-2026-12-06.json)记录实际合并结果及离线栅格范围。
+当前西文覆盖层使用 Titillium Web，仍采用整层统一变换，不逐字调整。旧 Saira 的[候选测量](../research/evidence/kosugi-companion-selection-2026-12-06.json)和[成品检查](../research/evidence/kosugi-regional-build-2026-12-06.json)仅支持原字体输入，不构成 Titillium Web 的视觉验收。
 
 ## 字体构建的边界
 

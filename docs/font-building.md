@@ -47,7 +47,7 @@ characters = "hangul"
 fit = "hangul"
 
 [[overlays]]
-source = "saira"
+source = "titillium"
 characters = "western"
 fit = "cap-height"
 ```

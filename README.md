@@ -18,7 +18,11 @@ It replaces the game’s default pixel font with a clean sans-serif typeface, co
 
 ## Install
 
-**Prerequisite**: This mod depends on [GMLoader](https://www.nexusmods.com/zerosievert/mods/34) to function.
+> [!IMPORTANT]
+> 
+> This mod depends on [GMLoader](https://www.nexusmods.com/zerosievert/mods/34) to function.
+>
+> Without GMLoader installed and enabled first, the mod simply won't load.
 
 Choose **one** of the following installation methods; you do not need both.
 
@@ -34,7 +38,7 @@ Coming soon.
 2. Open the game installation folder. In Steam, use **Manage → Browse local files**.
 3. Copy the extracted `mods` folder into the game folder, alongside `ZERO Sievert.exe`.
    If a `mods` folder already exists, merge the folders.
-4. Run `GMLoader.exe` to apply the mods.
+4. Run `GMLoader.exe` to load the mod into the game.
 
 ## Credits
 

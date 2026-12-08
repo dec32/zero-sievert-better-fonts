@@ -22,9 +22,7 @@ Choose **one** of the following installation methods; you do not need both.
 
 ### Nexus Mods
 
-[!TODO]
-
-1. Run `GMLoader.exe` to apply the mods.
+Coming soon.
 
 ### GitHub 
 
@@ -41,8 +39,8 @@ Choose **one** of the following installation methods; you do not need both.
 Thanks to the creators and contributors of:
 
 - [GMLoader](https://www.nexusmods.com/zerosievert/mods/34) — the mod loader that powers Better Fonts.
-- [Kosugi Maru (小杉丸)](https://github.com/googlefonts/kosugi-maru) — our Japanese font.
-- [jf open 粉圓](https://github.com/justfont/open-huninn-font) — our Traditional Chinese font.
+- [Kosugi Maru (小杉丸)](https://fonts.google.com/specimen/Kosugi+Maru) — our Japanese font.
+- [jf open 粉圓](https://justfont.com/huninn/) — our Traditional Chinese font.
 - [ChillRoundF (寒蝉全圆)](https://github.com/Warren2060/ChillRound) — our Simplified Chinese font.
-- [Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum) — our Korean font.
-- [Jura](https://github.com/google/fonts/tree/main/ofl/jura) — our Latin, Greek, and Cyrillic font.
+- [Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum) — our Korean font.
+- [Play](https://fonts.google.com/specimen/Play) — our Latin, Greek, and Cyrillic font.

@@ -11,6 +11,6 @@ characters = "hangul"
 fit = "hangul"
 
 [[overlays]]
-source = "jura"
+source = "play"
 characters = "western"
 fit = "cap-height"

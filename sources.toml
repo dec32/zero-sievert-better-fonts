@@ -24,6 +24,15 @@ axes = { wght = 400, wdth = 100 }
 name = "Titillium Web Regular"
 url = "https://raw.githubusercontent.com/google/fonts/main/ofl/titilliumweb/TitilliumWeb-Regular.ttf"
 
+[jura]
+name = "Jura Regular"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/jura/Jura%5Bwght%5D.ttf"
+axes = { wght = 500 }
+
+[play]
+name = "Play Regular"
+url = "https://raw.githubusercontent.com/google/fonts/main/ofl/play/Play-Regular.ttf"
+
 [wenyuan]
 name = "WenYuan Rounded SC 1.110"
 url = "https://github.com/takushun-wu/WenYuanFonts/releases/download/v1.110/WenYuanRoundedSCVF.ttf"

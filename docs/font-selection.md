@@ -4,7 +4,7 @@
 
 目标是西文方化、中文圆化。西文字母保留较方正的轮廓和开阔字腔，中文采用圆润笔画与规整字框；两者用于小字号正文时，需要清楚、稳定的基线和相近的视觉重量。经过样张比较，我们认为这种组合与原版美术风格契合。
 
-Titillium Web 用作西文覆盖层。选型重点是字形、数字、正文节奏和混排效果，不以装饰性或主题标签排序候选。
+Jura 用作西文覆盖层，字重固定为 500。选型重点是字形、数字、正文节奏和混排效果，不以装饰性或主题标签排序候选。Jura 提供完整的拉丁、希腊和西里尔字符覆盖，按 H 高度统一适配。
 
 ## 从思源衍生圆体转向小杉家族
 
@@ -22,13 +22,13 @@ Titillium Web 用作西文覆盖层。选型重点是字形、数字、正文节
 | TC | jf open 粉圆 2.1 | 同谱系、面向台湾的独立地区字形与标点 |
 | SC | 寒蝉全圆 / ChillRoundF 3.200 Regular | 同谱系的简体扩充及修订 |
 | 韩文覆盖层 | Gowun Dodum 2.000 Regular | 独立设计的圆润无衬线；正文节奏较规整，全部 11172 个现代韩文音节有轮廓 |
-| 西文 | Titillium Web Regular | 方化字母与正文节奏；按 H 高度统一适配，当前组合的游戏效果待验收 |
+| 西文 | Jura Medium（可变字体 `wght=500`） | 方化字母与正文节奏；按 H 高度统一适配，完整源覆盖西里尔字符，当前组合的游戏效果待验收 |
 
-来源：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum)、[Titillium Web](https://github.com/googlefonts/titilliumweb)。准确下载路径、成员和可变轴由 [sources.toml](../sources.toml) 定义。
+来源：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum)、[Jura](https://github.com/google/fonts/tree/main/ofl/jura)、[Play](https://github.com/google/fonts/tree/main/ofl/play)。准确下载路径、成员和可变轴由 [sources.toml](../sources.toml) 定义。
 
 TC 必须有独立地区底本；包含繁体字符不能代替当地字形。寒蝉全圆没有独立 TC 发行，本方案以粉圆构造 TC 成品。Gowun 与小杉不属同一谱系，是按韩文正文效果选择的搭配；寒蝉圆黑属于思源体系，不参与当前组合。
 
-当前西文覆盖层使用 Titillium Web，仍采用整层统一变换，不逐字调整。旧 Saira 的[候选测量](../research/evidence/kosugi-companion-selection-2026-12-06.json)和[成品检查](../research/evidence/kosugi-regional-build-2026-12-06.json)仅支持原字体输入，不构成 Titillium Web 的视觉验收。
+当前西文覆盖层使用 Jura，字重为 500，仍采用整层统一变换，不逐字调整。`western` 层包含拉丁、希腊和西里尔字符；正式构建使用 Jura 的完整可变字体源并实例化为 `wght=500`，不能改用只含拉丁子集的下载变体。
 
 ## 字体构建的边界
 

@@ -122,14 +122,6 @@ class InstallTests(unittest.TestCase):
         self.assertFalse((self.game / default_font).exists())
         self.assertFalse((self.game / self.font).exists())
 
-    def test_package_instructions_do_not_own_game_root_files(self):
-        self.put(self.package, "INSTALL.md", "package instructions")
-        existing = self.put(self.game, "INSTALL.md", "another project's instructions")
-        self.assertEqual(install.install(self.game, self.package), 5)
-        self.assertNotIn("INSTALL.md", uninstall.previous_files(self.game))
-        self.assertEqual(uninstall.uninstall(self.game), 5)
-        self.assertEqual(existing.read_text(), "another project's instructions")
-
     def test_old_directory_upgrade_with_and_without_manifest(self):
         for recorded in (True, False):
             with self.subTest(manifest=recorded):

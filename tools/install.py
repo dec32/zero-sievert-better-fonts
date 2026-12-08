@@ -39,8 +39,6 @@ def install(game: Path, package: Path = PACKAGE) -> int:
         relative = source.relative_to(package).as_posix()
         if source.is_symlink() or source.is_junction() or not source.resolve().is_relative_to(package):
             raise ValueError(f"Release package contains a linked path: {relative}")
-        if relative == "INSTALL.md":
-            continue  # Package instructions are not deployed into the game.
         if source.is_file():
             sources[relative] = source
     files = validate_files(game, list(sources))

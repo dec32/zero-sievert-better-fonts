@@ -1,6 +1,6 @@
 # 开发验证流程
 
-适用输入和已验收范围见 [项目状态](project-status.md)。本页描述开发构建和检查流程。玩家安装及可复用于各发布页的依赖说明见 [玩家安装说明](../INSTALL.md)。
+适用输入和已验收范围见 [项目状态](project-status.md)。本页描述开发构建和检查流程。玩家安装说明见 [README](../README.md#install)。
 
 ## 安装
 
@@ -13,19 +13,34 @@
 .venv/Scripts/python.exe tools/install.py
 ```
 
-`just install` 依次构建、部署并自动在目标游戏目录运行 GMLoader；直接运行 `tools/install.py` 也会在部署后自动编译。命令先检查 GMLoader 可用，再预检发行包与目标路径、卸载上次安装、记录清单并复制模组文件，跳过发行包根目录的 `INSTALL.md`。缺少 loader 时不会先删除旧安装。
+`just install` 依次构建、部署并自动在目标游戏目录运行 GMLoader；直接运行 `tools/install.py` 也会在部署后自动编译。命令先检查 GMLoader 可用，再预检发行包与目标路径、卸载上次安装、记录清单并复制模组文件。缺少 loader 时不会先删除旧安装。
 
 自动编译与集成测试共用 [GMLoader 执行与日志检查](../tools/game/gmloader.py)，要求补丁明确执行完成且没有提前错误，不能以 `All good` 代替成功。执行期间临时设置 `AutoGameStart=false`，结束或失败后按原字节恢复 INI，不自动启动游戏；保留其他配置。编译失败时命令返回非零，保留已部署文件和游戏目录中的 `GMLoader.log`，不宣称安装生效。
 
-构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层为并列的 `INSTALL.md` 与 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、描边用的 `outline.bin`、SC、TC、JP 三份地区成品（三个成品均含 Gowun 韩文覆盖层与 Jura 500 西文覆盖层），以及根目录的 `INSTALL.md`。安装说明从仓库根目录的 `INSTALL.md` 原样复制。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe -m tools.game.paths`。
+构建生成 `dist/better-fonts/` 和 `dist/better-fonts.zip`：目录与 ZIP 内容相同，顶层仅包含 `mods/`，包含原样复制的 CSX/GML、生成的字体配置、描边用的 `outline.bin`、SC、TC、JP 三份地区成品（三个成品均含 Gowun 韩文覆盖层与 Jura 500 西文覆盖层）。包内不含 GMLoader、开发工具或游戏数据；玩家不需要 Python 或 FontTools。可直接使用 `just build` / `just install`，不需要创建 `.env`。定位顺序为 `--game-dir` 显式参数、非空 `ZS_GAME_DIR`、Steam 注册表/默认位置及库清单；支持其他磁盘上的 Steam 库。多个有效安装时停止并要求显式选择，错误的显式路径不会回退到另一个安装。非 Steam 安装和隔离副本可用 `--game-dir` 或 `.env` 中的 `ZS_GAME_DIR` 覆盖；直接运行 Python 不会读取 `.env`。只读查看定位结果可执行 `.venv/Scripts/python.exe -m tools.game.paths`。
 
 语言选择按[固定策略](font-configuration.md)执行，不维护语言配置文件或正则。构建按地区成品自动计算四组字号、基线与行距；修改来源或构建逻辑后重新构建、安装、运行 GMLoader 并重启游戏。不要手工修改 `dist/` 中的生成配置。
 
 排查时核对语言 ID、生成配置在游戏目录中所引用的 `mods/BetterFonts/fonts/sc.ttf`、`tc.ttf` 或 `jp.ttf` 和补丁日志。运行日志 `better-fonts-runtime.log` 位于游戏保存目录，本机为 `%LOCALAPPDATA%\ZERO_Sievert`。
 
-发布渠道共用同一套内容：Nexus Mods / GitHub Releases 分发 ZIP，Workshop 使用对应目录内容或 ZIP 作为下载载荷；当前不生成 Workshop 原生模组入口，也不自动上传。各发布页开头使用玩家安装说明中的依赖提示，明确订阅后仍需部署和运行 GMLoader。玩家安装说明只保留基本操作；管理器的路径与生成文件处理见下节。本页的清单安装器用于开发测试，不与管理器混用。Workshop 上传/订阅、MO2 和 Vortex 的实际流程尚未验收，不能仅凭 ZIP 结构宣称完整兼容。
+发布渠道共用同一套内容：Nexus Mods / GitHub Releases 分发 ZIP，Workshop 使用对应目录内容或 ZIP 作为下载载荷；当前不生成 Workshop 原生模组入口，也不自动上传 Workshop。各发布页需明确依赖 GMLoader，订阅后仍需部署和运行 GMLoader。管理器的路径与生成文件处理见下节。本页的清单安装器用于开发测试，不与管理器混用。Workshop 上传/订阅、MO2 和 Vortex 的实际流程尚未验收，不能仅凭 ZIP 结构宣称完整兼容。
 
 工坊安装器、GMLoader 自动下载和自动更新的拟议方案见[工坊发布与自动更新设计](workshop-auto-update-design.md)，尚未实现。
+
+## GitHub Release
+
+```powershell
+just release
+# 等价于 just release github
+# 直接运行时可指定游戏目录：
+.venv/Scripts/python.exe tools/release.py github --game-dir 'D:/SteamLibrary/steamapps/common/ZERO Sievert'
+```
+
+发布命令沿用 Better Trans 的滚动 `nightly` 流程，只支持 GitHub。需要 Git、已通过 `gh auth login` 登录且有仓库发布权限的 GitHub CLI，以及正常构建所需的 Windows 环境和游戏输入；`just` 会加载 `.env` 中的 `ZS_GAME_DIR`。
+
+命令先检查 GitHub 登录状态并重新构建，再删除旧 `nightly` Release、本地标签和 `origin` 上的标签，最后创建标题为 `Nightly Build` 的 Release，上传 `dist/better-fonts.zip`。首次发布允许旧对象不存在；清理命令的非零返回不会中断流程，创建或上传失败则返回非零，已删除的旧 Release 不会自动恢复。
+
+ZIP 来自当前工作区；命令不提交或推送代码，GitHub 自动从远端默认分支创建标签，因此发布前应自行提交并推送对应改动。命令不会运行 `just test`，发布前仍需完成本页的检查。不会上传 Nexus Mods 或 Steam Workshop。
 
 ## 管理器部署与排查
 
@@ -69,7 +84,7 @@ Python 代码由回归测试执行；JavaScript 测试宿主随 Node.js 回归�
 
 `just test` 依次运行回归测试、构建发行包、执行真实 GMLoader 的隔离编译与输出检查；任一阶段失败立即停止，全程不安装或启动游戏。需要本机游戏、匹配原版备份、GMLoader 和 PowerShell，详细过程见 [GMLoader 编译检查](#3-检查-gmloader-编译)。
 
-回归测试读取已保存的 Windows 字体度量，并在临时目录中核对字体缓存、构建、ZIP 根路径与逐文件内容、随包安装说明、压缩失败时保留旧产物、升级安装、重复卸载、故障恢复、缺失文件及路径隔离。若只需离线回归，可直接运行 `.venv/Scripts/python.exe -m unittest discover -s tests -v`；该部分不执行 GML，也不证明游戏画面通过。
+回归测试读取已保存的 Windows 字体度量，并在临时目录中核对字体缓存、构建、ZIP 根路径与逐文件内容、压缩失败时保留旧产物、升级安装、重复卸载、故障恢复、缺失文件及路径隔离。若只需离线回归，可直接运行 `.venv/Scripts/python.exe -m unittest discover -s tests -v`；该部分不执行 GML，也不证明游戏画面通过。
 
 ### 离线 SDF 检查
 

@@ -4,7 +4,7 @@
 
 ## 工具职责
 
-`tools/` 顶层保留发行构建、候选比较、配置生成、安装和卸载五个命令；`json_format.py` 是它们使用的 JSON 排版函数。内部 API 使用完整包路径导入，命令直接按文件路径运行时自行定位仓库，不依赖当前工作目录。
+`tools/` 顶层保留发行构建、GitHub 发布、候选比较、配置生成、安装和卸载六个命令；`json_format.py` 是它们使用的 JSON 排版函数。内部 API 使用完整包路径导入，命令直接按文件路径运行时自行定位仓库，不依赖当前工作目录。
 
 - [fontbuild/](../tools/fontbuild/)：原料下载、格式准备、覆盖层适配、TOML 配方及成品校验和导出；不依赖游戏安装或样张渲染器。构建 API 为 `tools.fontbuild.builder.build_fonts`。
 - [game/](../tools/game/)：游戏定位、语言策略、字体度量、六档布局配置、shader 与 GMLoader。布局计算位于 `tools.game.profiles`，供发行构建、配置命令和研究工具共同使用。

@@ -20,7 +20,7 @@ class PackageTests(unittest.TestCase):
         environment = dict(os.environ)
         environment.pop("PYTHONPATH", None)
         with tempfile.TemporaryDirectory() as directory:
-            for command in ("build.py", "font_candidates.py", "generate_font_config.py",
+            for command in ("build.py", "release.py", "font_candidates.py", "generate_font_config.py",
                             "install.py", "uninstall.py"):
                 with self.subTest(command=command):
                     result = subprocess.run([sys.executable, str(ROOT / "tools" / command), "--help"],
@@ -132,12 +132,10 @@ class PackageTests(unittest.TestCase):
                              for p in output.rglob("*") if p.is_file()}
                     self.assertEqual(set(release.namelist()), set(files))
                     self.assertEqual({name.split("/")[0] for name in release.namelist()},
-                                     {"INSTALL.md", "mods"})
+                                     {"mods"})
                     self.assertIsNone(release.testzip())
                     for name, content in files.items():
                         self.assertEqual(release.read(name), content)
-                    self.assertEqual(release.read("INSTALL.md"),
-                                     (ROOT / "INSTALL.md").read_bytes())
                 with patch("tools.build.ZipFile", side_effect=OSError("archive failed")):
                     with self.assertRaisesRegex(OSError, "archive failed"):
                         build.build(game, output)

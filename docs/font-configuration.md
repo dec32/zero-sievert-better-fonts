@@ -31,11 +31,10 @@ just setup
 
 构建只读本机原版语言和字体数据，默认从 Steam 定位，支持 `--game-dir` 与 `ZS_GAME_DIR`。各配置仍统一以原版英文 Silver 的六档字号、偏移作为布局基准；只替换字体和布局相关字段，不改 CSV、语言 ID 或显示名。
 
-发行目录及 ZIP 的顶层为并列的 `INSTALL.md` 和 `mods/`：
+发行目录及 ZIP 的顶层仅包含 `mods/`：
 
 ```text
 dist/better-fonts/
-├── INSTALL.md
 └── mods/
     ├── csx/post/better_fonts.csx
     └── BetterFonts/

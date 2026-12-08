@@ -19,6 +19,10 @@ test:
 build:
     {{python}} tools/build.py
 
+# Rebuild and replace the rolling GitHub nightly release.
+release target="github":
+    {{python}} tools/release.py "{{target}}"
+
 # Build, install, and recompile with GMLoader without launching the game.
 # Steam is detected automatically; ZS_GAME_DIR is an optional override.
 install: build

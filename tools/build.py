@@ -102,12 +102,10 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE) 
         package = staging / "mods/BetterFonts"
         copy(ROOT / "src/better_fonts.csx", staging / "mods/csx/post/better_fonts.csx")
         copy(ROOT / "src/runtime.gml", package / "runtime.gml")
-        copy(ROOT / "INSTALL.md", staging / "INSTALL.md")
         (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
         write_text(package / "font-config.json", format_json(config))
         for font_file in packaged.values():
             copy(font_file, package / "fonts" / font_file.name)
-        # Keep INSTALL.md beside mods/ for manual installation and managers.
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as release:
             for source in sorted(staging.rglob("*")):
                 if source.is_file():

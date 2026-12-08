@@ -26,9 +26,9 @@ Coming soon.
 
 ### GitHub 
 
-[!TODO]
+[![Download on GitHub](asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/download/nightly/better-fonts.zip)
 
-1. Close ZERO Sievert and extract `better-trans.zip`.
+1. Close ZERO Sievert and extract `better-fonts.zip`.
 2. Open the game installation folder. In Steam, use **Manage → Browse local files**.
 3. Copy the extracted `mods` folder into the game folder, alongside `ZERO Sievert.exe`.
    If a `mods` folder already exists, merge the folders.

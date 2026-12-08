@@ -318,6 +318,12 @@ research/.venv/Scripts/python.exe research/tools/run_text_sampling_probe.py --is
 
 A/B 用 `--runtime-source` 指定旧运行时；可选 `--font` 只改变副本中的候选字体配置。用 `analyze_inventory_currency.py <旧输出> <新输出> --screenshot <原截图> --evidence <JSON路径>` 生成真实库存前后比较。该分析器针对本次 1280×720、金额 581167 的固定复现条件；图片仅放研究缓存。
 
+### 截图辅助文字
+
+`research/tools/screenshot_caption.csx` 和 `.gml` 仅用于截图，不进入发行包。安装到游戏目录的 `mods/csx/post/zz_bf_screenshot_caption.csx` 和 `mods/BetterFontsScreenshot/caption.gml`，在已安装 Better Fonts 的基础上重新运行 GMLoader。辅助脚本在 controller Draw GUI 末尾将固定文案居中显示在本地玩家头顶，随玩家和相机移动；使用当前语言档位 0 的公共描边入口，暖白正文、黑色描边。文案和竖直距离在 `.gml` 中调整，修改后重新复制、编译并重启游戏。
+
+取消时删除游戏目录中这两个辅助文件，再运行 GMLoader 并重启游戏。这些文件不由正式安装清单管理；辅助脚本不启动游戏或加载存档。
+
 ## 6. 证据与文档更新
 
 当前证据入口统一在 [项目状态](project-status.md#验证范围)，度量公式见 [字体度量](font-metrics.md)。

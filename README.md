@@ -7,7 +7,9 @@ setup instructions, technical details, research, and project status in docs/.
 # ZERO Sivert Better Fonts
 
 <p align="center">
-  <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1782120/capsule_616x353.jpg">
+  <img src="asset/preview.png" alt="In-game preview of Better Fonts">
+  <br>
+  <em>In-game preview</em>
 </p>
 
 Better Fonts is a mod that makes text in ZERO Sievert easier to read. 

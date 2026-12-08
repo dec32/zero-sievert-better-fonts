@@ -11,9 +11,10 @@ url = "https://raw.githubusercontent.com/justfont/open-huninn-font/master/font/j
 name = "Kosugi Maru Regular"
 url = "https://raw.githubusercontent.com/google/fonts/main/apache/kosugimaru/KosugiMaru-Regular.ttf"
 
-[gowun]
-name = "Gowun Dodum Regular"
-url = "https://raw.githubusercontent.com/google/fonts/main/ofl/gowundodum/GowunDodum-Regular.ttf"
+[nanumsquareround]
+name = "NanumSquareRound Regular"
+url = "https://campaign.naver.com/nanumsquare_neo/download/NaverNanumSquareRound.zip"
+member = "NaverNanumSquareRound/NanumFontSetup_TTF_SQUARE_ROUND/NanumSquareRoundR.ttf"
 
 [saira]
 name = "Saira"

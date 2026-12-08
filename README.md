@@ -48,5 +48,5 @@ Thanks to the creators and contributors of:
 - [Kosugi Maru (小杉丸)](https://fonts.google.com/specimen/Kosugi+Maru) — our Japanese font.
 - [jf open 粉圓](https://justfont.com/huninn/) — our Traditional Chinese font.
 - [ChillRoundF (寒蝉全圆)](https://github.com/Warren2060/ChillRound) — our Simplified Chinese font.
-- [Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum) — our Korean font.
+- [NanumSquareRound](https://campaign.naver.com/nanumsquare_neo/) — our Korean font.
 - [Play](https://fonts.google.com/specimen/Play) — our Latin, Greek, and Cyrillic font.

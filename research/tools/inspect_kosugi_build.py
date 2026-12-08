@@ -130,7 +130,7 @@ def main():
             report["coverage"][name] = {"region": region, "csv_sha256": sha(path), "total": len(chars), "missing": "".join(missing)}
             print(name, "missing", "".join(missing), flush=True)
     label = label_path()
-    image, draw = canvas("当前三份地区成品 · Gowun 韩文 + Saira 西文", "原生 12 / 16 / 24 / 32 em px，共同基线；直接绘制实际合并 TTF，无分段替换、回退或逐字修正。", 1740, 910)
+    image, draw = canvas("当前三份地区成品 · 实际配方输出", "原生 12 / 16 / 24 / 32 em px，共同基线；直接绘制实际合并 TTF，无分段替换、回退或逐字修正。", 1740, 910)
     for i, (region, title, sample) in enumerate((
         ("sc", "SC / 寒蝉全圆", "返回地堡 HP 120/240"),
         ("tc", "TC / jf open 粉圆", "返回地堡 HP 120/240"),

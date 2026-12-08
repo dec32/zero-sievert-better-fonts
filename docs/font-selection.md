@@ -1,10 +1,12 @@
 # 字体选型
 
+本页集中记录字体取舍与来源关系。实际启用的原料、成员、可变轴与组合顺序以 [sources.toml](../sources.toml) 和[配方](../recipes/kosugi.toml)为准；其他技术文档按地区底本、补字、韩文和西文覆盖层说明职责，不重复字体清单。换字体时修改配置，选型理由变化时更新本页；验证范围按新证据更新[项目状态](project-status.md)，历史报告保留原输入。
+
 ## 出发点
 
 目标是西文方化、中文圆化。西文字母保留较方正的轮廓和开阔字腔，中文采用圆润笔画与规整字框；两者用于小字号正文时，需要清楚、稳定的基线和相近的视觉重量。经过样张比较，我们认为这种组合与原版美术风格契合。
 
-Jura 用作西文覆盖层，字重固定为 500。选型重点是字形、数字、正文节奏和混排效果，不以装饰性或主题标签排序候选。Jura 提供完整的拉丁、希腊和西里尔字符覆盖，按 H 高度统一适配。
+西文选型重点是字形、数字、正文节奏和混排效果，不以装饰性或主题标签排序候选。西文层按 H 高度统一适配。
 
 ## 从思源衍生圆体转向小杉家族
 
@@ -14,21 +16,23 @@ Jura 用作西文覆盖层，字重固定为 500。选型重点是字形、数�
 
 小杉、粉圆与寒蝉全圆有明确的继承关系：小杉提供日文圆体基础；粉圆针对台湾补字并修订笔画灰度、比例和标点；糖圆补充简体；寒蝉全圆综合这些来源选字、修订和扩充。它们在相近骨架上分别满足地区需求，仍需检查具体文件，而不依据家族或版本号推断质量。
 
-## 当前组合
+## 选用字体与理由
 
 | 用途 | 字体 | 选择理由 |
 | --- | --- | --- |
-| JP | 小杉圆体 / Kosugi Maru 4.002 | 日文圆体基础及当地字形 |
-| TC | jf open 粉圆 2.1 | 同谱系、面向台湾的独立地区字形与标点 |
-| SC | 寒蝉全圆 / ChillRoundF 3.200 Regular | 同谱系的简体扩充及修订 |
-| 韩文覆盖层 | Gowun Dodum 2.000 Regular | 独立设计的圆润无衬线；正文节奏较规整，全部 11172 个现代韩文音节有轮廓 |
-| 西文 | Jura Medium（可变字体 `wght=500`） | 方化字母与正文节奏；按 H 高度统一适配，完整源覆盖西里尔字符，当前组合的游戏效果待验收 |
+| JP | 小杉圆体 / Kosugi Maru | 日文圆体基础及当地字形 |
+| TC | jf open 粉圆 | 同谱系、面向台湾的独立地区字形与标点 |
+| SC | 寒蝉全圆 / ChillRoundF | 同谱系的简体扩充及修订 |
+| 韩文覆盖层 | NanumSquareRound | 圆角无衬线；直接使用官方字形，不增加韩文回退层；有效音节覆盖有限，需按实际文本检查 |
+| 西文 | Play | 方化字母与正文节奏；按 H 高度统一适配 |
 
-来源：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[Gowun Dodum](https://github.com/yangheeryu/Gowun-Dodum)、[Jura](https://github.com/google/fonts/tree/main/ofl/jura)、[Play](https://github.com/google/fonts/tree/main/ofl/play)。准确下载路径、成员和可变轴由 [sources.toml](../sources.toml) 定义。
+上游背景：[小杉](https://github.com/googlefonts/kosugi-maru)、[粉圆](https://github.com/justfont/open-huninn-font)、[糖圆](https://github.com/NightFurySL2001/TangYuan-font)、[寒蝉全圆](https://github.com/Warren2060/ChillRound)、[NanumSquareRound](https://campaign.naver.com/nanumsquare_neo/)、[Play](https://fonts.google.com/specimen/Play)。准确下载路径由原料表定义。
 
-TC 必须有独立地区底本；包含繁体字符不能代替当地字形。寒蝉全圆没有独立 TC 发行，本方案以粉圆构造 TC 成品。Gowun 与小杉不属同一谱系，是按韩文正文效果选择的搭配；寒蝉圆黑属于思源体系，不参与当前组合。
+TC 必须有独立地区底本；包含繁体字符不能代替当地字形。寒蝉全圆没有独立 TC 发行，因此选择粉圆构造 TC 成品。韩文层与中日文底本不属同一谱系，按圆角搭配选择。
 
-当前西文覆盖层使用 Jura，字重为 500，仍采用整层统一变换，不逐字调整。`western` 层包含拉丁、希腊和西里尔字符；正式构建使用 Jura 的完整可变字体源并实例化为 `wght=500`，不能改用只含拉丁子集的下载变体。
+源字体的 cmap 映射不等于可见字符覆盖：空字形需要单独检查，不能仅凭映射数判断完整性；实测统计与验收范围见[项目状态](project-status.md)。
+
+覆盖层采用整层统一变换，不逐字调整。`western` 规则选择原料已映射的拉丁、希腊和西里尔等字符；规则定义见[字体构建](font-building.md)。
 
 ## 字体构建的边界
 

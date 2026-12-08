@@ -11,15 +11,19 @@
 | GMLoader | 文件版本 1.1.0.0，Senjay-id 路线 |
 | 原版数据 | SHA-256 和输入标识见 [inputs.json](../research/inputs.json) |
 
-这些结论不推广到其他版本、平台或任意 mod 组合。当前配方的西文使用 Jura，字重为 500；下列历史字体、栅格和实机证据仅支持各报告记录的输入，不构成 Jura 500 成品的验收。
+这些结论不推广到其他版本、平台或任意 mod 组合。字体输入由各报告中的配方、源文件和成品指纹限定；历史字体、栅格和实机证据仅支持各报告记录的输入，更换配方后不继承验收。本页不维护当前字体清单，具体组合见[配方](../recipes/kosugi.toml)。
 
 ## 验证范围
+
+2026-12-09 的[成品构建与字符覆盖检查](../research/evidence/nanumsquareround-build-2026-12-09.json)记录：三份成品按语言路由检查原版 13 份 CSV 均无缺字或空字形；原版韩语 CSV 使用的 893 个不同现代韩文音节均有轮廓，源字体中另有空音节，因此结果不推广到任意韩文文本。生产发行包构建与 90 项离线回归通过，未进行安装或游戏画面验收。完整字符统计和原料身份保留在报告中。
+
+下表记录此前配方和运行时的验证范围，字体覆盖和视觉结果只适用于各报告中的输入。
 
 | 项目 | 已验证范围 | 证据 |
 | --- | --- | --- |
 | 字体与语言入口 | TOML 配方生成 `sc.ttf`、`tc.ttf`、`jp.ttf`，内部名称为 sc/tc/jp。配置含简中、繁中、日文三项 `languages` 及一项 TC 西文度量 `default`，韩语与其他语言走默认项。成品与旧配方相比仅名称元数据和对应校验和变化，全部其他字体表、CJK/西文度量和六档布局数值一致 | [合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
 | 字符与原地区字形 | 按当前语言路由检查原版 13 份 CSV 均无缺字；三份字体各含 11172 个非空现代韩文音节。原地区汉字、假名、东亚标点的轮廓与字宽保持；补字未据此完成当地笔形审校 | [TOML 成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json) |
-| 统一变换与离线栅格 | 当前合并的韩文、西文和补字层均核对统一变换，记录样本边界误差不超过 1 字体单位；成品检查记录 62 个字母/数字在六档原生字号的墨迹底行。另有 SC/TC/JP 各 9 组源输入与成品栅格对照通过 | [成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json)、[合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
+| 统一变换与离线栅格 | 报告记录的韩文、西文和补字层均核对统一变换，记录样本边界误差不超过 1 字体单位；成品检查记录 62 个字母/数字在六档原生字号的墨迹底行。另有 SC/TC/JP 各 9 组源输入与成品栅格对照通过 | [成品检查](../research/evidence/kosugi-toml-build-2026-12-06.json)、[合并验证](../research/evidence/toml-font-builder-integration-2026-12-06.json) |
 | 库存金额逐位对齐 | 在隔离 runner 读取同一 1 号存档，调用真实库存入口打开完整窗口，捕获 `class_ui_text` 和最终 native draw。旧路径逐位像素边界与用户截图平移后完全对应；新路径六个 digit 底边对齐。金额数字实际使用 `mods/BetterFonts/fonts/sc.ttf` 档位 4；旁边的 ₽ 是独立 `s_roubles_8x8` sprite，不属于字体替换范围 | [真实库存路径](../research/evidence/inventory-currency-path-2026-12-07.json)、[货币栅格原点验证](../research/evidence/currency-raster-origin-2026-12-07.json) |
 | 构建与打包 | 86 项回归与 64 条渲染宿主契约通过，修复后的真实发行构建完成。字体内容未变；普通 bitmap 统一垂直栅格原点，实际游戏目录尚未部署此修复 | [金额栅格原点验证](../research/evidence/currency-raster-origin-2026-12-07.json) |
 | GMLoader 集成 | 当前修复包通过标准与颜色别名两种隔离编译，重新读取序列化输出检查入口。库存实景探针加载 1 号存档并打开原始 inventory_player.ui，全部玩家文件备份恢复通过指纹核对；真实安装的 data.win 仍为旧绘字函数，尚未部署新运行时 | [真实库存路径](../research/evidence/inventory-currency-path-2026-12-07.json)、[隔离编译](../research/evidence/currency-raster-origin-2026-12-07.json) |

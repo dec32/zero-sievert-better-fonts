@@ -6,7 +6,7 @@ mode = "missing"
 fit = "han"
 
 [[overlays]]
-source = "gowun"
+source = "nanumsquareround"
 characters = "hangul"
 fit = "hangul"
 

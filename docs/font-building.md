@@ -31,23 +31,23 @@
 
 ## 原料与配方
 
-原料表声明 URL、本地文件、包内成员、集合成员或可变轴。配方用原料别名声明底本，再按顺序处理覆盖层。例如：
+原料表声明 URL、本地文件、包内成员、集合成员或可变轴。配方用原料别名声明底本，再按顺序处理覆盖层。以下仅示意组合规则，别名需对应原料声明；实际选用的原料和层顺序见[默认配方](../recipes/kosugi.toml)，不在本页复制：
 
 ```toml
-fonts = { sc = "chill", tc = "huninn", jp = "kosugi" }
+fonts = { sc = "sc_base", tc = "tc_base", jp = "jp_base" }
 
 [[overlays]]
-source = "chill"
+source = "cjk_fallback"
 mode = "missing"
 fit = "han"
 
 [[overlays]]
-source = "gowun"
+source = "korean_overlay"
 characters = "hangul"
 fit = "hangul"
 
 [[overlays]]
-source = "titillium"
+source = "western_overlay"
 characters = "western"
 fit = "cap-height"
 ```
@@ -64,10 +64,10 @@ fit = "cap-height"
 
 后面的层优先；空层跳过。`western` 包括拉丁、希腊、西里尔、通用符号、组合附标及原料已映射的私用区辅助字形，排除东亚标点块。适配对整层执行一个统一变换，不逐字修正；轮廓、字宽和 OpenType 定位同步处理，donor 移除 hinting 并统一 UPM。需要合并的 CFF 底本会近似转换为 TrueType；未发生合并的成品按字节保留输入。
 
-配方可声明本地原料或覆盖共用原料的部分参数：
+配方可声明本地原料或覆盖共用原料的部分参数。以下可变轴设置要求 `variable_source` 已在原料表中声明：
 
 ```toml
-[sources.saira.axes]
+[sources.variable_source.axes]
 wght = 500
 
 [sources.local]

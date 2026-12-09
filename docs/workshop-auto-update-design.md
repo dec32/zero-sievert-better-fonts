@@ -1,42 +1,38 @@
-# 工坊发布与自动更新设计
+# Workshop Release and Automatic Update Design
 
-本页是尚未实现的 Windows 安装方案。目标是玩家订阅后手动安装一次，之后从 Steam 启动游戏即可应用工坊更新；玩家不需要 Python 或开发环境。
+This page describes an unimplemented Windows installation design. It is separate from the current installer and must not be read as an accepted feature.
 
-## 工坊分发
+## Workshop package
 
-工坊包包含 `meta.ini`、`icon.png`、`init.script`、双击入口 `install.cmd`、PowerShell 安装器 `install.ps1`，以及现有构建生成的模组载荷。Steam 负责下载和更新工坊文件；安装器负责把载荷部署到游戏目录，再运行 GMLoader。GMLoader 不会自动发现本条目。
+The package would contain `meta.ini`, `icon.png`, `init.script`, `install.cmd`, `install.ps1`, and the built mod payload. Steam would download and update the files; the installer would deploy the payload to the game directory and run GMLoader. Workshop does not automatically discover this entry.
 
-`init.script` 只提示首次安装方法，不负责运行外部程序。安装器从自身目录读取载荷，通过 Steam 库清单定位游戏，支持手动选择路径。工坊目录保持只读；本地启动入口、安装状态和日志放在 `%LOCALAPPDATA%/BetterFonts/`，部署文件沿用项目现有安装清单。
+`init.script` would explain the first install but would not run an external program. The installer would read its payload from its own directory, locate the game through the Steam library list or an explicit path, and keep local logs and state under `%LOCALAPPDATA%/BetterFonts/`. Deployment would use the existing manifest format.
 
-## 首次安装与 GMLoader 下载
+## First install and loader download
 
-玩家退出游戏后运行 `install.cmd`，由它启动兼容 Windows PowerShell 5.1 的 `install.ps1`。安装器检查现有 GMLoader；缺失时自动下载项目明确支持的 **ZERO Sievert 专用发行版本**，校验 SHA-256 后解压到游戏目录。已有 loader 不静默覆盖；不兼容时说明所需版本并提供处理入口。
+The player would run `install.cmd` after closing the game. The PowerShell installer would check for a compatible GMLoader and, if absent, download the project-supported ZERO Sievert release, verify SHA-256, and extract it to the game directory. It would never silently replace an existing loader.
 
-自动下载需要先落实官方允许自动获取的发行地址、版本和校验和；不能把通用 GMLoader 构建当成游戏专用版，也不能假定 Nexus 页面地址可直接下载。若官方渠道需要登录或暂时不可用，回退为打开下载页并让玩家选择已下载的文件。这个下载渠道是实施前必须解决的依赖。
+The official download URL, release version, and checksum must be established before implementation. If the official source requires login or becomes unavailable, the installer would open the download page and ask for a local file. A generic GMLoader build is not a substitute for the supported game-specific release.
 
-部署前预检包完整性、文件冲突和游戏是否运行，再按清单安装。随后在游戏目录运行 GMLoader，临时关闭自动启动游戏，结束后恢复配置；保留版本 hash 检查，并验证实际补丁执行和数据编译日志。
+Before deployment the installer would validate package integrity, file conflicts, and game state, then deploy from the manifest and run GMLoader with automatic game start temporarily disabled. Hash checking would remain enabled.
 
-## 启动前自动更新
+## Launch-time updates
 
-首次安装提供启用自动更新的选项，在 Steam 游戏启动选项中加入本地启动包装器与 `%command%`，保留玩家原有参数。可引导玩家手动填写；若自动修改 Steam 本地配置，需备份、让 Steam 完全退出后修改，再重新启动。
-
-之后的流程为：
+The first install would offer an opt-in Steam launch wrapper. The wrapper would preserve existing launch arguments and perform this flow:
 
 ```text
-Steam 下载工坊新版
-  → 玩家从 Steam 启动游戏
-  → 本地包装器定位条目、校验版本和完整载荷
-  → 有变化：按清单部署，运行 GMLoader 并校验
-  → 记录成功版本和文件指纹
-  → 执行 Steam 传入的原游戏命令
+Steam downloads a Workshop update
+  -> wrapper validates the package
+  -> changed package is deployed from the manifest
+  -> GMLoader recompiles and the output is checked
+  -> the successful version and file fingerprints are recorded
+  -> the original game command runs
 ```
 
-无变化时跳过编译。更新器使用互斥锁防止重复安装，保留上一份可用部署和游戏数据用于恢复；失败时不记录成功，明确提示并保留日志。游戏升级时先确认 GMLoader 与原版备份匹配，不通过关闭 hash 检查强行适配。字体、配置、运行时代码和安装器版本应作为完整发布包管理，不能混用新旧文件。
+The wrapper would use a mutex, keep the previous working deployment, and preserve logs on failure. A game update would require a compatible GMLoader and original backup; disabling hash checks would not be an update strategy. MO2 and Vortex would remain responsible for their own deployment and would not be combined with this wrapper.
 
-本地包装器应能读取工坊中的新版安装逻辑，并保留可用的后备入口。工坊缺失、包不完整或更新失败时不得自动重新安装缓存载荷；保留可用旧安装或完成恢复后，再决定是否允许启动。直接双击游戏 EXE 会绕过检查。MO2/Vortex 的部署与编译仍由管理器负责，本方案不与其叠加。
+## Uninstall boundary
 
-## 卸载边界
+An uninstall entry would remove Better Fonts by manifest, run GMLoader to rebuild the remaining game data, and remove the project's Steam launch wrapper and local components. It would leave the shared GMLoader installed for other mods.
 
-提供独立卸载入口：按清单移除 Better Fonts，再运行 GMLoader 重建保留其他模组的数据，最后移除自己的 Steam 启动包装部分和本地组件。卸载使用独立校验规则，不要求 Better Fonts 补丁成功标记。GMLoader 属于共享依赖，保留给其他模组使用。
-
-取消订阅不会触发我们的卸载程序，也不能仅凭目录消失判断取消订阅。首版要求玩家运行卸载入口；不安装常驻监听器或 WMI 订阅。若清理启动选项需延期，保留只转发原游戏命令的入口，确认 Steam 配置已移除引用后才删除它。取消订阅自动卸载及惰性自清理需另行验证，不作为当前方案的保证。
+Unsubscribing would not invoke the installer. The first version would require the player to run the uninstall entry and would not install a resident watcher or WMI subscription. Automatic unsubscribe cleanup remains unimplemented.

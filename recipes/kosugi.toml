@@ -14,3 +14,21 @@ fit = "hangul"
 source = "play"
 characters = "western"
 fit = "cap-height"
+
+[subset]
+hangul = "ksx1001"
+han = "iicore"
+# Keep IICore common Han and KS X 1001 syllables; prune archaic Jamo.
+# Original CSV text, language names and metric probes override these exclusions.
+exclude = [
+    "U+1113-115E",
+    "U+1176-11A7",
+    "U+11C3-11FF",
+    "U+3165-318F",
+    "U+A960-A97F",
+    "U+D7B0-D7FF",
+]
+
+[subset.iicore]
+url = "https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip"
+sha256 = "f7a48b2b545acfaa77b2d607ae28747404ce02baefee16396c5d2d7a8ef34b5e"

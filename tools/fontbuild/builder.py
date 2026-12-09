@@ -8,6 +8,7 @@ from pathlib import Path
 
 from fontTools.ttLib import TTFont, TTLibError
 
+from tools.fontbuild.compatibility import ensure_windows_cmap
 from tools.fontbuild.recipe import load_recipe
 from tools.fontbuild.sources import CACHE, _atomic_write
 
@@ -48,6 +49,7 @@ def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *
         "fonts": {label: path.name for label, path in assets.items()},
         "construction": construction,
         "validation": {label: str(path.with_suffix(".json")) for label, path in assets.items()},
+        "compatibility": {},
     }
     # Build privately, then replace the managed output directory as a whole.
     # A failed recipe/export keeps the previous successful delivery intact.
@@ -58,7 +60,13 @@ def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *
         assert ready.is_relative_to(staging)
         ready.mkdir()
         for path in files.values():
-            shutil.copyfile(path, ready / path.name)
+            target = ready / path.name
+            shutil.copyfile(path, target)
+            with TTFont(target, recalcTimestamp=False) as font:
+                status = ensure_windows_cmap(font)
+                if status["bmp_cmap_rebuilt"]:
+                    font.save(target)
+            report["compatibility"][path.name] = status
         _atomic_write(ready / "build.json",
                       (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())
         publish_directory(ready, output_dir)

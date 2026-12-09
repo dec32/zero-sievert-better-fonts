@@ -16,6 +16,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.fontbuild.builder import DEFAULT_RECIPE, build_fonts
+from tools.fontbuild.compatibility import validate_windows_font
+from tools.fontbuild.recipe import load_recipe
 from tools.fontbuild.subset import subset_fonts
 from tools.game.languages import CJK_LANGUAGES, font_policy
 from tools.game.paths import game_directory
@@ -74,15 +76,16 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
         encoding="utf-8-sig"))["data"]["languages"]
     config = {"languages": {}}
     full_assets = build_fonts(recipe)
+    if set(full_assets) != {"sc", "tc", "jp"}:
+        raise ValueError("Game recipes must provide exactly sc, tc and jp fonts")
     assets = full_assets
     if subset_enabled:
-        assets, subset_report = subset_fonts(game_dir, full_assets)
+        assets, subset_report = subset_fonts(game_dir, full_assets, load_recipe(recipe).subset)
         if subset_report.get("enabled"):
             print("Subset fonts: " + ", ".join(
-                f"{region} {data['bytes']:,} bytes" for region, data in subset_report["regions"].items()),
+                f"{region} {data['bytes']:,} bytes ({data['removed_characters']:,} characters removed)"
+                for region, data in subset_report["regions"].items()),
                 flush=True)
-    if set(assets) != {"sc", "tc", "jp"}:
-        raise ValueError("Game recipes must provide exactly sc, tc and jp fonts")
     packaged = {}
     for font_file in assets.values():
         key = font_file.name.casefold()
@@ -114,7 +117,9 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
         (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
         write_text(package / "font-config.json", format_json(config))
         for font_file in packaged.values():
-            copy(font_file, package / "fonts" / font_file.name)
+            target = package / "fonts" / font_file.name
+            copy(font_file, target)
+            validate_windows_font(target)
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as release:
             for source in sorted(staging.rglob("*")):
                 if source.is_file():
@@ -136,7 +141,7 @@ def main() -> None:
     parser.add_argument("--recipe", type=Path, default=DEFAULT_RECIPE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--no-subset", action="store_true",
-                        help="keep full recipe coverage instead of subsetting from language CSVs")
+                        help="keep full recipe coverage instead of applying recipe subset exclusions")
     args = parser.parse_args()
     try:
         result = build(game_directory(args.game_dir, require_data=True), args.output, args.recipe,

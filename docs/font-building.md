@@ -24,6 +24,10 @@ A single candidate output contains `fonts/` and `preview/`. Multiple recipes als
 
 A production recipe must define exactly `sc`, `tc`, and `jp`. One source may serve more than one label, and the release package copies duplicate outputs only once when possible. Korean and Western glyphs are overlays rather than independent production regions.
 
+Font export ensures a complete Windows BMP `cmap` format 4 alongside supplementary-plane mappings. If merge fragmentation makes format 4 exceed its 16-bit size limit, export reorders internal glyph IDs by Unicode, using FontTools to update layout coverage and glyph references. It preserves outlines, advances, Unicode mappings, variation sequences, and regional ownership. Compatible inputs remain byte-for-byte copies. The candidate `build.json` records whether a map was rebuilt and glyph IDs reordered.
+
+On Windows, package construction requires GDI `AddFontResourceExW` to load every staged font privately before replacing the previous package. The validation fonts are immediately unloaded; they are not installed into the user's font collection. FontTools parsing and FreeType rendering alone do not establish Windows GDI compatibility. Native loading does not establish full in-game rendering acceptance.
+
 ## Recipe model
 
 The recipe names a base source and applies overlays in order. Later layers win. `missing` fills only absent glyphs; `replace` replaces existing glyphs. The supported selectors are `all`, `hangul`, `western`, and Unicode ranges. `fit` supports `none`, `han`, `hangul`, `cap-height`, or an explicit source/target probe pair. `scale`, `shift_em`, and `targets` provide controlled adjustments.

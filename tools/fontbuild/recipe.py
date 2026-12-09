@@ -15,6 +15,7 @@ from fontTools.ttLib import TTFont
 from tools.fontbuild.overlays import PROBES, fit_overlay, select_points
 from tools.fontbuild.processing import build_font, prepare_font, sha
 from tools.fontbuild.sources import CACHE, _atomic_write, download_font, fetch
+from tools.fontbuild.subset import validate_policy
 from tools.preview.settings import _settings
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -68,6 +69,7 @@ class Recipe:
     sources: dict[str, dict]
     overlays: list[dict]
     specimen: dict | None
+    subset: dict | None
 
     def construct(self, *, refresh: bool = False) -> tuple[dict[str, Path], dict]:
         engine = _engine_key()
@@ -192,8 +194,8 @@ def load_recipe(path: Path) -> Recipe:
     if path.suffix.lower() != ".toml":
         raise ValueError("Recipes are TOML files, e.g. recipes/kosugi.toml")
     data = _read(path)
-    if set(data) - {"fonts", "sources", "overlays", "specimen"}:
-        raise ValueError(f"Unknown recipe fields: {set(data) - {'fonts', 'sources', 'overlays', 'specimen'}}")
+    if set(data) - {"fonts", "sources", "overlays", "specimen", "subset"}:
+        raise ValueError(f"Unknown recipe fields: {set(data) - {'fonts', 'sources', 'overlays', 'specimen', 'subset'}}")
     fonts = data.get("fonts")
     if (not isinstance(fonts, dict) or not fonts
             or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", label)
@@ -249,4 +251,4 @@ def load_recipe(path: Path) -> Recipe:
         if "axes" in spec and not isinstance(spec["axes"], dict):
             raise ValueError(f"Source axes must be a table: {alias}")
     _settings(data.get("specimen"))
-    return Recipe(path, fonts, catalog, layers, data.get("specimen"))
+    return Recipe(path, fonts, catalog, layers, data.get("specimen"), validate_policy(data.get("subset")))

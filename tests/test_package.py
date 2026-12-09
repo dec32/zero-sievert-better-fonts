@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -16,6 +17,15 @@ from tools.game.profiles import calculate_profile
 
 
 class PackageTests(unittest.TestCase):
+    def setUp(self):
+        # Package fixtures mock font construction and do not contain recipes.
+        recipe = patch("tools.build.load_recipe", return_value=SimpleNamespace(subset=None))
+        recipe.start()
+        self.addCleanup(recipe.stop)
+        loader = patch("tools.build.validate_windows_font")
+        loader.start()
+        self.addCleanup(loader.stop)
+
     def test_commands_import_from_outside_the_repository(self):
         environment = dict(os.environ)
         environment.pop("PYTHONPATH", None)
@@ -141,10 +151,10 @@ class PackageTests(unittest.TestCase):
                         build.build(game, output)
                 self.assertEqual(archive.read_bytes(), first_archive)
                 self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
-                for compiler in ("compile_outline",):
-                    with self.subTest(compiler=compiler), patch("tools.build." + compiler,
-                            side_effect=ValueError("shader compile failed")):
-                        with self.assertRaisesRegex(ValueError, "shader compile failed"):
+                for stage in ("compile_outline", "validate_windows_font"):
+                    with self.subTest(stage=stage), patch("tools.build." + stage,
+                            side_effect=ValueError("package validation failed")):
+                        with self.assertRaisesRegex(ValueError, "package validation failed"):
                             build.build(game, output)
                 self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
                 self.assertEqual((output / "mods/BetterFonts/outline.bin").read_bytes(), b"test shader")

@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-09",
+  "scope": "Actual recipe fonts: Windows GDI loading, full-output preservation, offline raster equivalence and release ZIP equality. No game launch or full UI acceptance.",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.2",
+  "fonttools": "4.69.1",
+  "pillow": "13.0.0",
+  "regions": {
+    "sc": {
+      "before_sha256": "e73fa4f5fe94530edba54ac9c21786a1011d6a91ddba6ed7b6e7dae857a25e1f",
+      "full_sha256": "e73fa4f5fe94530edba54ac9c21786a1011d6a91ddba6ed7b6e7dae857a25e1f",
+      "subset_sha256": "005ba6445ea2148c3bad3677edde0c69ac2e0749b5f52dc99e5c137d422bf546",
+      "before_cmaps": [
+        [
+          0,
+          5,
+          14
+        ],
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          10,
+          12
+        ]
+      ],
+      "full_cmaps": [
+        [
+          0,
+          5,
+          14
+        ],
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          10,
+          12
+        ]
+      ],
+      "mapped_characters_unchanged": 25756,
+      "all_glyph_outlines_and_component_references_unchanged": 26933,
+      "all_horizontal_metrics_unchanged": true,
+      "offline_raster_samples_equal": 18,
+      "gdi_full_faces": 2,
+      "gdi_subset_faces": 2,
+      "before_gdi_loads": true
+    },
+    "tc": {
+      "before_sha256": "cbf4562c43f4053fe2d9dd86c1f65b422f5152e8f678943eddd17c9a9a102a55",
+      "full_sha256": "f96fb454da5e6a058251fe4bb226191e78afd75c2772eb2e0df8657baf635e93",
+      "subset_sha256": "f0e415108b5e7bbd4ce5ab5815cae8e83b8c36bdc4743056e9ccd15766daf666",
+      "before_cmaps": [
+        [
+          3,
+          10,
+          12
+        ]
+      ],
+      "full_cmaps": [
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          10,
+          12
+        ]
+      ],
+      "mapped_characters_unchanged": 26246,
+      "all_glyph_outlines_and_component_references_unchanged": 26775,
+      "all_horizontal_metrics_unchanged": true,
+      "offline_raster_samples_equal": 18,
+      "gdi_full_faces": 2,
+      "gdi_subset_faces": 2,
+      "before_gdi_loads": false
+    },
+    "jp": {
+      "before_sha256": "f2eb06d02c499f0282a56adb56dcb4d7f26cb8aefa9e2d2f71eda5813078dfee",
+      "full_sha256": "1b3e165b82a119874d5d17c752f2de0f92f939fcf148f7443b8e228b3de1495b",
+      "subset_sha256": "b78e74b437c661d0569df705bac7639ea13584953d585c799c8af0fc293437d3",
+      "before_cmaps": [
+        [
+          3,
+          10,
+          12
+        ]
+      ],
+      "full_cmaps": [
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          3,
+          10,
+          12
+        ]
+      ],
+      "mapped_characters_unchanged": 25759,
+      "all_glyph_outlines_and_component_references_unchanged": 26492,
+      "all_horizontal_metrics_unchanged": true,
+      "offline_raster_samples_equal": 18,
+      "gdi_full_faces": 2,
+      "gdi_subset_faces": 2,
+      "before_gdi_loads": false
+    }
+  },
+  "zip_matches_directory": true,
+  "cause": "TC and JP merged outputs lack Windows platform 3 / encoding 1 cmap format 4 after its 16-bit size overflow. Export restores it, reordering glyph IDs only when required to fit the complete map. Subsetting also restores the map when absent.",
+  "tests": {
+    "run": 103,
+    "passed": 102,
+    "skipped": 1,
+    "skip_reason": "Node.js unavailable for offline GML render mocks"
+  },
+  "reproduction": [
+    ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+    ".venv/Scripts/python.exe tools/build.py",
+    ".venv/Scripts/python.exe tools/build.py --no-subset --output .cache/full-font-check",
+    ".venv/Scripts/python.exe tests/check_gmloader.py"
+  ],
+  "gmloader": {
+    "passed": true,
+    "game_launched": false,
+    "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+    "cases": [
+      {
+        "name": "standard",
+        "verified": true,
+        "output_sha256": "1b4d418698feca6f79446fdaa122868e324cef785cc2e3000110511147ef81ba"
+      },
+      {
+        "name": "color-alias",
+        "verified": true,
+        "output_sha256": "9efd049fc12052c7162e615c2a227ecc1021e7ba30f5ed80ce5dd6e28c4716e0"
+      }
+    ]
+  }
+}

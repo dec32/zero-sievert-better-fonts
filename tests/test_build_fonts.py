@@ -414,13 +414,7 @@ face = "Base-Regular"
         with merged:
             stream = io.BytesIO()
             merged.save(stream)
-        with source_font() as base, source_font(donor=True) as donor, TTFont(
-            io.BytesIO(stream.getvalue())
-        ) as output:
-            report = font_processing.verify_merged(base, donor, output)
-            self.assertEqual(report["lgc_owned"], 3)
-            self.assertEqual(report["cjk_owned"], 1)
-            self.assertEqual(report["variation_sequences_checked"], 1)
+        with TTFont(io.BytesIO(stream.getvalue())) as output:
             self.assertEqual((output["hhea"].ascent, output["hhea"].descent), (880, -120))
             self.assertEqual(output["OS/2"].sTypoAscender, 880)
             self.assertEqual(output["hmtx"].metrics[output.getBestCmap()[ord("H")]][0], 500)

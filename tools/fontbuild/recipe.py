@@ -71,6 +71,7 @@ class Recipe:
     def construct(self, *, refresh: bool = False) -> tuple[dict[str, Path], dict]:
         engine = _engine_key()
         obtained: dict[str, Path] = {}
+        prepared_overlays: dict[str, Path] = {}
         used = set(self.fonts.values())
         applied = [dict(layer, applied_to=[]) for layer in self.overlays]
 
@@ -145,14 +146,19 @@ class Recipe:
                 except (OSError, ValueError, KeyError, TypeError):
                     cached = False
                 if not cached:
-                    fitted = fit_overlay(donor, base, fitted, **options)
+                    if layer["source"] not in prepared_overlays:
+                        prepared_overlays[layer["source"]] = prepare_font(
+                            donor, truetype=True, drop_hints=True)
+                    fitted = fit_overlay(
+                        donor, base, fitted,
+                        prepared_source=prepared_overlays[layer["source"]], **options)
                 if fitted is None:
                     continue
                 used.add(layer["source"])
                 applied[i]["applied_to"].append(label)
                 successful.append(i)
                 base = compose(base, fitted, label)
-            assets[label] = compose(base, None, label)
+            assets[label] = base if successful else compose(base, None, label)
             identical[signature] = (assets[label], successful)
         names = {}
         for alias in sorted(used):

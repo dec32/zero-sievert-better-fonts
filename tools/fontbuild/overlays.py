@@ -81,14 +81,14 @@ def _bounds(font: TTFont, text: str) -> tuple[float, float]:
 def fit_overlay(source: Path, reference: Path, output: Path, *,
                 characters: str | list[str] = "all", mode: str = "replace",
                 fit: str | dict = "none", scale: float = 1.0,
-                shift_em: float = 0.0) -> Path | None:
+                shift_em: float = 0.0, prepared_source: Path | None = None) -> Path | None:
     """One transform for the complete selected layer; empty selections are skipped."""
     if mode not in {"replace", "missing"}:
         raise ValueError("Overlay mode must be replace or missing")
     with TTFont(reference) as base:
         upem = base["head"].unitsPerEm
         base_points = set(base.getBestCmap())
-    prepared = prepare_font(source, truetype=True, drop_hints=True)
+    prepared = prepared_source or prepare_font(source, truetype=True, drop_hints=True)
     with TTFont(prepared, recalcTimestamp=False) as font:
         cmap = font.getBestCmap()
         points = select_points(set(cmap), characters)

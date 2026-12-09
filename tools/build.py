@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.fontbuild.builder import DEFAULT_RECIPE, build_fonts
+from tools.fontbuild.subset import subset_fonts
 from tools.game.languages import CJK_LANGUAGES, font_policy
 from tools.game.paths import game_directory
 from tools.game.profiles import calculate_profile
@@ -67,11 +68,19 @@ def validate(config: dict) -> None:
         raise ValueError("font_ascent must be positive and finite")
 
 
-def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE) -> Path:
+def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
+          *, subset_enabled: bool = True) -> Path:
     languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]
     config = {"languages": {}}
-    assets = build_fonts(recipe)
+    full_assets = build_fonts(recipe)
+    assets = full_assets
+    if subset_enabled:
+        assets, subset_report = subset_fonts(game_dir, full_assets)
+        if subset_report.get("enabled"):
+            print("Subset fonts: " + ", ".join(
+                f"{region} {data['bytes']:,} bytes" for region, data in subset_report["regions"].items()),
+                flush=True)
     if set(assets) != {"sc", "tc", "jp"}:
         raise ValueError("Game recipes must provide exactly sc, tc and jp fonts")
     packaged = {}
@@ -126,9 +135,12 @@ def main() -> None:
     parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
     parser.add_argument("--recipe", type=Path, default=DEFAULT_RECIPE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--no-subset", action="store_true",
+                        help="keep full recipe coverage instead of subsetting from language CSVs")
     args = parser.parse_args()
     try:
-        result = build(game_directory(args.game_dir, require_data=True), args.output, args.recipe)
+        result = build(game_directory(args.game_dir, require_data=True), args.output, args.recipe,
+                       subset_enabled=not args.no_subset)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Build failed: {error}\n")
     print(f"Built {result}")

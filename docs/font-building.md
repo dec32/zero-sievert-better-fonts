@@ -1,6 +1,6 @@
 # Font Recipes and Builds
 
-Font inputs are declared in [sources.toml](../sources.toml). Composition is declared by TOML recipes in [recipes/](../recipes/); the production recipe is [kosugi.toml](../recipes/kosugi.toml). Selection rationale is in [font selection](font-selection.md), and language routing is in [font configuration](font-configuration.md).
+Font inputs are declared in [sources.toml](../sources.toml). Composition is declared by TOML recipes in [recipes/](../recipes/); the production recipe is [kosugi.toml](../recipes/kosugi.toml). Selection rationale is in [font selection](font-selection.md), language routing is in [font configuration](font-configuration.md), and release subsetting is in [font subsetting](font-subsetting.md).
 
 ## Tool responsibilities
 

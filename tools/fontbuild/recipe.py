@@ -5,6 +5,7 @@ import json
 import math
 import re
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -113,16 +114,22 @@ class Recipe:
                               region=label, recipe=plan_path)
 
         assets, identical = {}, {}
+        groups: dict[str, list[tuple[str, str]]] = {}
         for label, alias in self.fonts.items():
             layers = [(i, layer) for i, layer in enumerate(self.overlays)
                       if label in layer.get("targets", self.fonts)]
             signature = _key({"base": alias, "layers": [{k: v for k, v in layer.items() if k != "targets"}
                                                         for _, layer in layers]})
-            if signature in identical:
-                assets[label], successful = identical[signature]
-                for i in successful:
-                    applied[i]["applied_to"].append(label)
-                continue
+            groups.setdefault(signature, []).append((label, alias))
+
+        prepared_overlays = {
+            layer["source"]: prepare_font(source(layer["source"]), truetype=True, drop_hints=True)
+            for layer in self.overlays
+        }
+
+        def compose_label(label: str, alias: str) -> tuple[Path, list[int]]:
+            layers = [(i, layer) for i, layer in enumerate(self.overlays)
+                      if label in layer.get("targets", self.fonts)]
             base = source(alias)
             successful = []
             for i, layer in layers:
@@ -146,20 +153,29 @@ class Recipe:
                 except (OSError, ValueError, KeyError, TypeError):
                     cached = False
                 if not cached:
-                    if layer["source"] not in prepared_overlays:
-                        prepared_overlays[layer["source"]] = prepare_font(
-                            donor, truetype=True, drop_hints=True)
                     fitted = fit_overlay(
                         donor, base, fitted,
                         prepared_source=prepared_overlays[layer["source"]], **options)
                 if fitted is None:
                     continue
-                used.add(layer["source"])
-                applied[i]["applied_to"].append(label)
                 successful.append(i)
                 base = compose(base, fitted, label)
-            assets[label] = base if successful else compose(base, None, label)
-            identical[signature] = (assets[label], successful)
+            return base if successful else compose(base, None, label), successful
+
+        def build_group(items: list[tuple[str, str]]) -> list[tuple[str, str, Path, list[int]]]:
+            label, alias = items[0]
+            asset, successful = compose_label(label, alias)
+            return [(current_label, current_alias, asset, successful)
+                    for current_label, current_alias in items]
+
+        with ThreadPoolExecutor(max_workers=min(4, len(groups))) as executor:
+            results = [item for group in executor.map(build_group, groups.values()) for item in group]
+        for label, alias, asset, successful in results:
+            assets[label] = asset
+            used.add(alias)
+            for i in successful:
+                used.add(self.overlays[i]["source"])
+                applied[i]["applied_to"].append(label)
         names = {}
         for alias in sorted(used):
             spec = self.sources[alias]

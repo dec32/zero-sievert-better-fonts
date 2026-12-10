@@ -4,13 +4,23 @@ the user explicitly asks. Read AGENTS.md for project instructions, and maintain
 setup instructions, technical details, research, and project status in docs/.
 -->
 
-# ZERO Sivert Better Fonts
+# ZERO Sievert Better Fonts
 
 <p align="center">
   <img src="asset/preview.png" alt="In-game preview of Better Fonts">
   <br>
   <em>In-game preview</em>
 </p>
+
+<div align="center">
+
+  English |
+  [日本語](docs/README/README.ja.md) |
+  [한국어](docs/README/README.ko.md) |
+  [简体中文](docs/README/README.zh-CN.md) |
+  [繁體中文](docs/README/README.zh-TW.md)
+
+</div>
 
 Better Fonts is a mod that makes text in ZERO Sievert easier to read. 
 

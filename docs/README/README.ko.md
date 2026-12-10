@@ -44,6 +44,10 @@ Better Fonts는 ZERO Sievert의 글자를 더 읽기 쉽게 만드는 글꼴 모
    이미 `mods` 폴더가 있다면 폴더 내용을 병합하세요.
 4. `GMLoader.exe`를 실행하여 게임에 모드를 로드합니다.
 
+## 함께 보기
+
+- [Better Translation](https://github.com/dec32/zero-sievert-better-translation) — ZERO Sievert의 누락된 번역을 추가하고 기존 번역을 개선하는 모드.
+
 ## 감사의 말
 
 다음 프로젝트의 제작자와 기여자 여러분께 감사드립니다.

@@ -44,6 +44,10 @@ Better Fonts は、ZERO Sievert の文字を読みやすくするフォント MO
    すでに `mods` フォルダーがある場合は、内容を統合してください。
 4. `GMLoader.exe` を実行して、MOD をゲームに読み込みます。
 
+## 関連項目
+
+- [Better Translation](https://github.com/dec32/zero-sievert-better-translation) — ZERO Sievert の不足している翻訳を補完し、既存の翻訳を改善する MOD。
+
 ## クレジット
 
 以下のプロジェクトの制作者と貢献者の皆様に感謝します。

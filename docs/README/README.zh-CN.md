@@ -44,6 +44,10 @@ Better Fonts 是让 ZERO Sievert 游戏文字更易阅读的字体模组。
    如果已有 `mods` 文件夹，合并文件夹内容即可。
 4. 运行 `GMLoader.exe`，将模组加载到游戏中。
 
+## 另请参阅
+
+- [Better Translation](https://github.com/dec32/zero-sievert-better-translation) — 补全 ZERO Sievert 缺漏的翻译，并改善现有译文。
+
 ## 致谢
 
 感谢以下项目的创作者与贡献者：

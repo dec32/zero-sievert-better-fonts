@@ -50,6 +50,10 @@ Coming soon.
    If a `mods` folder already exists, merge the folders.
 4. Run `GMLoader.exe` to load the mod into the game.
 
+## See also
+
+- [Better Translation](https://github.com/dec32/zero-sievert-better-translation) — fills missing translations and improves existing translations in ZERO Sievert.
+
 ## Credits
 
 Thanks to the creators and contributors of:

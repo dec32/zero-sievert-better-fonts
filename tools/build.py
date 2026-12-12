@@ -24,6 +24,7 @@ from tools.game.paths import game_directory
 from tools.game.profiles import calculate_profile
 from tools.game.shader import compile_outline
 from tools.json_format import format_json
+from tools.package_version import configured_version
 
 OUTPUT = ROOT / "dist" / "better-fonts"
 
@@ -71,7 +72,8 @@ def validate(config: dict) -> None:
 
 
 def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
-          *, subset_enabled: bool = True) -> Path:
+          *, subset_enabled: bool = True, version: str | None = None) -> Path:
+    version = version if version is not None else configured_version(ROOT / "release.toml")
     languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]
     config = {"languages": {}}
@@ -112,6 +114,8 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
         shutil.rmtree(staging)
     try:
         package = staging / "mods/BetterFonts"
+        package.mkdir(parents=True, exist_ok=True)
+        (package / "VERSION").write_text(version + "\n", encoding="utf-8", newline="\n")
         copy(ROOT / "src/better_fonts.csx", staging / "mods/csx/post/better_fonts.csx")
         copy(ROOT / "src/runtime.gml", package / "runtime.gml")
         (package / "outline.bin").write_bytes(compile_outline(ROOT / "src/outline.hlsl"))
@@ -137,7 +141,7 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
+    parser.add_argument("--game-dir", default=os.environ.get("GAME_DIR"))
     parser.add_argument("--recipe", type=Path, default=DEFAULT_RECIPE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--no-subset", action="store_true",

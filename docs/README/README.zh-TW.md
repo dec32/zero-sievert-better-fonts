@@ -36,7 +36,7 @@ Better Fonts 是讓 ZERO Sievert 遊戲文字更易閱讀的字型模組。
 
 ### GitHub
 
-[![從 GitHub 下載](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/download/nightly/better-fonts.zip)
+[![從 GitHub 下載](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip)
 
 1. 關閉 ZERO Sievert，解壓縮 `better-fonts.zip`。
 2. 開啟遊戲安裝資料夾。在 Steam 中可透過 **管理 → 瀏覽本機檔案** 找到。

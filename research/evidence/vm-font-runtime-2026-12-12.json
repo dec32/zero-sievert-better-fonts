@@ -1,0 +1,356 @@
+{
+  "date": "2026-12-12",
+  "game": "ZERO Sievert 1.5.0 / API 5 / Legacy VM",
+  "steam_build": "27326069",
+  "method": "Instrumented isolated VM, private copied-profile DB root, platform cloud/achievement/stat writes suppressed; original player-file backup and hash restoration.",
+  "finding": "Sharp capture was treated as a 1:1 local surface. At 3840x2160 capture and 1920x1080 logical GUI, bitmap raster density stayed 1 instead of 2.",
+  "repair": "Pass the existing gui_sharp_state getter when available; recognize only its active capture target and divide actual surface dimensions by its stored logical dimensions. Legacy games and other local surfaces keep their previous path.",
+  "density": {
+    "before_sharp_2x": {
+      "probe_case": "sharp-on",
+      "probe_gui": [
+        1920.0,
+        1080.0
+      ],
+      "probe_window": [
+        1924.0,
+        1061.0
+      ],
+      "probe_sharp": true,
+      "probe_capturing": true,
+      "probe_density": 1.0,
+      "probe_target": 7.0,
+      "probe_fonts": [
+        {
+          "probe_scale": 1.0,
+          "probe_slot": 0.0,
+          "probe_layout": 8.294941902160645,
+          "probe_raster": 8.294941902160645
+        },
+        {
+          "probe_scale": 1.0,
+          "probe_slot": 1.0,
+          "probe_layout": 9.571086883544922,
+          "probe_raster": 9.571086883544922
+        },
+        {
+          "probe_scale": 1.0,
+          "probe_slot": 2.0,
+          "probe_layout": 11.48530387878418,
+          "probe_raster": 11.48530387878418
+        },
+        {
+          "probe_scale": 1.0,
+          "probe_slot": 3.0,
+          "probe_layout": 17.227954864501953,
+          "probe_raster": 17.227954864501953
+        },
+        {
+          "probe_scale": 1.0,
+          "probe_slot": 4.0,
+          "probe_layout": 22.97060775756836,
+          "probe_raster": 22.97060775756836
+        },
+        {
+          "probe_scale": 1.0,
+          "probe_slot": 5.0,
+          "probe_layout": 43.38892364501953,
+          "probe_raster": 43.38892364501953
+        }
+      ],
+      "probe_surface": [
+        3840.0,
+        2160.0
+      ]
+    },
+    "after_sharp_2x": {
+      "probe_sdf_sizes": [
+        -1.0,
+        -1.0,
+        45.94121551513672,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "probe_surface": [
+        3840.0,
+        2160.0
+      ],
+      "probe_case": "sharp-on",
+      "probe_gui": [
+        1920.0,
+        1080.0
+      ],
+      "probe_window": [
+        1924.0,
+        1061.0
+      ],
+      "probe_sharp": true,
+      "probe_capturing": true,
+      "probe_density": 2.0,
+      "probe_target": 7.0,
+      "probe_fonts": [
+        {
+          "probe_slot": 0.0,
+          "probe_layout": 8.294941902160645,
+          "probe_raster": 16.58988380432129,
+          "probe_scale": 0.49999998062021056
+        },
+        {
+          "probe_slot": 1.0,
+          "probe_layout": 9.571086883544922,
+          "probe_raster": 19.142173767089844,
+          "probe_scale": 0.4999999767878581
+        },
+        {
+          "probe_slot": 2.0,
+          "probe_layout": 11.48530387878418,
+          "probe_raster": 22.97060775756836,
+          "probe_scale": 0.49999999339471984
+        },
+        {
+          "probe_slot": 3.0,
+          "probe_layout": 17.227954864501953,
+          "probe_raster": 34.455909729003906,
+          "probe_scale": 0.5000000210728255
+        },
+        {
+          "probe_slot": 4.0,
+          "probe_layout": 22.97060775756836,
+          "probe_raster": 45.94121551513672,
+          "probe_scale": 0.49999999339471973
+        },
+        {
+          "probe_slot": 5.0,
+          "probe_layout": 43.38892364501953,
+          "probe_raster": 86.77784729003906,
+          "probe_scale": 0.5000000178165772
+        }
+      ]
+    },
+    "after_sharp_off": {
+      "probe_sdf_sizes": [
+        -1.0,
+        -1.0,
+        45.94121551513672,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "probe_case": "sharp-off",
+      "probe_gui": [
+        1920.0,
+        1080.0
+      ],
+      "probe_window": [
+        1924.0,
+        1061.0
+      ],
+      "probe_sharp": false,
+      "probe_capturing": false,
+      "probe_density": 1.3333333333333333,
+      "probe_target": -1.0,
+      "probe_fonts": [
+        {
+          "probe_slot": 0.0,
+          "probe_layout": 8.294941902160645,
+          "probe_raster": 11.059922218322754,
+          "probe_scale": 0.7499999924873001
+        },
+        {
+          "probe_slot": 1.0,
+          "probe_layout": 9.571086883544922,
+          "probe_raster": 12.761448860168457,
+          "probe_scale": 0.7499999838645066
+        },
+        {
+          "probe_slot": 2.0,
+          "probe_layout": 11.48530387878418,
+          "probe_raster": 15.313737869262695,
+          "probe_scale": 0.750000021229948
+        },
+        {
+          "probe_slot": 3.0,
+          "probe_layout": 17.227954864501953,
+          "probe_raster": 22.97060775756836,
+          "probe_scale": 0.74999999009208
+        },
+        {
+          "probe_slot": 4.0,
+          "probe_layout": 22.97060775756836,
+          "probe_raster": 30.62747573852539,
+          "probe_scale": 0.7500000212299478
+        },
+        {
+          "probe_slot": 5.0,
+          "probe_layout": 43.38892364501953,
+          "probe_raster": 57.85190200805664,
+          "probe_scale": 0.7499999772706051
+        }
+      ]
+    },
+    "all_six_sharp_profiles_match_expected_density": true,
+    "ordinary_density_matches_glyph_sizes": true,
+    "sampled_outline_slot": 2,
+    "sampled_outline_source_scale": 4
+  },
+  "runtime_runs": [
+    {
+      "case": "density-2x-before",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-hnevkdp7",
+      "player_backup": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-player-4f2gw3q_\\player",
+      "runtime": {
+        "passed": true,
+        "probe_room_name": "ref room r_hub",
+        "probe_player_count": 1.0,
+        "probe_room_entries": 2.0,
+        "probe_language": "chinese_simplified",
+        "probe_save_isolated": true,
+        "probe_cloud_disabled": true
+      },
+      "pid": 1468,
+      "exit_code": 0,
+      "passed": true,
+      "original_save_bytes_unchanged_before_restore": true,
+      "player_files_restored": true
+    },
+    {
+      "case": "density-2x-after",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-_zza2p2x",
+      "player_backup": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-player-nq_6z7eq\\player",
+      "runtime": {
+        "passed": true,
+        "probe_room_name": "ref room r_hub",
+        "probe_player_count": 1.0,
+        "probe_room_entries": 2.0,
+        "probe_language": "chinese_simplified",
+        "probe_save_isolated": true,
+        "probe_cloud_disabled": true
+      },
+      "pid": 12232,
+      "exit_code": 0,
+      "passed": true,
+      "original_save_bytes_unchanged_before_restore": true,
+      "player_files_restored": true
+    },
+    {
+      "case": "density-natural-after",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-ixi_pc70",
+      "player_backup": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-player-r5kzxily\\player",
+      "runtime": {
+        "passed": true,
+        "probe_room_name": "ref room r_hub",
+        "probe_player_count": 1.0,
+        "probe_room_entries": 2.0,
+        "probe_language": "chinese_simplified",
+        "probe_save_isolated": true,
+        "probe_cloud_disabled": true
+      },
+      "pid": 3992,
+      "exit_code": 0,
+      "passed": true,
+      "original_save_bytes_unchanged_before_restore": true,
+      "player_files_restored": true
+    },
+    {
+      "case": "density-final",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-64c9xqho",
+      "player_backup": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-player-yop__de6\\player",
+      "runtime": {
+        "probe_save_isolated": true,
+        "probe_cloud_disabled": true,
+        "passed": true,
+        "probe_room_name": "ref room r_hub",
+        "probe_player_count": 1.0,
+        "probe_room_entries": 2.0,
+        "probe_language": "chinese_simplified"
+      },
+      "pid": 32060,
+      "exit_code": 0,
+      "passed": true,
+      "original_save_bytes_unchanged_before_restore": true,
+      "player_files_restored": true
+    }
+  ],
+  "integration": [
+    {
+      "game_version": "1.5.0 VM",
+      "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "entry_sha256": "98450cd0e77c1c298e2090889af9c23971a56cafc49012a4755075a8e4ebb90d",
+      "passed": true,
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "f125f562bff54662a803a0a1e3db58241d3c6b1d65ca141bfc0237b678edffa6",
+          "preserved_roots": 3611,
+          "preserved_function_metadata": 17141,
+          "preserved_calling_conventions": 17214,
+          "failures": []
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "37742f01dc2be29772be69d2202436a6b181652885107f9472ae698685ab734a",
+          "preserved_roots": 3611,
+          "preserved_function_metadata": 17141,
+          "preserved_calling_conventions": 17214,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "game_version": "1.4.13",
+      "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+      "entry_sha256": "98450cd0e77c1c298e2090889af9c23971a56cafc49012a4755075a8e4ebb90d",
+      "passed": true,
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "16119e4876326b4157942ed4060911ad0ea81b9c1304b1c2ad88f30d06873daf",
+          "preserved_roots": 3273,
+          "preserved_function_metadata": 9374,
+          "preserved_calling_conventions": 9441,
+          "failures": []
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "0af781baea17858e401941dd8493df4d75d79e6ed3058c955ebf180c8f4d8534",
+          "preserved_roots": 3273,
+          "preserved_function_metadata": 9374,
+          "preserved_calling_conventions": 9441,
+          "failures": []
+        }
+      ]
+    }
+  ],
+  "regression": {
+    "tests": 116,
+    "skipped": 0,
+    "passed": true,
+    "new_rendering_contract": "Sharp capture follows its own density; nested ordinary targets and inactive Sharp targets remain 1:1."
+  },
+  "source_sha256": {
+    "src/better_fonts.csx": "98450cd0e77c1c298e2090889af9c23971a56cafc49012a4755075a8e4ebb90d",
+    "src/runtime.gml": "312f18248b6e4174f3b9b2992b4d884f6a16c67eff5bb23164b70527c1c49c54",
+    "research/tools/font_acceptance_probe.csx": "529f3cdf69afa7f9007c5ebfeeb8c34425c4149e38254696b4a768eb364b4426",
+    "research/tools/font_acceptance_probe.gml": "beccc3fa7e8212e1acb4d9538266443ca9a7632066b1741bf7625ce8fe538dbd",
+    "research/tools/run_vm_font_acceptance.py": "f31e551440f38ce96737eca06814b212d1b239bec942697ae87abb613c023e81",
+    "research/tools/prepare_vm_font_acceptance.py": "8ef88476db0f0fe5cee77c40f6d4c71e98b71e380febf7ca7cb403a65ada750e"
+  },
+  "images": {
+    "research/.cache/patch-upgrade/density-final/font-acceptance.png": "4f7ae6cc9c92d5ebd1d85aa20d7a240c0aa146986127c4674156adb60c7c124e",
+    "research/.cache/patch-upgrade/density-final/font-density-sharp-off.png": "158dd163355dbbba6f7da8e3a2c2474c3d64a7a622300bb61a535a49ab8df0d7",
+    "research/.cache/patch-upgrade/density-final/font-density-sharp-on-source.png": "b2c648f3c4cb853ccb98ff934a93b8621b38621e0592b2c6fe4522fbd6b9b390",
+    "research/.cache/patch-upgrade/density-final/font-density-sharp-on.png": "ae8e350271d10ad6e2ffce0a62568b54c60ac0ba77ef044c09ec840f050a0248",
+    "research/.cache/patch-upgrade/density-final/menu-text-crop.png": "d706a8169e00b05c1dd832c3102632302e28c641d59cb3f67b3ac1c2c3b04e07"
+  },
+  "live_installation": {
+    "files_written": false,
+    "vm_data_sha256_after": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165"
+  },
+  "limits": [
+    "Actual desktop clamped requested 2560x1440 window to 1924x1061. The 2x experiment forces only the research copy capture-factor return to 2, preserving the original projection/capture/composition; this is not physical 1440p/4K window acceptance.",
+    "Sharp screenshots inside capture were black before composition. Final retained image is captured after gui_sharp_end composition; source image separately captures the intermediate texture.",
+    "Known menu samples and hub outlined text were inspected. The authored six-line sample overlay was covered by the menu and is not six-profile visual acceptance.",
+    "No complete uninstrumented release playthrough, nested scroll-page pixel acceptance, arbitrary mod combinations, native/AOT font injection, or general 4K acceptance."
+  ]
+}

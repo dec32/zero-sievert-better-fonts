@@ -7,7 +7,10 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from check_gmloader import isolated_config, prepare
-from tools.game.gmloader import run_gmloader, validate_log, without_autostart
+from tools.game.gmloader import (
+    installation_game_directory, loader_directory, locate_loader, mod_installation_paths,
+    preflight_gmloader, run_gmloader, validate_log, without_autostart,
+)
 
 SUCCESS = "\n".join([
     "[INF] Attempting to execute 'better_fonts.csx'",
@@ -19,6 +22,104 @@ SUCCESS = "\n".join([
 
 
 class GmloaderGateTests(unittest.TestCase):
+    def test_recursive_discovery_and_explicit_choice_of_multiple_loaders(self):
+        with tempfile.TemporaryDirectory(prefix='bf-recursive-loader-') as temp:
+            game = Path(temp).resolve()
+            vm = game / 'VM'
+            vm.mkdir()
+            (vm / 'data.win').write_bytes(b'vm')
+            nested = game / 'tools/patching/GMLoader'
+            nested.mkdir(parents=True)
+            (nested / 'GMLoader.exe').write_bytes(b'fixture')
+            (nested / 'GMLoader.ini').write_text('AutoGameStart=false\nGameData=../../../VM/data.win\n')
+            self.assertEqual(loader_directory(vm), nested)
+            self.assertEqual(installation_game_directory(vm), vm)
+            other = game / 'other'
+            other.mkdir()
+            (other / 'GMLoader.exe').write_bytes(b'fixture')
+            (other / 'GMLoader.ini').write_text('AutoGameStart=false\nGameData=../VM/data.win\n')
+            with self.assertRaisesRegex(ValueError, '--loader-dir'):
+                loader_directory(game)
+            selected, loader = locate_loader(str(game), str(nested))
+            self.assertEqual(installation_game_directory(selected, loader), vm)
+
+    def test_relative_mods_and_post_paths_can_be_independent(self):
+        with tempfile.TemporaryDirectory(prefix='bf-input-paths-') as temp:
+            root = Path(temp).resolve()
+            game, loader = root / 'game', root / 'loader'
+            game.mkdir()
+            loader.mkdir()
+            (loader / 'GMLoader.ini').write_text('AutoGameStart=false\nGameData=../game/data.win\n'
+                                                'ModsDirectory=../assets\nImportPostCSX=../scripts/post\n')
+            inputs = mod_installation_paths(game, loader)
+            self.assertEqual(inputs.mods, root / 'assets')
+            self.assertEqual(inputs.post, root / 'scripts/post')
+            self.assertEqual(installation_game_directory(game, loader, require_data=False), game)
+
+    def test_timestamped_error_and_warning_logs_cannot_hide_patch_failures(self):
+        for log in (SUCCESS + '\n[12:34:56 ERR] failed', SUCCESS + '\n[12:34:56 WRN] skipped'):
+            with self.subTest(log=log), self.assertRaises(RuntimeError):
+                validate_log(log, 0)
+
+    def test_custom_loader_subdirectory_selects_vm_data_and_separate_mod_inputs(self):
+        with tempfile.TemporaryDirectory(prefix='bf-loader-discovery-') as temp:
+            root = Path(temp).resolve()
+            game, loader = root / 'VM', root / 'mod-tools'
+            game.mkdir()
+            loader.mkdir()
+            (root / 'data.win').write_bytes(b'native')
+            (game / 'data.win').write_bytes(b'vm')
+            (loader / 'GMLoader.exe').write_bytes(b'fixture')
+            ini = loader / 'GMLoader.ini'
+            config = 'AutoGameStart=false\nGameData=../VM/data.win\nModsDirectory=mods\nImportPostCSX=mods/csx/post\n'
+            ini.write_text(config)
+            self.assertEqual(loader_directory(root), loader)
+            self.assertEqual(installation_game_directory(root), game)
+            self.assertEqual(installation_game_directory(game), game)
+            self.assertEqual(mod_installation_paths(game).mods, loader / 'mods')
+            preflight_gmloader(game)
+            ini.write_text(config.replace('ModsDirectory=mods', 'ModsDirectory=../VM/mods')
+                           .replace('ImportPostCSX=mods/', 'ImportPostCSX=../VM/mods/'))
+            self.assertEqual(mod_installation_paths(game).mods, game / 'mods')
+            ini.write_text(config.replace('GameData=../VM/data.win', 'GameData=../../outside/data.win'))
+            with self.assertRaisesRegex(ValueError, 'selected game'):
+                installation_game_directory(root)
+
+    def test_empty_inputs_disabled_post_and_duplicate_settings_are_rejected(self):
+        with tempfile.TemporaryDirectory(prefix='bf-loader-mod-paths-') as temp:
+            game = Path(temp).resolve()
+            (game / 'GMLoader.exe').write_bytes(b'fixture')
+            ini = game / 'GMLoader.ini'
+            for config in ('ModsDirectory=\n', 'ImportPostCSX=\n', 'CompilePostCSX=false\n',
+                           'GameData=data.win\nGameData=other.win\n'):
+                ini.write_text('AutoGameStart=false\n' + config)
+                with self.subTest(config=config), self.assertRaises(ValueError):
+                    preflight_gmloader(game)
+
+    def test_subdirectory_loader_runs_and_ambiguous_installations_fail(self):
+        with tempfile.TemporaryDirectory(prefix='bf-loader-subdirectory-') as temp:
+            root = Path(temp).resolve()
+            game = root / 'VM'
+            game.mkdir()
+            loader = root / 'GMLoader'
+            loader.mkdir()
+            (loader / 'GMLoader.exe').write_bytes(b'fixture')
+            ini = loader / 'GMLoader.ini'
+            original = b'AutoGameStart=true\r\nGameData=../VM/data.win\r\n'
+            ini.write_bytes(original)
+            with patch('tools.game.gmloader.subprocess.run', return_value=SimpleNamespace(
+                    stdout=SUCCESS, stderr='', returncode=0)) as execute:
+                run_gmloader(game)
+            self.assertEqual(execute.call_args.args[0], [str(loader / 'GMLoader.exe')])
+            self.assertEqual(execute.call_args.kwargs['cwd'], loader)
+            self.assertEqual(ini.read_bytes(), original)
+            with self.assertRaisesRegex(ValueError, 'use --game-dir'):
+                preflight_gmloader(root)
+            (game / 'GMLoader.exe').write_bytes(b'old fixture')
+            (game / 'GMLoader.ini').write_bytes(b'AutoGameStart=false\n')
+            with self.assertRaisesRegex(ValueError, 'Multiple GMLoader'):
+                loader_directory(game)
+
     def test_sandbox_preserves_decompiler_definitions_from_loader_distribution(self):
         with tempfile.TemporaryDirectory(prefix='bf-loader-definitions-') as temp:
             root = Path(temp)

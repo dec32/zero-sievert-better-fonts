@@ -43,8 +43,7 @@ Downloads, intermediate fonts, merge caches, and detailed reports live in ignore
 The default candidate is `.cache/font-candidates/kosugi/`. Its `build.json` records output paths, construction data, and local validation reports. Those reports are not portable delivery interfaces. The release package contains fonts and runtime resources, not development reports.
 
 ```powershell
-research/.venv/Scripts/python.exe research/tools/inspect_merged_fonts.py --font-dir .cache/font-candidates/kosugi/fonts
-research/.venv/Scripts/python.exe research/tools/inspect_kosugi_build.py
+research/.venv/Scripts/python.exe research/tools/inspect_recipe_fonts.py --font-dir .cache/font-candidates/kosugi/fonts
 ```
 
 These checks inspect real outputs, CSV coverage, metrics, and offline specimens. They do not accept complete game pages or runtime rendering; see [project status](project-status.md).

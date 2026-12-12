@@ -1,0 +1,632 @@
+{
+  "date": "2026-12-12",
+  "game": "ZERO Sievert 1.5.0 / API 5 / Legacy VM",
+  "steam_build": "27326069",
+  "purpose": "Repair native colour-call omissions, low-resolution HUD/quest caches, transformed cache density and active script-registration text paths.",
+  "implementation": {
+    "recompiled_original_roots": 11,
+    "hud_and_quest_roots_recompiled": false,
+    "call_adapters": [
+      "HUD begin/end/draw/draw_at",
+      "quest draw and exactly six scoped native surface calls",
+      "UI native registration",
+      "Catspeak/Katspeak preset getters",
+      "keyed-run/co-op outlines"
+    ],
+    "capture_policy": "max(original HUD scale, ceil(parent pixel density)); quest scale uses its 1920x1080 design frame; retain logical card dimensions and compensate composition scale.",
+    "state_policy": "Balanced density/matrix target stack; original HUD GPU push/pop and PMA blending retained; filter restored after density-aware composition.",
+    "invalidation": "Density plus font-generation epochs; reused HUD caches marked stale for next frame, quest cards invalidated before drawing; language rebuild increments generation.",
+    "registration_policy": "Preserve original CallV and function-pointer operands; map known font callables at native UI registration and returned drawing-preset boundaries."
+  },
+  "inputs": {
+    "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "companion": {
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-installed-repro-jniqh5lb",
+      "extra_script": "better_mousewheel.csx",
+      "extra_script_sha256": "debdef31211c1562398584a2db9a9942bea09851b5c2c410d4565542033d4280",
+      "isolated_output_sha256": "4f283be96fceff3814e669ee8f0259586999072f834117a8650823525d94721c",
+      "installed_output_sha256": "4f283be96fceff3814e669ee8f0259586999072f834117a8650823525d94721c",
+      "game_launched": false,
+      "game_executable_present": false,
+      "matched": true
+    }
+  },
+  "integration": [
+    {
+      "game": "1.5.0 VM",
+      "loader_sha256": "95748fd0d1aaee2f9544c52cfb88a0a875385e100e008a7542b5665168299f10",
+      "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "entry_sha256": "59f7c515fc238a98399b73edc1bfb2b35b58cff817bc14cc0cd5845500bac4b6",
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "c1d21b502f0e3d9a136b766b8d6dea916a16f78aeb652ae966aa911ca700f7a1",
+          "preserved_roots": 3611,
+          "preserved_function_metadata": 17141,
+          "preserved_calling_conventions": 17214,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 116,
+            "gml_Script_bf_uiAddNativeFunction": 47,
+            "gml_Script_bf_string_height_ext": 19,
+            "gml_Script_bf_draw_text_ext": 27,
+            "gml_Script_bf_string_width": 239,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 47,
+            "gml_Script_bf_draw_text_transformed_color": 53,
+            "gml_Script_bf___coop_hud_text": 3,
+            "gml_Script_bf_draw_set_font": 49,
+            "gml_Script_bf_draw_text_transformed": 18,
+            "gml_Script_bf_draw_text_color": 1,
+            "gml_Script_bf_draw_text_ext_color": 1,
+            "gml_Script_bf_draw_text_ext_transformed_color": 2,
+            "gml_Script_bf_draw_text_ext_transformed": 2,
+            "gml_Script_bf___catspeak_preset_get": 1,
+            "gml_Script_bf___katspeak_preset_get": 1,
+            "gml_Script_bf___ui_keyed_run": 2,
+            "gml_Script_bf_quest_surface_get_width": 1,
+            "gml_Script_bf_quest_surface_get_height": 1,
+            "gml_Script_bf_quest_surface_create": 1,
+            "gml_Script_bf_quest_surface_set_target": 1,
+            "gml_Script_bf_quest_surface_reset_target": 1,
+            "gml_Script_bf_quest_draw_surface_ext": 1,
+            "gml_Script_bf_ux_hud_surf_draw": 6,
+            "gml_Script_bf_ux_hud_surf_begin": 3,
+            "gml_Script_bf_ux_hud_surf_end": 3,
+            "gml_Script_bf_ux_quest_hud_draw": 1
+          },
+          "failures": []
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "289fc5cfd3afa524b130fad2c74213d1179b1d414716589ea1759c2f62e4c238",
+          "preserved_roots": 3611,
+          "preserved_function_metadata": 17141,
+          "preserved_calling_conventions": 17214,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 116,
+            "gml_Script_bf_uiAddNativeFunction": 47,
+            "gml_Script_bf_string_height_ext": 19,
+            "gml_Script_bf_draw_text_ext": 27,
+            "gml_Script_bf_string_width": 239,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 47,
+            "gml_Script_bf_draw_text_transformed_color": 53,
+            "gml_Script_bf___coop_hud_text": 3,
+            "gml_Script_bf_draw_set_font": 49,
+            "gml_Script_bf_draw_text_transformed": 18,
+            "gml_Script_bf_draw_text_color": 1,
+            "gml_Script_bf_draw_text_ext_color": 1,
+            "gml_Script_bf_draw_text_ext_transformed_color": 2,
+            "gml_Script_bf_draw_text_ext_transformed": 2,
+            "gml_Script_bf___catspeak_preset_get": 1,
+            "gml_Script_bf___katspeak_preset_get": 1,
+            "gml_Script_bf___ui_keyed_run": 2,
+            "gml_Script_bf_quest_surface_get_width": 1,
+            "gml_Script_bf_quest_surface_get_height": 1,
+            "gml_Script_bf_quest_surface_create": 1,
+            "gml_Script_bf_quest_surface_set_target": 1,
+            "gml_Script_bf_quest_surface_reset_target": 1,
+            "gml_Script_bf_quest_draw_surface_ext": 1,
+            "gml_Script_bf_ux_hud_surf_draw": 6,
+            "gml_Script_bf_ux_hud_surf_begin": 3,
+            "gml_Script_bf_ux_hud_surf_end": 3,
+            "gml_Script_bf_ux_quest_hud_draw": 1
+          },
+          "failures": []
+        }
+      ]
+    },
+    {
+      "game": "1.4.13",
+      "loader_sha256": "2d8d72c0c12c03cbe1d37492ddbdf5015c66455243bb776d0b85b3be6b8aefee",
+      "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+      "entry_sha256": "59f7c515fc238a98399b73edc1bfb2b35b58cff817bc14cc0cd5845500bac4b6",
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "c8f53be993949f378ed7809cca930b19feafd2f4d0ca90e37bfc7fec521bd23e",
+          "preserved_roots": 3273,
+          "preserved_function_metadata": 9374,
+          "preserved_calling_conventions": 9441,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 105,
+            "gml_Script_bf_uiAddNativeFunction": 47,
+            "gml_Script_bf_string_height_ext": 10,
+            "gml_Script_bf_draw_text_ext": 25,
+            "gml_Script_bf_string_width": 44,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 20,
+            "gml_Script_bf___catspeak_preset_get": 1,
+            "gml_Script_bf_draw_text_transformed_color": 22,
+            "gml_Script_bf_draw_text_color": 8,
+            "gml_Script_bf___katspeak_preset_get": 1,
+            "gml_Script_bf_draw_set_font": 6,
+            "gml_Script_bf_draw_text_transformed": 13,
+            "gml_Script_bf_draw_text_ext_transformed": 1
+          },
+          "failures": []
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "74e6d3679d473e8fef957219170a578529487d6dee66d2ae8ccd68d5424c96ce",
+          "preserved_roots": 3273,
+          "preserved_function_metadata": 9374,
+          "preserved_calling_conventions": 9441,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 105,
+            "gml_Script_bf_uiAddNativeFunction": 47,
+            "gml_Script_bf_string_height_ext": 10,
+            "gml_Script_bf_draw_text_ext": 25,
+            "gml_Script_bf_string_width": 44,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 20,
+            "gml_Script_bf___catspeak_preset_get": 1,
+            "gml_Script_bf_draw_text_transformed_color": 22,
+            "gml_Script_bf_draw_text_color": 8,
+            "gml_Script_bf___katspeak_preset_get": 1,
+            "gml_Script_bf_draw_set_font": 6,
+            "gml_Script_bf_draw_text_transformed": 13,
+            "gml_Script_bf_draw_text_ext_transformed": 1
+          },
+          "failures": []
+        }
+      ]
+    }
+  ],
+  "regression": {
+    "tests": 126,
+    "skipped": 0,
+    "passed": true,
+    "additional_targeted_adapter_tests": 4,
+    "contracts": [
+      "Optional argument counts are retained and missing required arguments rejected.",
+      "Quest surface normalization rejected outside its declared function.",
+      "HUD resolution/4x minimum/epoch invalidation.",
+      "Quest logical bounds/matrix balance/composition compensation.",
+      "UI names/unrelated functions and drawing-preset identity."
+    ]
+  },
+  "runtime": {
+    "font_only": {
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-qt_val5q",
+      "player_backup": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-player-mwzo21jf\\player",
+      "runtime": {
+        "passed": true,
+        "probe_room_name": "ref room r_hub",
+        "probe_player_count": 1.0,
+        "probe_room_entries": 2.0,
+        "probe_language": "chinese_simplified",
+        "probe_save_isolated": true,
+        "probe_cloud_disabled": true,
+        "probe_caches": [
+          {
+            "probe_targets_left": 0.0,
+            "probe_gui": [
+              480.0,
+              270.0
+            ],
+            "probe_ammo": [
+              600.0,
+              810.0,
+              3.0
+            ],
+            "probe_quick": [
+              608.0,
+              176.0,
+              4.0
+            ],
+            "probe_needs": [
+              336.0,
+              93.0,
+              3.0
+            ],
+            "probe_quest": [
+              256.0,
+              60.0,
+              256.0
+            ],
+            "probe_case": "cache-stable",
+            "probe_generation": 3.0
+          },
+          {
+            "probe_targets_left": 0.0,
+            "probe_gui": [
+              480.0,
+              270.0
+            ],
+            "probe_ammo": [
+              600.0,
+              810.0,
+              3.0
+            ],
+            "probe_quick": [
+              608.0,
+              176.0,
+              4.0
+            ],
+            "probe_needs": [
+              336.0,
+              93.0,
+              3.0
+            ],
+            "probe_quest": [
+              256.0,
+              60.0,
+              256.0
+            ],
+            "probe_case": "cache-disabled-control",
+            "probe_generation": 3.0
+          },
+          {
+            "probe_targets_left": 0.0,
+            "probe_gui": [
+              480.0,
+              270.0
+            ],
+            "probe_ammo": [
+              1600.0,
+              2160.0,
+              8.0
+            ],
+            "probe_quick": [
+              1216.0,
+              352.0,
+              8.0
+            ],
+            "probe_needs": [
+              896.0,
+              248.0,
+              8.0
+            ],
+            "probe_quest": [
+              512.0,
+              120.0,
+              256.0
+            ],
+            "probe_case": "cache-sharp",
+            "probe_generation": 3.0
+          }
+        ],
+        "probe_callable_redirected": true,
+        "probe_bridges": true,
+        "probe_targets_left": 0.0
+      },
+      "pid": 10844,
+      "exit_code": 0,
+      "passed": true,
+      "original_save_bytes_unchanged_before_restore": true,
+      "player_files_restored": true
+    },
+    "with_installed_companion": {
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-sl05415k",
+      "player_backup": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-player-3cghy32r\\player",
+      "runtime": {
+        "passed": true,
+        "probe_room_name": "ref room r_hub",
+        "probe_player_count": 1.0,
+        "probe_room_entries": 2.0,
+        "probe_language": "chinese_simplified",
+        "probe_save_isolated": true,
+        "probe_cloud_disabled": true,
+        "probe_caches": [
+          {
+            "probe_targets_left": 0.0,
+            "probe_gui": [
+              480.0,
+              270.0
+            ],
+            "probe_ammo": [
+              600.0,
+              810.0,
+              3.0
+            ],
+            "probe_quick": [
+              608.0,
+              176.0,
+              4.0
+            ],
+            "probe_needs": [
+              336.0,
+              93.0,
+              3.0
+            ],
+            "probe_quest": [
+              256.0,
+              60.0,
+              256.0
+            ],
+            "probe_case": "cache-stable",
+            "probe_generation": 3.0
+          },
+          {
+            "probe_targets_left": 0.0,
+            "probe_gui": [
+              480.0,
+              270.0
+            ],
+            "probe_ammo": [
+              600.0,
+              810.0,
+              3.0
+            ],
+            "probe_quick": [
+              608.0,
+              176.0,
+              4.0
+            ],
+            "probe_needs": [
+              336.0,
+              93.0,
+              3.0
+            ],
+            "probe_quest": [
+              256.0,
+              60.0,
+              256.0
+            ],
+            "probe_case": "cache-disabled-control",
+            "probe_generation": 3.0
+          },
+          {
+            "probe_targets_left": 0.0,
+            "probe_gui": [
+              480.0,
+              270.0
+            ],
+            "probe_ammo": [
+              1600.0,
+              2160.0,
+              8.0
+            ],
+            "probe_quick": [
+              1216.0,
+              352.0,
+              8.0
+            ],
+            "probe_needs": [
+              896.0,
+              248.0,
+              8.0
+            ],
+            "probe_quest": [
+              512.0,
+              120.0,
+              256.0
+            ],
+            "probe_case": "cache-sharp",
+            "probe_generation": 3.0
+          }
+        ],
+        "probe_callable_redirected": true,
+        "probe_bridges": true,
+        "probe_targets_left": 0.0
+      },
+      "pid": 27052,
+      "exit_code": 0,
+      "passed": true,
+      "original_save_bytes_unchanged_before_restore": true,
+      "player_files_restored": true
+    },
+    "native_resolution_control": {
+      "passed": true,
+      "caches": [
+        {
+          "probe_case": "cache-stable",
+          "probe_generation": 3.0,
+          "probe_gui": [
+            480.0,
+            270.0
+          ],
+          "probe_targets_left": 0.0,
+          "probe_ammo": [
+            200.0,
+            270.0,
+            1.0
+          ],
+          "probe_quick": [
+            608.0,
+            176.0,
+            4.0
+          ],
+          "probe_needs": [
+            112.0,
+            31.0,
+            1.0
+          ],
+          "probe_quest": [
+            256.0,
+            60.0,
+            256.0
+          ]
+        },
+        {
+          "probe_case": "cache-disabled-control",
+          "probe_generation": 3.0,
+          "probe_gui": [
+            480.0,
+            270.0
+          ],
+          "probe_targets_left": 0.0,
+          "probe_ammo": [
+            200.0,
+            270.0,
+            1.0
+          ],
+          "probe_quick": [
+            608.0,
+            176.0,
+            4.0
+          ],
+          "probe_needs": [
+            112.0,
+            31.0,
+            1.0
+          ],
+          "probe_quest": [
+            256.0,
+            60.0,
+            256.0
+          ]
+        },
+        {
+          "probe_case": "cache-sharp",
+          "probe_generation": 3.0,
+          "probe_gui": [
+            480.0,
+            270.0
+          ],
+          "probe_targets_left": 0.0,
+          "probe_ammo": [
+            200.0,
+            270.0,
+            1.0
+          ],
+          "probe_quick": [
+            608.0,
+            176.0,
+            4.0
+          ],
+          "probe_needs": [
+            112.0,
+            31.0,
+            1.0
+          ],
+          "probe_quest": [
+            512.0,
+            120.0,
+            256.0
+          ]
+        }
+      ],
+      "player_files_restored": true,
+      "original_save_bytes_unchanged_before_restore": true
+    },
+    "preparation": {
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-sl05415k",
+      "profile_prefix": "bf_font_accept_012d03d7/",
+      "compile_exit_code": 3762504530,
+      "compile_log_validated": true,
+      "package_sha256": {
+        "mods/csx/post/better_fonts.csx": "59f7c515fc238a98399b73edc1bfb2b35b58cff817bc14cc0cd5845500bac4b6",
+        "mods/BetterFonts/runtime.gml": "162789b5e6370a93d70f1f3337acf4423bfe1ad498d51a36947bbc27f8020412"
+      },
+      "forced_sharp_factor": 2,
+      "native_hud_cache_control": false,
+      "extra_post_sha256": {
+        "better_mousewheel.csx": "debdef31211c1562398584a2db9a9942bea09851b5c2c410d4565542033d4280"
+      },
+      "game_launched": false,
+      "game_executable_present": false,
+      "player_files_accessed": false,
+      "cloud_achievement_stat_writes_suppressed": true,
+      "runtime_validated": false,
+      "next_steps": [
+        "Wait for explicit permission to run a game.",
+        "Copy runtime assets and a closed-game profile into the isolated profile prefix.",
+        "Guard and restore player-root logs/settings; verify original save hashes before restoration.",
+        "Capture font-acceptance.json and screenshot; never deploy instrumentation to the real game."
+      ]
+    },
+    "observations": [
+      "Native-resolution ammo cache shows enlarged pixel blocks; promoted-cache crop retains antialiased stroke detail.",
+      "Actual cinema_bars/ui_key_prompt_draw path displays the controlled mixed Chinese/Latin prompt; native keycap art remains pixel styled.",
+      "Registered UI/Catspeak/Katspeak functions are compared and invoked; copied-save loading, language switches and repeated room loading pass."
+    ]
+  },
+  "installed": {
+    "identities": {
+      "root_native_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+      "vm_backup_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "vm_patched_sha256": "4f283be96fceff3814e669ee8f0259586999072f834117a8650823525d94721c",
+      "probe_markers_absent": true,
+      "companion_script_sha256": "debdef31211c1562398584a2db9a9942bea09851b5c2c410d4565542033d4280"
+    },
+    "serialized_structure": {
+      "verified": true,
+      "mode": "serialized_output",
+      "required_helpers": [
+        "gml_Script_bf_try_draw_sdf",
+        "gml_Script_bf_try_draw_ui_outline",
+        "gml_Script_bf_draw_text_ext_transformed_color",
+        "gml_Script_bf_ui_surface_begin",
+        "gml_Script_bf_ui_surface_draw",
+        "gml_Script_bf_font_add",
+        "gml_Script_bf_bitmap_font",
+        "gml_Script_bf_release_bitmap_fonts",
+        "gml_Script_bf_target_scale",
+        "gml_Script_bf_texfilter"
+      ],
+      "sdf_dispatches": 3,
+      "outline_roots": [
+        "gml_GlobalScript_scr_draw_text_outlined",
+        "gml_GlobalScript_scr_draw_text_outlined_ext",
+        "gml_Object_obj_npc_draw_text_Draw_0",
+        "gml_Object_obj_extraction_point_Draw_64",
+        "gml_GlobalScript_class_ui_text",
+        "gml_GlobalScript_class_ui_text_action"
+      ],
+      "scroll_surface_roots": [
+        "gml_GlobalScript_uiClassScrollBox",
+        "gml_GlobalScript_uiClassScrollBoxCredits",
+        "gml_GlobalScript_uiClassScrollBoxMap"
+      ],
+      "bitmap_font_builders": [
+        "gml_GlobalScript_gamedata_build_languages",
+        "gml_GlobalScript_scr_languages"
+      ],
+      "font_shaders": [
+        "shd_better_fonts_outline"
+      ],
+      "hud_room_field_preserved": true,
+      "room_field_roots": [
+        "gml_GlobalScript_ux_hud",
+        "gml_GlobalScript_ux_quest_hud"
+      ],
+      "wrote_game_data": false
+    },
+    "standalone_audit_passed": false,
+    "standalone_audit_failures": [
+      "Non-font instructions changed: gml_GlobalScript_scr_player_state_move",
+      "Untouched function metadata changed: gml_GlobalScript_scr_player_state_move",
+      "Untouched function metadata changed: gml_Script_scr_player_state_move"
+    ],
+    "explanation": "The companion better_mousewheel.csx intentionally recompiles scr_player_state_move after Better Fonts. The unweakened font-only auditor reports precisely that root and its two CODE metadata entries. Exact isolated reproduction of both installed post scripts matches the entire installed data.win SHA-256.",
+    "combined_bundle_reproduced_byte_for_byte": true,
+    "game_automatically_started_by_install": false
+  },
+  "source_sha256": {
+    "src/better_fonts.csx": "59f7c515fc238a98399b73edc1bfb2b35b58cff817bc14cc0cd5845500bac4b6",
+    "src/runtime.gml": "162789b5e6370a93d70f1f3337acf4423bfe1ad498d51a36947bbc27f8020412",
+    "research/tools/audit_patch_semantics.py": "afb016bd0c4b47b06d41524bc3dc8a6245c74cfca8b58ed7d023978f29068e0a",
+    "research/tools/font_acceptance_probe.csx": "cff96938aa71b2823cb20ad502a1a6b0bde6de27bea050df7ca03abe975bc864",
+    "research/tools/font_acceptance_probe.gml": "877a6b53b465fd23cfd78f27212ec148a53a2dc81438f32319defd472265a82c",
+    "research/tools/prepare_vm_font_acceptance.py": "b2abe856d3f7516369ec95af6d26a83acac8a028441b6b728ed3ac3077f82468",
+    "research/tools/run_vm_font_acceptance.py": "7aae89e1670b9f795ced6f9b48d4905c537999f7fe9246c0e552cd63ef241850"
+  },
+  "images": {
+    "research/.cache/ammo-hud/verified-runtime/ammo-before-after.png": "c47a02ec1ed1f0ef119638b3e4c2f9160c317f1daa9da6ed07acff436911593f",
+    "research/.cache/ammo-hud/verified-runtime/cache-disabled-control-ammo-crop.png": "1094d55cfd79e7ab58782a67a49a3596f860e35c0ff593e36c73289e0d85f3b7",
+    "research/.cache/ammo-hud/verified-runtime/cache-sharp-ammo-crop.png": "d4fef126dbd2580510b8e82e3bdfc9bffefc4b52fb17a402294fa06fe5f2509d",
+    "research/.cache/ammo-hud/verified-runtime/cache-stable-ammo-crop.png": "02000db802b882ec5f8a48e912d96e1c64dea0e0c1ee5e7501abc7591427c1e6",
+    "research/.cache/ammo-hud/verified-runtime/cinema-prompt-crop.png": "12f140fce4ef816d1e397dfd4b7b73cd122a2bbb9cec1514188c9a665baedf1c",
+    "research/.cache/ammo-hud/verified-runtime/font-acceptance.png": "4d90864c5c372d22e7253a02ebbdac867823fe9d4097b8d895711c54dd1c8189",
+    "research/.cache/ammo-hud/verified-runtime/font-cache-cache-disabled-control-ammo.png": "d174e3941fef61b19764c8dabf3672b622d180791da83cb861b898a4a91303f7",
+    "research/.cache/ammo-hud/verified-runtime/font-cache-cache-sharp-ammo.png": "dd86c4a16f81d57387f98ba7252fba8281b73f93784e84a13fa76437da83cb3d",
+    "research/.cache/ammo-hud/verified-runtime/font-cache-cache-stable-ammo.png": "d174e3941fef61b19764c8dabf3672b622d180791da83cb861b898a4a91303f7",
+    "research/.cache/ammo-hud/verified-runtime/font-density-cache-disabled-control.png": "7e61e64c70c512b3dfbbfd610206e2375feadfdbc740826d9da0a72efa32ed09",
+    "research/.cache/ammo-hud/verified-runtime/font-density-cache-sharp.png": "b5e0e26e0559c53776e783e6065178c77654d11e6c6df2e3680ea24a83c51b0a",
+    "research/.cache/ammo-hud/verified-runtime/font-density-cache-stable.png": "94585538f645f83b8e78de8eb52fe38fd6412489f34d60c44ca50cd4fe4e7a21",
+    "research/.cache/ammo-hud/verified-runtime/font-density-cinema-prompt.png": "592876d4fb081059d667fe14e5bd812eb0be79138fca5a674a9567da953c6133",
+    "research/.cache/ammo-hud/verified-runtime/font-density-sharp-off.png": "a89233f2e6338968791edca0b704a2a738871df3fd3b7ff39f87ff5b2824e3c0",
+    "research/.cache/ammo-hud/verified-runtime/font-density-sharp-on-source.png": "41442b3f6976ab9a5d6d276e9f7d47eb9e562a4dacbaf1bba2b1f09a7b91cbd1",
+    "research/.cache/ammo-hud/verified-runtime/font-density-sharp-on.png": "271bb6686bcb67d1347178daac267138bfbcbaefd83f79432163a232bf7715f2"
+  },
+  "limits": [
+    "The window is physically tested at 1280x720. The 2x Sharp case forces only capture factor because the desktop clamps larger windows; not physical 1440p/4K acceptance.",
+    "Cache-off comparison exercises the uncached drawing branch; it is not an actual firing-input or full gameplay test.",
+    "Cinematic text uses the real draw path with a controlled prompt in the hub, not a full video/story playback.",
+    "Independent keycap/title/pixel fonts and custom third-party fonts retain their original roles; arbitrary mod/font/shader combinations are unaccepted.",
+    "Legacy __katspeak_get_gml_interface has no direct callers in this input; a forced invocation executes original code that fails on missing is_vec3. It is not initialized or rewritten by the production mod.",
+    "Runtime evidence uses research-only instrumentation; production installed data is separately verified free of acceptance markers."
+  ]
+}

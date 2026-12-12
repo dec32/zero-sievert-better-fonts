@@ -18,7 +18,7 @@ class GamePathTests(unittest.TestCase):
         self.base = Path(self.temp.name).resolve()
         self.steam = self.base / "Steam"
         (self.steam / "steamapps").mkdir(parents=True)
-        self.env_patch = patch.dict(os.environ, {"ZS_GAME_DIR": ""})
+        self.env_patch = patch.dict(os.environ, {"GAME_DIR": ""})
         self.env_patch.start()
         self.addCleanup(self.env_patch.stop)
         self.roots_patch = patch("tools.game.paths._steam_roots", return_value=[self.steam])
@@ -54,15 +54,22 @@ class GamePathTests(unittest.TestCase):
     def test_explicit_path_has_priority_over_env_and_discovery(self):
         explicit = self.base / "test-copy"
         explicit.mkdir()
-        with patch.dict(os.environ, {"ZS_GAME_DIR": "invalid"}), \
+        with patch.dict(os.environ, {"GAME_DIR": "invalid"}), \
              patch("tools.game.paths._steam_games", side_effect=AssertionError("must not discover")):
             self.assertEqual(game_paths.game_directory(str(explicit)), explicit)
 
     def test_invalid_env_does_not_silently_fall_back_to_real_installation(self):
         self.game(self.steam)
-        with patch.dict(os.environ, {"ZS_GAME_DIR": str(self.base / "missing")}):
+        with patch.dict(os.environ, {"GAME_DIR": str(self.base / "missing")}):
             with self.assertRaisesRegex(ValueError, "Expected an existing"):
                 game_paths.game_directory()
+
+    def test_game_dir_environment_selects_a_copy_without_steam_discovery(self):
+        selected = self.base / 'selected copy'
+        selected.mkdir()
+        with patch.dict(os.environ, {'GAME_DIR': str(selected)}), \
+             patch('tools.game.paths._steam_games', side_effect=AssertionError('must not discover')):
+            self.assertEqual(game_paths.game_directory(), selected)
 
     def test_multiple_installations_require_explicit_selection(self):
         self.game(self.steam)

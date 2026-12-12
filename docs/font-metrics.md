@@ -63,6 +63,12 @@ The eight ordinary drawing wrappers and measurement wrappers must use the same l
 
 The implementation uses native layout sizes for ordinary bitmap text and four-times logical sizes for SDF outlines. Density copies and SDF scale are runtime behavior, not parallel configuration arrays.
 
+## Diagnose a baseline complaint
+
+First compare the same original text at the same logical origin and font slot. Check selected OS/2 versus hhea metrics, the measured native line cell and the caller's explicit line spacing before changing the size formula. The numeric regression fixture in `tests/fixtures/font-baseline-metrics.json` is extracted from the retained [Windows calibration](../research/evidence/font-baseline-metrics-2026-12-04.json); it tests the observed model, not the current recipe's final pixels.
+
+A glyph outline's lower bound, its thresholded raster bounding box and its line baseline are different measurements. An ink threshold can remove a thin bottom row without moving the glyph. Compare source outlines and advances at a shared baseline before adding any per-character correction. For a one-pixel mismatch that depends on a fractional origin, inspect final target-pixel alignment and filtering instead; [currency-origin evidence](../research/evidence/currency-raster-origin-2026-12-07.json) records this distinction. Record the render target and scale, since a correct font can still be downsampled by a HUD cache.
+
 ## Boundaries
 
 A common baseline does not make every glyph's visible bottom equal. Overshoot, descenders, and internal glyph design can move individual outlines relative to the cell. A source-font comparison, an integer FreeType specimen, or a CSV coverage result cannot accept final runtime placement.

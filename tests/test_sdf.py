@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+NODE = shutil.which("node")
+if NODE is None and (ROOT / '.venv/node/node.exe').is_file():
+    NODE = str(ROOT / '.venv/node/node.exe')
 
 
 def ui_fixture(action=False):
@@ -26,9 +29,23 @@ def ui_fixture(action=False):
 
 
 class SdfTests(unittest.TestCase):
-    @unittest.skipUnless(shutil.which("node"), "Node.js required for offline GML render mocks")
+    @unittest.skipUnless(shutil.which("pwsh"), "PowerShell required for production C# patch tests")
+    def test_bytecode_redirection_preserves_operands_and_dynamic_calls(self):
+        result = subprocess.run(["pwsh", "-NoProfile", "-File",
+                                 str(ROOT / "tests/support/bytecode_patch.ps1"),
+                                 str(ROOT / "src/better_fonts.csx")], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    @unittest.skipUnless(shutil.which("pwsh"), "PowerShell required for production C# patch tests")
+    def test_language_adapter_preserves_sibling_title_font(self):
+        result = subprocess.run(["pwsh", "-NoProfile", "-File",
+                                 str(ROOT / "tests/support/language_patch.ps1"),
+                                 str(ROOT / "src/better_fonts.csx")], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    @unittest.skipUnless(NODE, "Node.js required for offline GML render mocks")
     def test_runtime_render_contracts(self):
-        result = subprocess.run(["node", str(ROOT / "tests/support/sdf_runtime.js")],
+        result = subprocess.run([NODE, str(ROOT / "tests/support/sdf_runtime.js")],
                                 capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertGreaterEqual(json.loads(result.stdout)["checks"], 20)
@@ -50,6 +67,14 @@ class SdfTests(unittest.TestCase):
                     "if (__wrap && __wrapWidth > 0) draw_text_ext(x, y, _label, sep, width); else draw_text(x, y, _label);",
                     "if (__wrap && __wrapWidth > 0) { draw_text_ext(x, y, _label, sep, width); } else { draw_text(x, y, _label); }")
                 cases.append({"name": root + "_braced", "root": root, "source": braced})
+        plain = ui_fixture()
+        foreground = "draw_text_ext(x, y, _label, sep, width);draw_set_color(_oldColor);"
+        keyed = ("if (!dropShadow && outlineThickness <= 0 && has_keys) { draw_keys(); } "
+                 "else if (!dropShadow && outlineThickness <= 0 && has_dots) { draw_dots(); } "
+                 "else { draw_text_ext(x, y, _label, sep, width); } draw_set_color(_oldColor);")
+        self.assertIn(foreground, plain)
+        cases.append({"name": "gml_GlobalScript_class_ui_text_keyed",
+                      "root": "gml_GlobalScript_class_ui_text", "source": plain.replace(foreground, keyed)})
         offsets = ["_x + 2, _y", "_x - 2, _y", "_x - 2, _y - 2", "_x + 2, _y - 2",
                    "_x - 2, _y + 2", "_x + 2, _y + 2", "_x, _y + 2", "_x, _y - 2"]
         countdown = ("display_set_gui_size(480, 270); draw_set_colour(1645337);"
@@ -67,6 +92,10 @@ class SdfTests(unittest.TestCase):
             {"name": "scroll_clear_missing", "root": "gml_GlobalScript_uiClassScrollBox",
              "source": "surface_set_target(__surface); draw_clear_alpha(c_red, 0); children(); "
                        "surface_reset_target(); draw_surface(__surface, __drawLeft, __drawTop); cleanup();"},
+            {"name": "scroll_matrices", "root": "gml_GlobalScript_uiClassScrollBox",
+             "source": "surface_set_target(__surface); draw_clear_alpha(0, 0); children(); "
+                       "surface_reset_target(); matrix_set(0, _guiView); matrix_set(1, _guiProj); "
+                       "draw_surface(__surface, __drawLeft, __drawTop); cleanup();"},
             {"name": "scroll_composite_missing", "root": "gml_GlobalScript_uiClassScrollBox",
              "source": "surface_set_target(__surface); draw_clear_alpha(0, 0); children(); "
                        "surface_reset_target(); cleanup();"},
@@ -118,6 +147,9 @@ class SdfTests(unittest.TestCase):
                     self.assertLess(output.index("bf_ui_surface_begin()"), output.index("surface_set_target("))
                     self.assertLess(output.index("surface_reset_target()"), output.index("bf_ui_surface_draw("))
                     self.assertTrue(output.endswith("cleanup();"))
+                    if case["name"] == "scroll_matrices":
+                        self.assertLess(output.index("surface_reset_target()"), output.index("matrix_set(0, _guiView)"))
+                        self.assertLess(output.index("matrix_set(1, _guiProj)"), output.index("bf_ui_surface_draw("))
                 elif case["name"].startswith("countdown"):
                     self.assertEqual(output.count("bf_try_draw_outline("), 1)
                     self.assertEqual(output.count("draw_text_transformed"), 9)
@@ -133,10 +165,10 @@ class SdfTests(unittest.TestCase):
                     self.assertIn("if (dropShadow) { draw_shadow(); }", output)
                     self.assertIn("4 * outlineThickness", output)
                     self.assertTrue(output.endswith("draw_set_color(_oldColor); draw_set_alpha(_oldAlpha); restore_font();"))
-        if shutil.which("node"):
+        if NODE:
             outputs = [row for name, row in reports.items()
                        if "error" not in row and name.startswith("gml_GlobalScript_class_ui_text")]
-            checked = subprocess.run(["node", str(ROOT / "tests/support/outline_control_flow.js")],
+            checked = subprocess.run([NODE, str(ROOT / "tests/support/outline_control_flow.js")],
                                      input=json.dumps(outputs), capture_output=True, text=True, timeout=30)
             self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
 

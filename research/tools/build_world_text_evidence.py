@@ -1,13 +1,13 @@
 """Summarize export_world_text.csx output without copying game data or atlases.
 
-Usage: python research/tools/build_world_text_evidence.py EXTERNAL_TEST_DIRECTORY
-The directory must contain backup.win and evidence/*.gml from the exporter.
+Usage: python research/tools/build_world_text_evidence.py EXPORT_DIRECTORY --original EXISTING_BACKUP
+The export directory contains evidence/*.gml; the original is read in place.
 Line ranges describe this research input, never patch locations.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,8 +24,12 @@ SECTIONS = {
 
 
 def main() -> None:
-    source = Path(sys.argv[1]).resolve()
-    with (source / "backup.win").open("rb") as stream:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--original", required=True, type=Path)
+    args = parser.parse_args()
+    source = args.source.resolve()
+    with args.original.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     if digest != EXPECTED:
         raise SystemExit(f"Input changed: {digest}; review source and ranges first")

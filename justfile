@@ -19,12 +19,16 @@ test:
 build:
     {{python}} tools/build.py
 
-# Rebuild and replace the rolling GitHub nightly release.
+# Remove build/research caches; keep environments, dist and recovery backups.
+clean:
+    {{system_python}} tools/clean.py
+
+# Build a dated development release; GitHub creates its v-prefixed tag.
 release target="github":
     {{python}} tools/release.py "{{target}}"
 
 # Build, install, and recompile with GMLoader without launching the game.
-# Steam is detected automatically; ZS_GAME_DIR is an optional override.
+# Steam is detected automatically; GAME_DIR is an optional override.
 install: build
     {{python}} tools/install.py
 

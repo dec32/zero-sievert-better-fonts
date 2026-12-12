@@ -30,13 +30,33 @@ The equivalent direct commands are:
 .venv/Scripts/python.exe tools/install.py
 ```
 
-Pass `--game-dir` when the game is not found automatically. The tools also accept a non-empty `ZS_GAME_DIR`. Direct Python commands do not load `.env`.
+Pass `--game-dir` when the game is not found automatically. The tools also accept a non-empty `GAME_DIR`. Direct Python commands do not load `.env`.
 
-The build writes `dist/better-fonts/` and `dist/better-fonts.zip`. Both contain the same payload: `mods/`, generated language configuration, runtime files, `outline.bin`, and the SC, TC, and JP fonts. They do not contain the loader, development tools, game data, Python, or FontTools.
+`just install` recursively finds `GMLoader.ini` below the game installation and requires `GMLoader.exe` beside it. It skips linked directories. Starting from a VM directory still searches from the installation root. For Game 1.5, it follows `GameData` to select `VM/data.win`, even when Steam discovery returns the root. It prints the executable and target data paths before deployment. Multiple installations require an explicit `--loader-dir`; an explicitly selected game still restricts the data target to that game or its VM directory.
+
+Explicit VM paths remain available for direct commands:
+
+```powershell
+.venv/Scripts/python.exe tools/build.py --game-dir 'C:/Program Files (x86)/Steam/steamapps/common/ZERO Sievert/VM'
+.venv/Scripts/python.exe tools/install.py --game-dir 'C:/Program Files (x86)/Steam/steamapps/common/ZERO Sievert/VM'
+```
+
+For a standalone loader outside the game tree, or to select one of several instances:
+
+```powershell
+.venv/Scripts/python.exe tools/install.py --loader-dir 'D:/Tools/GMLoader'
+python tools/uninstall.py --loader-dir 'D:/Tools/GMLoader'
+```
+
+With only `--loader-dir`, the INI supplies `GameData` without Steam discovery. A non-empty `GAME_DIR` remains an explicit game selection and validates that target. For example, `$env:GAME_DIR = 'D:/SteamLibrary/steamapps/common/ZERO Sievert'` applies to build, installation, release and research tools.
+
+The INI must select the correct data and backup, for example `../VM/data.win` and `../VM/backup.win` from a root `GMLoader/` folder. The installer preserves that configuration and requires post-CSX compilation to be enabled. `ModsDirectory` and `ImportPostCSX` resolve independently, accepting absolute paths or paths relative to the loader; neither requires a particular folder name. The entry goes only into `ImportPostCSX`, while loader inputs go into `ModsDirectory/BetterFonts/`. Runtime fonts always go beside the target game data in `mods/BetterFonts/`. If resource directories differ, a second manifest tracks loader inputs without duplicating fonts. Shared resource directories use one complete manifest even when the entry is elsewhere. Both destinations are checked before replacement. Select Legacy VM in Steam. The native runner requires a separate runtime backend. See [migration and verified limits](game-version-migration.md).
+
+The build writes `dist/better-fonts/` and `dist/better-fonts.zip`. Both contain `mods/BetterFonts/VERSION`, plus the generated language configuration, runtime files, `outline.bin`, and the SC, TC, and JP fonts. `VERSION` contains the complete dated package version and a trailing newline. The version file is installed and tracked with the other mod resources, and removed on uninstall. They do not contain the loader, development tools, game data, Python, or FontTools.
 
 The production recipe is [recipes/kosugi.toml](../recipes/kosugi.toml). Generated configuration belongs in `dist/`; edit `sources.toml` or a recipe when the input or build behavior needs to change.
 
-`just install` builds, validates the package, deploys it, and runs GMLoader. It does not start the game. The installer records its files in `mods/BetterFonts/install-manifest.json`, removes a previous Better Fonts installation before copying, and protects files outside its manifest. A missing loader or invalid package must fail before the previous installation is removed.
+`just install` builds, validates the package, deploys it, and runs GMLoader. It does not start the game. Manifests retain relative resource/entry associations and accept existing version-1 manifests in their original layout. A changed entry location that disagrees with ownership is rejected before deletion. A missing loader or invalid package fails before the previous installation is removed. The runner temporarily disables auto-start, restores the original INI on success, failure or timeout, and requires successful execution of this mod as well as serialized game data.
 
 ## Uninstall
 
@@ -50,16 +70,23 @@ The direct form is:
 .venv/Scripts/python.exe tools/uninstall.py --game-dir 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 ```
 
-Uninstall reads the manifest, removes only recorded files and empty project directories, and can be run repeatedly. It does not remove shared `mods/` content or modify `data.win`. After removing files, run GMLoader from the matching backup to rebuild a `data.win` without Better Fonts.
+Uninstall uses the selected loader's INI to locate its inputs and runtime resources, validates both manifests before deleting either, and removes only owned files and empty project directories. It can be run repeatedly. With `--loader-dir`, the INI is sufficient even if the loader EXE, game EXE or target data has been removed. If no loader INI is found, it recursively recovers local manifests and recognizable older installations below the game tree, skipping links. External post directories require the original INI so their ownership can be checked against configuration. Shared mod files and `data.win` remain intact. After removing files, run GMLoader from the matching backup to rebuild a `data.win` without Better Fonts.
 
 ## GitHub release
 
 ```powershell
 just release
 .venv/Scripts/python.exe tools/release.py github --game-dir 'D:/SteamLibrary/steamapps/common/ZERO Sievert'
+.venv/Scripts/python.exe tools/release.py --dry-run
 ```
 
-Release requires GitHub CLI authentication and release permission. It rebuilds the package, removes the previous `nightly` release and tags, then uploads `dist/better-fonts.zip`. It does not commit, push, upload to Nexus, or upload to Steam Workshop. Commit and push the intended source changes before publishing.
+Release identity lives in [release.toml](../release.toml): `version` is the mod's base version and `game_version` is its intended game compatibility target. The local calendar date is generated at release time. With base `1.0.0`, target `1.5.0` and date 2026-12-12, the release title is `1.0.0-dev.20261212+zs1.5.0` and its tag is `v1.0.0-dev.20261212+zs1.5.0`. Asset naming remains `better-fonts.zip`. The same version string is written into `mods/BetterFonts/VERSION` and used as the release title; publication passes the computed version into the build so a date rollover cannot change the package identity.
+
+The release script reads the installed `Modding Documentation/Start.html` version label and rejects a mismatch with the configured target. An explicit `VM/` input uses its own document, falling back to the parent document only if absent. If older documentation has no version label, the configured target is used and reported as unverified by this check. This is the documentation's declared game version, not proof that it was updated for every hotfix. EXE metadata and Steam build IDs are not substituted for the game's semantic version. Do not use the historical research input record as release configuration.
+
+`--dry-run` prints the computed title, tag, source commit and detected documentation version without building or contacting GitHub. Actual publication requires a clean working tree, GitHub CLI authentication, and an already pushed source commit. It rebuilds the package and uses `gh release create --target <HEAD SHA>` to create the release and missing remote tag at that exact commit. Development builds retain their `-dev` version names but are published without the GitHub prerelease flag and explicitly marked Latest. The README download points to `/releases/latest/download/better-fonts.zip`, so each successful release updates the fixed download URL. Release creation never deletes or replaces existing tags or releases. The format permits one release per local day, base version and game target; a duplicate tag fails rather than overwriting a release.
+
+The script does not commit or push source changes, create a local tag, upload to Nexus, or upload to Steam Workshop. Fetch the remote tag afterward with `git fetch --tags origin` if needed. SemVer treats the `+zs...` suffix as build metadata, so it identifies the game target but does not affect version ordering. See the [GitHub CLI release behavior](https://cli.github.com/manual/gh_release_create) and [SemVer specification](https://semver.org/spec/v2.0.0.html#spec-item-10).
 
 ## Offline checks
 
@@ -77,6 +104,19 @@ For repository-only regression tests:
 ```
 
 These tests cover build and package behavior, font and configuration contracts, installation manifests, repeated uninstall, failure recovery, and path isolation. They do not prove game rendering.
+
+The JavaScript rendering checks use Node from `PATH`, or `.venv/node/node.exe` when present. Without either, those checks are skipped; record the skip count when reporting a regression run.
+
+## Clear caches
+
+Stop builds and research commands before cleanup. From the repository root:
+
+```powershell
+python tools/clean.py --dry-run
+just clean
+```
+
+`just clean` removes only `.cache/` and `research/.cache/`, including cached downloads, old specimens and finished or explicitly retained research fixtures. It preserves both virtual environments, `dist/`, authored research/evidence and installed game files. The next build may need to download and rebuild fonts. Cleanup checks both trees before deleting anything and refuses linked paths, workspace locks, active runs and unresolved player recovery. Resolve interrupted research through the [workspace recovery command](research-reproduction.md#workspace-and-recovery-lifecycle) first. This command does not clean Windows Temp.
 
 ## Managers and Workshop
 

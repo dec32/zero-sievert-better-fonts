@@ -1,8 +1,15 @@
 // The CSX reads generated JSON and calls this initializer during script setup.
-function bf_initialize(_config) {
+function bf_initialize(_config, _sharp_state_getter = undefined, _adapters = undefined) {
     global.better_fonts_config = _config;
+    global.better_fonts_sharp_state_getter = _sharp_state_getter;
     global.better_fonts_outline_fonts = array_create(6, -1);
     global.better_fonts_bitmap_banks = [];
+    global.better_fonts_adapters = _adapters;
+    global.better_fonts_targets = [];
+    global.better_fonts_quest_surfaces = [];
+    global.better_fonts_generation = 0;
+    global.better_fonts_outline_passes = [];
+    global.better_fonts_outline_groups = {sdf: 0, fallback: 0};
 }
 
 function bf_settings() {
@@ -30,6 +37,7 @@ function bf_log(_message) {
 }
 
 function bf_report_fonts() {
+    global.better_fonts_generation++;
     bf_release_bitmap_fonts();
     bf_release_outline_fonts();
     var _bf = bf_settings();
@@ -66,7 +74,23 @@ function bf_release_bitmap_fonts() {
 function bf_target_scale() {
     var _target = surface_get_target();
     if (_target == application_surface) return undefined;
-    if (_target != -1) return [1, 1];
+    if (_target != -1) {
+        var _targets = global.better_fonts_targets;
+        for (var _i = array_length(_targets) - 1; _i >= 0; _i--) {
+            if (_targets[_i].target == _target) return [_targets[_i].density, _targets[_i].density];
+        }
+        // Sharp scaling projects logical GUI coordinates into a larger surface.
+        // Ordinary local UI surfaces still use their own 1:1 coordinates.
+        var _getter = global.better_fonts_sharp_state_getter;
+        if (!is_undefined(_getter)) {
+            var _sharp = _getter();
+            if (_sharp.capturing && _target == _sharp.surf && _sharp.gui_w > 0 && _sharp.gui_h > 0) {
+                return [surface_get_width(_target) / _sharp.gui_w,
+                    surface_get_height(_target) / _sharp.gui_h];
+            }
+        }
+        return [1, 1];
+    }
     // Use the actual target, so UI delegated through a User Event still follows
     // the same pixel grid as its Draw GUI caller.
     var _area = application_get_position();
@@ -512,6 +536,285 @@ function bf_draw_text_ext_transformed(_x, _y, _text, _sep, _width,
     var _color = draw_get_color();
     bf_draw_text_ext_transformed_color(_x, _y, _text, _sep, _width, _xscale, _yscale, _angle,
         _color, _color, _color, _color, draw_get_alpha());
+}
+
+// Capture adapters retain the original HUD functions, including sprite layout,
+// matrices and PMA composition. Only capture density and cache epochs are added.
+// Reviewed multipass helpers keep their original layout code. Border call sites
+// queue their draws; the body call either renders one SDF group or replays the
+// exact original passes. Unknown fonts/custom shaders retain immediate drawing.
+function bf_outline_border(_x, _y, _text, _xs, _ys, _angle, _c1, _c2, _c3, _c4, _alpha) {
+    if (bf_text_slot() < 0 || shader_current() != -1) {
+        bf_draw_text_transformed_color(_x, _y, _text, _xs, _ys, _angle, _c1, _c2, _c3, _c4, _alpha);
+        return;
+    }
+    array_push(global.better_fonts_outline_passes, {px: _x, py: _y, text: _text, xs: _xs, ys: _ys,
+        angle: _angle, c1: _c1, c2: _c2, c3: _c3, c4: _c4, alpha: _alpha,
+        font: draw_get_font(), ha: draw_get_halign(), va: draw_get_valign()});
+}
+
+function bf_outline_body(_x, _y, _text, _xs, _ys, _angle, _c1, _c2, _c3, _c4, _alpha) {
+    var _passes = global.better_fonts_outline_passes;
+    global.better_fonts_outline_passes = [];
+    var _count = array_length(_passes);
+    var _font = draw_get_font();
+    var _ha = draw_get_halign();
+    var _va = draw_get_valign();
+    var _radius = 0;
+    var _valid = (_count == 4 || _count == 8) && _angle == 0;
+    for (var _i = 0; _i < _count; _i++) {
+        var _p = _passes[_i];
+        _radius = max(_radius, max(abs(_p.px - _x), abs(_p.py - _y)));
+    }
+    var _seen = 0;
+    for (var _i = 0; _i < _count && _valid; _i++) {
+        var _p = _passes[_i];
+        if (_radius <= 0 || _p.font != _font || _p.ha != _ha || _p.va != _va || _p.text != _text
+            || _p.xs != _xs || _p.ys != _ys || _p.angle != _angle
+            || _p.c1 != _passes[0].c1 || _p.c2 != _p.c1 || _p.c3 != _p.c1 || _p.c4 != _p.c1
+            || _p.alpha != _passes[0].alpha) { _valid = false; break; }
+        var _dx = (_p.px - _x) / _radius;
+        var _dy = (_p.py - _y) / _radius;
+        var _ix = round(_dx);
+        var _iy = round(_dy);
+        if (abs(_dx - _ix) > 0.00001 || abs(_dy - _iy) > 0.00001
+            || (_ix == 0 && _iy == 0) || (_count == 4 && _ix != 0 && _iy != 0)) {
+            _valid = false; break;
+        }
+        var _bit = 1 << ((_iy + 1) * 3 + _ix + 1);
+        if ((_seen & _bit) != 0) { _valid = false; break; }
+        _seen |= _bit;
+    }
+    if (_valid && bf_try_draw_sdf(_x, _y, _text, -1, -1, _xs, _ys, _angle,
+        _c1, _c2, _c3, _c4, _alpha, _passes[0].c1, _passes[0].alpha, _radius)) {
+        global.better_fonts_outline_groups.sdf++;
+        return;
+    }
+    if (_count > 0) global.better_fonts_outline_groups.fallback++;
+    for (var _i = 0; _i < _count; _i++) {
+        var _p = _passes[_i];
+        draw_set_font(_p.font); draw_set_halign(_p.ha); draw_set_valign(_p.va);
+        bf_draw_text_transformed_color(_p.px, _p.py, _p.text, _p.xs, _p.ys, _p.angle,
+            _p.c1, _p.c2, _p.c3, _p.c4, _p.alpha);
+    }
+    draw_set_font(_font); draw_set_halign(_ha); draw_set_valign(_va);
+    bf_draw_text_transformed_color(_x, _y, _text, _xs, _ys, _angle, _c1, _c2, _c3, _c4, _alpha);
+}
+
+function bf_outline_border_fixed(_x, _y, _text, _c1, _c2, _c3, _c4, _alpha) {
+    bf_outline_border(_x, _y, _text, 1, 1, 0, _c1, _c2, _c3, _c4, _alpha);
+}
+
+function bf_outline_body_fixed(_x, _y, _text, _c1, _c2, _c3, _c4, _alpha) {
+    bf_outline_body(_x, _y, _text, 1, 1, 0, _c1, _c2, _c3, _c4, _alpha);
+}
+
+function bf_capture_density() {
+    var _scale = bf_target_scale();
+    return !bf_antialias() || is_undefined(_scale) ? 1 : max(1, ceil(max(_scale[0], _scale[1])));
+}
+
+function bf_cache_epoch(_cache, _density, _field) {
+    var _key = string(_density) + ":" + string(global.better_fonts_generation);
+    if (!variable_struct_exists(_cache, "__bf_epoch") || _cache.__bf_epoch != _key) {
+        variable_struct_set(_cache, _field, -1);
+        _cache.__bf_epoch = _key;
+    }
+}
+
+function bf_ux_hud_surf_begin(_cache, _w, _h, _base = 1, _x = 0, _y = 0) {
+    var _density = bf_capture_density();
+    var _k = max(_base, _density);
+    var _call = global.better_fonts_adapters.hud_begin;
+    _call(_cache, _w, _h, _k, _x, _y);
+    // Epoch changes invalidate a cache on the next frame; do not overwrite the
+    // game's version field here, because its caller publishes that field.
+    _cache.__bf_epoch = string(_density) + ":" + string(global.better_fonts_generation);
+    array_push(global.better_fonts_targets, {target: _cache.surf, density: _k});
+}
+
+function bf_ux_hud_surf_end(_cache) {
+    var _call = global.better_fonts_adapters.hud_end;
+    _call(_cache);
+    array_pop(global.better_fonts_targets);
+}
+
+function bf_ux_hud_surf_draw(_cache) {
+    bf_cache_epoch(_cache, bf_capture_density(), "ver");
+    var _call = global.better_fonts_adapters.hud_draw;
+    var _filter = gpu_get_texfilter();
+    if (bf_antialias() && shader_current() == -1) gpu_set_texfilter(bf_texfilter(1 / _cache.k, 1 / _cache.k, 0));
+    _call(_cache);
+    gpu_set_texfilter(_filter);
+}
+
+function bf_ux_hud_surf_draw_at(_cache, _x, _y) {
+    bf_cache_epoch(_cache, bf_capture_density(), "ver");
+    var _call = global.better_fonts_adapters.hud_draw_at;
+    var _filter = gpu_get_texfilter();
+    if (bf_antialias() && shader_current() == -1) gpu_set_texfilter(bf_texfilter(1 / _cache.k, 1 / _cache.k, 0));
+    _call(_cache, _x, _y);
+    gpu_set_texfilter(_filter);
+}
+
+// Quest cards use a 1920x1080 design frame even when the outer HUD is 480x270.
+function bf_quest_density() {
+    var _scale = bf_target_scale();
+    if (!bf_antialias() || is_undefined(_scale)) return 1;
+    return max(1, ceil(max(_scale[0] * display_get_gui_width() / 1920,
+        _scale[1] * display_get_gui_height() / 1080)));
+}
+
+function bf_ux_quest_hud_draw(_clock = undefined) {
+    var _get = global.better_fonts_adapters.quest_event;
+    bf_cache_epoch(_get(), bf_quest_density(), "surf_ver");
+    var _call = global.better_fonts_adapters.quest_draw;
+    _call(_clock);
+}
+
+function bf_quest_surface(_surface) {
+    var _surfaces = global.better_fonts_quest_surfaces;
+    for (var _i = 0; _i < array_length(_surfaces); _i++) {
+        if (_surfaces[_i].target == _surface) return _surfaces[_i];
+    }
+    return undefined;
+}
+
+function bf_quest_surface_create(_w, _h) {
+    var _k = bf_quest_density();
+    var _surface = surface_create(ceil(_w * _k), ceil(_h * _k));
+    if (_surface == -1) return _surface;
+    var _surfaces = global.better_fonts_quest_surfaces;
+    // Keep only live records and replace any reused surface ID.
+    for (var _i = array_length(_surfaces) - 1; _i >= 0; _i--) {
+        if (!surface_exists(_surfaces[_i].target) || _surfaces[_i].target == _surface) array_delete(_surfaces, _i, 1);
+    }
+    array_push(_surfaces, {target: _surface, density: _k, logical_w: _w, logical_h: _h});
+    global.better_fonts_quest_surfaces = _surfaces;
+    return _surface;
+}
+
+function bf_quest_surface_get_width(_surface) {
+    var _record = bf_quest_surface(_surface);
+    if (!is_undefined(_record) && _record.density != bf_quest_density()) return -1;
+    return is_undefined(_record) ? surface_get_width(_surface) : _record.logical_w;
+}
+
+function bf_quest_surface_get_height(_surface) {
+    var _record = bf_quest_surface(_surface);
+    if (!is_undefined(_record) && _record.density != bf_quest_density()) return -1;
+    return is_undefined(_record) ? surface_get_height(_surface) : _record.logical_h;
+}
+
+function bf_quest_surface_set_target(_surface) {
+    var _result = surface_set_target(_surface);
+    var _record = bf_quest_surface(_surface);
+    if (_result && !is_undefined(_record)) {
+        _record.world = matrix_get(matrix_world);
+        matrix_set(matrix_world, matrix_multiply(_record.world,
+            matrix_build(0, 0, 0, 0, 0, 0, _record.density, _record.density, 1)));
+        array_push(global.better_fonts_targets, _record);
+    }
+    return _result;
+}
+
+function bf_quest_surface_reset_target() {
+    var _record = bf_quest_surface(surface_get_target());
+    if (!is_undefined(_record)) {
+        matrix_set(matrix_world, _record.world);
+        array_pop(global.better_fonts_targets);
+    }
+    return surface_reset_target();
+}
+
+function bf_quest_draw_surface_ext(_surface, _x, _y, _xs, _ys, _angle, _color, _alpha) {
+    var _record = bf_quest_surface(_surface);
+    var _k = is_undefined(_record) ? 1 : _record.density;
+    var _filter = gpu_get_texfilter();
+    if (!is_undefined(_record) && bf_antialias() && shader_current() == -1)
+        gpu_set_texfilter(bf_texfilter(_xs / _k, _ys / _k, _angle));
+    draw_surface_ext(_surface, _x, _y, _xs / _k, _ys / _k, _angle, _color, _alpha);
+    gpu_set_texfilter(_filter);
+}
+
+function bf___ui_keyed_run(_x, _y, _text, _color, _border, _radius, _alpha, _ox, _oy, _scale) {
+    if (!is_undefined(_border) && _radius > 0
+        && bf_try_draw_sdf(_x + _ox, _y + _oy, _text, -1, -1, _scale, _scale, 0,
+            _color, _color, _color, _color, _alpha, _border, _alpha, _radius)) return;
+    var _call = global.better_fonts_adapters.keyed_run;
+    _call(_x, _y, _text, _color, _border, _radius, _alpha, _ox, _oy, _scale);
+}
+
+function bf___coop_hud_text(_x, _y, _text, _color, _scale = 1) {
+    var _alpha = draw_get_alpha();
+    if (bf_try_draw_outline(_x, _y, _text, _color, c_black, _scale, abs(_scale), _alpha, _alpha)) {
+        draw_set_color(_color);
+        return;
+    }
+    var _call = global.better_fonts_adapters.coop_text;
+    _call(_x, _y, _text, _color, _scale);
+}
+
+// Intercept registration, not CallV/function-pointer encodings. Each bridge
+// still creates and invokes its original kind of callable.
+function bf_callable(_fn) {
+    if (_fn == draw_set_font) return bf_draw_set_font;
+    if (_fn == draw_text) return bf_draw_text;
+    if (_fn == draw_text_ext) return bf_draw_text_ext;
+    if (_fn == draw_text_color || _fn == draw_text_colour) return bf_draw_text_color;
+    if (_fn == draw_text_ext_color || _fn == draw_text_ext_colour) return bf_draw_text_ext_color;
+    if (_fn == draw_text_transformed) return bf_draw_text_transformed;
+    if (_fn == draw_text_transformed_color || _fn == draw_text_transformed_colour) return bf_draw_text_transformed_color;
+    if (_fn == draw_text_ext_transformed) return bf_draw_text_ext_transformed;
+    if (_fn == draw_text_ext_transformed_color || _fn == draw_text_ext_transformed_colour) return bf_draw_text_ext_transformed_color;
+    if (_fn == string_width) return bf_string_width;
+    if (_fn == string_width_ext) return bf_string_width_ext;
+    if (_fn == string_height) return bf_string_height;
+    if (_fn == string_height_ext) return bf_string_height_ext;
+    return _fn;
+}
+
+function bf_uiAddNativeFunction(_fn, _name = undefined) {
+    var _call = global.better_fonts_adapters.ui_native;
+    _call(bf_callable(_fn), is_undefined(_name) ? script_get_name(_fn) : _name);
+}
+
+function bf___catspeak_preset_draw(_env) {
+    var _call = global.better_fonts_adapters.catspeak_draw;
+    _call(_env);
+    bf_bind_draw_preset(_env, false);
+}
+
+function bf___catspeak_preset_get(_key) {
+    var _call = global.better_fonts_adapters.catspeak_get;
+    var _preset = _call(_key);
+    return _preset == global.better_fonts_adapters.catspeak_draw ? bf___catspeak_preset_draw : _preset;
+}
+
+function bf___katspeak_preset_get(_key) {
+    var _call = global.better_fonts_adapters.katspeak_get;
+    var _preset = _call(_key);
+    return _preset == global.better_fonts_adapters.katspeak_draw ? bf___katspeak_preset_draw : _preset;
+}
+
+function bf___katspeak_preset_draw(_env) {
+    var _call = global.better_fonts_adapters.katspeak_draw;
+    _call(_env);
+    bf_bind_draw_preset(_env, true);
+}
+
+function bf_bind_draw_preset(_env, _katspeak) {
+    var _names = ["draw_text", "draw_text_ext", "draw_text_transformed", "draw_text_ext_transformed",
+        "draw_text_transformed_color", "draw_text_ext_transformed_color",
+        "draw_text_transformed_colour", "draw_text_ext_transformed_colour"];
+    var _functions = [bf_draw_text, bf_draw_text_ext, bf_draw_text_transformed, bf_draw_text_ext_transformed,
+        bf_draw_text_transformed_color, bf_draw_text_ext_transformed_color,
+        bf_draw_text_transformed_color, bf_draw_text_ext_transformed_color];
+    for (var _i = 0; _i < array_length(_names); _i++) {
+        if (_katspeak) _env.exposeFunction(_names[_i], _functions[_i]);
+        else _env.addFunction(_names[_i], _functions[_i]);
+    }
+    if (_katspeak) _env.exposeFunction("draw_set_font", bf_draw_set_font);
 }
 
 function bf_string_width(_text) {

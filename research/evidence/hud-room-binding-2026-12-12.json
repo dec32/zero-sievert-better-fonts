@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-12",
+  "game": "ZERO Sievert 1.5.0 Legacy VM",
+  "steam_build": "27326069",
+  "symptom": "Unexisting room number: -1 in the struct constructor inside ux_hud_cache during player creation",
+  "cause": "Recompiling the font-modified ux_hud root changes the cache literal room field write from Self (-1) to Builtin (-6), assigning -1 to the engine room setter. The cache is constructed lazily, so a menu-only startup did not exercise it.",
+  "original": {
+    "input": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ZERO Sievert\\VM\\backup.win",
+    "sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "root": "gml_GlobalScript_ux_hud",
+    "room_writes": [
+      {
+        "offset": 42164,
+        "instance": -1
+      },
+      {
+        "offset": 44120,
+        "instance": 0
+      }
+    ],
+    "room_reads": [
+      {
+        "offset": 8044,
+        "instance": -6
+      },
+      {
+        "offset": 8424,
+        "instance": -6
+      },
+      {
+        "offset": 44028,
+        "instance": -6
+      },
+      {
+        "offset": 44048,
+        "instance": 0
+      },
+      {
+        "offset": 44100,
+        "instance": -6
+      }
+    ],
+    "struct_field_writes": 1,
+    "engine_room_writes": 0,
+    "engine_room_reads": 4
+  },
+  "broken": {
+    "input": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-discovery-install-jlks61pr\\VM\\data.win",
+    "sha256": "447652388ffaf9b279826c28c4a0134c52904623b8911675cea19e02abd93f44",
+    "root": "gml_GlobalScript_ux_hud",
+    "room_writes": [
+      {
+        "offset": 42316,
+        "instance": -6
+      },
+      {
+        "offset": 44272,
+        "instance": 0
+      }
+    ],
+    "room_reads": [
+      {
+        "offset": 8072,
+        "instance": -6
+      },
+      {
+        "offset": 8452,
+        "instance": -6
+      },
+      {
+        "offset": 44180,
+        "instance": -6
+      },
+      {
+        "offset": 44200,
+        "instance": 0
+      },
+      {
+        "offset": 44252,
+        "instance": -6
+      }
+    ],
+    "struct_field_writes": 0,
+    "engine_room_writes": 1,
+    "engine_room_reads": 4
+  },
+  "fixed_installed": {
+    "input": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ZERO Sievert\\VM\\data.win",
+    "sha256": "71bf98153dd16e1feaed5cb11289083382fec116376ecf7975edc7f622f02b00",
+    "root": "gml_GlobalScript_ux_hud",
+    "room_writes": [
+      {
+        "offset": 42316,
+        "instance": -1
+      },
+      {
+        "offset": 44272,
+        "instance": 0
+      }
+    ],
+    "room_reads": [
+      {
+        "offset": 8072,
+        "instance": -6
+      },
+      {
+        "offset": 8452,
+        "instance": -6
+      },
+      {
+        "offset": 44180,
+        "instance": -6
+      },
+      {
+        "offset": 44200,
+        "instance": 0
+      },
+      {
+        "offset": 44252,
+        "instance": -6
+      }
+    ],
+    "struct_field_writes": 1,
+    "engine_room_writes": 0,
+    "engine_room_reads": 4
+  },
+  "binary_comparison": {
+    "same_size": true,
+    "changed_bytes": 1,
+    "changes": [
+      {
+        "offset": 15253160,
+        "before": 250,
+        "after": 255
+      }
+    ]
+  },
+  "runtime_regression": {
+    "cases": [
+      {
+        "case": "broken",
+        "exit_code": 3221225477,
+        "crash": {
+          "longMessage": "ERROR in action number 1\nof Draw Event for object obj_main_menu:\nUnexisting room number: -1\nat gml_Script____struct___3336@ux_hud_cache@ux_hud\n",
+          "line": 0.0,
+          "message": "Unexisting room number: -1",
+          "stacktrace": [
+            "gml_Script____struct___3336@ux_hud_cache@ux_hud (line -1)",
+            "gml_Script_ux_hud_cache (line -1)",
+            "gml_Script_bf_ai_until_probe_run",
+            "gml_Object_obj_main_menu_Draw_64"
+          ],
+          "script": "gml_Script____struct___3336@ux_hud_cache@ux_hud"
+        },
+        "player_files_restored": true
+      },
+      {
+        "case": "fixed",
+        "exit_code": 0,
+        "runtime": {
+          "passed": true,
+          "engine_room_before": "ref room r_menu",
+          "engine_room_after": "ref room r_menu",
+          "cache_room": -1.0,
+          "cache_version": 1.0
+        },
+        "player_files_restored": true
+      }
+    ],
+    "save_loaded": false
+  },
+  "runtime_control_used": "Installed pre-repair CSX; the reusable driver now generates an equivalent control by omitting the repair call.",
+  "serialized_verification": {
+    "verified": true,
+    "mode": "serialized_output",
+    "required_helpers": [
+      "gml_Script_bf_try_draw_sdf",
+      "gml_Script_bf_try_draw_ui_outline",
+      "gml_Script_bf_draw_text_ext_transformed_color",
+      "gml_Script_bf_ui_surface_begin",
+      "gml_Script_bf_ui_surface_draw",
+      "gml_Script_bf_font_add",
+      "gml_Script_bf_bitmap_font",
+      "gml_Script_bf_release_bitmap_fonts",
+      "gml_Script_bf_target_scale",
+      "gml_Script_bf_texfilter"
+    ],
+    "sdf_dispatches": 2,
+    "outline_roots": [
+      "gml_GlobalScript_scr_draw_text_outlined",
+      "gml_GlobalScript_scr_draw_text_outlined_ext",
+      "gml_Object_obj_npc_draw_text_Draw_0",
+      "gml_Object_obj_extraction_point_Draw_64",
+      "gml_GlobalScript_class_ui_text",
+      "gml_GlobalScript_class_ui_text_action"
+    ],
+    "scroll_surface_roots": [
+      "gml_GlobalScript_uiClassScrollBox",
+      "gml_GlobalScript_uiClassScrollBoxCredits",
+      "gml_GlobalScript_uiClassScrollBoxMap"
+    ],
+    "bitmap_font_builders": [
+      "gml_GlobalScript_gamedata_build_languages",
+      "gml_GlobalScript_scr_languages"
+    ],
+    "font_shaders": [
+      "shd_better_fonts_outline"
+    ],
+    "hud_room_field_preserved": true,
+    "wrote_game_data": false
+  },
+  "regression": {
+    "tests": 111,
+    "skipped": 1,
+    "failures": 0
+  },
+  "deployment": {
+    "command": "just install",
+    "exit_code": 0,
+    "target": "installed VM/data.win",
+    "native_data_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+    "original_backup_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "save_files_modified": false
+  },
+  "source_sha256": "44bfb1b336bdf9202898998e5e54699f87a1bd3092d9c3de8ef13b8e889a08cb",
+  "limits": [
+    "The isolated regression directly invokes the same constructor and HUD dirty path without loading a save. Full player creation/save loading still needs user/runtime acceptance.",
+    "The repair is deliberately limited to the known unique HUD struct room write; unknown bindings fail rather than being guessed."
+  ],
+  "serialized_verifier_rejects_broken_output": true
+}

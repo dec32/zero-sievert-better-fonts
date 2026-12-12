@@ -29,7 +29,7 @@ except ImportError as error:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"))
+    parser.add_argument("--game-dir", default=os.environ.get("GAME_DIR"))
     parser.add_argument("--font", type=Path, help="local candidate; defaults to the language's regional font")
     parser.add_argument("--language-id", default="chinese_simplified")
     parser.add_argument("--raster-scale", type=float, default=4.0)
@@ -37,7 +37,7 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     if not args.game_dir:
-        parser.error("Set ZS_GAME_DIR or --game-dir")
+        parser.error("Set GAME_DIR or --game-dir")
     game = Path(args.game_dir)
     if (args.output.suffix.lower() != ".json"
             or args.output.resolve().is_relative_to((ROOT / "src").resolve())

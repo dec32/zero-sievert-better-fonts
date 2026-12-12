@@ -1,7 +1,7 @@
 """Build reviewed resolution inventory and excerpts from an external export.
 
 python -B research/tools/build_text_resolution_evidence.py EXTERNAL_TEST_DIR \
-    --ui-dir PATH_TO_GAME/ZS_vanilla/ui
+    --original EXISTING_BACKUP --ui-dir PATH_TO_GAME/ZS_vanilla/ui
 """
 from __future__ import annotations
 
@@ -59,10 +59,11 @@ def tsv(path: Path, header: list[str], rows: list) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
+    parser.add_argument("--original", required=True, type=Path, help="Existing GMLoader backup or matching original; read in place")
     parser.add_argument("--ui-dir", type=Path, required=True)
     args = parser.parse_args()
     summary = json.loads((EVIDENCE / "text-resolution-summary.json").read_text())
-    with (args.source / "backup.win").open("rb") as stream:
+    with args.original.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     if digest != summary["data_win_sha256"]:
         raise SystemExit("Export input does not match CODE scan")

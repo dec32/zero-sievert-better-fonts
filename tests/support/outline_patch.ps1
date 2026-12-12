@@ -2,7 +2,7 @@ param([string]$SourcePath, [string]$CasesPath)
 $ErrorActionPreference = 'Stop'
 $source = Get-Content -Raw -LiteralPath $SourcePath
 $start = $source.IndexOf('string PatchUiSurface(')
-$end = $source.IndexOf('string PatchFontSelection(', $start)
+$end = $source.IndexOf('// Bytecode-only adapters:', $start)
 $methods = $source.Substring($start, $end - $start)
 # Execute the actual production C# patch functions, without loading GMLoader.
 Add-Type -TypeDefinition @"

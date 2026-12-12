@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-12",
+  "game": {
+    "version": "1.5.0",
+    "api": 5,
+    "steam_build": "27326069",
+    "distribution": "Windows VM",
+    "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165"
+  },
+  "finding": "Ordinary callee replacement leaves repeated offset outlines intact in independent extraction/title, wheel and co-op helpers.",
+  "change": {
+    "functions": {
+      "exit_text_outlined": 2,
+      "end_big": 2,
+      "end_big_pop": 2,
+      "ux_wheel_num": 2,
+      "death_card_title": 2,
+      "__down_t": 5,
+      "coop_count_ring": 10,
+      "coop_ui_text_ol": 5
+    },
+    "scoped_drawing_sites": 30,
+    "method": "Replace border/body callees in the original named functions; validate four/eight-neighbour groups at runtime and draw one SDF group or replay the original passes.",
+    "original_layout_and_returns_preserved": true,
+    "additional_recompiled_original_roots": 0,
+    "guards": [
+      "Original function boundary and expected static drawing-site count",
+      "No direct shader/surface/GPU/matrix operations inside each selected helper",
+      "Exact original instruction, CODE metadata and calling-convention preservation",
+      "Auditor permits group helpers only in the eight named scopes",
+      "Unknown fonts/custom shaders draw immediately; invalid groups and unsupported SDF requests replay the original passes"
+    ]
+  },
+  "regressions": {
+    "tests": 127,
+    "skipped": 0,
+    "passed": true,
+    "log": "research/.cache/outline-groups/final-tests.log",
+    "log_sha256": "cbeef831953502d0cbe2e799baeac7e9a2e67da9ad93f0c309648571589c4c35"
+  },
+  "isolated_compilation": [
+    {
+      "game_version": "1.5.0 VM",
+      "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "loader_sha256": "95748fd0d1aaee2f9544c52cfb88a0a875385e100e008a7542b5665168299f10",
+      "entry_sha256": "3e30d16fe54420bbf90ca6330a50f240537d297312a7737e5794e63b6a272b92",
+      "passed": true,
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "246d814e30c0a80545d7ccf9683132ed81dabd2df81a23e4f9a1c2b1b9ba0bbd",
+          "serialized_verified": true,
+          "semantics": {
+            "passed": true,
+            "preserved_roots": 3611,
+            "preserved_function_metadata": 17141,
+            "preserved_calling_conventions": 17214,
+            "failures": []
+          }
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "92de40da5fde6a77a70eb93d220771d81b4aa38dad4f631b06eb1ada7b6e595f",
+          "serialized_verified": true,
+          "semantics": {
+            "passed": true,
+            "preserved_roots": 3611,
+            "preserved_function_metadata": 17141,
+            "preserved_calling_conventions": 17214,
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "game_version": "1.4.13",
+      "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+      "loader_sha256": "2d8d72c0c12c03cbe1d37492ddbdf5015c66455243bb776d0b85b3be6b8aefee",
+      "entry_sha256": "3e30d16fe54420bbf90ca6330a50f240537d297312a7737e5794e63b6a272b92",
+      "passed": true,
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "1f213d273df870b5fb2a4c0c058b7bc471a60a28fbec1126a9b39e51f0e169e3",
+          "serialized_verified": true,
+          "semantics": {
+            "passed": true,
+            "preserved_roots": 3273,
+            "preserved_function_metadata": 9374,
+            "preserved_calling_conventions": 9441,
+            "failures": []
+          }
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "3d689b6460a0e00c9a765a01118e886c8c82cd71dcfd8bc1210ed8226bd5a485",
+          "serialized_verified": true,
+          "semantics": {
+            "passed": true,
+            "preserved_roots": 3273,
+            "preserved_function_metadata": 9374,
+            "preserved_calling_conventions": 9441,
+            "failures": []
+          }
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "method": "Copied save, platform cloud/stat/achievement writes suppressed, real original drawing helpers invoked on a controlled 1920x1080 surface in the loaded hub.",
+    "source_package_sha256": {
+      "mods/csx/post/better_fonts.csx": "3e30d16fe54420bbf90ca6330a50f240537d297312a7737e5794e63b6a272b92",
+      "mods/BetterFonts/runtime.gml": "975ed55aea5cb6b61e58e69f80a371c5083b0e3d2cf92503d6102c6000f76d5d"
+    },
+    "extra_post_sha256": {
+      "better_mousewheel.csx": "debdef31211c1562398584a2db9a9942bea09851b5c2c410d4565542033d4280"
+    },
+    "passed": true,
+    "exit_code": 0,
+    "groups": [
+      {
+        "probe_function": "exit_text_outlined",
+        "probe_sdf": 1.0
+      },
+      {
+        "probe_function": "end_big",
+        "probe_sdf": 1.0
+      },
+      {
+        "probe_function": "end_big_pop",
+        "probe_sdf": 1.0
+      },
+      {
+        "probe_function": "ux_wheel_num",
+        "probe_sdf": 1.0
+      },
+      {
+        "probe_function": "death_card_title",
+        "probe_sdf": 1.0
+      },
+      {
+        "probe_function": "__down_t",
+        "probe_sdf": 1.0
+      },
+      {
+        "probe_function": "coop_ui_text_ol",
+        "probe_sdf": 1.0
+      }
+    ],
+    "capture_targets_left": 0.0,
+    "registered_callable_bridges": true,
+    "room_entries": 2.0,
+    "language": "chinese_simplified",
+    "original_save_bytes_unchanged_before_restore": true,
+    "player_files_restored": true,
+    "report": "research/.cache/outline-groups/accepted-runtime/result.json",
+    "report_sha256": "65cdd524f045336af8dae3c97e9a49ef2c99c02ea6a17db112c33f771c5aa910"
+  },
+  "installed": {
+    "root_native_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+    "vm_backup_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "vm_patched_sha256": "93f38992343d6d7907494ba2e4c8cfd24f2e567491fceaba05db3fb6ce88f45c",
+    "companion_script_sha256": "debdef31211c1562398584a2db9a9942bea09851b5c2c410d4565542033d4280",
+    "bundle_reproduced_byte_for_byte": true,
+    "probe_markers_absent": true,
+    "installed_source_matches": true,
+    "installed_runtime_matches": true,
+    "serialized_verified": true,
+    "sdf_dispatches": 4,
+    "font_only_audit_passed": false,
+    "font_only_audit_failures": [
+      "Non-font instructions changed: gml_GlobalScript_scr_player_state_move",
+      "Untouched function metadata changed: gml_GlobalScript_scr_player_state_move",
+      "Untouched function metadata changed: gml_Script_scr_player_state_move"
+    ],
+    "audit_explanation": "The retained better_mousewheel.csx recompiles scr_player_state_move after Better Fonts. The strict font-only auditor reports precisely that root and its two CODE entries. An isolated build of both scripts matches the complete installed data.win hash.",
+    "game_automatically_started_by_install": false
+  },
+  "source_sha256": {
+    "src/better_fonts.csx": "3e30d16fe54420bbf90ca6330a50f240537d297312a7737e5794e63b6a272b92",
+    "src/runtime.gml": "975ed55aea5cb6b61e58e69f80a371c5083b0e3d2cf92503d6102c6000f76d5d",
+    "research/tools/audit_patch_semantics.py": "99e950217675facf1a8bd7f9c2bfb110b8ede29bd5eec49af4b157740e396680",
+    "research/tools/check_font_patch.ps1": "20eadc9546895ce0569dfe4d70c464c6d8546d60523e16ed91706d5e949eaca9",
+    "research/tools/font_acceptance_probe.gml": "b4ccd1f0ab8b91aa60d9051f123cfc3a11bfe477660a1e587699b8dfff416982",
+    "research/tools/font_acceptance_probe.csx": "cff96938aa71b2823cb20ad502a1a6b0bde6de27bea050df7ca03abe975bc864",
+    "research/tools/prepare_vm_font_acceptance.py": "b2abe856d3f7516369ec95af6d26a83acac8a028441b6b728ed3ac3077f82468",
+    "research/tools/run_vm_font_acceptance.py": "7aae89e1670b9f795ced6f9b48d4905c537999f7fe9246c0e552cd63ef241850"
+  },
+  "visual_observation": "The controlled original extraction and wheel helper samples have continuous antialiased rounded outlines. This accepts these samples, not every extraction-screen layout.",
+  "images": {
+    "research/.cache/outline-groups/accepted-runtime/font-outline-groups.png": "d7fdc336fafb9260b060cd57be155b7e13ab25e1a3becdcf78d4a53aee2aa5f7",
+    "research/.cache/outline-groups/accepted-runtime/outline-crop.png": "7ca39247d98b7e2c822e3a283c90c913d99e44a345ed7ad527432714966a37a9"
+  },
+  "limits": [
+    "Actual helpers are exercised with controlled sample arguments, not a complete raid/extraction or co-op session.",
+    "The independent co-op counter ASCII bold font and other non-owned fonts retain their original pixel treatment.",
+    "Single displaced shadows remain separate draws; arbitrary custom fonts, shaders and external mods are outside acceptance.",
+    "Historical 1.4.13 checks establish compilation and bytecode preservation, not runtime gameplay on that version.",
+    "Runtime instrumentation never ships; the installed serialized output is separately checked for absence of probe markers."
+  ]
+}

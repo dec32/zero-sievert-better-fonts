@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12",
+  "layout": "<game>/GMLoader beside <game>/VM",
+  "probe": {
+    "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-loader-layout-vfrwsv7z",
+    "patched_sha256": "f244de121252dd321862169636fae6bbf6c151e00e6f3b60a0f9c34f9d2afe75",
+    "matches_deployed_vm": true,
+    "root_dlls": [],
+    "loader_log_in_subdirectory": true,
+    "backup_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "game_launched": false
+  },
+  "live_loader_directory": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ZERO Sievert\\GMLoader",
+  "moved_file_count": 283,
+  "data_sha256_before": {
+    "data.win": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+    "VM\\data.win": "f244de121252dd321862169636fae6bbf6c151e00e6f3b60a0f9c34f9d2afe75",
+    "VM\\backup.win": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165"
+  },
+  "data_sha256_after": {
+    "data.win": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+    "VM\\data.win": "f244de121252dd321862169636fae6bbf6c151e00e6f3b60a0f9c34f9d2afe75",
+    "VM\\backup.win": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165"
+  },
+  "live_recompile_passed": true,
+  "game_launched": false,
+  "regression": {
+    "tests": 105,
+    "skipped": 1,
+    "failures": 0
+  },
+  "limits": [
+    "Compilation and identical serialized output; no new game-rendering test needed or claimed",
+    "VM/mods remains the game runtime resource directory"
+  ]
+}

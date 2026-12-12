@@ -116,8 +116,8 @@ def _steam_games(*, require_data: bool) -> list[Path]:
 
 
 def game_directory(raw: str | None = None, *, require_data: bool = False) -> Path:
-    """CLI path > nonempty ZS_GAME_DIR > one verified Steam installation."""
-    override = raw if raw and raw.strip() else os.environ.get("ZS_GAME_DIR", "")
+    """CLI path > nonempty GAME_DIR > one verified Steam installation."""
+    override = raw if raw and raw.strip() else os.environ.get("GAME_DIR", "")
     if override.strip():
         game = Path(override.strip()).expanduser().resolve()
         if not game.is_dir() or require_data and not (game / "data.win").is_file():
@@ -128,8 +128,8 @@ def game_directory(raw: str | None = None, *, require_data: bool = False) -> Pat
         return games[0]
     if len(games) > 1:
         raise ValueError("Multiple ZERO Sievert installations found: " + "; ".join(map(str, games))
-                         + ". Select one with --game-dir or ZS_GAME_DIR")
-    raise ValueError("ZERO Sievert was not found in Steam libraries; use --game-dir or optional ZS_GAME_DIR")
+                         + ". Select one with --game-dir or GAME_DIR")
+    raise ValueError("ZERO Sievert was not found in Steam libraries; use --game-dir or optional GAME_DIR")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-12",
+  "scope": "GMLoader discovery, configured deployment paths, ownership migration/removal, and GAME_DIR environment selection. No rendering changes.",
+  "reference": "Sibling zero-sievert-better-mousewheel tools/install.py, tools/uninstall.py, tools/deployment.py and tools/game/gmloader.py, read locally.",
+  "regressions": {
+    "passed": true,
+    "tests": 136,
+    "skipped": 0,
+    "log": ".cache/install-upgrade-regressions-final.log",
+    "log_sha256": "03d1ff330592f1eb57a5dfa5a0e0847b6893e14a48f73aeffaf173cd6ae338c4",
+    "coverage": [
+      "Recursive discovery from root and VM; explicit multiple-loader choice",
+      "Standalone loader without Steam; independent absolute and relative ModsDirectory/ImportPostCSX",
+      "Shared runtime resources with an independently located entry retain full font ownership",
+      "INI restored on success, script failure and timeout; disabled post stage rejected",
+      "Version-1 ownership migration, repeat removal, malformed/changed bindings and linked paths",
+      "Removal without loader/game executables or data; nested missing-INI and interrupted-manifest recovery",
+      "GAME_DIR override precedence and discovery bypass"
+    ]
+  },
+  "real_loader_cli": {
+    "passed": true,
+    "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-install-path-check-8toszke5",
+    "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "loader_sha256": "95748fd0d1aaee2f9544c52cfb88a0a875385e100e008a7542b5665168299f10",
+    "patched_sha256": "246d814e30c0a80545d7ccf9683132ed81dabd2df81a23e4f9a1c2b1b9ba0bbd",
+    "ini_restored_byte_for_byte": true,
+    "custom_inputs_and_post_compiled": true,
+    "font_resources_not_duplicated": true,
+    "entry_not_duplicated": true,
+    "uninstall_removed_both_resource_directories": true,
+    "repeat_uninstall_passed": true,
+    "unowned_companion_preserved": true,
+    "uninstall_left_data_win_unchanged": true,
+    "game_executable_present": false,
+    "game_launched": false,
+    "player_files_accessed": false
+  },
+  "independent_audit": {
+    "passed": true,
+    "preserved_roots": 3611,
+    "preserved_function_metadata": 17141,
+    "preserved_calling_conventions": 17214,
+    "failures": []
+  },
+  "standard_integration": {
+    "game_version": "1.5.0 VM",
+    "passed": true,
+    "cases": [
+      {
+        "name": "standard",
+        "passed": true,
+        "output_sha256": "246d814e30c0a80545d7ccf9683132ed81dabd2df81a23e4f9a1c2b1b9ba0bbd"
+      },
+      {
+        "name": "color-alias",
+        "passed": true,
+        "output_sha256": "92de40da5fde6a77a70eb93d220771d81b4aa38dad4f631b06eb1ada7b6e595f"
+      }
+    ]
+  },
+  "live_installation": {
+    "read_only_preflight_passed": true,
+    "loader_owned_files": 4,
+    "runtime_owned_files": 7,
+    "files_modified": false,
+    "game_launched": false
+  },
+  "source_sha256": {
+    "tools/deployment.py": "58ae91f22dc7ec9c67c63f9a0f5befac84b0ab5b10197f10900ee84bc465d542",
+    "tools/install.py": "6b2e1b876aa2da9ff76e6e7f85de2e11dd63b5fe93197078e8668e7cecd05530",
+    "tools/uninstall.py": "8a20c1b825e0dc6864093bc86efe9459c9b869bb643e155a0b9fd3127996aa5e",
+    "tools/game/gmloader.py": "9216590f3cb2b75c8533472df0a62aae14e1b7f24b1a80b86f160285d050651a",
+    "tools/game/paths.py": "9c6170605ef77449e0b3d8bd7b9e409d40e4edf15b230ac8fc92128dbc25fb53",
+    "tests/test_install.py": "cf4f27972785fec5b42b1a2d1c0b28622a1af8e6d019c99d8333a9bf727f59b9",
+    "tests/test_gmloader.py": "ebc204b67a9b49fb4c8358c7c3e6fff3dbed588e8c04ac34daa9718a77e7a087",
+    "tests/test_game_paths.py": "14b0c3f0051360f56519b556b97003f0c3ec92eaeeabe67a2f1184ff5a9a767d"
+  },
+  "limits": [
+    "The real CLI check uses an executable-free external sandbox and original 1.5.0 VM data; no player files or live installation are modified.",
+    "Uninstall intentionally leaves compiled data.win intact; rebuilding with GMLoader is a separate manual step.",
+    "Without a loader INI, recovery is limited to local manifests/recognizable resources below the selected game tree; external post bindings require the original INI.",
+    "Runtime rendering and other mod combinations are covered only by their existing separately recorded evidence."
+  ]
+}

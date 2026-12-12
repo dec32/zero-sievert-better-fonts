@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "steam_build": "27326069",
+  "aurie": "2.0.2",
+  "yytk_stable": "4.0.1",
+  "yytk_prerelease": "5.0.0c",
+  "sdk_commit": "d5cc0078bfbfd5907884ad3fe0b3c6cbaa1c3f54",
+  "binary_sha256": {
+    "bin\\AurieCore.dll": "18e3a1de980f487a6b3858b673d2030e96984dd96de3a047b43a263a5ba829ae",
+    "bin\\AuriePatcher.exe": "4d3aec439dbba5209ad48fb0a40d6324406247fe678541df9031f5b89363d536",
+    "bin\\YYToolkit.dll": "d031963a41c177d2b97b0f1870d2613428aca336ac21e41517d7d96c8fa9cecf",
+    "bin-v5\\YYToolkit.dll": "ae7809f136f9222e5f49393d7ce7c3ad4c375c171308e2414660946d4ba0378a",
+    "build-v5\\Release\\BetterFontsAotProbe.dll": "f55e8db3d09e3bb95c290b9e7709ae879e2a5f6fdc3e0854d8b1b8aced7a4278",
+    "build-v5\\Release\\BetterFontsExtensionProbe.dll": "e8c81a0cd1f8760ae468ae81ea05804af89ff306e10d158d65abf54ed97fea13"
+  },
+  "stable_observation": "No usable interface established; initial driver missed the game restart child. Child subsequently stopped and player files restored; not a general incompatibility proof.",
+  "prerelease": {
+    "native_executable_sha256": "ad7b78115edda44ec0597ea0f19f14de0ee700cd579a7af88f5857d5347f2853",
+    "before_player_file_count": 33,
+    "font_modification": false,
+    "toolkit": "5",
+    "error": "Native bootstrap did not complete within 80 seconds",
+    "probe_log": "module_preinitialize\nmodule_initialize\ninterface_missing\n",
+    "interface_ready": false,
+    "frame_callback_reached": false,
+    "player_files_restored": true,
+    "installed_executable_unchanged": true
+  },
+  "prerelease_failure": "No last_sub_rsp found in runner-interface hook search",
+  "extension_probe": {
+    "native_executable_sha256": "ad7b78115edda44ec0597ea0f19f14de0ee700cd579a7af88f5857d5347f2853",
+    "before_player_file_count": 33,
+    "font_modification": false,
+    "toolkit": "extension",
+    "exit_code": null,
+    "probe_log": "extension_entrypoint\nextension_hook=AURIE_SUCCESS\nrunner_interface_captured bytes=800 sdk_bytes=800\nCode_Function_Find=00007FF763C1DEF0\nfont_add found=1 index=796\nfont_add script_id=-1\nfont_enable_sdf found=1 index=478\nfont_enable_sdf script_id=-1\ndraw_set_font found=1 index=492\ndraw_set_font script_id=-1\ndraw_text_ext found=1 index=502\ndraw_text_ext script_id=-1\nstring_width_ext found=1 index=499\nstring_width_ext script_id=-1\nstring_height_ext found=1 index=500\nstring_height_ext script_id=-1\nshader_set found=1 index=1878\nshader_set script_id=-1\ngml_Script_gamedata_build_languages found=0 index=-1\ngml_Script_gamedata_build_languages script_id=-1\ngml_Script_language_set_new_language found=0 index=-1\ngml_Script_language_set_new_language script_id=-1\ngml_Script_scr_draw_text_outlined found=0 index=-1\ngml_Script_scr_draw_text_outlined script_id=-1\ngml_Script_class_ui_text found=0 index=-1\ngml_Script_class_ui_text script_id=-1\ngml_Script_uiClassScrollBox found=0 index=-1\ngml_Script_uiClassScrollBox script_id=-1\ngamedata_build_languages found=0 index=-1\ngamedata_build_languages script_id=-1\nlanguage_set_new_language found=0 index=-1\nlanguage_set_new_language script_id=-1\nscr_draw_text_outlined found=0 index=-1\nscr_draw_text_outlined script_id=-1\nclass_ui_text found=0 index=-1\nclass_ui_text script_id=-1\nuiClassScrollBox found=0 index=-1\nuiClassScrollBox script_id=-1\nnamed_routines_resolved\nextension_module_initialize\nfont_add found=1 index=796\nfont_add script_id=-1\nfont_enable_sdf found=1 index=478\nfont_enable_sdf script_id=-1\ndraw_set_font found=1 index=492\ndraw_set_font script_id=-1\ndraw_text_ext found=1 index=502\ndraw_text_ext script_id=-1\nstring_width_ext found=1 index=499\nstring_width_ext script_id=-1\nstring_height_ext found=1 index=500\nstring_height_ext script_id=-1\nshader_set found=1 index=1878\nshader_set script_id=-1\ngml_Script_gamedata_build_languages found=1 index=105576\ngml_Script_gamedata_build_languages script_id=105576\ngml_Script_language_set_new_language found=1 index=112265\ngml_Script_language_set_new_language script_id=112265\ngml_Script_scr_draw_text_outlined found=1 index=111649\ngml_Script_scr_draw_text_outlined script_id=111649\ngml_Script_class_ui_text found=1 index=102506\ngml_Script_class_ui_text script_id=102506\ngml_Script_uiClassScrollBox found=1 index=114254\ngml_Script_uiClassScrollBox script_id=114254\ngamedata_build_languages found=1 index=105575\ngamedata_build_languages script_id=105576\nlanguage_set_new_language found=0 index=-1\nlanguage_set_new_language script_id=112265\nscr_draw_text_outlined found=1 index=111648\nscr_draw_text_outlined script_id=111649\nclass_ui_text found=1 index=102503\nclass_ui_text script_id=102506\nuiClassScrollBox found=1 index=114247\nuiClassScrollBox script_id=114254\nnamed_routines_resolved\nlate_resolution_complete\n",
+    "interface_ready": false,
+    "frame_callback_reached": false,
+    "runner_interface_captured": true,
+    "player_files_restored": true,
+    "installed_executable_unchanged": true
+  },
+  "limits": [
+    "Only extension export is hooked; no target game-function address detours tested",
+    "Runtime indices resolve after engine initialization; do not hardcode indices or ASLR addresses",
+    "No native font replacement, graphics changes or shader resource patch",
+    "Probe intentionally stopped after late lookup completion; exit_code null is not a natural clean exit"
+  ]
+}

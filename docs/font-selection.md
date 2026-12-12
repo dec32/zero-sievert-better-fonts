@@ -26,11 +26,10 @@ The recipe applies one uniform transform to each layer. It does not move every g
 
 TC must remain an independent regional base. Korean and Western glyphs are overlays and are fitted during the build. Font selection remains separate from runtime patching and metric calculation.
 
-## Offline comparison
+## Output inspection
 
 ```powershell
-research/.venv/Scripts/python.exe research/tools/select_kosugi_companions.py
-research/.venv/Scripts/python.exe research/tools/inspect_kosugi_build.py
+research/.venv/Scripts/python.exe research/tools/inspect_recipe_fonts.py --font-dir .cache/font-candidates/kosugi/fonts
 ```
 
-Specimens use offline FreeType and are written to ignored `research/.cache/specimens/`. Source comparison, merged-output inspection, coverage, baseline measurements, and full game acceptance are separate checks. See [research reproduction](research-reproduction.md) and [project status](project-status.md).
+Reports and native-size FreeType specimens are written to ignored `research/.cache/font-inspection/`. Source comparison, merged-output inspection, coverage, baseline measurements, and full game acceptance are separate checks. See [research reproduction](research-reproduction.md) and [project status](project-status.md).

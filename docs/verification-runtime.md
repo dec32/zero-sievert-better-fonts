@@ -4,9 +4,9 @@ Use this page for checks that need a real Windows runner, a matching game copy, 
 
 ## Prepare a sandbox
 
-Work outside the repository. Use original input whose hash matches [research/inputs.json](../research/inputs.json), copy the matching loader and required game resources, and install the current package. Set `AutoGameStart=false`, `AutoDeleteBackup=false`, and `CheckHash=true`.
+Prepare a managed fixture under `research/.cache/runs/` using the [workspace lifecycle](research-reproduction.md#workspace-and-recovery-lifecycle). Use the recognized original input for the selected package; the current VM identity is recorded in [migration evidence](../research/evidence/game-layout-2026-12-12.json). The original in [research/inputs.json](../research/inputs.json) is retained for historical static comparisons. Use `loader_sandbox.py --runtime` with the matching installation and current package; its `BackupData` references the existing original without copying another backup. Set `AutoGameStart=false`, `AutoDeleteBackup=false`, and `CheckHash=true`.
 
-Before entering a save or changing settings, back up the complete `%LOCALAPPDATA%\ZERO_Sievert` directory. Record file hashes and restore them after the run. A local restore does not establish a Steam cloud rollback.
+The drivers capture `%LOCALAPPDATA%\ZERO_Sievert` through the shared player-state manager, restore and verify file hashes on exit, and retain recovery data only if restoration fails. A local restore does not establish a Steam cloud rollback.
 
 Confirm the running executable path and the new `better-fonts-runtime.log`; a process and an old log alone do not prove that the sandbox ran.
 
@@ -14,12 +14,13 @@ Confirm the running executable path and the new `better-fonts-runtime.log`; a pr
 
 | Change | Check | Completion evidence |
 | --- | --- | --- |
-| Language routing or generated profiles | `run_text_sampling_probe.py --routing` | `bf-language-result.json`, screenshots, and restored player-file hashes |
-| Bitmap density, baseline, filtering, or surface composition | `run_text_sampling_probe.py` | pixel analysis, runtime JSON, and restored player-file hashes |
-| Outline behavior | `outline_probe.csx` and `outline_probe.gml` | comparison images, state JSON, and a package without the probe |
-| Historical SDF cache behavior | `run_sdf_menu_probe.py --all-text-sdf` | phase timings and screenshots; production must keep ordinary text off SDF |
-| AI `.until` rewriting | `run_ai_until_probe.py` | all ten assertions and a rebuilt sandbox without the hook |
-| Actual inventory currency layout | `run_text_sampling_probe.py --inventory-currency` | captured `class_ui_text` call, before/after pixels, and restored save files |
+| Language routing, registered callables and font lifecycle | Current VM acceptance fixture | `font-acceptance.json`, language/reload assertions and restored player-file hashes |
+| HUD/quest density and cache reuse | Current VM acceptance fixture; prepare with `--native-hud-cache` only for a control | Cache dimensions, logical bounds, density records and captured images |
+| Sharp capture composition | Current VM acceptance fixture; `--force-sharp-2x` when needed | Actual window size, forced factor, target density and after-composition screenshots |
+| Outlines and fallback/state contracts | VM fixture plus `tests/test_sdf.py` | Actual-helper grouped draws, empty queue and offline state/geometry checks |
+| Preserved game logic | Formal serialized/bytecode checks plus copied-save loading | Unchanged instructions, bindings and metadata outside declared substitutions; successful lazy HUD construction |
+
+The current VM acceptance fixture is prepared with `prepare_vm_font_acceptance.py`, which never launches a game. After the user authorizes runtime testing and closes the normal game, `run_vm_font_acceptance.py` copies the runtime/profile, exercises save loading, both HUD-cache regressions, language switching and a second room/save load, and restores player files. Its density records cover Sharp on/off; final Sharp screenshots are captured after composition rather than from the cleared backbuffer during capture. See [research reproduction](research-reproduction.md#vm-and-native-migration-probes) for the optional forced-2× fixture and its limits. Recorded results retain their input/version constraints and do not automatically accept a new game version. For a new visual failure, trace its function and render target with [bytecode inspection](game-bytecode.md) and [text rendering paths](text-rendering-paths.md), then add a focused assertion to the current fixture.
 
 ## General acceptance rules
 
@@ -31,7 +32,7 @@ For rendering changes, cover the relevant dimensions: mixed CJK and Latin text, 
 
 ## Research drivers
 
-The ordinary sampling driver and the SDF and AI drivers use the shared error capture hook. A captured engine error, timeout, missing result, or failed restoration is a failed run. A native crash or a hook replaced by the game still requires the console log and timeout evidence; the absence of an error JSON is not success.
+The current VM fixture imports the shared error capture hook. Native bootstrap has its own interface log and process observations. A captured engine error, timeout, missing result, or failed restoration is a failed run. A native crash or a hook replaced by the game still requires the console log and timeout evidence; the absence of an error JSON is not success.
 
 The probes write large images and intermediate data to ignored cache directories. Keep only small evidence records that identify inputs, parameters, observations, and limits. Do not copy a probe-generated `data.win` into the normal game installation.
 

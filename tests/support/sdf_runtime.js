@@ -13,17 +13,32 @@ const ctx = {
     is_undefined: x => x === undefined,
     array_create: (n, x) => Array(n).fill(x), array_length: a => a.length,
     array_push: (a, x) => a.push(x),
+    array_pop: a => a.pop(),
     array_delete: (a, index, count) => a.splice(index, count),
     abs: Math.abs, ceil: Math.ceil, max: Math.max, round: Math.round,
+    string: String,
     dsin: x => Math.sin(x * Math.PI / 180), dcos: x => Math.cos(x * Math.PI / 180),
     variable_global_exists: k => Object.hasOwn(ctx.global, k),
     variable_struct_get: (s, key) => s[key],
+    variable_struct_set: (s, key, value) => { s[key] = value; },
     variable_struct_exists: (s, key) => Object.hasOwn(s, key),
     font_exists: f => fonts.has(f),
     font_get_size: f => fonts.get(f).args[1],
     application_surface: 500, view_camera: [0], ev_draw: 8, event_type: 8, event_number: 64,
     surface_get_target: () => state.target,
-    surface_get_height: () => state.windowHeight,
+    surface_get_width: id => state.surfaces?.get(id)?.[0] ?? state.surfaceWidth ?? 1920,
+    surface_get_height: id => state.surfaces?.get(id)?.[1] ?? state.surfaceHeight ?? state.windowHeight,
+    surface_create: (w, h) => { const id = state.nextSurface++; state.surfaces.set(id, [w, h]); return id; },
+    surface_exists: id => state.surfaces?.has(id) ?? false,
+    surface_set_target: id => { state.targetStack.push(state.target); state.target = id; return true; },
+    surface_reset_target: () => { state.target = state.targetStack.pop(); return true; },
+    matrix_world: 2,
+    matrix_get: () => state.world,
+    matrix_set: (_, matrix) => { state.world = matrix; },
+    matrix_build: (...values) => values,
+    matrix_multiply: (world, scale) => ({ world, scale }),
+    method: (_, fn) => fn,
+    script_get_name: fn => fn.name,
     camera_get_view_height: () => 270,
     window_get_height: () => state.windowHeight,
     application_get_position: () => state.applicationArea ?? [0, 0, state.windowHeight * 16 / 9, state.windowHeight],
@@ -47,7 +62,10 @@ const ctx = {
     gpu_set_blendmode_ext_sepalpha: (...args) => { state.blend = Array.isArray(args[0]) ? [...args[0]] : args; },
     draw_get_font: () => state.font, draw_set_font: x => { state.font = x; },
     draw_get_color: () => state.color, draw_get_alpha: () => state.alpha,
+    draw_set_color: color => { state.color = color; },
     draw_get_valign: () => state.valign,
+    draw_get_halign: () => state.halign,
+    draw_set_halign: value => { state.halign = value; },
     draw_set_valign: value => { state.valign = value; },
     color_get_red: c => c & 255, color_get_green: c => (c >>> 8) & 255,
     color_get_blue: c => (c >>> 16) & 255,
@@ -61,6 +79,7 @@ Object.defineProperty(ctx, 'font_texture_page_size', {
     get: () => state.page, set: value => { state.page = value; },
 });
 for (const name of ['draw_text', 'draw_text_ext', 'draw_text_color', 'draw_text_ext_color',
+    'draw_text_colour', 'draw_text_ext_colour', 'draw_text_transformed_colour', 'draw_text_ext_transformed_colour',
     'draw_text_transformed', 'draw_text_transformed_color', 'draw_text_ext_transformed',
     'draw_text_ext_transformed_color', 'draw_surface', 'draw_surface_ext']) {
     ctx[name] = (...args) => draws.push({ name, args, state: { ...state } });
@@ -72,9 +91,10 @@ vm.runInContext(source.replace(/\bstatic\s+/g, 'var '), ctx);
 ctx.bf_settings = () => profile;
 function reset() {
     ctx.event_type = 8; ctx.event_number = 64;
-    state = { font: 100, color: 0x123456, alpha: 0.6, valign: 2, filter: false,
+    state = { font: 100, color: 0x123456, alpha: 0.6, valign: 2, halign: 0, filter: false,
         shader: -1, aa: false, compiled: true, page: 1024,
         target: -1, windowHeight: 1080, guiHeight: 1080,
+        surfaces: new Map(), nextSurface: 700, targetStack: [], world: 'original',
         blending: true, equation: 0, blend: [5, 6, 5, 6] };
     fonts = new Map(Array.from({ length: 6 }, (_, i) => [100 + i, {}]));
     draws = []; uniforms = {}; nextFont = 200;
@@ -294,6 +314,119 @@ check('a uniform local transform rasterizes once at the native target size', () 
     ctx.bf_draw_text_transformed(0, 0, 'small native', 0.5, 0.5, 0);
     assert.equal(fonts.get(draws[0].state.font).args[1], 4);
     assert.equal(draws[0].state.filter, false);
+});
+check('eight 4-pixel offset passes become one SDF body without changing caller state', () => {
+    const before = { ...state };
+    for (let dx=-1;dx<=1;dx++) for (let dy=-1;dy<=1;dy++) {
+        if(dx||dy) ctx.bf_outline_border(100+dx*4,200+dy*4,'exit',4,4,0,0,0,0,0,.3);
+    }
+    assert.equal(draws.length,0);
+    ctx.bf_outline_body(100,200,'exit',4,4,0,123,123,123,123,.6);
+    assert.equal(draws.length,1); assert.equal(draws[0].state.shader,ctx.shd_better_fonts_outline);
+    assert.equal(ctx.global.better_fonts_outline_groups.sdf,1);
+    assert.equal(ctx.global.better_fonts_outline_passes.length,0);
+    assert.equal(uniforms.bf_distance[0],4);
+    assert.deepEqual(state,before);
+});
+check('four fixed-colour offsets become SDF and mismatched geometry replays all passes', () => {
+    for(const [x,y] of [[-2,0],[2,0],[0,-2],[0,2]]) ctx.bf_outline_border_fixed(x,y,'title',0,0,0,0,1);
+    ctx.bf_outline_body_fixed(0,0,'title',255,255,255,255,1);
+    assert.equal(draws.length,1); assert.equal(ctx.global.better_fonts_outline_groups.sdf,1);
+    draws=[];
+    for(const [x,y] of [[-2,0],[2,0],[0,-4],[0,4]]) ctx.bf_outline_border_fixed(x,y,'other',0,0,0,0,1);
+    ctx.bf_outline_body_fixed(0,0,'other',255,255,255,255,1);
+    assert.equal(draws.length,5); assert.equal(ctx.global.better_fonts_outline_groups.fallback,1);
+    assert.equal(ctx.global.better_fonts_outline_passes.length,0);
+});
+check('custom shaders and no-outline branches retain ordinary drawing', () => {
+    state.shader=7;
+    for(let dx=-1;dx<=1;dx++) for(let dy=-1;dy<=1;dy++) if(dx||dy) {
+        ctx.bf_outline_border(dx,dy,'custom',1,1,0,0,0,0,0,1);
+    }
+    ctx.bf_outline_body(0,0,'custom',1,1,0,255,255,255,255,1);
+    assert.equal(draws.length,9); assert.equal(state.shader,7);
+    assert.equal(ctx.global.better_fonts_outline_passes.length,0);
+    state.shader=-1;draws=[];
+    ctx.bf_outline_body(0,0,'plain',1,1,0,255,255,255,255,1);
+    assert.equal(draws.length,1);assert.equal(draws[0].state.shader,-1);
+});
+check('HUD capture promotes resolution, retains an existing 4x minimum and invalidates epochs', () => {
+    state.guiHeight = 270; state.windowHeight = 720;
+    const cache = { surf: -1, ver: 7 };
+    ctx.global.better_fonts_adapters = {
+        hud_begin: (c, w, h, k, x, y) => {
+            c.k = k; c.surf = ctx.surface_create(w * k, h * k);
+            assert.deepEqual([x, y], [0, 0]); ctx.surface_set_target(c.surf);
+        },
+        hud_end: () => ctx.surface_reset_target(), hud_draw: () => { assert.equal(state.filter, true); },
+    };
+    ctx.bf_ux_hud_surf_begin(cache, 200, 270);
+    assert.deepEqual(state.surfaces.get(cache.surf), [600, 810]);
+    assert.equal(ctx.bf_bitmap_density(), 3);
+    ctx.bf_ux_hud_surf_end(cache);
+    assert.equal(ctx.global.better_fonts_targets.length, 0);
+    assert.equal(state.target, -1);
+    ctx.bf_ux_hud_surf_draw(cache); assert.equal(cache.ver, 7);
+    assert.equal(state.filter, false);
+    ctx.global.better_fonts_generation++;
+    ctx.bf_ux_hud_surf_draw(cache); assert.equal(cache.ver, -1);
+    ctx.bf_ux_hud_surf_begin(cache, 100, 100, 4);
+    assert.equal(cache.k, 4); ctx.bf_ux_hud_surf_end(cache);
+    cache.ver = 8; state.windowHeight = 2160;
+    ctx.bf_ux_hud_surf_draw(cache); assert.equal(cache.ver, -1);
+});
+check('quest cards use design density, logical bounds, balanced matrices and compensated composition', () => {
+    state.guiHeight = 270; state.windowHeight = 2160;
+    assert.equal(ctx.bf_quest_density(), 2);
+    const surface = ctx.bf_quest_surface_create(300, 80);
+    assert.deepEqual(state.surfaces.get(surface), [600, 160]);
+    assert.equal(ctx.bf_quest_surface_get_width(surface), 300);
+    assert.equal(ctx.bf_quest_surface_get_height(surface), 80);
+    ctx.bf_quest_surface_set_target(surface);
+    assert.equal(ctx.bf_bitmap_density(), 2);
+    assert.notEqual(state.world, 'original');
+    ctx.bf_quest_surface_reset_target();
+    assert.equal(state.world, 'original'); assert.equal(state.target, -1);
+    assert.equal(ctx.global.better_fonts_targets.length, 0);
+    ctx.bf_quest_draw_surface_ext(surface, 10, 20, .25, .25, 0, 123, .5);
+    assert.deepEqual(draws[0].args, [surface, 10, 20, .125, .125, 0, 123, .5]);
+    assert.equal(draws[0].state.filter, false);
+    state.windowHeight = 1080;
+    assert.equal(ctx.bf_quest_surface_get_width(surface), -1);
+});
+check('UI and script registration changes only known text callables and preserves names', () => {
+    let registration;
+    const untouched = () => {};
+    ctx.global.better_fonts_adapters = {
+        ui_native: (fn, name) => { registration = {fn, name}; },
+        catspeak_draw: () => {}, katspeak_draw: () => {},
+    };
+    ctx.bf_uiAddNativeFunction(ctx.draw_text, 'DrawText');
+    assert.equal(registration.fn, ctx.bf_draw_text); assert.equal(registration.name, 'DrawText');
+    ctx.bf_uiAddNativeFunction(untouched, 'Other'); assert.equal(registration.fn, untouched);
+    for (const kind of ['catspeak', 'katspeak']) {
+        const entries = {};
+        const env = { addFunction: (name, fn) => {entries[name] = fn;}, exposeFunction: (name, fn) => {entries[name] = fn;} };
+        ctx['bf___' + kind + '_preset_draw'](env);
+        assert.equal(entries.draw_text, ctx.bf_draw_text);
+        assert.equal(entries.draw_text_transformed_colour, ctx.bf_draw_text_transformed_color);
+        const original = ctx.global.better_fonts_adapters[kind + '_draw'];
+        ctx.global.better_fonts_adapters[kind + '_get'] = key => key === 'draw' ? original : untouched;
+        assert.equal(ctx['bf___' + kind + '_preset_get']('draw'), ctx['bf___' + kind + '_preset_draw']);
+        assert.equal(ctx['bf___' + kind + '_preset_get']('other'), untouched);
+    }
+});
+check('Sharp capture rasterizes at its surface density and leaves nested local surfaces native', () => {
+    const sharp = { capturing: true, surf: 700, gui_w: 1920, gui_h: 1080 };
+    ctx.global.better_fonts_sharp_state_getter = () => sharp;
+    state.target = 700; state.surfaceWidth = 3840; state.surfaceHeight = 2160;
+    ctx.bf_draw_text(0, 0, 'Sharp 2x');
+    assert.equal(fonts.get(draws[0].state.font).args[1], 16);
+    assert.equal(draws[0].state.filter, false);
+    state.target = 600;
+    assert.deepEqual(Array.from(ctx.bf_target_scale()), [1, 1]);
+    state.target = 700; sharp.capturing = false;
+    assert.deepEqual(Array.from(ctx.bf_target_scale()), [1, 1]);
 });
 check('270p HUD text follows a smaller output without minifying a fixed 4x glyph', () => {
     state.guiHeight = 270;

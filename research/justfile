@@ -7,3 +7,17 @@ python := if os() == "windows" { ".venv/Scripts/python.exe" } else { ".venv/bin/
 setup:
     {{system_python}} -m venv .venv
     {{python}} -m pip install -r requirements.txt
+
+# Test lifecycle and recovery with tiny fixtures; never launch a game.
+test:
+    {{python}} -m unittest discover -s tests -v
+
+# Inspect owned workspaces, including retained fixtures and recovery backups.
+workspaces:
+    {{python}} tools/workspace.py list
+
+clean-workspace path:
+    {{python}} tools/workspace.py clean "{{path}}"
+
+recover-workspace path:
+    {{python}} tools/workspace.py recover "{{path}}"

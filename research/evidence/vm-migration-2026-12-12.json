@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-12",
+  "game": "1.5.0",
+  "steam_build": "27326069",
+  "dependencies": {
+    "umt": "0.9.2.0",
+    "magick_net": "14.16.0",
+    "dotnet_sdk": "10.0.100"
+  },
+  "integration": {
+    "loader_sha256": "7051b940a9cff3ec14fb54bc14ae42b9d3c7aa01ce4dae37a544465f9a665ce3",
+    "entry_sha256": "f815355d8ea90510aa42f118d90299c6a09fcddcee8d4a4cbf82374fbaaed520",
+    "vm_input_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "game_launched": false,
+    "cases": [
+      {
+        "name": "success",
+        "exit_code": 0,
+        "before_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+        "after_sha256": "f244de121252dd321862169636fae6bbf6c151e00e6f3b60a0f9c34f9d2afe75"
+      },
+      {
+        "name": "post-failure",
+        "exit_code": 1,
+        "before_sha256": "f244de121252dd321862169636fae6bbf6c151e00e6f3b60a0f9c34f9d2afe75",
+        "after_sha256": "f244de121252dd321862169636fae6bbf6c151e00e6f3b60a0f9c34f9d2afe75"
+      },
+      {
+        "name": "after-failure",
+        "exit_code": 1,
+        "before_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+        "after_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165"
+      },
+      {
+        "name": "native-rejected",
+        "exit_code": 1,
+        "before_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+        "after_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50"
+      }
+    ],
+    "serialized_verification": {
+      "verified": true,
+      "mode": "serialized_output",
+      "required_helpers": [
+        "gml_Script_bf_try_draw_sdf",
+        "gml_Script_bf_try_draw_ui_outline",
+        "gml_Script_bf_draw_text_ext_transformed_color",
+        "gml_Script_bf_ui_surface_begin",
+        "gml_Script_bf_ui_surface_draw",
+        "gml_Script_bf_font_add",
+        "gml_Script_bf_bitmap_font",
+        "gml_Script_bf_release_bitmap_fonts",
+        "gml_Script_bf_target_scale",
+        "gml_Script_bf_texfilter"
+      ],
+      "sdf_dispatches": 2,
+      "outline_roots": [
+        "gml_GlobalScript_scr_draw_text_outlined",
+        "gml_GlobalScript_scr_draw_text_outlined_ext",
+        "gml_Object_obj_npc_draw_text_Draw_0",
+        "gml_Object_obj_extraction_point_Draw_64",
+        "gml_GlobalScript_class_ui_text",
+        "gml_GlobalScript_class_ui_text_action"
+      ],
+      "scroll_surface_roots": [
+        "gml_GlobalScript_uiClassScrollBox",
+        "gml_GlobalScript_uiClassScrollBoxCredits",
+        "gml_GlobalScript_uiClassScrollBoxMap"
+      ],
+      "bitmap_font_builders": [
+        "gml_GlobalScript_gamedata_build_languages",
+        "gml_GlobalScript_scr_languages"
+      ],
+      "font_shaders": [
+        "shd_better_fonts_outline"
+      ],
+      "wrote_game_data": false
+    },
+    "live_inputs_unchanged": true
+  },
+  "startup": {
+    "before_file_count": 33,
+    "exit_code": 0,
+    "runtime": {
+      "passed": true,
+      "language": "chinese_simplified",
+      "font_path": "mods/BetterFonts/fonts/sc.ttf",
+      "gui": [
+        1920.0,
+        1080.0
+      ],
+      "font_file_exists": 1.0,
+      "sharp_enabled": false,
+      "fonts": [
+        {
+          "size": 8.294941902160645,
+          "handle": "@ref font(__newfont17)",
+          "exists": 1.0
+        },
+        {
+          "size": 9.571086883544922,
+          "handle": "@ref font(__newfont18)",
+          "exists": 1.0
+        },
+        {
+          "size": 11.48530387878418,
+          "handle": "@ref font(__newfont19)",
+          "exists": 1.0
+        },
+        {
+          "size": 17.227954864501953,
+          "handle": "@ref font(__newfont20)",
+          "exists": 1.0
+        },
+        {
+          "size": 22.97060775756836,
+          "handle": "@ref font(__newfont21)",
+          "exists": 1.0
+        },
+        {
+          "size": 43.38892364501953,
+          "handle": "@ref font(__newfont22)",
+          "exists": 1.0
+        }
+      ]
+    },
+    "player_files_restored": true
+  },
+  "deployment": {
+    "vm_directory": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ZERO Sievert\\VM",
+    "native_data_sha256_before": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+    "native_data_sha256_after": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+    "vm_original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "vm_backup_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "vm_patched_sha256": "f244de121252dd321862169636fae6bbf6c151e00e6f3b60a0f9c34f9d2afe75",
+    "loader_sha256": "7051b940a9cff3ec14fb54bc14ae42b9d3c7aa01ce4dae37a544465f9a665ce3",
+    "entry_sha256": "f815355d8ea90510aa42f118d90299c6a09fcddcee8d4a4cbf82374fbaaed520",
+    "mod_file_count": 7,
+    "old_loader_archive": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-old-gmloader-9z5o3947",
+    "removed_root_loader_files": [
+      "GMLoader.deps.json",
+      "GMLoader.dll",
+      "GMLoader.exe",
+      "GMLoader.ini",
+      "GMLoader.log",
+      "GMLoader.pdb",
+      "GMLoader.runtimeconfig.json"
+    ],
+    "shared_root_mods_untouched": true,
+    "game_launched": false
+  },
+  "regression": {
+    "tests": 104,
+    "skipped": 1,
+    "skip_reason": "Node-dependent control-flow check; Node unavailable",
+    "failures": 0
+  },
+  "transaction_tests": {
+    "passed": 4
+  },
+  "limits": [
+    "Chinese main menu, Sharp scaling disabled; six font handles exist, not six complete visual samples",
+    "No gameplay/long-page/Sharp scaling acceptance",
+    "Default dist package was not rebuilt; deployed package was .cache/vm-migration/package"
+  ],
+  "reproduction_after_live_deployment": {
+    "integration_cases_passed": 4,
+    "same_patched_sha256": true,
+    "live_inputs_unchanged": true,
+    "startup_exit_code": 0,
+    "startup_passed": true,
+    "player_files_restored": true,
+    "original_source": "VM/backup.win"
+  }
+}

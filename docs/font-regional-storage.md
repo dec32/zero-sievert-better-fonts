@@ -17,8 +17,6 @@ A character existing in a font does not establish a regional glyph design, and a
 
 GameMaker `font_add` exposes a file path, size, bold/italic flags, and character range. It does not expose collection-member selection, shaping language, or design-axis selection. The build therefore prepares ordinary static files and lets the language policy choose the file.
 
-## Historical storage experiment
+## Optimization boundary
 
-The [storage experiment](../research/evidence/regional-font-storage-2026-12-05.json) measured older regional fonts, not the current release. A TTC saves only identical table data; its result does not estimate savings from rebuilt shared glyphs and does not set a current optimization target.
-
-The project has no regional unpack cache, shared-glyph rebuild, or compressed runtime loading. Any size optimization requires measurements against the current package and actual loading interface.
+A TTC shares identical tables; it does not automatically deduplicate rebuilt glyph outlines. Measure current assets and the actual loading interface before proposing shared-glyph storage. The project has no regional unpack cache, shared-glyph rebuild, or compressed runtime loading.

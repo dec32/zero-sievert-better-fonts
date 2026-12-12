@@ -1,6 +1,6 @@
 """Scan original CODE instructions and prepare an external decompile manifest.
 
-Set ZS_GAME_DIR to an external directory containing the original data.win, then
+Set GAME_DIR to an external directory containing the original data.win, then
 run: python -B research/tools/scan_text_resolution.py EXTERNAL_OUTPUT_DIRECTORY
 No game data, textures or complete decompiled sources are copied into the repo.
 """

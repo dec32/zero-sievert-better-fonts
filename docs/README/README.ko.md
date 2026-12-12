@@ -36,7 +36,7 @@ Better Fonts는 ZERO Sievert의 글자를 더 읽기 쉽게 만드는 글꼴 모
 
 ### GitHub
 
-[![GitHub에서 다운로드](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/download/nightly/better-fonts.zip)
+[![GitHub에서 다운로드](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip)
 
 1. ZERO Sievert를 종료하고 `better-fonts.zip`의 압축을 풉니다.
 2. 게임 설치 폴더를 엽니다. Steam에서는 **관리 → 로컬 파일 탐색**으로 열 수 있습니다.

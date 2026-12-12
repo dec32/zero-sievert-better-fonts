@@ -1,0 +1,1513 @@
+{
+  "reference": {
+    "file": "silver.ttf",
+    "sha256": "00f72d8bfc0a94b7bfc7f3aa5634ad07673c7c3659585004544174f935ea25d7",
+    "units_per_em": 1900.0,
+    "base_horizontal": {},
+    "standard_characters": {
+      "H": {
+        "character": "H",
+        "glyph_name": "H",
+        "advance": 600.0,
+        "advance_em": 0.3157894736842105,
+        "bounds": [
+          0.0,
+          0.0,
+          500.0,
+          900.0
+        ],
+        "height": 900.0,
+        "height_em": 0.47368421052631576
+      },
+      "x": {
+        "character": "x",
+        "glyph_name": "x",
+        "advance": 600.0,
+        "advance_em": 0.3157894736842105,
+        "bounds": [
+          0.0,
+          0.0,
+          500.0,
+          600.0
+        ],
+        "height": 600.0,
+        "height_em": 0.3157894736842105
+      },
+      "0": {
+        "character": "0",
+        "glyph_name": "zero",
+        "advance": 600.0,
+        "advance_em": 0.3157894736842105,
+        "bounds": [
+          0.0,
+          0.0,
+          500.0,
+          900.0
+        ],
+        "height": 900.0,
+        "height_em": 0.47368421052631576
+      },
+      "g": {
+        "character": "g",
+        "glyph_name": "g",
+        "advance": 600.0,
+        "advance_em": 0.3157894736842105,
+        "bounds": [
+          0.0,
+          -200.0,
+          500.0,
+          600.0
+        ],
+        "height": 800.0,
+        "height_em": 0.42105263157894735
+      },
+      "\u6c34": {
+        "character": "\u6c34",
+        "glyph_name": "uni6C34",
+        "advance": 1200.0,
+        "advance_em": 0.631578947368421,
+        "bounds": [
+          0.0,
+          0.0,
+          1100.0,
+          1200.0
+        ],
+        "height": 1200.0,
+        "height_em": 0.631578947368421
+      }
+    },
+    "cjk_face": {
+      "source": "CJK_outline_fallback",
+      "characters": [
+        "\u6c34",
+        "\u4e2d",
+        "\u65e5",
+        "\u6708",
+        "\u7530",
+        "\u56fd",
+        "\u6728",
+        "\u6c38",
+        "\u4eba",
+        "\u5927",
+        "\u5c0f"
+      ],
+      "bottom": 0.0,
+      "top": 1200.0,
+      "height": 1200.0,
+      "height_em": 0.631578947368421,
+      "center": 600.0,
+      "center_em": 0.3157894736842105
+    },
+    "normalized": {
+      "cjk_face_height": 0.631578947368421,
+      "cjk_advance": 0.631578947368421,
+      "cap_height": 0.47368421052631576,
+      "x_height": 0.3157894736842105,
+      "digit_advance": 0.3157894736842105,
+      "descender": 0.10526315789473684
+    },
+    "vertical": {
+      "source": "OS/2.sTypo (USE_TYPO_METRICS)",
+      "ascent": 1200.0,
+      "descent": 900.0,
+      "line_gap": 0.0,
+      "hhea": {
+        "ascent": 1200,
+        "descent": -900,
+        "line_gap": 0
+      },
+      "win_clipping": {
+        "ascent": 1200,
+        "descent": 900
+      },
+      "typo": {
+        "ascent": 1200,
+        "descent": -900,
+        "line_gap": 0
+      }
+    }
+  },
+  "custom": {
+    "file": "NotoSansSC-Regular.ttf",
+    "sha256": "3cfc4f9f8695e528861b245f1c47ff2a094a88a38656a54c19a5f630316dcb5d",
+    "units_per_em": 1000.0,
+    "base_horizontal": {
+      "icfb": -67.0,
+      "icft": 827.0,
+      "ideo": -120.0,
+      "romn": 0.0
+    },
+    "standard_characters": {
+      "H": {
+        "character": "H",
+        "glyph_name": "H",
+        "advance": 728.0,
+        "advance_em": 0.728,
+        "bounds": [
+          101.0,
+          0.0,
+          628.0,
+          733.0
+        ],
+        "height": 733.0,
+        "height_em": 0.733
+      },
+      "x": {
+        "character": "x",
+        "glyph_name": "x",
+        "advance": 498.0,
+        "advance_em": 0.498,
+        "bounds": [
+          15.0,
+          0.0,
+          483.0,
+          543.0
+        ],
+        "height": 543.0,
+        "height_em": 0.543
+      },
+      "0": {
+        "character": "0",
+        "glyph_name": "zero",
+        "advance": 555.0,
+        "advance_em": 0.555,
+        "bounds": [
+          50.0,
+          -13.0,
+          506.0,
+          746.0
+        ],
+        "height": 759.0,
+        "height_em": 0.759
+      },
+      "g": {
+        "character": "g",
+        "glyph_name": "g",
+        "advance": 564.0,
+        "advance_em": 0.564,
+        "bounds": [
+          51.0,
+          -250.0,
+          550.0,
+          557.0
+        ],
+        "height": 807.0,
+        "height_em": 0.807
+      },
+      "\u6c34": {
+        "character": "\u6c34",
+        "glyph_name": "uni2F54",
+        "advance": 1000.0,
+        "advance_em": 1.0,
+        "bounds": [
+          39.0,
+          -81.0,
+          975.0,
+          838.0
+        ],
+        "height": 919.0,
+        "height_em": 0.919
+      }
+    },
+    "cjk_face": {
+      "source": "BASE.icfb_icft",
+      "bottom": -67.0,
+      "top": 827.0,
+      "height": 894.0,
+      "height_em": 0.894,
+      "center": 380.0,
+      "center_em": 0.38
+    },
+    "normalized": {
+      "cjk_face_height": 0.894,
+      "cjk_advance": 1.0,
+      "cap_height": 0.733,
+      "x_height": 0.543,
+      "digit_advance": 0.555,
+      "descender": 0.25
+    },
+    "vertical": {
+      "source": "hhea",
+      "ascent": 1160.0,
+      "descent": 288.0,
+      "line_gap": 0.0,
+      "hhea": {
+        "ascent": 1160,
+        "descent": -288,
+        "line_gap": 0
+      },
+      "win_clipping": {
+        "ascent": 1160,
+        "descent": 288
+      },
+      "typo": {
+        "ascent": 880,
+        "descent": -120,
+        "line_gap": 0
+      }
+    }
+  },
+  "runtime_before": [
+    {
+      "ext_default": 38.0,
+      "ext_explicit": 37.0,
+      "kind": "reference",
+      "slot": 0.0,
+      "glyphs": {
+        "M": {
+          "x": 996.0,
+          "w": 5.0,
+          "y": 1005.0,
+          "h": 11.0,
+          "char": 77.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 11.0,
+          "char": 120.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 13.0,
+          "char": 103.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "\u6c34": {
+          "x": 1010.0,
+          "w": 10.0,
+          "y": 1005.0,
+          "h": 11.0,
+          "char": 27700.0,
+          "shift": 11.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 11.0,
+          "char": 48.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 11.0,
+          "char": 72.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 13.0,
+      "height": 19.0,
+      "height2": 38.0
+    },
+    {
+      "ext_default": 128.0,
+      "ext_explicit": 82.0,
+      "kind": "custom",
+      "slot": 0.0,
+      "glyphs": {
+        "M": {
+          "x": 692.0,
+          "w": 28.0,
+          "y": 940.0,
+          "h": 52.0,
+          "char": 77.0,
+          "shift": 36.0,
+          "yoffset": 0.0,
+          "offset": 4.0
+        },
+        "x": {
+          "x": 876.0,
+          "w": 22.0,
+          "y": 940.0,
+          "h": 52.0,
+          "char": 120.0,
+          "shift": 22.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "g": {
+          "x": 784.0,
+          "w": 23.0,
+          "y": 940.0,
+          "h": 63.0,
+          "char": 103.0,
+          "shift": 25.0,
+          "yoffset": 0.0,
+          "offset": 2.0
+        },
+        "\u6c34": {
+          "x": 738.0,
+          "w": 42.0,
+          "y": 940.0,
+          "h": 56.0,
+          "char": 27700.0,
+          "shift": 44.0,
+          "yoffset": 0.0,
+          "offset": 1.0
+        },
+        "0": {
+          "x": 830.0,
+          "w": 21.0,
+          "y": 940.0,
+          "h": 53.0,
+          "char": 48.0,
+          "shift": 24.0,
+          "yoffset": 0.0,
+          "offset": 2.0
+        },
+        "H": {
+          "x": 922.0,
+          "w": 24.0,
+          "y": 940.0,
+          "h": 52.0,
+          "char": 72.0,
+          "shift": 32.0,
+          "yoffset": 0.0,
+          "offset": 4.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 33.0,
+      "height": 64.0,
+      "height2": 128.0
+    },
+    {
+      "ext_default": 44.0,
+      "ext_explicit": 40.0,
+      "kind": "reference",
+      "slot": 1.0,
+      "glyphs": {
+        "M": {
+          "x": 992.0,
+          "w": 5.0,
+          "y": 990.0,
+          "h": 13.0,
+          "char": 77.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 13.0,
+          "char": 120.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 15.0,
+          "char": 103.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "\u6c34": {
+          "x": 1007.0,
+          "w": 11.0,
+          "y": 990.0,
+          "h": 13.0,
+          "char": 27700.0,
+          "shift": 13.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 13.0,
+          "char": 48.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 5.0,
+          "y": -1.0,
+          "h": 13.0,
+          "char": 72.0,
+          "shift": 6.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 15.0,
+      "height": 22.0,
+      "height2": 44.0
+    },
+    {
+      "ext_default": 146.0,
+      "ext_explicit": 91.0,
+      "kind": "custom",
+      "slot": 1.0,
+      "glyphs": {
+        "M": {
+          "x": 903.0,
+          "w": 32.0,
+          "y": 914.0,
+          "h": 59.0,
+          "char": 77.0,
+          "shift": 41.0,
+          "yoffset": 0.0,
+          "offset": 5.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 25.0,
+          "y": -1.0,
+          "h": 59.0,
+          "char": 120.0,
+          "shift": 25.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 26.0,
+          "y": -1.0,
+          "h": 72.0,
+          "char": 103.0,
+          "shift": 29.0,
+          "yoffset": 0.0,
+          "offset": 2.0
+        },
+        "\u6c34": {
+          "x": 956.0,
+          "w": 49.0,
+          "y": 914.0,
+          "h": 64.0,
+          "char": 27700.0,
+          "shift": 51.0,
+          "yoffset": 0.0,
+          "offset": 1.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 24.0,
+          "y": -1.0,
+          "h": 60.0,
+          "char": 48.0,
+          "shift": 28.0,
+          "yoffset": 0.0,
+          "offset": 2.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 27.0,
+          "y": -1.0,
+          "h": 59.0,
+          "char": 72.0,
+          "shift": 37.0,
+          "yoffset": 0.0,
+          "offset": 5.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 38.0,
+      "height": 73.0,
+      "height2": 146.0
+    },
+    {
+      "ext_default": 54.0,
+      "ext_explicit": 45.0,
+      "kind": "reference",
+      "slot": 2.0,
+      "glyphs": {
+        "M": {
+          "x": 988.0,
+          "w": 7.0,
+          "y": 991.0,
+          "h": 16.0,
+          "char": 77.0,
+          "shift": 8.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 6.0,
+          "y": -1.0,
+          "h": 16.0,
+          "char": 120.0,
+          "shift": 7.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 6.0,
+          "y": -1.0,
+          "h": 19.0,
+          "char": 103.0,
+          "shift": 7.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "\u6c34": {
+          "x": 1005.0,
+          "w": 13.0,
+          "y": 991.0,
+          "h": 15.0,
+          "char": 27700.0,
+          "shift": 15.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 6.0,
+          "y": -1.0,
+          "h": 16.0,
+          "char": 48.0,
+          "shift": 7.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 6.0,
+          "y": -1.0,
+          "h": 16.0,
+          "char": 72.0,
+          "shift": 7.0,
+          "yoffset": 0.0,
+          "offset": -1.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 18.0,
+      "height": 27.0,
+      "height2": 54.0
+    },
+    {
+      "ext_default": 178.0,
+      "ext_explicit": 107.0,
+      "kind": "custom",
+      "slot": 2.0,
+      "glyphs": {
+        "M": {
+          "x": 870.0,
+          "w": 38.0,
+          "y": 922.0,
+          "h": 72.0,
+          "char": 77.0,
+          "shift": 50.0,
+          "yoffset": 0.0,
+          "offset": 6.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 30.0,
+          "y": -1.0,
+          "h": 72.0,
+          "char": 120.0,
+          "shift": 31.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 31.0,
+          "y": -1.0,
+          "h": 88.0,
+          "char": 103.0,
+          "shift": 35.0,
+          "yoffset": 0.0,
+          "offset": 3.0
+        },
+        "\u6c34": {
+          "x": 932.0,
+          "w": 58.0,
+          "y": 922.0,
+          "h": 77.0,
+          "char": 27700.0,
+          "shift": 61.0,
+          "yoffset": 0.0,
+          "offset": 2.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 29.0,
+          "y": -1.0,
+          "h": 73.0,
+          "char": 48.0,
+          "shift": 34.0,
+          "yoffset": 0.0,
+          "offset": 3.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 33.0,
+          "y": -1.0,
+          "h": 72.0,
+          "char": 72.0,
+          "shift": 45.0,
+          "yoffset": 0.0,
+          "offset": 6.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 46.0,
+      "height": 89.0,
+      "height2": 178.0
+    },
+    {
+      "ext_default": 80.0,
+      "ext_explicit": 58.0,
+      "kind": "reference",
+      "slot": 3.0,
+      "glyphs": {
+        "M": {
+          "x": 952.0,
+          "w": 10.0,
+          "y": 994.0,
+          "h": 23.0,
+          "char": 77.0,
+          "shift": 12.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 10.0,
+          "y": -1.0,
+          "h": 23.0,
+          "char": 120.0,
+          "shift": 12.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 10.0,
+          "y": -1.0,
+          "h": 27.0,
+          "char": 103.0,
+          "shift": 12.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "\u6c34": {
+          "x": 977.0,
+          "w": 21.0,
+          "y": 994.0,
+          "h": 23.0,
+          "char": 27700.0,
+          "shift": 23.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 10.0,
+          "y": -1.0,
+          "h": 23.0,
+          "char": 48.0,
+          "shift": 12.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 10.0,
+          "y": -1.0,
+          "h": 23.0,
+          "char": 72.0,
+          "shift": 12.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 27.0,
+      "height": 40.0,
+      "height2": 80.0
+    },
+    {
+      "ext_default": 262.0,
+      "ext_explicit": 149.0,
+      "kind": "custom",
+      "slot": 3.0,
+      "glyphs": {
+        "M": {
+          "x": 812.0,
+          "w": 56.0,
+          "y": 800.0,
+          "h": 106.0,
+          "char": 77.0,
+          "shift": 74.0,
+          "yoffset": 0.0,
+          "offset": 9.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 43.0,
+          "y": -1.0,
+          "h": 106.0,
+          "char": 120.0,
+          "shift": 45.0,
+          "yoffset": 0.0,
+          "offset": 1.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 46.0,
+          "y": -1.0,
+          "h": 129.0,
+          "char": 103.0,
+          "shift": 51.0,
+          "yoffset": 0.0,
+          "offset": 4.0
+        },
+        "\u6c34": {
+          "x": 902.0,
+          "w": 86.0,
+          "y": 800.0,
+          "h": 114.0,
+          "char": 27700.0,
+          "shift": 91.0,
+          "yoffset": 0.0,
+          "offset": 3.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 42.0,
+          "y": -1.0,
+          "h": 108.0,
+          "char": 48.0,
+          "shift": 50.0,
+          "yoffset": 0.0,
+          "offset": 4.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 48.0,
+          "y": -1.0,
+          "h": 106.0,
+          "char": 72.0,
+          "shift": 66.0,
+          "yoffset": 0.0,
+          "offset": 9.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 68.0,
+      "height": 131.0,
+      "height2": 262.0
+    },
+    {
+      "ext_default": 106.0,
+      "ext_explicit": 71.0,
+      "kind": "reference",
+      "slot": 4.0,
+      "glyphs": {
+        "M": {
+          "x": 962.0,
+          "w": 13.0,
+          "y": 962.0,
+          "h": 31.0,
+          "char": 77.0,
+          "shift": 15.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 13.0,
+          "y": -1.0,
+          "h": 31.0,
+          "char": 120.0,
+          "shift": 15.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 13.0,
+          "y": -1.0,
+          "h": 36.0,
+          "char": 103.0,
+          "shift": 15.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "\u6c34": {
+          "x": 994.0,
+          "w": 28.0,
+          "y": 962.0,
+          "h": 30.0,
+          "char": 27700.0,
+          "shift": 30.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 13.0,
+          "y": -1.0,
+          "h": 31.0,
+          "char": 48.0,
+          "shift": 15.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 13.0,
+          "y": -1.0,
+          "h": 31.0,
+          "char": 72.0,
+          "shift": 15.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 36.0,
+      "height": 53.0,
+      "height2": 106.0
+    },
+    {
+      "ext_default": 352.0,
+      "ext_explicit": 194.0,
+      "kind": "custom",
+      "slot": 4.0,
+      "glyphs": {
+        "M": {
+          "x": 597.0,
+          "w": 75.0,
+          "y": 706.0,
+          "h": 141.0,
+          "char": 77.0,
+          "shift": 99.0,
+          "yoffset": 0.0,
+          "offset": 12.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 58.0,
+          "y": -1.0,
+          "h": 141.0,
+          "char": 120.0,
+          "shift": 60.0,
+          "yoffset": 0.0,
+          "offset": 1.0
+        },
+        "g": {
+          "x": 835.0,
+          "w": 61.0,
+          "y": 706.0,
+          "h": 172.0,
+          "char": 103.0,
+          "shift": 68.0,
+          "yoffset": 0.0,
+          "offset": 6.0
+        },
+        "\u6c34": {
+          "x": 716.0,
+          "w": 115.0,
+          "y": 706.0,
+          "h": 151.0,
+          "char": 27700.0,
+          "shift": 121.0,
+          "yoffset": 0.0,
+          "offset": 4.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 56.0,
+          "y": -1.0,
+          "h": 143.0,
+          "char": 48.0,
+          "shift": 67.0,
+          "yoffset": 0.0,
+          "offset": 6.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 65.0,
+          "y": -1.0,
+          "h": 141.0,
+          "char": 72.0,
+          "shift": 88.0,
+          "yoffset": 0.0,
+          "offset": 12.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 91.0,
+      "height": 176.0,
+      "height2": 352.0
+    },
+    {
+      "ext_default": 200.0,
+      "ext_explicit": 118.0,
+      "kind": "reference",
+      "slot": 5.0,
+      "glyphs": {
+        "M": {
+          "x": 857.0,
+          "w": 24.0,
+          "y": 938.0,
+          "h": 58.0,
+          "char": 77.0,
+          "shift": 29.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 24.0,
+          "y": -1.0,
+          "h": 58.0,
+          "char": 120.0,
+          "shift": 29.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 24.0,
+          "y": -1.0,
+          "h": 68.0,
+          "char": 103.0,
+          "shift": 29.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "\u6c34": {
+          "x": 914.0,
+          "w": 53.0,
+          "y": 938.0,
+          "h": 57.0,
+          "char": 27700.0,
+          "shift": 57.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 24.0,
+          "y": -1.0,
+          "h": 58.0,
+          "char": 48.0,
+          "shift": 29.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 24.0,
+          "y": -1.0,
+          "h": 58.0,
+          "char": 72.0,
+          "shift": 29.0,
+          "yoffset": 0.0,
+          "offset": 0.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 68.0,
+      "height": 100.0,
+      "height2": 200.0
+    },
+    {
+      "ext_default": 664.0,
+      "ext_explicit": 350.0,
+      "kind": "custom",
+      "slot": 5.0,
+      "glyphs": {
+        "M": {
+          "x": 442.0,
+          "w": 141.0,
+          "y": 660.0,
+          "h": 267.0,
+          "char": 77.0,
+          "shift": 186.0,
+          "yoffset": 0.0,
+          "offset": 23.0
+        },
+        "x": {
+          "x": -1.0,
+          "w": 108.0,
+          "y": -1.0,
+          "h": 267.0,
+          "char": 120.0,
+          "shift": 114.0,
+          "yoffset": 0.0,
+          "offset": 3.0
+        },
+        "g": {
+          "x": -1.0,
+          "w": 116.0,
+          "y": -1.0,
+          "h": 325.0,
+          "char": 103.0,
+          "shift": 129.0,
+          "yoffset": 0.0,
+          "offset": 11.0
+        },
+        "\u6c34": {
+          "x": 662.0,
+          "w": 216.0,
+          "y": 660.0,
+          "h": 286.0,
+          "char": 27700.0,
+          "shift": 229.0,
+          "yoffset": 0.0,
+          "offset": 8.0
+        },
+        "0": {
+          "x": -1.0,
+          "w": 106.0,
+          "y": -1.0,
+          "h": 270.0,
+          "char": 48.0,
+          "shift": 127.0,
+          "yoffset": 0.0,
+          "offset": 11.0
+        },
+        "H": {
+          "x": -1.0,
+          "w": 122.0,
+          "y": -1.0,
+          "h": 267.0,
+          "char": 72.0,
+          "shift": 167.0,
+          "yoffset": 0.0,
+          "offset": 23.0
+        }
+      },
+      "ascenderOffset": 0.0,
+      "ascender": 0.0,
+      "size": 172.0,
+      "height": 332.0,
+      "height2": 664.0
+    }
+  ],
+  "table_probes": [
+    {
+      "path": "mods/fonts/vertical-probe/win-only.ttf",
+      "variant": "win-only",
+      "height": 64.0,
+      "baseline": 52.0,
+      "metrics": {
+        "file": "win-only.ttf",
+        "sha256": "7c155449fb25cc38f4559c89bcf6229c8ea5b20488a719286b96eccdfc0acb1c",
+        "units_per_em": 1000.0,
+        "base_horizontal": {
+          "icfb": -67.0,
+          "icft": 827.0,
+          "ideo": -120.0,
+          "romn": 0.0
+        },
+        "standard_characters": {
+          "H": {
+            "character": "H",
+            "glyph_name": "H",
+            "advance": 728.0,
+            "advance_em": 0.728,
+            "bounds": [
+              101.0,
+              0.0,
+              628.0,
+              733.0
+            ],
+            "height": 733.0,
+            "height_em": 0.733
+          },
+          "x": {
+            "character": "x",
+            "glyph_name": "x",
+            "advance": 498.0,
+            "advance_em": 0.498,
+            "bounds": [
+              15.0,
+              0.0,
+              483.0,
+              543.0
+            ],
+            "height": 543.0,
+            "height_em": 0.543
+          },
+          "0": {
+            "character": "0",
+            "glyph_name": "zero",
+            "advance": 555.0,
+            "advance_em": 0.555,
+            "bounds": [
+              50.0,
+              -13.0,
+              506.0,
+              746.0
+            ],
+            "height": 759.0,
+            "height_em": 0.759
+          },
+          "g": {
+            "character": "g",
+            "glyph_name": "g",
+            "advance": 564.0,
+            "advance_em": 0.564,
+            "bounds": [
+              51.0,
+              -250.0,
+              550.0,
+              557.0
+            ],
+            "height": 807.0,
+            "height_em": 0.807
+          },
+          "\u6c34": {
+            "character": "\u6c34",
+            "glyph_name": "uni2F54",
+            "advance": 1000.0,
+            "advance_em": 1.0,
+            "bounds": [
+              39.0,
+              -81.0,
+              975.0,
+              838.0
+            ],
+            "height": 919.0,
+            "height_em": 0.919
+          }
+        },
+        "cjk_face": {
+          "source": "BASE.icfb_icft",
+          "bottom": -67.0,
+          "top": 827.0,
+          "height": 894.0,
+          "height_em": 0.894,
+          "center": 380.0,
+          "center_em": 0.38
+        },
+        "normalized": {
+          "cjk_face_height": 0.894,
+          "cjk_advance": 1.0,
+          "cap_height": 0.733,
+          "x_height": 0.543,
+          "digit_advance": 0.555,
+          "descender": 0.25
+        },
+        "vertical": {
+          "source": "hhea",
+          "ascent": 1160.0,
+          "descent": 288.0,
+          "line_gap": 0.0,
+          "hhea": {
+            "ascent": 1160,
+            "descent": -288,
+            "line_gap": 0
+          },
+          "win_clipping": {
+            "ascent": 1500,
+            "descent": 500
+          },
+          "typo": {
+            "ascent": 880,
+            "descent": -120,
+            "line_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "mods/fonts/vertical-probe/hhea-only.ttf",
+      "variant": "hhea-only",
+      "height": 97.0,
+      "baseline": 66.0,
+      "metrics": {
+        "file": "hhea-only.ttf",
+        "sha256": "ce47acaaeebb4156de984ed7d82df2f398068faead6bf8d504308029f078113d",
+        "units_per_em": 1000.0,
+        "base_horizontal": {
+          "icfb": -67.0,
+          "icft": 827.0,
+          "ideo": -120.0,
+          "romn": 0.0
+        },
+        "standard_characters": {
+          "H": {
+            "character": "H",
+            "glyph_name": "H",
+            "advance": 728.0,
+            "advance_em": 0.728,
+            "bounds": [
+              101.0,
+              0.0,
+              628.0,
+              733.0
+            ],
+            "height": 733.0,
+            "height_em": 0.733
+          },
+          "x": {
+            "character": "x",
+            "glyph_name": "x",
+            "advance": 498.0,
+            "advance_em": 0.498,
+            "bounds": [
+              15.0,
+              0.0,
+              483.0,
+              543.0
+            ],
+            "height": 543.0,
+            "height_em": 0.543
+          },
+          "0": {
+            "character": "0",
+            "glyph_name": "zero",
+            "advance": 555.0,
+            "advance_em": 0.555,
+            "bounds": [
+              50.0,
+              -13.0,
+              506.0,
+              746.0
+            ],
+            "height": 759.0,
+            "height_em": 0.759
+          },
+          "g": {
+            "character": "g",
+            "glyph_name": "g",
+            "advance": 564.0,
+            "advance_em": 0.564,
+            "bounds": [
+              51.0,
+              -250.0,
+              550.0,
+              557.0
+            ],
+            "height": 807.0,
+            "height_em": 0.807
+          },
+          "\u6c34": {
+            "character": "\u6c34",
+            "glyph_name": "uni2F54",
+            "advance": 1000.0,
+            "advance_em": 1.0,
+            "bounds": [
+              39.0,
+              -81.0,
+              975.0,
+              838.0
+            ],
+            "height": 919.0,
+            "height_em": 0.919
+          }
+        },
+        "cjk_face": {
+          "source": "BASE.icfb_icft",
+          "bottom": -67.0,
+          "top": 827.0,
+          "height": 894.0,
+          "height_em": 0.894,
+          "center": 380.0,
+          "center_em": 0.38
+        },
+        "normalized": {
+          "cjk_face_height": 0.894,
+          "cjk_advance": 1.0,
+          "cap_height": 0.733,
+          "x_height": 0.543,
+          "digit_advance": 0.555,
+          "descender": 0.25
+        },
+        "vertical": {
+          "source": "hhea",
+          "ascent": 1500.0,
+          "descent": 500.0,
+          "line_gap": 200.0,
+          "hhea": {
+            "ascent": 1500,
+            "descent": -500,
+            "line_gap": 200
+          },
+          "win_clipping": {
+            "ascent": 1160,
+            "descent": 288
+          },
+          "typo": {
+            "ascent": 880,
+            "descent": -120,
+            "line_gap": 0
+          }
+        }
+      }
+    },
+    {
+      "path": "mods/fonts/vertical-probe/typo-flag.ttf",
+      "variant": "typo-flag",
+      "height": 57.0,
+      "baseline": 40.0,
+      "metrics": {
+        "file": "typo-flag.ttf",
+        "sha256": "abeb31c441ab8c96d83903f51177feb8542519c15478d010f0179a4dee0e40ff",
+        "units_per_em": 1000.0,
+        "base_horizontal": {
+          "icfb": -67.0,
+          "icft": 827.0,
+          "ideo": -120.0,
+          "romn": 0.0
+        },
+        "standard_characters": {
+          "H": {
+            "character": "H",
+            "glyph_name": "H",
+            "advance": 728.0,
+            "advance_em": 0.728,
+            "bounds": [
+              101.0,
+              0.0,
+              628.0,
+              733.0
+            ],
+            "height": 733.0,
+            "height_em": 0.733
+          },
+          "x": {
+            "character": "x",
+            "glyph_name": "x",
+            "advance": 498.0,
+            "advance_em": 0.498,
+            "bounds": [
+              15.0,
+              0.0,
+              483.0,
+              543.0
+            ],
+            "height": 543.0,
+            "height_em": 0.543
+          },
+          "0": {
+            "character": "0",
+            "glyph_name": "zero",
+            "advance": 555.0,
+            "advance_em": 0.555,
+            "bounds": [
+              50.0,
+              -13.0,
+              506.0,
+              746.0
+            ],
+            "height": 759.0,
+            "height_em": 0.759
+          },
+          "g": {
+            "character": "g",
+            "glyph_name": "g",
+            "advance": 564.0,
+            "advance_em": 0.564,
+            "bounds": [
+              51.0,
+              -250.0,
+              550.0,
+              557.0
+            ],
+            "height": 807.0,
+            "height_em": 0.807
+          },
+          "\u6c34": {
+            "character": "\u6c34",
+            "glyph_name": "uni2F54",
+            "advance": 1000.0,
+            "advance_em": 1.0,
+            "bounds": [
+              39.0,
+              -81.0,
+              975.0,
+              838.0
+            ],
+            "height": 919.0,
+            "height_em": 0.919
+          }
+        },
+        "cjk_face": {
+          "source": "BASE.icfb_icft",
+          "bottom": -67.0,
+          "top": 827.0,
+          "height": 894.0,
+          "height_em": 0.894,
+          "center": 380.0,
+          "center_em": 0.38
+        },
+        "normalized": {
+          "cjk_face_height": 0.894,
+          "cjk_advance": 1.0,
+          "cap_height": 0.733,
+          "x_height": 0.543,
+          "digit_advance": 0.555,
+          "descender": 0.25
+        },
+        "vertical": {
+          "source": "OS/2.sTypo (USE_TYPO_METRICS)",
+          "ascent": 900.0,
+          "descent": 300.0,
+          "line_gap": 100.0,
+          "hhea": {
+            "ascent": 1160,
+            "descent": -288,
+            "line_gap": 0
+          },
+          "win_clipping": {
+            "ascent": 1160,
+            "descent": 288
+          },
+          "typo": {
+            "ascent": 900,
+            "descent": -300,
+            "line_gap": 100
+          }
+        }
+      }
+    }
+  ],
+  "_source": {
+    "path": "research/evidence/font-baseline-metrics-2026-12-04.json",
+    "scope": "Extracted numeric regression inputs; full observations remain in the source evidence.",
+    "git_blob_sha256": "5a025e60c97d38dd0d0136e4d4872c69b2ebdac9683bcbd625c3af15d29ad7fb"
+  }
+}

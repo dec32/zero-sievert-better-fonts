@@ -1,8 +1,8 @@
 # Read-only original/patched sampling audit. Requires PowerShell 7 and GMLoader libraries.
 # Example (from the repository root):
 # pwsh -NoProfile -File research/tools/inspect_text_sampling.ps1 `
-#   -OriginalData "$env:ZS_GAME_DIR/backup.win" `
-#   -LibraryDirectory "$env:ZS_GAME_DIR/mods/lib" `
+#   -OriginalData "$env:GAME_DIR/backup.win" `
+#   -LibraryDirectory "$env:GAME_DIR/mods/lib" `
 #   -OutputFile '.cache/text-sampling.json'
 # No runner, loader, data write, installation or player-file access.
 [CmdletBinding(DefaultParameterSetName='Original')]

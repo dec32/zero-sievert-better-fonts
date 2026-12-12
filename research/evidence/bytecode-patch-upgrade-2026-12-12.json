@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-12",
+  "game": "ZERO Sievert",
+  "steam_build": "27326069",
+  "purpose": "Replace broad decompile/recompile call rewriting after two VM save/HUD failures; offline acceptance only.",
+  "cause": "Original struct room writes use Self (-1). Broad recompilation changed them to Builtin (-6), modifying the engine room or leaving the intended cache field absent. The earlier HUD-only instruction repair did not cover quest HUD.",
+  "implementation": {
+    "structural_roots": 11,
+    "ordinary_calls": "Replace only named direct Call.ValueFunction targets; retain opcode, type, argument count, instruction order, branches and variable binding.",
+    "guards": [
+      "Require Int32 direct-call form and helper argument-count agreement.",
+      "Compare untouched root instructions and CODE metadata.",
+      "Preserve every original function argument count, constructor flag and parent scope.",
+      "Retain variable-access counts within each structural function/closure."
+    ]
+  },
+  "toolchain": {
+    "loader_sha256": "2d8d72c0c12c03cbe1d37492ddbdf5015c66455243bb776d0b85b3be6b8aefee",
+    "entry_sha256": "8f6fe17f7fa6d541d0d43dd410451842ea806df0c1dd4b30460926ac22118973",
+    "dependencies": "UMT 0.9.2.0 and its paired Underanalyzer release; Magick.NET 14.16.0",
+    "node": {
+      "version": "22.16.0",
+      "sha256": "c5ff4c736112dd483c750fd4149d30c8a116db1a49b8b3ec88be4b65e6c86c19",
+      "location": ".venv/node/node.exe",
+      "checksum_source": "Official Node.js v22.16.0 SHASUMS256.txt"
+    }
+  },
+  "regression": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+    "tests": 116,
+    "skipped": 0,
+    "passed": true,
+    "audit_negative_fixtures": [
+      "Struct-field owner changed to Builtin.",
+      "Call argument count changed.",
+      "Original function argument flags changed.",
+      "Function-pointer replacement treated as a direct call.",
+      "Unmodified input incorrectly treated as a font patch."
+    ]
+  },
+  "isolated_integration": [
+    {
+      "game_version": "1.5.0 VM",
+      "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "game_launched": false,
+      "passed": true,
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "4d486c063371d557fa03f41f0ea81f81cff9feffea3c37a7e77c3727d06c7556",
+          "serialized_output_verified": true,
+          "room_field_roots": [
+            "gml_GlobalScript_ux_hud",
+            "gml_GlobalScript_ux_quest_hud"
+          ],
+          "preserved_roots": 3611,
+          "preserved_function_metadata": 17141,
+          "preserved_calling_conventions": 17214,
+          "structural_roots_checked": 11,
+          "missing_structural_bindings": 0,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 116,
+            "gml_Script_bf_string_height_ext": 19,
+            "gml_Script_bf_draw_text_ext": 27,
+            "gml_Script_bf_string_width": 239,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 47,
+            "gml_Script_bf_draw_text_transformed_color": 32,
+            "gml_Script_bf_draw_set_font": 49,
+            "gml_Script_bf_draw_text_transformed": 18,
+            "gml_Script_bf_draw_text_ext_transformed": 2,
+            "gml_Script_bf_draw_text_ext_transformed_color": 1
+          },
+          "failures": []
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "611f30d585507b1cb4b86492ef3406b68a88be00c933e505be7f113cec50747d",
+          "serialized_output_verified": true,
+          "room_field_roots": [
+            "gml_GlobalScript_ux_hud",
+            "gml_GlobalScript_ux_quest_hud"
+          ],
+          "preserved_roots": 3611,
+          "preserved_function_metadata": 17141,
+          "preserved_calling_conventions": 17214,
+          "structural_roots_checked": 11,
+          "missing_structural_bindings": 0,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 116,
+            "gml_Script_bf_string_height_ext": 19,
+            "gml_Script_bf_draw_text_ext": 27,
+            "gml_Script_bf_string_width": 239,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 47,
+            "gml_Script_bf_draw_text_transformed_color": 32,
+            "gml_Script_bf_draw_set_font": 49,
+            "gml_Script_bf_draw_text_transformed": 18,
+            "gml_Script_bf_draw_text_ext_transformed": 2,
+            "gml_Script_bf_draw_text_ext_transformed_color": 1
+          },
+          "failures": []
+        }
+      ]
+    },
+    {
+      "game_version": "1.4.13",
+      "original_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+      "game_launched": false,
+      "passed": true,
+      "cases": [
+        {
+          "name": "standard",
+          "output_sha256": "c5464f2b38d97ecce0f63f9fd76ceba4669c8b4e4a83c80d52c19240c4597de1",
+          "serialized_output_verified": true,
+          "room_field_roots": [],
+          "preserved_roots": 3273,
+          "preserved_function_metadata": 9374,
+          "preserved_calling_conventions": 9441,
+          "structural_roots_checked": 11,
+          "missing_structural_bindings": 0,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 105,
+            "gml_Script_bf_string_height_ext": 10,
+            "gml_Script_bf_draw_text_ext": 25,
+            "gml_Script_bf_string_width": 44,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 20,
+            "gml_Script_bf_draw_text_transformed_color": 22,
+            "gml_Script_bf_draw_text_color": 8,
+            "gml_Script_bf_draw_set_font": 6,
+            "gml_Script_bf_draw_text_transformed": 13,
+            "gml_Script_bf_draw_text_ext_transformed": 1
+          },
+          "failures": []
+        },
+        {
+          "name": "color-alias",
+          "output_sha256": "95a9a79d6146cbfdeeb314af678ae6e96127f9d7416987272fe1805ddf4b2011",
+          "serialized_output_verified": true,
+          "room_field_roots": [],
+          "preserved_roots": 3273,
+          "preserved_function_metadata": 9374,
+          "preserved_calling_conventions": 9441,
+          "structural_roots_checked": 11,
+          "missing_structural_bindings": 0,
+          "redirected_calls": {
+            "gml_Script_bf_draw_text": 105,
+            "gml_Script_bf_string_height_ext": 10,
+            "gml_Script_bf_draw_text_ext": 25,
+            "gml_Script_bf_string_width": 44,
+            "gml_Script_bf_string_width_ext": 6,
+            "gml_Script_bf_string_height": 20,
+            "gml_Script_bf_draw_text_transformed_color": 22,
+            "gml_Script_bf_draw_text_color": 8,
+            "gml_Script_bf_draw_set_font": 6,
+            "gml_Script_bf_draw_text_transformed": 13,
+            "gml_Script_bf_draw_text_ext_transformed": 1
+          },
+          "failures": []
+        }
+      ]
+    }
+  ],
+  "failing_output_control": {
+    "sha256": "447652388ffaf9b279826c28c4a0134c52904623b8911675cea19e02abd93f44",
+    "audit_passed": false,
+    "failure_count": 2524,
+    "selected_failures": [
+      "Non-font instructions changed: gml_GlobalScript_ux_hud",
+      "Non-font instructions changed: gml_GlobalScript_ux_quest_hud",
+      "Untouched function metadata changed: gml_GlobalScript_ux_hud",
+      "Untouched function metadata changed: gml_GlobalScript_ux_quest_hud"
+    ]
+  },
+  "quest_room_binding": {
+    "original": {
+      "sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "root": "gml_GlobalScript_ux_quest_hud",
+      "struct_field_writes": 1,
+      "engine_room_writes": 0,
+      "engine_room_reads": 2
+    },
+    "broken": {
+      "sha256": "447652388ffaf9b279826c28c4a0134c52904623b8911675cea19e02abd93f44",
+      "root": "gml_GlobalScript_ux_quest_hud",
+      "struct_field_writes": 0,
+      "engine_room_writes": 1,
+      "engine_room_reads": 2
+    },
+    "new": {
+      "sha256": "4d486c063371d557fa03f41f0ea81f81cff9feffea3c37a7e77c3727d06c7556",
+      "root": "gml_GlobalScript_ux_quest_hud",
+      "struct_field_writes": 1,
+      "engine_room_writes": 0,
+      "engine_room_reads": 2
+    }
+  },
+  "acceptance_fixture": {
+    "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-font-acceptance-zv734kcu",
+    "profile_prefix": "bf_font_accept_747b48c7/",
+    "compile_exit_code": 0,
+    "game_launched": false,
+    "game_executable_present": false,
+    "player_files_accessed": false,
+    "cloud_achievement_stat_writes_suppressed": true,
+    "runtime_validated": false,
+    "next_steps": [
+      "Wait for explicit permission to run a game.",
+      "Copy runtime assets and a closed-game profile into the isolated profile prefix.",
+      "Guard and restore player-root logs/settings; verify original save hashes before restoration.",
+      "Capture font-acceptance.json and screenshot; never deploy instrumentation to the real game."
+    ]
+  },
+  "live_installation": {
+    "game_launched_by_this_phase": false,
+    "game_files_written_by_this_phase": false,
+    "player_files_accessed_by_this_phase": false
+  },
+  "limits": [
+    "No runtime acceptance of this candidate: save loading, quest refresh, room transitions, language switching and final pixels remain pending.",
+    "Structural-root binding retention is not a complete proof of behavioral equivalence.",
+    "Native/AOT font injection is outside this VM repair.",
+    "Historical runtime evidence belongs to its recorded package, not this candidate."
+  ],
+  "source_sha256": {
+    "src/better_fonts.csx": "8f6fe17f7fa6d541d0d43dd410451842ea806df0c1dd4b30460926ac22118973",
+    "research/tools/audit_patch_semantics.py": "650479ffbae5bc19d6c0baf47b784944f1dedeac5c3f44b2a4ce3545fc49b1a2",
+    "research/tools/font_acceptance_probe.csx": "9c767d5a303cd593e1768bf766dd99aa436917237311c5ac37603b44ee9bfd7f",
+    "research/tools/font_acceptance_probe.gml": "f8db7b0d6111441e51f181185759e26d5a9055c0d12e096f41a7c4c4454efe10",
+    "research/tools/prepare_vm_font_acceptance.py": "ac120a5540bd1af01a91d48e1ba5cfeafaa1b8db11e3c306676f57924f966fd9"
+  }
+}

@@ -42,7 +42,7 @@ Coming soon.
 
 ### GitHub 
 
-[![Download on GitHub](asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/download/nightly/better-fonts.zip)
+[![Download on GitHub](asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip)
 
 1. Close ZERO Sievert and extract `better-fonts.zip`.
 2. Open the game installation folder. In Steam, use **Manage → Browse local files**.

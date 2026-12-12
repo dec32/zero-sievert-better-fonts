@@ -20,7 +20,7 @@ from tools.json_format import format_json
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game-dir", default=os.environ.get("ZS_GAME_DIR"),
+    parser.add_argument("--game-dir", default=os.environ.get("GAME_DIR"),
                         help="ZERO Sievert directory containing ZS_vanilla")
     parser.add_argument("--font", type=Path, help="local candidate; otherwise build the TOML recipe")
     parser.add_argument("--recipe", type=Path, help="alternative TOML recipe")

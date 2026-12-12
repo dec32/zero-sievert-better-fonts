@@ -1,0 +1,501 @@
+{
+  "input": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ZERO Sievert\\VM\\data.win",
+  "input_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+  "input_bytes": 254909530,
+  "method": "Read-only independent FORM/CODE/reference-chain reader and instruction disassembly; no loader, deserialization library, game launch or GPU observation.",
+  "reader_sha256": "2025d7dec6f0921385719ae89d18f66dd60e798009923f65acd72c1811c054cf",
+  "baseline": "research\\evidence\\text-language-and-rendering.txt",
+  "baseline_sha256": "6a083c5195c97cbdfabf17f285ca6cd9a2dbc48aac85f519a08b30fd70e81de0",
+  "baseline_input_sha256": "169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
+  "functions": [
+    {
+      "name": "gml_GlobalScript___settings_init",
+      "whole_root": true,
+      "instruction_count": 2270,
+      "normalized_sha256": "55b012f2a03ccf5d33ca15349af90e69a047650aa716ea450b0d59e9d2b5c2a7",
+      "relevant_call_sites": {
+        "display_get_frequency": 2,
+        "display_reset": 1,
+        "display_set_timing_method": 1
+      }
+    },
+    {
+      "name": "gml_Script___settings_define_toggle",
+      "whole_root": false,
+      "instruction_count": 54,
+      "normalized_sha256": "0608f0f8ed6ea60da706cf3b0ec975aa46af01b9a33682a7631d6f6c869144d6",
+      "relevant_call_sites": {}
+    },
+    {
+      "name": "gml_Script___uiSurfaceCreate",
+      "whole_root": false,
+      "instruction_count": 38,
+      "normalized_sha256": "bf973348bb474b5453c53c9d07266c3eea65dcfe1680ab12224a0fac1925a854",
+      "relevant_call_sites": {
+        "surface_create": 1
+      }
+    },
+    {
+      "name": "gml_Script_class_ui_text_action",
+      "whole_root": false,
+      "instruction_count": 534,
+      "normalized_sha256": "f64d28fe42f939fd786b3962dea5a5703c9bf44b537093654b244a2dc430460c",
+      "relevant_call_sites": {
+        "draw_text": 6,
+        "draw_text_ext": 6,
+        "font_get_name": 1
+      }
+    },
+    {
+      "name": "gml_Script_class_ui_text",
+      "whole_root": false,
+      "instruction_count": 436,
+      "normalized_sha256": "d1bb3fadcba41c219a4612523db335bb64ba2f3e142b980a80b718aae75820fe",
+      "relevant_call_sites": {
+        "draw_text_ext": 6,
+        "font_get_name": 1
+      }
+    },
+    {
+      "name": "gml_Script___coop_hud_text",
+      "whole_root": false,
+      "instruction_count": 72,
+      "normalized_sha256": "0c2ce2f059dae291bf6b76a0562ade0a6a33b7312bc32ffd673b40a69c53c7b0",
+      "relevant_call_sites": {
+        "draw_text_transformed": 2
+      }
+    },
+    {
+      "name": "gml_Script_draw_text_outlined_with_control",
+      "whole_root": false,
+      "instruction_count": 40,
+      "normalized_sha256": "f50376008f29beb1eb20d3f4a7d368c7ce85fd886e678e3f54954a7ba2613b2d",
+      "baseline_instruction_count": 184,
+      "baseline_normalized_sha256": "680bad094262ad0492e81bf5dd861313e1dbe5ed19467787ad4e1d0acaf61d4a",
+      "identical_decoded_instructions": false,
+      "relevant_call_sites": {}
+    },
+    {
+      "name": "gml_Script_gamedata_build_languages",
+      "whole_root": false,
+      "instruction_count": 168,
+      "normalized_sha256": "cd87a7e143167d3e23b0e342f975604b490eeead3acebac36d7a88a6d09d179e",
+      "baseline_instruction_count": 168,
+      "baseline_normalized_sha256": "cd87a7e143167d3e23b0e342f975604b490eeead3acebac36d7a88a6d09d179e",
+      "identical_decoded_instructions": true,
+      "relevant_call_sites": {
+        "font_add": 1,
+        "font_add_enable_aa": 1,
+        "font_delete": 1,
+        "font_exists": 1
+      }
+    },
+    {
+      "name": "gml_GlobalScript_gui_sharp",
+      "whole_root": true,
+      "instruction_count": 845,
+      "normalized_sha256": "792ca3cac377a654bfc317de336470029cf85e606e6d2f8e111ff070f0f2e194",
+      "relevant_call_sites": {
+        "display_get_gui_height": 2,
+        "display_get_gui_width": 2,
+        "display_set_gui_size": 3,
+        "draw_surface_stretched_ext": 1,
+        "gml_Script___gui_sharp_factor": 1,
+        "gml_Script___gui_sharp_project": 2,
+        "gml_Script___gui_sharp_unwind": 2,
+        "gml_Script_gui_sharp_enabled": 2,
+        "gml_Script_gui_sharp_state": 5,
+        "gpu_get_blendmode_ext_sepalpha": 2,
+        "gpu_pop_state": 1,
+        "gpu_push_state": 1,
+        "gpu_set_blendmode_ext": 1,
+        "gpu_set_blendmode_ext_sepalpha": 2,
+        "gpu_set_tex_filter": 1,
+        "shader_current": 1,
+        "shader_reset": 1,
+        "shader_set": 1,
+        "surface_create": 1,
+        "surface_exists": 7,
+        "surface_free": 2,
+        "surface_get_height": 2,
+        "surface_get_target": 2,
+        "surface_get_width": 2,
+        "surface_reset_target": 2,
+        "surface_set_target": 2
+      }
+    },
+    {
+      "name": "gml_Script_gui_sharp_enabled",
+      "whole_root": false,
+      "instruction_count": 18,
+      "normalized_sha256": "5ea46fed4fc2420763167f3f20aa9e74abbf4e2dd1a77c4dc372bf06168c0db0",
+      "relevant_call_sites": {
+        "gml_Script_gui_sharp_state": 1
+      }
+    },
+    {
+      "name": "gml_Script_gui_set_size",
+      "whole_root": false,
+      "instruction_count": 52,
+      "normalized_sha256": "d6b3b6de907f0fb28b7c498df63a7d58f0c152c2bf2061204a9f80b0a293d5e3",
+      "relevant_call_sites": {
+        "display_set_gui_size": 2,
+        "gml_Script___gui_sharp_project": 1,
+        "gml_Script_gui_sharp_state": 1,
+        "surface_exists": 1,
+        "surface_get_target": 1,
+        "surface_reset_target": 1,
+        "surface_set_target": 1
+      }
+    },
+    {
+      "name": "gml_Script___gui_sharp_factor",
+      "whole_root": false,
+      "instruction_count": 77,
+      "normalized_sha256": "1f9308f9e0a44b4ce72686715b7d0c3403b3231f543c7e845e2e102b565e8999",
+      "relevant_call_sites": {
+        "gml_Script_gui_sharp_enabled": 1
+      }
+    },
+    {
+      "name": "gml_Script_gui_sharp_begin",
+      "whole_root": false,
+      "instruction_count": 154,
+      "normalized_sha256": "f9944ae7abd28c36a286b68944956283009ec34fe5a54e2bb5059b5e4acafe31",
+      "relevant_call_sites": {
+        "display_get_gui_height": 1,
+        "display_get_gui_width": 1,
+        "gml_Script___gui_sharp_factor": 1,
+        "gml_Script___gui_sharp_project": 1,
+        "gml_Script___gui_sharp_unwind": 1,
+        "gml_Script_gui_sharp_state": 1,
+        "gpu_get_blendmode_ext_sepalpha": 1,
+        "gpu_set_blendmode_ext_sepalpha": 1,
+        "surface_create": 1,
+        "surface_exists": 4,
+        "surface_free": 2,
+        "surface_get_height": 1,
+        "surface_get_width": 1,
+        "surface_set_target": 1
+      }
+    },
+    {
+      "name": "gml_Script_gui_sharp_end",
+      "whole_root": false,
+      "instruction_count": 164,
+      "normalized_sha256": "9b64a6f227b1c645ef433ada14c9e04c99167960a5a855161feaf097575c9389",
+      "relevant_call_sites": {
+        "display_get_gui_height": 1,
+        "display_get_gui_width": 1,
+        "display_set_gui_size": 1,
+        "draw_surface_stretched_ext": 1,
+        "gml_Script___gui_sharp_unwind": 1,
+        "gml_Script_gui_sharp_state": 1,
+        "gpu_get_blendmode_ext_sepalpha": 1,
+        "gpu_pop_state": 1,
+        "gpu_push_state": 1,
+        "gpu_set_blendmode_ext": 1,
+        "gpu_set_blendmode_ext_sepalpha": 1,
+        "gpu_set_tex_filter": 1,
+        "shader_current": 1,
+        "shader_reset": 1,
+        "shader_set": 1
+      }
+    },
+    {
+      "name": "gml_GlobalScript_menu_settings",
+      "whole_root": true,
+      "instruction_count": 8710,
+      "normalized_sha256": "09a947771ff7894f4baf3761882d584a26b087905a5153023d3587d5b1292bb0",
+      "relevant_call_sites": {
+        "display_get_height": 1,
+        "display_get_width": 1,
+        "draw_text_ext": 1
+      }
+    },
+    {
+      "name": "gml_Script_scr_draw_text_outlined_ext",
+      "whole_root": false,
+      "instruction_count": 175,
+      "normalized_sha256": "f948410263b5a92c8de6f55aa19d27bbfb25035d9147dc4ac07eb2836d638eb7",
+      "baseline_instruction_count": 175,
+      "baseline_normalized_sha256": "f948410263b5a92c8de6f55aa19d27bbfb25035d9147dc4ac07eb2836d638eb7",
+      "identical_decoded_instructions": true,
+      "relevant_call_sites": {
+        "draw_text_transformed_color": 9
+      }
+    },
+    {
+      "name": "gml_Script_scr_draw_text_outlined",
+      "whole_root": false,
+      "instruction_count": 182,
+      "normalized_sha256": "427f1fcc7eb05085cc2ed1fa590d24db27140c821a9478a98595dbb48af50f22",
+      "baseline_instruction_count": 182,
+      "baseline_normalized_sha256": "427f1fcc7eb05085cc2ed1fa590d24db27140c821a9478a98595dbb48af50f22",
+      "identical_decoded_instructions": true,
+      "relevant_call_sites": {
+        "draw_text_transformed_color": 9
+      }
+    },
+    {
+      "name": "gml_Script_scr_draw_text_sopra_character",
+      "whole_root": false,
+      "instruction_count": 46,
+      "normalized_sha256": "c62939d4d15393e8c5ffffee5f6e37dfe77e4f65681ec05426c5fb00594aadc9",
+      "baseline_instruction_count": 71,
+      "baseline_normalized_sha256": "173a81eb69f8f676f94fb2a74fd33775f60524f190099fe95e3893428e73ace0",
+      "identical_decoded_instructions": false,
+      "relevant_call_sites": {
+        "gml_Script_scr_draw_text_outlined": 1
+      }
+    },
+    {
+      "name": "gml_GlobalScript_scr_languages",
+      "whole_root": true,
+      "instruction_count": 2034,
+      "normalized_sha256": "5bd454ac3f263b80c9707c36159c394a57e238bea7c27de111f85a243c28a190",
+      "relevant_call_sites": {
+        "font_add": 3,
+        "font_add_enable_aa": 2,
+        "font_delete": 2,
+        "font_exists": 2
+      }
+    },
+    {
+      "name": "gml_Script_language_set_new_language",
+      "whole_root": false,
+      "instruction_count": 162,
+      "normalized_sha256": "4fa4021ce01d67b0d012041f2cb6708a32e3752aa08c8452987146dd66d4d272",
+      "baseline_instruction_count": 159,
+      "baseline_normalized_sha256": "04ae32d7ff6a16f1f7de6ea0e5ff5f52177f8935bcb65a86664f0ea95336aac2",
+      "identical_decoded_instructions": false,
+      "relevant_call_sites": {
+        "font_add": 1,
+        "font_add_enable_aa": 1,
+        "font_delete": 1,
+        "font_exists": 1
+      }
+    },
+    {
+      "name": "gml_Script_draw_set_font_language",
+      "whole_root": false,
+      "instruction_count": 58,
+      "normalized_sha256": "7fb2df6744f3c74d8bc4492eae23dbe94dea0473ac36403f5918f09b548533ef",
+      "baseline_instruction_count": 31,
+      "baseline_normalized_sha256": "5829ea2a70d52ce00694a6cab9d5dddf4177c772fd0151f1923cab87497e2d8d",
+      "identical_decoded_instructions": false,
+      "relevant_call_sites": {}
+    },
+    {
+      "name": "gml_Script_language_title_font",
+      "whole_root": false,
+      "instruction_count": 150,
+      "normalized_sha256": "a733e690e0b8256a7c97b42261cb0747e11ca8794d9855df53720aec40d9ba2a",
+      "relevant_call_sites": {
+        "font_add": 2,
+        "font_add_enable_aa": 1,
+        "font_delete": 1,
+        "font_exists": 1
+      }
+    },
+    {
+      "name": "gml_Script_ui_key_prompt_draw",
+      "whole_root": false,
+      "instruction_count": 183,
+      "normalized_sha256": "e3e0e971c50c451ed905d61f6fb8f554219d4658b03d3c3b63ed74c633b9a6fb",
+      "relevant_call_sites": {
+        "draw_text_transformed_colour": 1,
+        "gml_Script_scr_draw_text_outlined": 1
+      }
+    },
+    {
+      "name": "gml_Script_uiClassScrollBox",
+      "whole_root": false,
+      "instruction_count": 1004,
+      "normalized_sha256": "bac877583d3a1bc829f650a5e4d64edd0b3bf1a58f1376eaed5f9765f53b320c",
+      "relevant_call_sites": {
+        "draw_surface": 1,
+        "gml_Script___uiSurfaceCreate": 1,
+        "surface_exists": 2,
+        "surface_free": 2,
+        "surface_get_height": 1,
+        "surface_get_width": 1,
+        "surface_reset_target": 1,
+        "surface_set_target": 1
+      }
+    },
+    {
+      "name": "gml_Script_uiClassScrollBoxCredits",
+      "whole_root": false,
+      "instruction_count": 957,
+      "normalized_sha256": "6301755e2ca79d55888335d92f9bcf9a0c8a752326785917f7f061ba69ead654",
+      "relevant_call_sites": {
+        "draw_surface": 1,
+        "gml_Script___uiSurfaceCreate": 1,
+        "surface_exists": 2,
+        "surface_free": 2,
+        "surface_get_height": 1,
+        "surface_get_width": 1,
+        "surface_reset_target": 1,
+        "surface_set_target": 1
+      }
+    },
+    {
+      "name": "gml_Script_uiClassScrollBoxMap",
+      "whole_root": false,
+      "instruction_count": 977,
+      "normalized_sha256": "632648d001fa2ca740567eda71c21866a1a678a52f36bcbc65edb64c3339f186",
+      "relevant_call_sites": {
+        "draw_surface": 1,
+        "gml_Script___uiSurfaceCreate": 1,
+        "surface_exists": 2,
+        "surface_free": 2,
+        "surface_get_height": 1,
+        "surface_get_width": 1,
+        "surface_reset_target": 1,
+        "surface_set_target": 1
+      }
+    },
+    {
+      "name": "gml_Script_uiClassText",
+      "whole_root": false,
+      "instruction_count": 481,
+      "normalized_sha256": "0746e1d6f6217d142f44be7734c710a43d7cb18e6e55835a8cd4f5783e582fd2",
+      "baseline_instruction_count": 481,
+      "baseline_normalized_sha256": "0746e1d6f6217d142f44be7734c710a43d7cb18e6e55835a8cd4f5783e582fd2",
+      "identical_decoded_instructions": true,
+      "relevant_call_sites": {
+        "draw_text_ext": 2
+      }
+    },
+    {
+      "name": "gml_Script_uiClassTextBoxed",
+      "whole_root": false,
+      "instruction_count": 555,
+      "normalized_sha256": "2c9f1ad23dbfb0eec35b73e6f38082c98042e91d0c25efcb0e08aecd2f26571f",
+      "baseline_instruction_count": 555,
+      "baseline_normalized_sha256": "686c4afbe5d72218869ed1190f6b88013bdc2ae14e2fda388911ec993be5398d",
+      "identical_decoded_instructions": false,
+      "relevant_call_sites": {
+        "draw_text_ext": 1
+      }
+    },
+    {
+      "name": "gml_Script_uiClassTextButton",
+      "whole_root": false,
+      "instruction_count": 232,
+      "normalized_sha256": "6fccc52c6a3a8103006130194b91b70dba958709290ae140a6c7cef28aac8e50",
+      "baseline_instruction_count": 232,
+      "baseline_normalized_sha256": "0cd3dbe3e0c7758b3b5835e69f49e73ea531d5a69a6b72b6ea4eaeb3c55a07dc",
+      "identical_decoded_instructions": false,
+      "relevant_call_sites": {
+        "draw_text": 1
+      }
+    }
+  ],
+  "failures": [],
+  "limits": [
+    "New input is VM data only; native executable instructions were not disassembled.",
+    "Old comparison excludes FUNCTION header addresses and whitespace only; unchanged decoded instructions are not a claim that every referenced resource or callee is unchanged.",
+    "No visual, timing, active-player-setting or runtime GPU-state check."
+  ],
+  "date": "2026-12-12",
+  "steam_build_id": "27326069",
+  "game_version_basis": "Bundled documentation: 1.5.0 / API 5; analyzed file is the matching supplied VM distribution.",
+  "observations": [
+    {
+      "topic": "main language font build",
+      "finding": "Decoded instructions of gamedata_build_languages exactly match retained old disassembly, excluding the FUNCTION header and whitespace. font_add_enable_aa(false) at 0x170..0x178; configured-size font_add at 0x2f0..0x368.",
+      "functions": [
+        "gml_Script_gamedata_build_languages"
+      ]
+    },
+    {
+      "topic": "language switch",
+      "finding": "Font creation path remains unchanged. The difference in this function is the appended mods_api5_ui_language_loaded callback before exit.",
+      "functions": [
+        "gml_Script_language_set_new_language"
+      ]
+    },
+    {
+      "topic": "eight-neighbour outline",
+      "finding": "Both standard outline helper decoded instruction sequences exactly match retained old disassembly. Each contains nine draw_text_transformed_color calls: eight shifted outline copies and one body copy.",
+      "functions": [
+        "gml_Script_scr_draw_text_outlined",
+        "gml_Script_scr_draw_text_outlined_ext"
+      ]
+    },
+    {
+      "topic": "basic UI",
+      "finding": "uiClassText decoded instructions exactly match old evidence. Font selection, fixed language offsets/line heights and direct draw_text_ext remain. Center coordinates at 0x974..0x9ec are not rounded to a target pixel grid.",
+      "functions": [
+        "gml_Script_uiClassText"
+      ]
+    },
+    {
+      "topic": "class_ui_text outline",
+      "finding": "Still computes _d=4*outlineThickness at 0x514..0x524 and draws four directional outline copies with draw_text_ext; plain-body path still calls draw_text_ext. Also has keyed-label and ellipsis dispatch paths not present in every historical excerpt.",
+      "functions": [
+        "gml_Script_class_ui_text"
+      ]
+    },
+    {
+      "topic": "scroll targets",
+      "finding": "All three inspected scroll classes set a local surface target, clear alpha, draw content, reset the target and draw_surface. Their decoded bodies have no direct gpu_* or shader_* calls. This does not establish inherited GPU state or final pixel equivalence.",
+      "functions": [
+        "gml_Script_uiClassScrollBox",
+        "gml_Script_uiClassScrollBoxCredits",
+        "gml_Script_uiClassScrollBoxMap"
+      ]
+    },
+    {
+      "topic": "new sharp GUI scaling",
+      "finding": "gui_sharp_enabled reads sharp_scaling unless a developer override is set. The setting is defined with default false at __settings_init 0x968..0x994; __settings_define_toggle stores argument3 as __default.",
+      "functions": [
+        "gml_GlobalScript___settings_init",
+        "gml_Script___settings_define_toggle",
+        "gml_Script_gui_sharp_enabled"
+      ]
+    },
+    {
+      "topic": "sharp GUI activation",
+      "finding": "__gui_sharp_factor rejects nonpositive or non-16:9 logical GUI dimensions and invalid window dimensions. scale=min(windowWidth/1920,windowHeight/1080); near-integer scale (tolerance .001) returns 0; disabled setting returns 0; otherwise factor=max(1,ceil(scale)).",
+      "functions": [
+        "gml_Script___gui_sharp_factor"
+      ]
+    },
+    {
+      "topic": "sharp GUI composition",
+      "finding": "Creates 1920*factor by 1080*factor surface, captures GUI with separate RGB/alpha blending, then enables gpu_set_tex_filter(true) and draws the surface once through draw_surface_stretched_ext. Pushes/restores GPU state and resets/restores active shader. Does not recreate language fonts at new density.",
+      "functions": [
+        "gml_Script_gui_sharp_begin",
+        "gml_Script_gui_sharp_end",
+        "gml_Script_gui_set_size"
+      ]
+    },
+    {
+      "topic": "new paths retain bitmap text",
+      "finding": "Title helper creates 48/36-size fonts with AA disabled. Co-op HUD helper loops dx,dy from -1 to 1 except origin for outline, then draws the body. Input-prompt outline dispatches to existing scr_draw_text_outlined.",
+      "functions": [
+        "gml_Script_language_title_font",
+        "gml_Script___coop_hud_text",
+        "gml_Script_ui_key_prompt_draw"
+      ]
+    }
+  ],
+  "external_files": [
+    {
+      "path": "ZS_vanilla/gamedata/languages.json",
+      "sha256": "c26e6b6ddcafac6c9c8ea637fe50ac131f14a399a5630d09459232d8f6493658"
+    },
+    {
+      "path": "ZS_vanilla/languages/english/english.csv",
+      "sha256": "7ce211fda385f321098f95c209ec259cedad6c9513106ca194e34257beb006aa"
+    },
+    {
+      "path": "ZS_vanilla/languages/chinese_simplified/chinese_simplified.csv",
+      "sha256": "be0fd405e38e7939735e15c4fb4795885d777d91ecd29417ddd02bb28cf5d5e0"
+    }
+  ],
+  "reproduction": "research/.venv/Scripts/python.exe research/tools/audit_font_rendering_bytecode.py --game-dir 'C:/Program Files (x86)/Steam/steamapps/common/ZERO Sievert/VM' --output .cache/font-rendering-1.5.0"
+}

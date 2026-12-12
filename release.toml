@@ -1,0 +1,4 @@
+# Release identity. The date is generated at release time (local calendar).
+version = "1.0.0"
+# Intended compatibility target, checked against installed documentation when available.
+game_version = "1.5.0"

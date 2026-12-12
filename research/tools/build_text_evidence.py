@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate text and UI font evidence for the local ZERO Sievert input.
 
-The game files are read only through ZS_GAME_DIR. Generated reports are kept in
+The game files are read only through GAME_DIR. Generated reports are kept in
 research/evidence and contain function names, relative CODE offsets, and source
 file names. They do not copy data.win or font atlases into the repository.
 """
@@ -105,7 +105,7 @@ def text_report() -> str:
         "# Generated from local data.win",
         "# game_version=1.4.6 mod_api=3",
         "# data_win_sha256=169cdb80a94561b311a6a1e0e9b86f4fcd1235f332829a0693701ccb2e348092",
-        "# source=research/tools/disassemble.py, ZS_GAME_DIR",
+        "# source=research/tools/disassemble.py, GAME_DIR",
         "# Site columns: kind, root CODE, containing CODE entry, relative byte offset, called symbol, argc",
         "",
         "TOTAL CALLS",

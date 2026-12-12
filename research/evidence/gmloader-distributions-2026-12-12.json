@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-12T11:29:09.314870",
+  "loader_sha256": "6db155a813cf6a4ddaa3892f026027b43896336359fbb6c3d3bf0bc2d8d25c37",
+  "modlib_sha256": "67ccad756b071a6056e071975f6b886880509a9fb940ee0cd68b030c594666e7",
+  "package_entry_sha256": "19b1e391382e522732460e2904e8a00a56fbafdc0b02f2600feee6786db92882",
+  "originals": {
+    "native": {
+      "sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+      "xxhash64": "8261917225164384247"
+    },
+    "vm": {
+      "sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "xxhash64": "10221212490675569913"
+    }
+  },
+  "game_launched": false,
+  "live_inputs_unchanged": {
+    "native": true,
+    "vm": true
+  },
+  "method": "Four isolated GMLoader runs; original hash configuration versus explicitly measured matching hash diagnostics; CheckHash remains true throughout. Reuses tests/check_gmloader.py prepare; no game executable copied. No live installation writes.",
+  "reproduction": "research/.venv/Scripts/python.exe research/tools/probe_gmloader_distributions.py",
+  "upstream": {
+    "commit": "b1ec3471b7467852382694fbdaed32f1021286cc",
+    "program_url": "https://github.com/Senjay-id/GMLoader/blob/b1ec3471b7467852382694fbdaed32f1021286cc/GMLoader/Program.cs",
+    "downloaded_main_program_sha256": "72743099692c9c51bfed255800bdcaf91e502a5f5582031b12d90d24c7809ff1",
+    "observation": "Program.cs uses explicit GameData/BackupData/GameExecutable settings; no automatic VM/YYC fallback found in inspected main flow."
+  },
+  "cases": [
+    {
+      "name": "native-installed-hash",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-distribution-probe-1y1lxpmz",
+      "exit_code": 3762504530,
+      "input_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+      "output_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+      "root_untouched": null,
+      "backup_created": false,
+      "settings": {
+        "AutoGameStart": "false",
+        "AutoDeleteBackup": "false",
+        "CheckHash": "true",
+        "GameExecutable": "__game_launch_disabled__.exe",
+        "SupportedDataHash": "8496981219463214585",
+        "BackupData": "backup.win",
+        "GameData": "data.win"
+      },
+      "console": "\nError, game data hash mismatch. The modloader hash data are potentially outdated and you need to wait for the update.\n\nIf your using Mod Organizer 2, check the overwrite folder and delete data.win if it exists\n[11:29:11 ERR] An error occurred: Cannot read keys when either application does not have a console or when console input has been redirected. Try Console.Read.\nPress any key to close...\n\nUnhandled exception. System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected. Try Console.Read.\n   at System.ConsolePal.ReadKey(Boolean intercept)\n   at GMLoader.GMLoaderProgram.Main(String[] args)\n",
+      "stage": "hash_guard"
+    },
+    {
+      "name": "vm-installed-hash",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-distribution-probe-u47wjtme",
+      "exit_code": 3762504530,
+      "input_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "output_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "root_untouched": true,
+      "backup_created": false,
+      "settings": {
+        "AutoGameStart": "false",
+        "AutoDeleteBackup": "false",
+        "CheckHash": "true",
+        "GameExecutable": "__game_launch_disabled__.exe",
+        "SupportedDataHash": "8496981219463214585",
+        "BackupData": "VM/backup.win",
+        "GameData": "VM/data.win"
+      },
+      "console": "\nError, game data hash mismatch. The modloader hash data are potentially outdated and you need to wait for the update.\n\nIf your using Mod Organizer 2, check the overwrite folder and delete VM/data.win if it exists\n[11:29:14 ERR] An error occurred: Cannot read keys when either application does not have a console or when console input has been redirected. Try Console.Read.\nPress any key to close...\n\nUnhandled exception. System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected. Try Console.Read.\n   at System.ConsolePal.ReadKey(Boolean intercept)\n   at GMLoader.GMLoaderProgram.Main(String[] args)\n",
+      "stage": "hash_guard"
+    },
+    {
+      "name": "native-matched-hash-diagnostic",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-distribution-probe-2rvx_4z1",
+      "exit_code": 3762504530,
+      "input_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+      "output_sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+      "root_untouched": null,
+      "backup_created": true,
+      "settings": {
+        "AutoGameStart": "false",
+        "AutoDeleteBackup": "false",
+        "CheckHash": "true",
+        "GameExecutable": "__game_launch_disabled__.exe",
+        "SupportedDataHash": "8261917225164384247",
+        "BackupData": "backup.win",
+        "GameData": "data.win"
+      },
+      "console": "[11:29:17 INF] Backup of the data has been created at C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-distribution-probe-2rvx_4z1\\backup.win\n[11:29:17 INF] Reading game data from backup.win\n[11:29:17 ERR] An error occurred: Non-negative number required. (Parameter 'value')\nPress any key to close...\n\nUnhandled exception. System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected. Try Console.Read.\n   at System.ConsolePal.ReadKey(Boolean intercept)\n   at GMLoader.GMLoaderProgram.Main(String[] args)\n",
+      "stage": "UndertaleIO.Read before CSX"
+    },
+    {
+      "name": "vm-matched-hash-diagnostic",
+      "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-distribution-probe-z94k7tqx",
+      "exit_code": 3762504530,
+      "input_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "output_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "root_untouched": true,
+      "backup_created": true,
+      "settings": {
+        "AutoGameStart": "false",
+        "AutoDeleteBackup": "false",
+        "CheckHash": "true",
+        "GameExecutable": "__game_launch_disabled__.exe",
+        "SupportedDataHash": "10221212490675569913",
+        "BackupData": "VM/backup.win",
+        "GameData": "VM/data.win"
+      },
+      "console": "[11:29:21 INF] Backup of the data has been created at C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-distribution-probe-z94k7tqx\\VM\\backup.win\n[11:29:21 INF] Reading game data from backup.win\n[11:29:21 ERR] An error occurred: Non-negative number required. (Parameter 'value')\nPress any key to close...\n\nUnhandled exception. System.InvalidOperationException: Cannot read keys when either application does not have a console or when console input has been redirected. Try Console.Read.\n   at System.ConsolePal.ReadKey(Boolean intercept)\n   at GMLoader.GMLoaderProgram.Main(String[] args)\n",
+      "stage": "UndertaleIO.Read before CSX"
+    }
+  ],
+  "limits": [
+    "This is a failure-stage diagnostic, not a successful mod acceptance.",
+    "Matching a measured new hash is not validation of support; no hash guard was disabled.",
+    "No input was successfully deserialized, patched or written; Better Fonts hook compatibility remains unknown.",
+    "No native injection or official-API font mod was run.",
+    "The trailing Console.ReadKey exception is due to redirected input and is secondary to the preceding failure."
+  ],
+  "direct_reader_exception": "System.Management.Automation.MethodInvocationException: 调用“Read”并传入“1”个参数时发生异常：“Non-negative number required. (Parameter 'value')”\n ---> System.ArgumentOutOfRangeException: Non-negative number required. (Parameter 'value')\n   at System.IO.FileStream.set_Position(Int64 value)\n   at UndertaleModLib.Util.FileBinaryReader.set_Position(Int64 value) in C:\\Hub\\Modding\\Project\\UndertaleModTool\\UndertaleModLib\\Util\\FileBinaryReader.cs:line 26\n   at UndertaleModLib.Util.AdaptiveBinaryReader.SwitchReaderType(Boolean isBufferBinaryReader) in C:\\Hub\\Modding\\Project\\UndertaleModTool\\UndertaleModLib\\Util\\AdaptiveBinaryReader.cs:line 133\n   at UndertaleModLib.UndertaleReader.ReadUndertaleData() in C:\\Hub\\Modding\\Project\\UndertaleModTool\\UndertaleModLib\\UndertaleIO.cs:line 293\n   at CallSite.Target(Closure, CallSite, Type, Object)\n   --- End of inner exception stack trace ---\n   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\n   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\n",
+  "bundled_api_references": [
+    {
+      "path": "Functions/Languages/LanguageCreate.html",
+      "sha256": "3b1341111d8a705b600d44dee413763f1beb6cf445b22aa18877ee427e0caac5"
+    },
+    {
+      "path": "Functions/Languages/LanguageSetFontSizes.html",
+      "sha256": "a0715a91ecd4d3e58c9339e820f74b165a2b4fee23c6d09e7b30a8f6537d0869"
+    },
+    {
+      "path": "Functions/Languages/LanguageSetFontOffsets.html",
+      "sha256": "d79a264913689bb6adfc72de9ee12ddb4594e84e4d30981fef2602ca53842f06"
+    },
+    {
+      "path": "Functions/Drawing/DrawSetFont.html",
+      "sha256": "9ee9eefdfbc27670be506cc9d9cbcad449381757508b599ea42fe22f25e42bb2"
+    },
+    {
+      "path": "Example/Example 41 Language Pack.html",
+      "sha256": "b232c9ef5bb0cf13d5bc27bf99f52e3e7ada139c45f028deb07f194cb3c421db"
+    }
+  ],
+  "web_references": [
+    "https://github.com/AurieFramework/YYToolkit/wiki/Next:-Understanding-the-Aurie-ecosystem",
+    "https://github.com/AurieFramework/YYToolkit/wiki/Guide:-Hooking-game-functions"
+  ]
+}

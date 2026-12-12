@@ -14,7 +14,7 @@ class VerticalMetricsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.evidence = json.loads(
-            (ROOT / "research/evidence/font-baseline-metrics-2026-12-04.json").read_text(encoding="utf-8")
+            (ROOT / "tests/fixtures/font-baseline-metrics.json").read_text(encoding="utf-8")
         )
 
     def test_model_matches_twelve_actual_file_fonts(self):

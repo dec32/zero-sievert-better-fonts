@@ -25,6 +25,9 @@ class PackageTests(unittest.TestCase):
         loader = patch("tools.build.validate_windows_font")
         loader.start()
         self.addCleanup(loader.stop)
+        version = patch("tools.build.configured_version", return_value="1.0.0-dev.20261212+zs1.5.0")
+        version.start()
+        self.addCleanup(version.stop)
 
     def test_commands_import_from_outside_the_repository(self):
         environment = dict(os.environ)
@@ -55,7 +58,10 @@ class PackageTests(unittest.TestCase):
                  patch("tools.build.calculate_profile", side_effect=lambda _game, _reference, _font,
                        path, script: {"font": path}) as calculator, \
                  patch("tools.build.validate"):
-                build.build(game, output, recipe)
+                build.build(game, output, recipe, version="2.0.0-dev.20261213+zs1.5.0")
+            self.assertEqual((output / "mods/BetterFonts/VERSION").read_text(), "2.0.0-dev.20261213+zs1.5.0\n")
+            with ZipFile(output.with_suffix(".zip")) as archive:
+                self.assertEqual(archive.read("mods/BetterFonts/VERSION"), b"2.0.0-dev.20261213+zs1.5.0\n")
             builder.assert_called_once_with(recipe)
             self.assertEqual(list((output / "mods/BetterFonts/fonts").iterdir()),
                              [output / "mods/BetterFonts/fonts/single.otf"])
@@ -85,7 +91,7 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(marker.read_bytes(), b"successful package")
 
     def test_generated_profile_matches_calibrated_layout(self):
-        evidence = json.loads((ROOT / "research/evidence/font-baseline-metrics-2026-12-04.json").read_text())
+        evidence = json.loads((ROOT / "tests/fixtures/font-baseline-metrics.json").read_text())
         reference = {"font": "silver.ttf", "font_sizes": [13, 15, 18, 27, 36, 68],
                      "font_offset": [{"x": 0, "y": y, "linebreak_height": h}
                                      for y, h in zip([2, 2, 3, 5, 6, 10], [18, 20, 23, 32, 41, 73], strict=True)]}
@@ -143,6 +149,7 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(set(release.namelist()), set(files))
                     self.assertEqual({name.split("/")[0] for name in release.namelist()},
                                      {"mods"})
+                    self.assertEqual(release.read("mods/BetterFonts/VERSION"), b"1.0.0-dev.20261212+zs1.5.0\n")
                     self.assertIsNone(release.testzip())
                     for name, content in files.items():
                         self.assertEqual(release.read(name), content)

@@ -55,7 +55,7 @@ just setup
 .venv/Scripts/python.exe tools/build.py
 ```
 
-The builder reads original language and font data from the game location. Use `--game-dir` or `ZS_GAME_DIR` to select it. Candidate specimens use the research environment and do not start the game.
+The builder reads original language and font data from the game location. Use `--game-dir` or `GAME_DIR` to select it. Candidate specimens use the research environment and do not start the game.
 
 For an isolated profile check:
 

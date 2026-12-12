@@ -1,0 +1,71 @@
+{
+  "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\bf-discovery-install-jlks61pr",
+  "install_exit_code": 0,
+  "configured_autostart_restored": true,
+  "native_data_unchanged": true,
+  "vm_original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+  "vm_patched_sha256": "447652388ffaf9b279826c28c4a0134c52904623b8911675cea19e02abd93f44",
+  "runtime_fonts_in_vm": true,
+  "loader_inputs_in_loader_directory": true,
+  "fonts_not_duplicated": true,
+  "serialized_verification": {
+    "verified": true,
+    "mode": "serialized_output",
+    "required_helpers": [
+      "gml_Script_bf_try_draw_sdf",
+      "gml_Script_bf_try_draw_ui_outline",
+      "gml_Script_bf_draw_text_ext_transformed_color",
+      "gml_Script_bf_ui_surface_begin",
+      "gml_Script_bf_ui_surface_draw",
+      "gml_Script_bf_font_add",
+      "gml_Script_bf_bitmap_font",
+      "gml_Script_bf_release_bitmap_fonts",
+      "gml_Script_bf_target_scale",
+      "gml_Script_bf_texfilter"
+    ],
+    "sdf_dispatches": 2,
+    "outline_roots": [
+      "gml_GlobalScript_scr_draw_text_outlined",
+      "gml_GlobalScript_scr_draw_text_outlined_ext",
+      "gml_Object_obj_npc_draw_text_Draw_0",
+      "gml_Object_obj_extraction_point_Draw_64",
+      "gml_GlobalScript_class_ui_text",
+      "gml_GlobalScript_class_ui_text_action"
+    ],
+    "scroll_surface_roots": [
+      "gml_GlobalScript_uiClassScrollBox",
+      "gml_GlobalScript_uiClassScrollBoxCredits",
+      "gml_GlobalScript_uiClassScrollBoxMap"
+    ],
+    "bitmap_font_builders": [
+      "gml_GlobalScript_gamedata_build_languages",
+      "gml_GlobalScript_scr_languages"
+    ],
+    "font_shaders": [
+      "shd_better_fonts_outline"
+    ],
+    "wrote_game_data": false
+  },
+  "game_launched": false,
+  "uninstall_exit_code": 0,
+  "both_manifests_uninstalled": true,
+  "uninstall_did_not_rewrite_data": true,
+  "live_installation_unchanged": true,
+  "date": "2026-12-12",
+  "method": "Copied the installed standalone GMLoader and original game inputs into an external sandbox; ran actual just install and just uninstall with ZS_GAME_DIR selecting the sandbox installation root.",
+  "regression": {
+    "tests": 110,
+    "skipped": 1,
+    "failures": 0,
+    "skip_reason": "Node-dependent control-flow check; Node unavailable"
+  },
+  "limits": [
+    "Install, serialized patch inspection and uninstall only; this new output was not launched for visual acceptance.",
+    "Uninstall removes both manifests but intentionally leaves patched data.win unchanged; rebuilding without the mod remains a separate loader operation."
+  ],
+  "source_sha256": {
+    "tools/game/gmloader.py": "3e99910883fbbb5710f1ffdf39c3eeadc181f01ea4dedfd8b91bdc001a09b28c",
+    "tools/install.py": "2798ca1746b20705877eb443f73ca07a0b5e7d8f0b2a1608a888ed29787a79bb",
+    "tools/uninstall.py": "7c1915157dfe7e443d051ed1f492fef69fe4d041cc0968b5e1c005e605911af5"
+  }
+}

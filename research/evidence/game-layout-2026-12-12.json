@@ -1,0 +1,478 @@
+{
+  "observed_date": "2026-12-12",
+  "game_directory": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\ZERO Sievert",
+  "steam_build_id": "27326069",
+  "steam_depot_manifest": "5026752691418931828",
+  "version_basis": "Bundled documentation header: Game 1.5.0 / Mod API 5; no runtime version check.",
+  "method": "Read-only filesystem inventory, SHA-256, FORM chunk-header walk using little-endian <4sI at offset 8 and subsequent offset+8+length; PE section sizes; byte-for-byte directory comparison. No game or loader execution.",
+  "data_files": [
+    {
+      "path": "data.win",
+      "bytes": 243515994,
+      "sha256": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+      "chunks": [
+        {
+          "tag": "GEN8",
+          "offset": 8,
+          "bytes": 1696
+        },
+        {
+          "tag": "OPTN",
+          "offset": 1712,
+          "bytes": 120
+        },
+        {
+          "tag": "LANG",
+          "offset": 1840,
+          "bytes": 24
+        },
+        {
+          "tag": "EXTN",
+          "offset": 1872,
+          "bytes": 24392
+        },
+        {
+          "tag": "SOND",
+          "offset": 26272,
+          "bytes": 24952
+        },
+        {
+          "tag": "AGRP",
+          "offset": 51232,
+          "bytes": 296
+        },
+        {
+          "tag": "SPRT",
+          "offset": 51536,
+          "bytes": 395768
+        },
+        {
+          "tag": "BGND",
+          "offset": 447312,
+          "bytes": 160888
+        },
+        {
+          "tag": "PATH",
+          "offset": 608208,
+          "bytes": 280
+        },
+        {
+          "tag": "SCPT",
+          "offset": 608496,
+          "bytes": 189064,
+          "count": 15755
+        },
+        {
+          "tag": "GLOB",
+          "offset": 797568,
+          "bytes": 8632
+        },
+        {
+          "tag": "SHDR",
+          "offset": 806208,
+          "bytes": 158184
+        },
+        {
+          "tag": "FONT",
+          "offset": 964400,
+          "bytes": 37240,
+          "count": 17
+        },
+        {
+          "tag": "TMLN",
+          "offset": 1001648,
+          "bytes": 8
+        },
+        {
+          "tag": "OBJT",
+          "offset": 1001664,
+          "bytes": 443800
+        },
+        {
+          "tag": "FEDS",
+          "offset": 1445472,
+          "bytes": 8
+        },
+        {
+          "tag": "ACRV",
+          "offset": 1445488,
+          "bytes": 1032
+        },
+        {
+          "tag": "SEQN",
+          "offset": 1446528,
+          "bytes": 8
+        },
+        {
+          "tag": "TAGS",
+          "offset": 1446544,
+          "bytes": 8600
+        },
+        {
+          "tag": "ROOM",
+          "offset": 1455152,
+          "bytes": 5684552
+        },
+        {
+          "tag": "UILR",
+          "offset": 7139712,
+          "bytes": 8
+        },
+        {
+          "tag": "DAFL",
+          "offset": 7139728,
+          "bytes": 8
+        },
+        {
+          "tag": "EMBI",
+          "offset": 7139744,
+          "bytes": 136
+        },
+        {
+          "tag": "PSEM",
+          "offset": 7139888,
+          "bytes": 8
+        },
+        {
+          "tag": "PSYS",
+          "offset": 7139904,
+          "bytes": 8
+        },
+        {
+          "tag": "TPAG",
+          "offset": 7139920,
+          "bytes": 239448
+        },
+        {
+          "tag": "TGIN",
+          "offset": 7379376,
+          "bytes": 17384
+        },
+        {
+          "tag": "FEAT",
+          "offset": 7396768,
+          "bytes": 56
+        },
+        {
+          "tag": "STRG",
+          "offset": 7396832,
+          "bytes": 1847192
+        },
+        {
+          "tag": "TXTR",
+          "offset": 9244032,
+          "bytes": 222608152
+        },
+        {
+          "tag": "AUDO",
+          "offset": 231852192,
+          "bytes": 11663794
+        }
+      ]
+    },
+    {
+      "path": "VM/data.win",
+      "bytes": 254909530,
+      "sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+      "chunks": [
+        {
+          "tag": "GEN8",
+          "offset": 8,
+          "bytes": 1696
+        },
+        {
+          "tag": "OPTN",
+          "offset": 1712,
+          "bytes": 120
+        },
+        {
+          "tag": "LANG",
+          "offset": 1840,
+          "bytes": 24
+        },
+        {
+          "tag": "EXTN",
+          "offset": 1872,
+          "bytes": 24392
+        },
+        {
+          "tag": "SOND",
+          "offset": 26272,
+          "bytes": 24952
+        },
+        {
+          "tag": "AGRP",
+          "offset": 51232,
+          "bytes": 296
+        },
+        {
+          "tag": "SPRT",
+          "offset": 51536,
+          "bytes": 395768
+        },
+        {
+          "tag": "BGND",
+          "offset": 447312,
+          "bytes": 160888
+        },
+        {
+          "tag": "PATH",
+          "offset": 608208,
+          "bytes": 280
+        },
+        {
+          "tag": "SCPT",
+          "offset": 608496,
+          "bytes": 189064,
+          "count": 15755
+        },
+        {
+          "tag": "GLOB",
+          "offset": 797568,
+          "bytes": 8632
+        },
+        {
+          "tag": "SHDR",
+          "offset": 806208,
+          "bytes": 158184
+        },
+        {
+          "tag": "FONT",
+          "offset": 964400,
+          "bytes": 37240,
+          "count": 17
+        },
+        {
+          "tag": "TMLN",
+          "offset": 1001648,
+          "bytes": 8
+        },
+        {
+          "tag": "OBJT",
+          "offset": 1001664,
+          "bytes": 443800
+        },
+        {
+          "tag": "FEDS",
+          "offset": 1445472,
+          "bytes": 8
+        },
+        {
+          "tag": "ACRV",
+          "offset": 1445488,
+          "bytes": 1032
+        },
+        {
+          "tag": "SEQN",
+          "offset": 1446528,
+          "bytes": 8
+        },
+        {
+          "tag": "TAGS",
+          "offset": 1446544,
+          "bytes": 8600
+        },
+        {
+          "tag": "ROOM",
+          "offset": 1455152,
+          "bytes": 5684552
+        },
+        {
+          "tag": "UILR",
+          "offset": 7139712,
+          "bytes": 8
+        },
+        {
+          "tag": "DAFL",
+          "offset": 7139728,
+          "bytes": 8
+        },
+        {
+          "tag": "EMBI",
+          "offset": 7139744,
+          "bytes": 136
+        },
+        {
+          "tag": "PSEM",
+          "offset": 7139888,
+          "bytes": 8
+        },
+        {
+          "tag": "PSYS",
+          "offset": 7139904,
+          "bytes": 8
+        },
+        {
+          "tag": "TPAG",
+          "offset": 7139920,
+          "bytes": 239448
+        },
+        {
+          "tag": "TGIN",
+          "offset": 7379376,
+          "bytes": 17384
+        },
+        {
+          "tag": "CODE",
+          "offset": 7396768,
+          "bytes": 9278984,
+          "count": 17214
+        },
+        {
+          "tag": "VARI",
+          "offset": 16675760,
+          "bytes": 1093112
+        },
+        {
+          "tag": "FUNC",
+          "offset": 17768880,
+          "bytes": 186296
+        },
+        {
+          "tag": "FEAT",
+          "offset": 17955184,
+          "bytes": 56
+        },
+        {
+          "tag": "STRG",
+          "offset": 17955248,
+          "bytes": 2682312
+        },
+        {
+          "tag": "TXTR",
+          "offset": 20637568,
+          "bytes": 222608152
+        },
+        {
+          "tag": "AUDO",
+          "offset": 243245728,
+          "bytes": 11663794
+        }
+      ]
+    }
+  ],
+  "executables": [
+    {
+      "path": "ZERO Sievert.exe",
+      "bytes": 85620224,
+      "sha256": "ad7b78115edda44ec0597ea0f19f14de0ee700cd579a7af88f5857d5347f2853",
+      "sections": [
+        {
+          "name": ".text",
+          "virtual_bytes": 68295560,
+          "raw_bytes": 68295680
+        },
+        {
+          "name": ".rdata",
+          "virtual_bytes": 12731150,
+          "raw_bytes": 12731392
+        },
+        {
+          "name": ".data",
+          "virtual_bytes": 6321828,
+          "raw_bytes": 2078208
+        },
+        {
+          "name": ".pdata",
+          "virtual_bytes": 2143212,
+          "raw_bytes": 2143232
+        },
+        {
+          "name": "_RDATA",
+          "virtual_bytes": 244,
+          "raw_bytes": 512
+        },
+        {
+          "name": ".fptable",
+          "virtual_bytes": 256,
+          "raw_bytes": 512
+        },
+        {
+          "name": ".rsrc",
+          "virtual_bytes": 11704,
+          "raw_bytes": 11776
+        },
+        {
+          "name": ".reloc",
+          "virtual_bytes": 357648,
+          "raw_bytes": 357888
+        }
+      ]
+    },
+    {
+      "path": "VM/ZERO Sievert.exe",
+      "bytes": 7780864,
+      "sha256": "6503de4f5ec49a77b7250e6929911d91338eda9e3e67d9728702b50fabe4d4a6",
+      "sections": [
+        {
+          "name": ".text",
+          "virtual_bytes": 5159480,
+          "raw_bytes": 5159936
+        },
+        {
+          "name": ".rdata",
+          "virtual_bytes": 1801056,
+          "raw_bytes": 1801216
+        },
+        {
+          "name": ".data",
+          "virtual_bytes": 3561020,
+          "raw_bytes": 538112
+        },
+        {
+          "name": ".pdata",
+          "virtual_bytes": 233688,
+          "raw_bytes": 233984
+        },
+        {
+          "name": "_RDATA",
+          "virtual_bytes": 244,
+          "raw_bytes": 512
+        },
+        {
+          "name": ".fptable",
+          "virtual_bytes": 256,
+          "raw_bytes": 512
+        },
+        {
+          "name": ".rsrc",
+          "virtual_bytes": 45100,
+          "raw_bytes": 45568
+        }
+      ]
+    }
+  ],
+  "directory_comparisons": [
+    {
+      "path": "ZS_vanilla",
+      "root_files": 234,
+      "vm_files": 234,
+      "root_only": [],
+      "vm_only": [],
+      "different_content": []
+    },
+    {
+      "path": "DLC",
+      "root_files": 1674,
+      "vm_files": 1674,
+      "root_only": [],
+      "vm_only": [],
+      "different_content": []
+    },
+    {
+      "path": "Modding Documentation",
+      "root_files": 583,
+      "vm_files": 583,
+      "root_only": [],
+      "vm_only": [],
+      "different_content": []
+    }
+  ],
+  "root_options_ini": "[Windows]\nSleepMargin=10\n[LLVM-WINDOWS]\nVisualStudioDir=c:/Program Files (x86)/Microsoft Visual Studio/2019/Professional/Common7/Tools/VsDevCmd.bat\n[Steamworks]\ndebug=Auto\n",
+  "limits": [
+    "No GMLoader import, serialization, launch or rendering check for either new data file.",
+    "Native game logic in the root executable is inferred from LLVM-WINDOWS configuration, absent bytecode chunks and larger PE .text; native functions were not disassembled.",
+    "backup.win was listed at the initial inventory with the old input size 375857176 but was absent when opened later; its current contents were not verified. Installation contents changed during inspection.",
+    "Existing loader and Mods files are local installation artifacts, not proof that Steam shipped or supports them."
+  ]
+}

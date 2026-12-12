@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-12",
+  "input": "Steam build 27326069 bundled official documentation, Game 1.5.0 / Mod API 5",
+  "method": "Read bundled API version history, API 5 area guides and selected individual references; count Functions pages explicitly marked Available from Mod API 5. No old official documentation snapshot available for a byte-for-byte historical diff.",
+  "baseline": "Repository accepted input is 1.4.13 / Mod API 3. New attribution is based on bundled API 4/5 labels, not HTML timestamps.",
+  "api5_explicit_function_page_count": 113,
+  "api5_explicit_function_pages_by_area": {
+    "Co-op": 17,
+    "Combat": 1,
+    "Drawing": 11,
+    "Factions": 3,
+    "Input": 6,
+    "Inventory": 9,
+    "Items": 2,
+    "Languages": 3,
+    "Misc": 1,
+    "Network": 5,
+    "NPCs": 16,
+    "Player": 13,
+    "Quests": 11,
+    "Sound": 4,
+    "Strings": 2,
+    "Time": 1,
+    "World": 8
+  },
+  "references": [
+    {
+      "path": "Mod API 5/Host Migration.html",
+      "sha256": "18ec5c132998d371e13921e5fc223164e8495e15d277456faa50570803fefc04"
+    },
+    {
+      "path": "Mod API 5/Network and PvP.html",
+      "sha256": "43c2c69934735dd5e07223efb7f0d223e24662997c90b98f1eb83475a38b1a10"
+    },
+    {
+      "path": "Mod API 5/NPCs and Combat.html",
+      "sha256": "4f4eac3e576530373036b6b361ac38ecff8129107717b82356396b39a8f5a318"
+    },
+    {
+      "path": "Mod API 5/Overview.html",
+      "sha256": "83be0d00e553b56c5b8562cdb930b044217d67593a31af60531121d080100dda"
+    },
+    {
+      "path": "Mod API 5/Player and Items.html",
+      "sha256": "cbab4386ae13c982bfd2fed7f25b944f786501f2d01681362208eba083944215"
+    },
+    {
+      "path": "Mod API 5/Screen UI and World.html",
+      "sha256": "09352667b9a411d9f3851aea3734a9c08905e87985125658387f6ea504980677"
+    },
+    {
+      "path": "Overview/Mod API Versions.html",
+      "sha256": "1fa0db915696a04c2165b851b966e4bf9527f7026d0859ac34e645db1fa7e42a"
+    },
+    {
+      "path": "Co-op/Overview.html",
+      "sha256": "6dc7b395ff2c633c3e0524fcc0317c3e94d0ccae7b61c7101b9ccd530ac91f1a"
+    },
+    {
+      "path": "Co-op/Teams, PvP and Game Modes.html",
+      "sha256": "4fb5f3cc0fcf502ecf55ca4b93f32d8fb08c4def8197bc62be1c0106b757df5b"
+    },
+    {
+      "path": "Functions/Languages/LanguageCreate.html",
+      "sha256": "3b1341111d8a705b600d44dee413763f1beb6cf445b22aa18877ee427e0caac5"
+    },
+    {
+      "path": "Functions/Languages/LanguageAddStrings.html",
+      "sha256": "74328883080f40981d3f25096c539a97f91c2e113fd5dc6c92f8ac9dd23c6b25"
+    },
+    {
+      "path": "Functions/Drawing/FontLoad.html",
+      "sha256": "d50d34715106b2cf4a9df52e973625afc86db515a2e2a6a6fb51e6af73b38dc1"
+    },
+    {
+      "path": "Functions/Drawing/DrawSetFont.html",
+      "sha256": "9ee9eefdfbc27670be506cc9d9cbcad449381757508b599ea42fe22f25e42bb2"
+    },
+    {
+      "path": "Functions/Drawing/DrawText.html",
+      "sha256": "cd80640dd689b32de697a6e6759c23142febed8244d9a8f8a4caeaeee091f7c1"
+    },
+    {
+      "path": "Functions/Scripts/ScriptExecute.html",
+      "sha256": "05b892398d1bc55470018d391dd4fa7af91cadb5151493d122181ca859386980"
+    },
+    {
+      "path": "Programming Language (Catspeak)/Pitfalls.html",
+      "sha256": "edc5914fbb3a992ed89972198a5c46e357f858a5df2890da6b0c9270eb78635e"
+    }
+  ],
+  "observations": [
+    "API 4 documents co-op events, filters, state/messages, replicated objects, modes/teams/PvP, up to 16 players when a mode allows it.",
+    "API 5 documents UI drawing, font loading, gameplay write APIs, filters, sound controls, networking/logging and competitive-mode save/migration services.",
+    "LanguageAddStrings explicitly supports overriding existing descriptors while the mod is loaded.",
+    "DrawSetFont explicitly changes only the calling mod drawing state, not the game or other mods.",
+    "No documented shader, surface, texture-filter or global text-interception API found in the inspected HTML corpus.",
+    "LanguageCreate and language size/offset APIs do not have API 5 availability labels in their individual pages; do not count them as confirmed new in API 5."
+  ],
+  "limits": [
+    "Documentation audit only; capabilities not run in-game.",
+    "Explicit availability markers may be incomplete; page count is not the total number of new functions or hooks.",
+    "Examples and overview pages have inconsistencies; specific references and runtime tests are needed for implementation."
+  ]
+}

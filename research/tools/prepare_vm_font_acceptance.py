@@ -30,6 +30,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-dir')
     parser.add_argument('--package', type=Path, default=ROOT / 'dist/better-fonts')
+    parser.add_argument('--compare-sc', type=Path, metavar='OLD_PACKAGE',
+                        help='Run only the mixed SC text comparison against a three-font package')
     parser.add_argument('--force-sharp-2x', action='store_true', help='Research-only 2x capture on desktops too small for a 1440p window')
     parser.add_argument('--native-hud-cache', action='store_true', help='Research control: retain the native HUD capture resolution')
     parser.add_argument('--extra-post', type=Path, action='append', default=[], help='Include an existing companion post script in the isolated runtime check')
@@ -48,6 +50,17 @@ def main():
     workspace = new_sandbox('font-acceptance')
     sandbox = workspace.path
     prepare(game, args.package.resolve(), sandbox, original, loader=loader)
+    probe = ROOT / 'research/tools/font_acceptance_probe.gml'
+    if args.compare_sc:
+        from sc_alignment import prepare_cases
+        prepare_cases(sandbox, game_directory(args.game_dir), args.compare_sc.resolve(), args.output)
+        # Share the normal isolated-profile and platform-write stubs.
+        prefix, marker, _ = probe.read_text(encoding='utf-8').partition('function bf_acceptance_bridge_checks()')
+        if not marker:
+            raise ValueError('Acceptance preamble changed')
+        probe = sandbox / 'sc_alignment.gml'
+        probe.write_text(prefix + (ROOT / 'research/tools/sc_alignment.gml').read_text(encoding='utf-8'),
+                         encoding='utf-8')
     extra_scripts = {}
     for source in args.extra_post:
         source = source.resolve()
@@ -82,7 +95,7 @@ sharpProbeImport.Import(true);
 ''')
     profile = 'bf_font_accept_' + uuid.uuid4().hex[:8] + '/'
     env = os.environ.copy()
-    env.update(ZS_FONT_ACCEPTANCE_GML=str(ROOT / 'research/tools/font_acceptance_probe.gml'),
+    env.update(ZS_FONT_ACCEPTANCE_GML=str(probe),
                ZS_FONT_ACCEPTANCE_PROFILE=profile)
     result = subprocess.run([str(sandbox / 'GMLoader.exe')], cwd=sandbox, env=env,
                             stdin=subprocess.DEVNULL, capture_output=True, text=True,

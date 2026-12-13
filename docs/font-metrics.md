@@ -60,3 +60,17 @@ A glyph outline's lower bound, its thresholded raster bounding box and its line 
 A common baseline does not make every glyph's visible bottom equal. Overshoot, descenders, and internal glyph design can move individual outlines relative to the cell. A source-font comparison, an integer FreeType specimen, or a CSV coverage result cannot accept final runtime placement.
 
 Historical experiments with older SC and Western inputs remain evidence for those inputs only. New recipes require new output inspection and runtime checks. Use [font selection](font-selection.md) for the current rationale and [runtime verification](verification-runtime.md) for the applicable probes.
+
+## SC mixed text experiment
+
+The [VM comparison](../research/evidence/sc-alignment-2026-12-13.json) isolates placement within a line. The older SC composition fitted the Western layer to the SC source's own `H`. Its `中` and `H` outline centers were 350.5 and 341 in 1,000 units per em. The family builder places the Han sample at Silver's center while leaving the Latin layer at native size. In this SC build the two centers are 505.5 and 324.5. Moving the whole line with `baseline_shift` preserves that difference.
+
+The position control kept the production Han scale and advances. It used the SC source's native relationship between Han and capital letters to set the primary layer's center. With `C` denoting the midpoint of the vertical ink bounds and `h` their height, the test used
+
+```text
+r = h(LGC H) / h(SC H)
+target = C(LGC H) + r × (C(SC Han) − C(SC H))
+shift_y = target − scale × C(SC Han)
+```
+
+For these inputs that changes the primary Han translation from +126.96 to −45.16 units. Those values depend on the fonts. The proportion control also set the Han scale to `r`, recovering the old ratio of Han to capital height but changing 5,976 advances. Neither control changes production behavior. The test leaves fallback donors untouched and does not establish their alignment.

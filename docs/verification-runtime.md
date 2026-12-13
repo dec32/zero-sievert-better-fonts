@@ -22,6 +22,27 @@ Confirm the running executable path and the new `better-fonts-runtime.log`; a pr
 
 The current VM acceptance fixture is prepared with `prepare_vm_font_acceptance.py`, which never launches a game. After the user authorizes runtime testing and closes the normal game, `run_vm_font_acceptance.py` copies the runtime/profile, exercises save loading, both HUD-cache regressions, language switching and a second room/save load, and restores player files. Its density records cover Sharp on/off; final Sharp screenshots are captured after composition rather than from the cleared backbuffer during capture. See [research reproduction](research-reproduction.md#vm-and-native-migration-probes) for the optional forced-2× fixture and its limits. Recorded results retain their input/version constraints and do not automatically accept a new game version. For a new visual failure, trace its function and render target with [bytecode inspection](game-bytecode.md) and [text rendering paths](text-rendering-paths.md), then add a focused assertion to the current fixture.
 
+## SC mixed text comparison
+
+Use a saved three-font package for the reference and a freshly built family package for the current branch. Keep the two directories separate. The reference for the [recorded run](../research/evidence/sc-alignment-2026-12-13.json) was the previous release SC asset identified in the [subset comparison](../research/evidence/font-regional-subsets-2026-12-13.json). The two controls are composed from the checked-out recipe and sources. Only the isolated fixture receives the extra profiles.
+
+```powershell
+$study = 'research/.cache/sc-alignment'
+.venv/Scripts/python.exe tools/build.py --output "$study/feature"
+research/.venv/Scripts/python.exe research/tools/prepare_vm_font_acceptance.py --package "$study/feature" --compare-sc dist/better-fonts --output "$study/prepared.json"
+```
+
+With runtime authorization and the ordinary game closed, run the isolated menu and measure the saved surfaces.
+
+```powershell
+research/.venv/Scripts/python.exe research/tools/run_vm_font_acceptance.py --prepared "$study/prepared.json" --output "$study/captures"
+research/.venv/Scripts/python.exe research/tools/report_sc_alignment.py "$study/prepared.json" "$study/captures"
+```
+
+This probe cycles through the regular Simplified Chinese language builder and six font slots, saves local surfaces, then exits at the menu. The 2× case doubles the draw scale on a larger surface. It does not force Sharp mode. Each row has four isolated glyphs and one mixed string. The report measures visible bounding boxes at luminance 128 and above. Positive values indicate a probe lower than `中` in logical pixels.
+
+The recorded `probe_sha256` covers the original bytes of [sc_alignment.gml](../research/tools/sc_alignment.gml). To verify it from Git, use LF throughout except for a final CRLF. The fixture reads the probe as text and normalizes line endings before compilation.
+
 ## General acceptance rules
 
 Record the game, runner, loader, input hash, language, configuration, scene, output size, change under test, and observed result. Separate static checks, handle checks, measurement checks, and visible-image checks.

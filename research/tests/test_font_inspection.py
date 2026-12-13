@@ -9,15 +9,39 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'research/tools'))
 from inspect_recipe_fonts import verify_export
+from report_sc_alignment import measure
 from research_paths import sha
 from tools.fontbuild.compatibility import ensure_windows_cmap
 
 
 class FontInspectionTests(unittest.TestCase):
+    def test_center_offsets_use_logical_pixels_and_reject_missing_glyphs(self):
+        parent = ROOT / 'research/.cache/tests'
+        parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=parent) as temp:
+            path = Path(temp) / 'alignment.png'
+            for scale in (1, 2):
+                im = Image.new('L', (1920 * scale, 720 * scale))
+                draw = ImageDraw.Draw(im)
+                for row in range(6):
+                    for column, offset in enumerate((0, 3, -1, 2)):
+                        x = (10 + 100 * column) * scale
+                        y = (10 + 120 * row + offset) * scale
+                        draw.line((x, y, x, y + 12 * scale - 1), fill=128)
+                        draw.point((x, y - 2), fill=127)
+                im.save(path)
+                self.assertEqual(measure(path, scale)['below_zhong_px'],
+                                 {'H': [3] * 6, '0': [-1] * 6, 'x': [2] * 6})
+                draw.rectangle((0, 0, 99 * scale, 119 * scale), fill=0)
+                im.save(path)
+                with self.assertRaisesRegex(ValueError, 'Empty or clipped'):
+                    measure(path, scale)
+
     def test_only_the_declared_export_transform_is_accepted(self):
         parent = ROOT / 'research/.cache/tests'
         parent.mkdir(parents=True, exist_ok=True)

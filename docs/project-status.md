@@ -40,7 +40,7 @@ All 14 locally discovered CSVs and the game menu labels passed coverage checks. 
 
 The normal build reports 26 unavailable IICore characters in SC, 132 in TC and 2 in JP outside required text. GDI privately loaded all files in both modes. The default ZIP matches the package tree. All 156 regressions and both isolated GMLoader cases passed, including serialized output and semantic checks.
 
-These checks do not verify in-game rendering or installation of the new family. Earlier [regional subset measurements](../research/evidence/font-regional-subsets-2026-12-13.json) apply only to their recorded package.
+The [SC mixed text probe](../research/evidence/sc-alignment-2026-12-13.json) reproduced a placement regression in an instrumented 1.5.0 VM menu. Across six 1× bitmap sizes the visible center of `H` was 2–10 logical pixels below `中` in the family build. It was within 0.5 pixels in the previous SC build and both [experimental controls](font-metrics.md#sc-mixed-text-experiment). The position-only control preserved all 7,422 advances, sample widths and wrapped heights at a 340-pixel width. Its largest explicit line step changed from 75 to 73. Player files were restored. The test covers local surfaces at 1× and transformed 2× only. SDF, other languages and complete game screens remain unverified.
 
 ## Supporting evidence
 

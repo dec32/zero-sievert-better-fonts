@@ -518,9 +518,39 @@ function bf_draw_text_transformed(_x, _y, _text, _xscale, _yscale, _angle) {
         _color, _color, _color, _color, draw_get_alpha());
 }
 
+// The world keycap path selects a dedicated pixel font for both its width
+// queries and draw_text_colour_fixed. Keep that handle as the caller's marker.
+function bf_world_keycap() {
+    static _key = asset_get_index("font_key_cap");
+    if (_key == -1 || draw_get_font() != _key || is_undefined(bf_settings())) return undefined;
+    var _api = global.better_fonts_adapters;
+    if (is_undefined(_api) || is_undefined(_api.key_unit) || is_undefined(_api.key_height)
+        || !variable_global_exists("language_fonts") || array_length(global.language_fonts) < 3
+        || is_undefined(global.language_fonts[2])) return undefined;
+    var _unit = _api.key_unit();
+    if (_unit <= 1) return undefined;
+    var _font = language_resolve_font(font_munro_24);
+    var _slot = bf_font_index(_font);
+    if (_slot < 0) return undefined;
+    // The menu centers at 18 in a 40-unit cap, above the lower bevel.
+    var _profile = bf_settings();
+    var _line = _profile.font_vertical[_slot].line_height;
+    var _center = _api.key_height() / 2 - 2 + _profile.font_offset[_slot].y;
+    return {font: _font, scale: 1 / _unit, top: (_center - _line / 2) / _unit};
+}
+
 function bf_draw_text_transformed_color(_x, _y, _text, _xscale, _yscale, _angle,
         _c1, _c2, _c3, _c4, _alpha) {
     if (bf_text_slot() < 0) {
+        var _key = bf_world_keycap();
+        if (!is_undefined(_key)) {
+            var _previous = draw_get_font();
+            draw_set_font(_key.font);
+            bf_draw_text_ext_transformed_color(_x, _y + _key.top, _text, -1, -1,
+                _xscale * _key.scale, _yscale * _key.scale, _angle, _c1, _c2, _c3, _c4, _alpha);
+            draw_set_font(_previous);
+            return;
+        }
         draw_text_transformed_color(_x, _y, _text, _xscale, _yscale, _angle,
             _c1, _c2, _c3, _c4, _alpha); return;
     }
@@ -818,6 +848,14 @@ function bf_bind_draw_preset(_env, _katspeak) {
 }
 
 function bf_string_width(_text) {
+    var _key = bf_world_keycap();
+    if (!is_undefined(_key)) {
+        var _previous = draw_get_font();
+        draw_set_font(_key.font);
+        var _width = string_width(_text) * _key.scale;
+        draw_set_font(_previous);
+        return _width;
+    }
     return string_width(_text);
 }
 

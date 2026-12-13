@@ -1,0 +1,54 @@
+{
+  "game": "1.5.0 VM",
+  "date": "2026-12-13",
+  "backup_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+  "package_sha256": {
+    "mods/csx/post/better_fonts.csx": "312c8793d1ce471319d0267ff75c429e515064d1212f7b5b9b924b3df0774bde",
+    "mods/BetterFonts/runtime.gml": "e31f54208af9dce02b4e2ccbea5b48d07891631da771ff2e5176fa37c39c25ed"
+  },
+  "sc_sha256": "005ba6445ea2148c3bad3677edde0c69ac2e0749b5f52dc99e5c137d422bf546",
+  "language": "chinese_simplified",
+  "method": "Copied profile at menu. On a 620 x 180 local surface, set __ui_key_unit_override and matching world matrix scale and tracked surface density to 1 and 4. For each keyboard label call ui_key_width then ui_key_draw with ui_key_fixed(label, -1) and pad disabled. Compare returned widths in GUI units and inspect the captured surface.",
+  "labels": [
+    "E",
+    "Space",
+    "Backspace"
+  ],
+  "width_pairs_by_unit": {
+    "1": [
+      [
+        40.0,
+        40.0
+      ],
+      [
+        89.0,
+        89.0
+      ],
+      [
+        139.0,
+        139.0
+      ]
+    ],
+    "4": [
+      [
+        12.0,
+        12.0
+      ],
+      [
+        24.0,
+        24.0
+      ],
+      [
+        39.0,
+        39.0
+      ]
+    ]
+  },
+  "capture_sha256": "76691f14bc8966e86095540006c7a4e62a9748f1d1bc937149b3f61f3e4fe3ab",
+  "checks": {
+    "passed": true,
+    "original_save_bytes_unchanged_before_restore": true,
+    "player_files_restored": true
+  },
+  "limits": "Controlled surface only. Does not exercise every live HUD, other languages or controller prompts."
+}

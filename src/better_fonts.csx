@@ -38,6 +38,7 @@ var adapterSpecs = new Dictionary<string, string> {
     { "ux_hud_surf_draw", "hud_draw" }, { "ux_hud_surf_draw_at", "hud_draw_at" },
     { "ux_quest_hud_draw", "quest_draw" }, { "__quest_hud_ev", "quest_event" },
     { "uiAddNativeFunction", "ui_native" }, { "__ui_keyed_run", "keyed_run" },
+    { "ui_key_unit", "key_unit" }, { "ui_key_cap_h", "key_height" },
     { "__coop_hud_text", "coop_text" },
     { "__catspeak_preset_draw", "catspeak_draw" }, { "__katspeak_preset_draw", "katspeak_draw" },
     { "__catspeak_preset_get", "catspeak_get" }, { "__katspeak_preset_get", "katspeak_get" }

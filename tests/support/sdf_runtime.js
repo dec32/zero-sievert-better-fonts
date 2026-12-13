@@ -11,6 +11,9 @@ const ctx = {
     global: {}, c_black: 0, c_white: 0xffffff,
     bm_src_alpha: 5, bm_inv_src_alpha: 6, bm_one: 2, bm_eq_add: 0,
     is_undefined: x => x === undefined,
+    asset_get_index: name => name === 'font_key_cap' ? 6 : -1,
+    font_munro_24: 10,
+    language_resolve_font: f => f === 10 ? ctx.global.language_fonts[3] : -1,
     array_create: (n, x) => Array(n).fill(x), array_length: a => a.length,
     array_push: (a, x) => a.push(x),
     array_pop: a => a.pop(),
@@ -605,6 +608,34 @@ check('all six slots cache SDF and release on rebuild', () => {
     ctx.bf_release_outline_fonts(); assert.equal(fonts.size, 6);
     assert.equal(ctx.global.better_fonts_outline_fonts.every(f => f === -1), true);
     state.font = 100; ctx.bf_try_draw_outline(0, 0, 'line', 1, 0, 1, 1, 1, 1); assert.equal(fonts.size, 7);
+});
+check('world keycaps use the menu font at GUI scale for layout and drawing', () => {
+    state.font = 6; state.guiHeight = 270; state.valign = 0;
+    ctx.global.better_fonts_adapters = { key_unit: () => 4, key_height: () => 48 };
+    const width = ctx.string_width;
+    profile.font_vertical[3].line_height = 40;
+    profile.font_offset = Array.from({length: 6}, () => ({y: 5}));
+    ctx.string_width = text => state.font === 103 ? text.length * 10 : 7;
+    for (const text of ['E', 'SPACE', 'BACKSPACE']) {
+        const w = ctx.bf_string_width(text);
+        assert.equal(w, text.length * 10 / 4);
+        assert.equal(state.font, 6);
+        const cap = Math.max(48, w * 4 + 24) / 4;
+        const x = Math.floor((cap - w) / 2);
+        ctx.bf_draw_text_transformed_color(x, 0, text, 1, 1, 0, 1, 2, 3, 4, 0.6);
+        const draw = draws.at(-1);
+        assert.equal(draw.state.font, 103);
+        assert.deepEqual(draw.args.slice(5), [0.25, 0.25, 0, 1, 2, 3, 4, 0.6]);
+        assert.ok(Math.abs(draw.args[1] - (7 - 1.75) / 4) <= 0.125);
+        assert.ok(draw.args[0] + w <= cap - 3);
+        assert.equal(state.font, 6);
+    }
+    ctx.global.better_fonts_adapters.key_unit = () => 1;
+    assert.equal(ctx.bf_string_width('SPACE'), 7);
+    ctx.global.better_fonts_adapters.key_unit = () => 4;
+    ctx.global.language_fonts = [];
+    assert.equal(ctx.bf_string_width('SPACE'), 7);
+    ctx.string_width = width;
 });
 check('measurement still uses language-owned handles', () => {
     ctx.bf_draw_text(0, 0, 'line');

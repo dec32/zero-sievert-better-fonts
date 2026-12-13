@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-13",
+  "method": "Production build, exact cmap/advance/decomposed-outline comparison against complete composed inputs, routed original CSV coverage, all-language label mapping and visible-outline checks, Windows GDI load validation in the production build, ZIP/directory byte equality, regressions and isolated GMLoader compilation. No game launch or live installation.",
+  "versions": {
+    "python": "3.12.2",
+    "fonttools": "4.69.1"
+  },
+  "inputs": {
+    "sources.toml": "e18800c602e4c4a7ec29a568432c3ae5847e77dc619ccef7e44e9c5e31bb3bca",
+    "recipes/kosugi.toml": "fa686142909f9674a5a7b79ca113280109e0630badf8a0a891dc21fcb2c60e66",
+    "requirements.txt": "f569bee259235e26a4a95f7f7b582a931ddab4eee308380e2273b11dfc2003ef",
+    "tools/build.py": "a0ff46d82c09a0ab3aec31937b881f050946a21f4edd5d41bb4aacdd76948132",
+    "tools/game/languages.py": "da6e1af7d000244c576a379b55667099e0d509997c4d24db08f9ab7ce16f679e",
+    "tools/game/metrics.py": "2e5397566d59838f46785787b438ffd17558f5e1f926c5d9a455c39e8b53aa73",
+    "tools/game/profiles.py": "4d1d3496ae91e68dd2b0d5a1d774925e0d4da26e6c3a36847b63e3195d0a639b",
+    "src/runtime.gml": "dd10a23c5a8fa1a28721e1358308d69c6fa9b3765d7de0512fede98bb62e96ff",
+    "src/better_fonts.csx": "3e30d16fe54420bbf90ca6330a50f240537d297312a7737e5794e63b6a272b92",
+    "tools/fontbuild/__init__.py": "54f9188301f52b77cf99d4e5a058e423be5ec8f6d39b69850a814565d1628162",
+    "tools/fontbuild/builder.py": "aea22db836d4f6d92e6648bc8eade3e081fc05c1799ff0721aa0989400523a72",
+    "tools/fontbuild/compatibility.py": "400025a2343ac69a08b91025d20069a95a785bc51b2680279962e85e0ac9f555",
+    "tools/fontbuild/overlays.py": "d9961fc6df4763f199da778c06297cbc1796b07916f3ef2d1fe9508d5bc98506",
+    "tools/fontbuild/processing.py": "0af9762c52986558d9364aaa8b07fe7bc791027bbf3ea6929cbedbc3293f3694",
+    "tools/fontbuild/recipe.py": "ed0fbe70df036acccef9e7402dffd6fea938ff58608be901997bfe96d1508452",
+    "tools/fontbuild/sources.py": "cb335ba001269410536cfbea91606a55989a0f487690f6678ced10ef5e014264",
+    "tools/fontbuild/subset.py": "eef1faf23ec3c2adf0041c5b0fd90ac4cd9a83331433a4ae908f835cfac1a0a2"
+  },
+  "language_metadata_sha256": "c26e6b6ddcafac6c9c8ea637fe50ac131f14a399a5630d09459232d8f6493658",
+  "assets": {
+    "sc": {
+      "bytes": 2646380,
+      "sha256": "11f1560e847377ab74ba4de7cef2ae377dc430e07e408b27db7184cf0696c369",
+      "composed_input_sha256": "e73fa4f5fe94530edba54ac9c21786a1011d6a91ddba6ed7b6e7dae857a25e1f",
+      "cmap_count": 7303,
+      "glyph_count": 8023,
+      "scripts": {
+        "Cyrl": 222,
+        "Grek": 75,
+        "Hang": 3,
+        "Hani": 5800,
+        "Latn": 596,
+        "Zinh": 31,
+        "Zyyy": 576
+      },
+      "unique_mapped_glyph_pairs_checked": 7302,
+      "all_retained_outlines_and_advances_unchanged": true,
+      "all_language_names_mapped_and_drawn": true,
+      "windows_gdi_load_passed": true
+    },
+    "tc": {
+      "bytes": 3069968,
+      "sha256": "4b54d7aace10e7ce5c26cad769ceaeec81d5e07958218a8b66b1b3cda4417c96",
+      "composed_input_sha256": "f96fb454da5e6a058251fe4bb226191e78afd75c2772eb2e0df8657baf635e93",
+      "cmap_count": 8066,
+      "glyph_count": 8407,
+      "scripts": {
+        "Bopo": 67,
+        "Cyrl": 222,
+        "Grek": 75,
+        "Hang": 3,
+        "Hani": 6447,
+        "Latn": 599,
+        "Zinh": 31,
+        "Zyyy": 622
+      },
+      "unique_mapped_glyph_pairs_checked": 8065,
+      "all_retained_outlines_and_advances_unchanged": true,
+      "all_language_names_mapped_and_drawn": true,
+      "windows_gdi_load_passed": true
+    },
+    "ko": {
+      "bytes": 1042832,
+      "sha256": "642903a8fe84ef8b5869934eb66cfb18728819c4b31d875452bca73955d027b2",
+      "composed_input_sha256": "f96fb454da5e6a058251fe4bb226191e78afd75c2772eb2e0df8657baf635e93",
+      "cmap_count": 3931,
+      "glyph_count": 4350,
+      "scripts": {
+        "Cyrl": 222,
+        "Grek": 75,
+        "Hang": 2402,
+        "Hani": 22,
+        "Latn": 599,
+        "Zinh": 31,
+        "Zyyy": 580
+      },
+      "unique_mapped_glyph_pairs_checked": 3930,
+      "all_retained_outlines_and_advances_unchanged": true,
+      "all_language_names_mapped_and_drawn": true,
+      "windows_gdi_load_passed": true
+    },
+    "lgc": {
+      "bytes": 263916,
+      "sha256": "80dc935ed25c358c2a3db08422435d7bcb8ecb51428e159160d4766592152118",
+      "composed_input_sha256": "f96fb454da5e6a058251fe4bb226191e78afd75c2772eb2e0df8657baf635e93",
+      "cmap_count": 1444,
+      "glyph_count": 1765,
+      "scripts": {
+        "Cyrl": 222,
+        "Grek": 75,
+        "Hang": 3,
+        "Hani": 13,
+        "Latn": 599,
+        "Zinh": 31,
+        "Zyyy": 501
+      },
+      "unique_mapped_glyph_pairs_checked": 1443,
+      "all_retained_outlines_and_advances_unchanged": true,
+      "all_language_names_mapped_and_drawn": true,
+      "windows_gdi_load_passed": true
+    },
+    "jp": {
+      "bytes": 2607472,
+      "sha256": "d53fb0e4a46c7580860e774b972232d3315a2421a7f97a893d811045b23abdc3",
+      "composed_input_sha256": "1b3e165b82a119874d5d17c752f2de0f92f939fcf148f7443b8e228b3de1495b",
+      "cmap_count": 6359,
+      "glyph_count": 6729,
+      "scripts": {
+        "Cyrl": 222,
+        "Grek": 75,
+        "Hang": 3,
+        "Hani": 4602,
+        "Hira": 85,
+        "Kana": 159,
+        "Latn": 596,
+        "Zinh": 31,
+        "Zyyy": 586
+      },
+      "unique_mapped_glyph_pairs_checked": 6358,
+      "all_retained_outlines_and_advances_unchanged": true,
+      "all_language_names_mapped_and_drawn": true,
+      "windows_gdi_load_passed": true
+    }
+  },
+  "csv_coverage": {
+    "english": {
+      "region": "lgc",
+      "sha256": "7ce211fda385f321098f95c209ec259cedad6c9513106ca194e34257beb006aa",
+      "unique_characters": 98,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "spanish_es": {
+      "region": "lgc",
+      "sha256": "fb3adcbb0b013071b62b0d5627d0545a31d8f788825748502fc36abb08eefd5b",
+      "unique_characters": 128,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "spanish_latam": {
+      "region": "lgc",
+      "sha256": "0355fbb9bc3d63ba51465dc6f13800a7a1cb19edfa84dea15c6095eb7f328a21",
+      "unique_characters": 105,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "pt_br": {
+      "region": "lgc",
+      "sha256": "e6afaa16467a23b35d74129104d66c0468110ccf294f7c8a607138d6b1772e81",
+      "unique_characters": 117,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "german": {
+      "region": "lgc",
+      "sha256": "6688484fd42ed693802dd174cb65920ad92e1945e51f04854424e59987978970",
+      "unique_characters": 104,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "chinese_simplified": {
+      "region": "sc",
+      "sha256": "be0fd405e38e7939735e15c4fb4795885d777d91ecd29417ddd02bb28cf5d5e0",
+      "unique_characters": 2054,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "japanese": {
+      "region": "jp",
+      "sha256": "ad5353ea794463a8860ab21e37978b6d39bbde21beccba05e553b6d60ca73d85",
+      "unique_characters": 1489,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "korean": {
+      "region": "ko",
+      "sha256": "26550ba2869198434f3626dea2f350710b576d3b8e5972ae48ef132812e2f17e",
+      "unique_characters": 1070,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "french": {
+      "region": "lgc",
+      "sha256": "04a145c30c25d45ccad752a0325cb5ba6ef6381d0233f05cbfe664266884be94",
+      "unique_characters": 118,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "italian": {
+      "region": "lgc",
+      "sha256": "6b9e48c99f82be78a8b2203cda3c20546201dc3d70775610fe725f1b7c04a868",
+      "unique_characters": 103,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "russian": {
+      "region": "lgc",
+      "sha256": "1dc3bb2660f56689b69d114614d44939f8fadfae04d4daeb74d59ee2335cb313",
+      "unique_characters": 166,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "turkish": {
+      "region": "lgc",
+      "sha256": "bfb00b54f233f9c2fe6c85c81725b6927a35a0ae108f144f4b1f6ed08b92bddb",
+      "unique_characters": 109,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    },
+    "polish": {
+      "region": "lgc",
+      "sha256": "4340b096c9d44f429977ce5ff87460e5acf0bc7dc9c04080d5bc5111cabad1fe",
+      "unique_characters": 113,
+      "missing_non_control_characters": [],
+      "unmapped_controls": [
+        "U+0001",
+        "U+000A"
+      ]
+    }
+  },
+  "regressions": {
+    "all_passed": true,
+    "count": 145
+  },
+  "limits": [
+    "No runner rendering or visual acceptance of the new subsets/profiles.",
+    "No traditional Chinese CSV is present in the selected game.",
+    "General regional repertoires do not guarantee arbitrary names, translations or mods.",
+    "GMLoader cases use the installed recognized 1.5.0 VM backup; historical 1.4.13 was not rerun for this change."
+  ],
+  "package": {
+    "zip_sha256": "6f343f2ceecb2eed059d12988136649aeccb85fde5bbbce3249a85de548f7453",
+    "zip_bytes": 5434495,
+    "font_config_sha256": "cf0cef36b3408ff69b0cae5f3e4523e0e8b4aabf5e58e8ad594ece77c5c73db0",
+    "zip_matches_directory": true,
+    "total_font_bytes": 9630568
+  },
+  "previous_release_fonts": {
+    "sc": {
+      "sha256": "005ba6445ea2148c3bad3677edde0c69ac2e0749b5f52dc99e5c137d422bf546",
+      "bytes": 5431300
+    },
+    "tc": {
+      "sha256": "f0e415108b5e7bbd4ce5ab5815cae8e83b8c36bdc4743056e9ccd15766daf666",
+      "bytes": 5339004
+    },
+    "jp": {
+      "sha256": "b78e74b437c661d0569df705bac7639ea13584953d585c799c8af0fc293437d3",
+      "bytes": 5840640
+    }
+  },
+  "font_size_reduction_fraction": 0.42022753192112383,
+  "gmloader": {
+    "passed": true,
+    "game_version": "1.5.0 VM",
+    "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "entry_sha256": "3e30d16fe54420bbf90ca6330a50f240537d297312a7737e5794e63b6a272b92",
+    "loader_sha256": "95748fd0d1aaee2f9544c52cfb88a0a875385e100e008a7542b5665168299f10",
+    "cases": [
+      {
+        "name": "standard",
+        "verified": true,
+        "semantic_audit_passed": true,
+        "output_sha256": "af3cd680dd1d56ad15e06059444af3b6a5f42b2d3c52cc8da6d20240ef6ae332"
+      },
+      {
+        "name": "color-alias",
+        "verified": true,
+        "semantic_audit_passed": true,
+        "output_sha256": "7caa481ee0a48b556b2af130dae876c0b63caf6df1db1c1ce538ee3fbcc908fd"
+      }
+    ]
+  }
+}

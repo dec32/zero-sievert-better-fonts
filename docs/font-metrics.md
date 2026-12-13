@@ -2,42 +2,28 @@
 
 This page defines the offline metric model used by the configuration generator. Current acceptance limits are in [project status](project-status.md); runtime drawing behavior is in [patch implementation](font-patching-and-rendering.md).
 
-## Metric targets
+## Shared family coordinates
 
-The game maps many embedded roles to six external font profiles. A replacement should preserve the proportions of:
+The English entry in the selected game's `languages.json` supplies Silver and the six logical reference sizes. The [family builder](../tools/fontbuild/family.py) measures complete source fonts before subsetting. Every output uses the LGC source's units per em, hhea line metrics, OS/2 typo metrics and metric-selection flag.
 
-- CJK ink-box height and advance width;
-- Latin cap height and x-height;
-- digit `0` advance;
-- Latin descender and baseline relationship.
+First compute the LGC size ratio `L` as the weighted geometric mean of Silver's normalized measurements divided by the LGC source's measurements. Weights are .35 for the top of `H`, .30 for the top of `x`, .20 for the advance of `0` and .15 for the descender of `g`. Nonpositive measurement pairs are skipped and the remaining weights are normalized. The LGC source must supply all four characters. Its own LGC geometry stays at native scale. Supplemental LGC sources align to its `H` bounds, or use only UPM normalization if they lack `H`.
 
-The model uses normalized OpenType and outline measurements rather than the embedded FONT `EmSize`.
+## Regional fitting
 
-| Probe | Meaning |
-| --- | --- |
-| `H` | Latin cap height |
-| `x` | Latin x-height |
-| `0` | digit advance |
-| `g` | descender and baseline relationship |
-| `水` | CJK advance and outline |
-| `BASE.icfb` / `BASE.icft` | declared CJK ink-box bounds |
-
-CJK mode requires all five probe characters. LGC mode requires `H`, `x`, `0`, and `g`. Missing required probes stop generation.
-
-If BASE ICF data is present, the builder uses it. Otherwise it estimates CJK bounds from the fixed set `水中日月田国木永人大小`, records which valid glyphs were used, and measures `水` separately.
-
-## Size calculation
-
-For each font:
+The Han sample is `水中日月田国木永人大小`. The Hangul sample is `가나다라마바사아자차카타파하`. Each source and Silver use the same sample. The measurements are the union of ink bounds and the median advance in original font units. For a regional donor without the requested sample, such as a punctuation source, the other regional sample is used when complete. Unmeasurable regional sources fail calibration.
 
 ```text
-metric_em = metric_in_font_units / unitsPerEm
-candidate_size = reference_size × reference_metric_em / custom_metric_em
+units = lgc_upem / (silver_upem × L)
+scale = units × (silver_height / source_height)^(35/60)
+              × (silver_advance / source_advance)^(25/60)
+shift_y = silver_ink_center × units - source_ink_center × scale
 ```
 
-The production size is a weighted geometric mean. CJK mode weights CJK ink-box height `.35`, `水` advance `.25`, `H` `.15`, `x` `.10`, `0` `.10`, and `g` `.05`. LGC mode weights cap height `.35`, x-height `.30`, digit advance `.20`, and descender `.15`.
+Apply the same transform to every assigned glyph in the source/category pair. Kana, Bopomofo and regional punctuation follow their regional layer. The builder scales advances and positioning, translates anchors, removes incompatible hinting and recomputes Windows clipping bounds from fitted outlines. No per-character alignment or sequential fitting against another merged font is involved.
 
-The six reference sizes come from the original English `languages.json` entry. The continuous result is passed directly to `font_add`; it is not rounded to an integer or quarter-pixel. The runtime's returned size is used when calculating the final drawing scale.
+## Game profiles
+
+The generator measures the four shared LGC probes in each final TTF and applies the same size calculation to all six reference sizes. The result is continuous. The runtime uses the size returned by `font_add` when determining drawing scale. CJK-specific profile estimation remains available for standalone metric comparisons, outside this package path.
 
 ## Baseline and line height
 
@@ -55,7 +41,7 @@ The 96/72 factor is an observed Windows GameMaker file-font model, not a univers
 
 `font_offset.x/y` remains the original layout anchor. `font_vertical.baseline_shift` compensates for the replacement font and is applied once. Explicit `linebreak_height` remains a logical baseline step. If a font's safe ink envelope exceeds the reference step, the generator expands it to prevent overlap; original line placement is then no longer guaranteed.
 
-The safe ink height uses the measured outline envelope. LGC mode uses available Latin accented and descender glyphs; CJK mode also uses the CJK envelope. This does not guarantee every combining sequence.
+Safe ink height includes each finished font’s full vertical bounding box and the measured probe bounds. A tall regional glyph can expand an explicit line step in that output alone. This does not guarantee every combining sequence.
 
 ## Drawing and measurement
 

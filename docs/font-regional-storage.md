@@ -2,9 +2,9 @@
 
 ## Current package
 
-The release contains three static TTF files: SC, TC, and JP. Each keeps its regional base and receives the configured overlays. Korean uses the default TC profile. Paths and generated profiles are described in [font configuration](font-configuration.md); source identity is defined in [the recipe](../recipes/kosugi.toml).
+The release contains five static TTF files. The LGC definition supplies the common geometry and each regional output adds its own repertoire. All five files are built independently from the [family recipe](../recipes/kosugi.toml) and include the language menu labels. A routed exception in the standalone LGC file does not propagate to other files. See [font configuration](font-configuration.md) for runtime selection.
 
-A character existing in a font does not establish a regional glyph design, and a missing-glyph overlay does not establish regional review.
+A character existing in a font does not establish a regional glyph design, and fallback coverage does not establish regional review.
 
 ## Format and interface boundary
 

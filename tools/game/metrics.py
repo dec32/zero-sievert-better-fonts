@@ -171,6 +171,7 @@ def load_font_metrics(path: Path, script: str = "cjk") -> dict[str, Any]:
             "file": path.name,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "units_per_em": units_per_em,
+            "ink_bounds": [head.yMin, head.yMax],
             "base_horizontal": horizontal_base,
             "standard_characters": standard,
             "cjk_face": cjk_face,
@@ -238,6 +239,9 @@ def estimate_vertical_layout(reference: dict[str, Any], custom: dict[str, Any],
     # Keep the original baseline-to-baseline distance, unless the fitted font's
     # actual design envelope would overlap. This is not the font's padded cell.
     bounds = [glyph["bounds"] for glyph in custom["standard_characters"].values()]
+    if "ink_bounds" in custom:
+        bottom, top = custom["ink_bounds"]
+        bounds.append([0, bottom, 0, top])
     face = custom["cjk_face"]
     if face is not None:
         bounds.append([0, face["bottom"], 0, face["top"]])

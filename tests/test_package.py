@@ -5,7 +5,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -18,10 +17,9 @@ from tools.game.profiles import calculate_profile
 
 class PackageTests(unittest.TestCase):
     def setUp(self):
-        # Package fixtures mock font construction and do not contain recipes.
-        recipe = patch("tools.build.load_recipe", return_value=SimpleNamespace(subset=None))
-        recipe.start()
-        self.addCleanup(recipe.stop)
+        names = patch("tools.build.validate_language_names")
+        names.start()
+        self.addCleanup(names.stop)
         loader = patch("tools.build.validate_windows_font")
         loader.start()
         self.addCleanup(loader.stop)
@@ -53,7 +51,7 @@ class PackageTests(unittest.TestCase):
             font.write_bytes(b"test font")
             recipe = folder / "candidate.toml"
             output = folder / "package"
-            with patch("tools.build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp"), font)) as builder, \
+            with patch("tools.build.build_fonts", return_value=dict.fromkeys(("sc", "tc", "jp", "kr", "lgc"), font)) as builder, \
                  patch("tools.build.compile_outline", return_value=b"shader"), \
                  patch("tools.build.calculate_profile", side_effect=lambda _game, _reference, _font,
                        path, script: {"font": path}) as calculator, \
@@ -62,16 +60,17 @@ class PackageTests(unittest.TestCase):
             self.assertEqual((output / "mods/BetterFonts/VERSION").read_text(), "2.0.0-dev.20261213+zs1.5.0\n")
             with ZipFile(output.with_suffix(".zip")) as archive:
                 self.assertEqual(archive.read("mods/BetterFonts/VERSION"), b"2.0.0-dev.20261213+zs1.5.0\n")
-            builder.assert_called_once_with(recipe)
+            builder.assert_called_once_with(recipe, ROOT / ".cache/package-fonts/candidate/release",
+                                            game_dir=game, full=False)
             self.assertEqual(list((output / "mods/BetterFonts/fonts").iterdir()),
                              [output / "mods/BetterFonts/fonts/single.otf"])
             config = json.loads((output / "mods/BetterFonts/font-config.json").read_text())
             profiles = {**config["languages"], "default": config["default"]}
-            self.assertEqual(len(profiles), 4)
+            self.assertEqual(len(profiles), 5)
             self.assertEqual({row["font"] for row in profiles.values()},
                              {"mods/BetterFonts/fonts/single.otf"})
             self.assertEqual([call.args[-1] for call in calculator.call_args_list],
-                             ["cjk", "cjk", "cjk", "lgc"])
+                             ["lgc"] * 5)
 
     def test_game_recipe_rejects_missing_or_extra_labels_before_replacing_package(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -83,10 +82,11 @@ class PackageTests(unittest.TestCase):
             output.mkdir()
             marker = output / "previous"
             marker.write_bytes(b"successful package")
-            for labels in (("sc", "tc"), ("sc", "tc", "jp", "kr"), ("regular",)):
+            for labels in (("sc", "tc"), ("sc", "tc", "jp", "kr"),
+                           ("sc", "tc", "jp", "ko", "lgc"), ("regular",)):
                 with self.subTest(labels=labels), patch("tools.build.build_fonts",
                         return_value=dict.fromkeys(labels, folder / "font.ttf")):
-                    with self.assertRaisesRegex(ValueError, "exactly sc, tc and jp"):
+                    with self.assertRaisesRegex(ValueError, "exactly sc, tc, jp, kr and lgc"):
                         build.build(folder / "game", output)
                     self.assertEqual(marker.read_bytes(), b"successful package")
 
@@ -119,7 +119,7 @@ class PackageTests(unittest.TestCase):
             language_file = game / "ZS_vanilla/gamedata/languages.json"
             language_file.parent.mkdir(parents=True)
             language_file.write_text(json.dumps({"data": {"languages": {"chinese_simplified": {}, "english": {}}}}))
-            assets = {region: base / f"font-{region}.ttf" for region in ("sc", "tc", "jp")}
+            assets = {region: base / f"font-{region}.ttf" for region in ("sc", "tc", "jp", "kr", "lgc")}
             for font in assets.values():
                 font.write_bytes(b"test asset")
             output = base / "package"
@@ -129,17 +129,19 @@ class PackageTests(unittest.TestCase):
                        font_path, script: {"font": font_path}), \
                  patch("tools.build.validate"):
                 build.build(game, output)
-                font_builder.assert_called_once_with(build.DEFAULT_RECIPE)
+                font_builder.assert_called_once_with(build.DEFAULT_RECIPE,
+                                                     ROOT / ".cache/package-fonts/kosugi/release",
+                                                     game_dir=game, full=False)
                 first_generated = (output / "mods/BetterFonts/font-config.json").read_bytes()
                 generated = json.loads(first_generated)
                 self.assertEqual(set(generated), {"languages", "default"})
-                self.assertEqual(set(generated["languages"]), {"chinese_simplified", "chinese_traditional", "japanese"})
+                self.assertEqual(set(generated["languages"]), {"chinese_simplified", "chinese_traditional", "japanese", "korean"})
                 rows = [*generated["languages"].values(), generated["default"]]
                 self.assertTrue(all("language_id" not in row for row in rows))
                 expected_fonts = {f"mods/BetterFonts/fonts/font-{region}.ttf"
-                                  for region in ("sc", "tc", "jp")}
+                                  for region in ("sc", "tc", "jp", "kr", "lgc")}
                 self.assertEqual({row["font"] for row in rows}, expected_fonts)
-                self.assertEqual(len(list((output / "mods/BetterFonts/fonts").rglob("*.ttf"))), 3)
+                self.assertEqual(len(list((output / "mods/BetterFonts/fonts").rglob("*.ttf"))), 5)
                 self.assertTrue(all("matcher" not in row for row in rows))
                 archive = output.with_name(output.name + ".zip")
                 first_archive = archive.read_bytes()
@@ -158,7 +160,7 @@ class PackageTests(unittest.TestCase):
                         build.build(game, output)
                 self.assertEqual(archive.read_bytes(), first_archive)
                 self.assertEqual((output / "mods/BetterFonts/font-config.json").read_bytes(), first_generated)
-                for stage in ("compile_outline", "validate_windows_font"):
+                for stage in ("validate_language_names", "compile_outline", "validate_windows_font"):
                     with self.subTest(stage=stage), patch("tools.build." + stage,
                             side_effect=ValueError("package validation failed")):
                         with self.assertRaisesRegex(ValueError, "package validation failed"):

@@ -52,15 +52,15 @@ With only `--loader-dir`, the INI supplies `GameData` without Steam discovery. A
 
 GMLoader.ini controls deployment. The installer resolves relative paths from the folder containing the INI and also accepts absolute paths.
 
-- `ModsDirectory` contains one `BetterFonts/` directory with all three fonts, the generated configuration, runtime GML, shader, version and one ownership manifest.
+- `ModsDirectory` contains one `BetterFonts/` directory with all five fonts, the generated configuration, runtime GML, shader, version and one ownership manifest.
 - `ImportPostCSX` receives the single `better_fonts.csx` entry. Both paths are tracked by the same manifest.
 - `GameData` and `BackupData` select the game files for compilation, for example `../VM/data.win` and `../VM/backup.win`. The installer creates no additional resource tree beside them.
 
 Keep post-CSX compilation enabled. During compilation the CSX resolves each packaged font against the configured mods folder and embeds its absolute path into the language configuration in `data.win`. Run GMLoader again after moving the mods folder. Select Legacy VM in Steam. See [migration and verified limits](game-version-migration.md).
 
-The build writes `dist/better-fonts/` and `dist/better-fonts.zip`. Both contain `mods/BetterFonts/VERSION`, plus the generated language configuration, runtime files, `outline.bin`, and the SC, TC, and JP fonts. `VERSION` contains the complete dated package version and a trailing newline. The version file is installed and tracked with the other mod resources, and removed on uninstall. They do not contain the loader, development tools, game data, Python, or FontTools.
+The build writes `dist/better-fonts/` and `dist/better-fonts.zip`. Both contain `mods/BetterFonts/VERSION`, plus the generated language configuration, runtime files, `outline.bin`, and the SC, TC, JP, KR, and LGC fonts. `VERSION` contains the complete dated package version and a trailing newline. The version file is installed and tracked with the other mod resources, and removed on uninstall. They do not contain the loader, development tools, game data, Python, or FontTools.
 
-The production recipe is [recipes/kosugi.toml](../recipes/kosugi.toml). Generated configuration belongs in `dist/`; edit `sources.toml` or a recipe when the input or build behavior needs to change.
+The production recipe is [recipes/kosugi.toml](../recipes/kosugi.toml). Generated configuration belongs in `dist/`; use [family recipes](font-building.md) for font combinations and the [shared coverage policy](font-subsetting.md) for character sets.
 
 `just install` validates the package and destinations, deploys the files, then runs GMLoader without starting the game. The manifest stays in `installing` state until compilation succeeds. Copy or compiler errors trigger restoration of the previous owned mod files. This recovery covers the package only. GMLoader manages the game data and backup. The runner restores the original auto-start setting on success, failure or timeout.
 

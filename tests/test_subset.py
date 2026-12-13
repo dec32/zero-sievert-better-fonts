@@ -12,8 +12,7 @@ from zipfile import ZipFile
 from fontTools.ttLib import TTFont
 
 from test_build_fonts import font_bytes
-from tools.fontbuild.subset import _excluded_points, subset_fonts, validate_policy
-from tools import build
+from tools.fontbuild.subset import _excluded_points, subset_fonts, validate_policy, validate_language_names
 
 
 class FontSubsetTests(unittest.TestCase):
@@ -39,11 +38,11 @@ class FontSubsetTests(unittest.TestCase):
             table.cmap = dict(font.getBestCmap()) | {ord("𠀀"): "H"}
             font["cmap"].tables.append(table)
             font.save(self.source)
-        self.fonts = dict.fromkeys(("sc", "tc", "jp"), self.source)
+        self.fonts = dict.fromkeys(("sc", "tc", "jp", "kr", "lgc"), self.source)
         self.policy = {"exclude": ["U+3400-4DBF", "U+20000-2F7FF", "U+1113-115E"], "hangul": "all"}
 
-    def csv(self, text):
-        folder = self.root / "game/ZS_vanilla/languages/example"
+    def csv(self, text, language="example"):
+        folder = self.root / "game/ZS_vanilla/languages" / language
         folder.mkdir(parents=True, exist_ok=True)
         with (folder / "example.csv").open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.writer(stream)
@@ -126,38 +125,58 @@ class FontSubsetTests(unittest.TestCase):
         self.assertEqual(assets, self.fonts)
         self.assertFalse(report["enabled"])
 
-    def test_package_reads_recipe_policy_and_no_subset_bypasses_it(self):
-        self.csv("H")
-        metadata = self.root / "game/ZS_vanilla/gamedata/languages.json"
-        metadata.parent.mkdir(parents=True)
-        metadata.write_text(json.dumps({"data": {"languages": {"english": {}}}}))
-        recipe = self.root / "candidate.toml"
-        recipe.write_text('fonts = { sc = "base", tc = "base", jp = "base" }\n'
-                          '[sources.base]\npath = "shared.ttf"\n'
-                          '[subset]\nexclude = ["U+3400-4DBF"]\n')
-        output = self.root / "package"
-        with patch("tools.build.build_fonts", return_value=self.fonts), \
-             patch("tools.build.validate_windows_font"), \
-             patch("tools.build.compile_outline", return_value=b"shader"), \
-             patch("tools.build.calculate_profile", return_value={}), \
-             patch("tools.build.validate"):
-            build.build(self.root / "game", output, recipe)
-            packaged = output / "mods/BetterFonts/fonts/shared.ttf"
-            self.assertEqual(len(list(packaged.parent.iterdir())), 1)
-            with TTFont(packaged) as font:
-                self.assertNotIn(ord("㐀"), font.getBestCmap())
-                self.assertIn(ord("é"), font.getBestCmap())
-            build.build(self.root / "game", output, recipe, subset_enabled=False)
-            self.assertEqual(packaged.read_bytes(), self.source.read_bytes())
-
     def test_invalid_policy_fails(self):
         for policy in ({"unknown": True}, {"hangul": "guess"}, {"exclude": "U+3400"},
                        {"exclude": ["all"]}, {"exclude": ["U+4DBF-3400"]},
                        {"exclude": ["U+D800"]}, {"exclude": ["U+110000"]},
                        {"han": "guess"}, {"han": "iicore"}, {"iicore": {}},
+                       {"shared_scripts": ["Latn"]}, {"regions": {}},
+                       {"regions": {"sc": {"scripts": ["Unknown"]}}},
+                       {"regions": {"sc": {"han": None}}},
+                       {"regions": {"sc": {"ranges": ["U+D800"]}}},
                        {"han": "iicore", "iicore": {"url": "https://example.test/Unihan.zip", "sha256": "bad"}}):
             with self.subTest(policy=policy), self.assertRaises(ValueError):
                 validate_policy(policy)
+
+    def test_regional_coverage_protects_only_routed_csvs_and_shared_language_names(self):
+        archive = self.root / "regional.zip"
+        with ZipFile(archive, "w") as stream:
+            stream.writestr("Unihan_IRGSources.txt", "".join(
+                f"U+{ord(c):04X}\tkIICore\tA{tag}\n" for c, tag in [("华", "G"), ("語", "T"), ("龘", "J")]))
+        policy = {"han": "iicore", "hangul": "ksx1001",
+                  "iicore": {"url": "https://example.test/Unihan.zip",
+                             "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()},
+                  "shared_scripts": ["Latn", "Grek", "Cyrl"], "shared_ranges": ["U+20A0-20CF"],
+                  "regions": {"sc": {"han": "G"}, "tc": {"han": "T"},
+                              "jp": {"han": "J", "scripts": ["Kana", "Hira"]},
+                              "kr": {"scripts": ["Hang"]}, "lgc": {}}}
+        self.csv("㐀", "chinese_simplified")
+        self.csv("힣", "korean")
+        self.csv("㐁", "english")
+        metadata = self.root / "game/ZS_vanilla/gamedata/languages.json"
+        metadata.parent.mkdir(parents=True)
+        metadata.write_text(json.dumps({"data": {"languages": {"korean": {"display_name": "한"}}}}))
+        with patch("tools.fontbuild.subset.fetch", return_value=archive):
+            assets, _ = subset_fonts(self.root / "game", self.fonts, policy)
+        self.assertEqual({path.name for path in assets.values()}, {f"{r}.ttf" for r in self.fonts})
+        cmaps = {}
+        for region, path in assets.items():
+            with TTFont(path) as font:
+                cmaps[region] = set(font.getBestCmap())
+                self.assertTrue({ord(c) for c in "한éñçРусский€"} <= cmaps[region])
+        for character, owner in [("华", "sc"), ("語", "tc"), ("龘", "jp"), ("ヨ", "jp"),
+                                 ("힣", "kr"), ("국", "kr"), ("㐀", "sc"), ("㐁", "lgc")]:
+            self.assertEqual({r for r, cmap in cmaps.items() if ord(character) in cmap}, {owner}, character)
+        validate_language_names(self.root / "game", assets)
+        metadata.write_text(json.dumps({"data": {"languages": {"new": {"display_name": "缺"}}}}))
+        with self.assertRaisesRegex(ValueError, "Language names missing in sc"):
+            validate_language_names(self.root / "game", assets)
+        metadata.write_text(json.dumps({"data": {"languages": {"new": {"display_name": "한"}}}}))
+        with TTFont(assets["sc"]) as font:
+            font["glyf"][font.getBestCmap()[ord("한")]].numberOfContours = 0
+            font.save(assets["sc"])
+        with self.assertRaisesRegex(ValueError, "Language names missing in sc"):
+            validate_language_names(self.root / "game", assets)
 
 
 if __name__ == "__main__":

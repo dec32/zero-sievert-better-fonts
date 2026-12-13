@@ -2,7 +2,7 @@
 
 ## Directory boundaries
 
-`research/` retains reusable reverse-engineering tools, current rendering validation and the evidence needed to interpret them. Font-selection rationale lives in `docs/font-selection.md`; active inputs live in `sources.toml` and `recipes/`. Reusable research code belongs in `research/tools/`; measurements and logs that support conclusions belong in `research/evidence/`; upstream snapshots belong in `research/sources/`.
+`research/` retains reusable reverse-engineering tools, current rendering validation and the evidence needed to interpret them. Font-selection rationale lives in `docs/font-selection.md`; active inputs live under [recipes/](../recipes/), including the [source catalog](../recipes/shared/sources.toml). Reusable research code belongs in `research/tools/`; measurements and logs that support conclusions belong in `research/evidence/`; upstream snapshots belong in `research/sources/`.
 
 Downloads, dependencies, images, full exports, and batch output belong in ignored `research/.cache/`. The research environment is `research/.venv/`, rebuilt from `research/requirements.txt` and `research/justfile`. Production tools use the root environment.
 

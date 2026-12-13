@@ -1,47 +1,36 @@
-# Font Subsetting
+# Family coverage and character ownership
 
-Production builds apply the `[subset]` policy in the selected [recipe](../recipes/) after all overlays and merges. Subsetting starts from each finished font's complete Unicode coverage and applies the declared repertoires and exclusion ranges. It never treats the original game's vocabulary as the coverage limit.
+Every [family recipe](../recipes/kosugi.toml) uses the [shared coverage file](../recipes/shared/coverage.toml) unless it specifies a different `coverage` path relative to the recipe. Coverage describes which characters to request. The recipe selects the sources and their priority. The builder resolves the entire assignment before extracting or fitting outlines.
 
-## Policy
+## Coverage
 
-The production policy is declared in [the production recipe](../recipes/kosugi.toml). Unified Han ideographs are limited to the IICore common-use repertoire, with game-specific exceptions. Modern Hangul syllables use KS X 1001. Modern Jamo, kana, Western scripts, punctuation, symbols, whitespace, compatibility ideographs, and other mapped characters remain outside these repertoire filters; explicit exclusion ranges remove archaic Jamo.
+Each output includes the common `[lgc]` repertoire. A regional output adds its own `[variants.sc]`, `[variants.tc]`, `[variants.jp]` or `[variants.kr]` repertoire. There is no inheritance of another output's game text.
 
-All mapped characters found in the selected game's original language CSVs, language display names, and metric probes are protected even when an exclusion would remove them. Protection is shared across regions. It supplements general-purpose coverage; it does not replace it or add glyphs missing from the full recipe output. Missing CSVs do not narrow coverage or disable the range policy.
+Each section takes the union of these selectors, then applies its own filters.
 
-Recipes without `[subset]` retain full coverage. A generic recipe can declare:
+- `scripts` matches Unicode Script values among available source mappings. Supported values are Latn, Grek, Cyrl, Bopo, Hira, Kana and Hang.
+- `ranges` selects available mappings in inclusive intervals such as `U+3000-303F` or a single code point. Explicit ranges cover shared punctuation such as the Japanese middle dot and prolonged sound mark. Invalid ranges and surrogates fail validation.
+- `iicore` selects all members of one [kIICore](https://www.unicode.org/reports/tr38/#kIICore) source letter G, T, H, J, K, M or P. Sources overlap. The builder verifies the HTTPS Unihan archive against the SHA-256 under `[data.iicore]` and reads `Unihan_IRGSources.txt`.
+- `hangul = "ksx1001"` limits modern precomposed syllables to the 2,350 two-byte EUC-KR mappings. The default `"all"` retains every available syllable. `exclude` removes explicit ranges, for example archaic Jamo.
 
-```toml
-fonts = { sc = "regional_sc", tc = "regional_tc", jp = "regional_jp" }
+## Source priority
 
-[subset]
-hangul = "ksx1001"
-exclude = ["U+A960-A97F", "U+D7B0-D7FF"]
-```
+Common characters use `lgc` followed by the sources named by the ordered fallback roles. Regional characters use the current variant followed by those same roles. The first source mapping wins. A variant's explicit coverage takes precedence on overlaps such as fullwidth Latin letters. The four LGC probes always come from the LGC source. A fallback cannot add arbitrary characters outside the selected coverage.
 
-`exclude` accepts inclusive Unicode ranges or single code points. Surrogates, reversed ranges, unknown fields, and invalid policies fail validation.
+A missing ordinary character is recorded when requested by IICore or present in the catalog of participating faces but unavailable in the applicable chain. The builder does not enumerate entire Unicode blocks as missing. Successful fallback does not certify regional orthography.
 
-`hangul = "all"` leaves modern precomposed Hangul syllables outside the exclusion rules. `hangul = "ksx1001"` additionally removes modern syllables outside the 2,350 two-byte EUC-KR mappings in KS X 1001, except protected game characters. Python's eight-byte EUC-KR fallback sequences do not count as KS X 1001 mappings. This setting reduces coverage of valid modern Korean words and names; it is not a list of impossible syllables. Unicode represents all 11,172 modern syllable combinations; see the [Unicode Korean FAQ](https://www.unicode.org/faq/korean.html).
+## Required text
 
-## Han repertoire and precedent
+Each output also needs every menu `display_name`, its own routed CSV text and its [metric probes](font-metrics.md). The game metadata takes precedence for CSV routing. Extra CSVs are classified by language directory, using the [runtime language policy](font-configuration.md). Unicode control characters are excluded from this requirement. Game text can restore excluded characters. Missing CSVs do not shrink the ordinary repertoire.
 
-Other projects use defined character lists rather than assuming that every ideograph in the basic Unicode block is common. [lxgw-wenkai-subset](https://github.com/airinghost/lxgw-wenkai-subset) offers a GB2312 repertoire of 6,763 Han characters; [TTF-Min](https://github.com/ZaneL1u/TTF-Min) uses the 8,105-character General Standard Chinese Characters table. These primarily target simplified Chinese. [CYanHeiHK](https://github.com/greatdou/CYanHeiHK) uses IICore as a basis for its subset, then applies its own regional filtering and additions.
+For required characters outside the ordinary sets, the script and punctuation ranges determine the category. After the preferred chain, the builder can try the other chain for that output. An unresolved required code point fails the build. The builder checks non-whitespace, non-format required glyphs for contours and separately checks menu labels for visible outlines.
 
-This project uses the complete IICore repertoire, not CYanHeiHK's modified list. IICore contains 9,810 common-use CJK unified ideographs across East Asian regions; see the [Unicode definition](https://unicode.org/glossary/#iicore). The same list applies to SC, TC, and JP to keep cross-language common text available while preserving each font's existing regional glyph design. A font can only retain members it already covers. Rare basic-block Han can be removed, and common extension-block Han can be retained. IICore is a standard repertoire, not a guarantee for every word, name, or mod.
-
-`han = "iicore"` reads the `kIICore` property from `Unihan_IRGSources.txt` in a versioned Unihan ZIP. `[subset.iicore]` in the recipe pins its HTTPS `url` and `sha256`. A missing declaration, hash mismatch, or missing property data fails the build. The archive remains in the ignored font download cache; the build does not require the research environment. `han = "all"` or an omitted `han` disables the Han repertoire filter. Explicit `exclude` ranges still apply.
-
-Mods may use any retained character, including characters absent from the original game. A mod using excluded rare characters still needs an expanded policy or full coverage:
+## Verification
 
 ```powershell
 .venv/Scripts/python.exe tools/build.py --no-subset
 ```
 
-`--no-subset` keeps the complete recipe outputs through the same profile and package pipeline.
+This diagnostic includes all reachable mappings for each output while preserving assignment priority, fitting and required-text checks. It uses a separate package font directory. Both modes preserve composite and layout closure and variation sequences, check the exact merged Unicode map, repair Windows BMP mappings as needed and require native loading on Windows.
 
-## Verification and reports
-
-The subsetter retains OpenType layout features, composite glyph closure, and variation sequences for retained characters. It verifies the resulting Unicode mapping against the requested set before publishing the font and restores the complete Windows BMP `cmap` format 4 when needed. Shared source outputs with the same coverage remain shared. Package construction also checks native GDI loading on Windows; see [font building](font-building.md).
-
-The ignored `.cache/fonts/subset/` cache is keyed by font contents, retained code points, policy (including the data pin), processing code, and FontTools version. Cached output hashes are checked before reuse. Each `subset.json` records the exact removed code points and characters, retained count, and font hashes. Build output prints each font's size and removal count. Reports remain outside the release package.
-
-Recipe fitting runs against complete sources. Package profiles are calculated from the subset outputs, with metric probes protected. CSV coverage, offline metrics, package validation, and actual runner rendering remain separate checks.
+The ignored `.cache/fonts/family/` reports list the assigned points per source and category, transforms, required points, unavailable points and input/output hashes. The cache also accounts for code, FontTools, the reference font and the coverage policy. Reports are excluded from releases. See [verification scope](project-status.md).

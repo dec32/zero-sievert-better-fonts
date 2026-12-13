@@ -10,6 +10,9 @@ from fontTools.ttLib import TTFont, TTLibError
 
 from tools.fontbuild.compatibility import ensure_windows_cmap
 from tools.fontbuild.recipe import load_recipe
+from tools.fontbuild.coverage import FamilyRecipe
+from tools.fontbuild.family import build_family
+from tools.game.paths import game_directory
 from tools.fontbuild.sources import CACHE, _atomic_write
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,7 +20,8 @@ DEFAULT_RECIPE = ROOT / "recipes/kosugi.toml"
 
 
 def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *, refresh: bool = False,
-                preview_dir: Path | None = None) -> dict[str, Path]:
+                preview_dir: Path | None = None, game_dir: Path | None = None,
+                full: bool = False) -> dict[str, Path]:
     recipe = Path(recipe).resolve()
     output_dir = (Path(output_dir) if output_dir is not None else
                   ROOT / ".cache/font-candidates" / recipe.stem / "fonts").resolve()
@@ -26,7 +30,12 @@ def build_fonts(recipe: Path = DEFAULT_RECIPE, output_dir: Path | None = None, *
             or output_dir.is_relative_to(CACHE.resolve())):
         raise ValueError("Output must be separate from the repository root and recipe cache")
     definition = load_recipe(recipe)
-    assets, construction = definition.construct(refresh=refresh)
+    if isinstance(definition, FamilyRecipe):
+        assets, construction = build_family(definition, game_dir or game_directory(), full=full, refresh=refresh)
+    elif game_dir is not None or full:
+        raise ValueError("Game builds require a family recipe with lgc and variants")
+    else:
+        assets, construction = definition.construct(refresh=refresh)
     for path in set(assets.values()):
         try:
             with TTFont(path) as font:

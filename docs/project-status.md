@@ -22,7 +22,7 @@ Runtime checks exercise registered UI/Catspeak/Katspeak text callables, a cinema
 
 The [outline migration](../research/evidence/outline-group-migration-2026-12-12.json) covers 30 border/body call sites across eight additional extraction/title, wheel and co-op helpers. Their layout functions retain original bytecode. Seven actual helpers each produce one successful SDF group in an isolated copied-save run, with an empty drawing queue afterward. The sample calls those original helpers on a controlled surface in the hub; a complete raid/extraction sequence and the co-op counter's independent pixel-font branch have not received runtime acceptance. All 127 regressions and both standard/color-alias compilation cases pass on 1.5.0 and historical 1.4.13 data.
 
-The [single-directory installation check](../research/evidence/single-install-2026-12-13.json) ran `just install` on the Steam installation with an experimental five-font package. The recorded package hashes and test count apply to that build. The default recipe on this branch produces three fonts. The configured `GMLoader/mods` tree contains all ten package files and one manifest. The five absolute font paths in the resulting VM data point to that tree. The root game data, VM backup, loader INI and companion mousewheel script retained their original hashes. No game was launched. Font loading and rendering with these paths remain unverified in the runner.
+The [single-directory installation check](../research/evidence/single-install-2026-12-13.json) ran `just install` on the Steam installation. The configured `GMLoader/mods` tree contains all ten package files and one manifest. The five absolute font paths in the resulting VM data point to that tree. The root game data, VM backup, loader INI and companion mousewheel script retained their original hashes. No game was launched. Font loading and rendering with these paths remain unverified in the runner.
 
 An isolated copy exercised migration from paired manifests, a second installation and removal. The installer removed nine old runtime files and preserved the unrelated fixture. All 157 regressions passed. Standard and color-alias GMLoader runs passed the serialized output and bytecode checks.
 
@@ -31,6 +31,14 @@ The earlier [standalone-loader](../research/evidence/gmloader-discovery-2026-12-
 The [native bootstrap experiment](../research/evidence/aot-bootstrap-2026-12-12.json) captured an 800-byte runner interface through an Aurie hook on the Steamworks extension initialization export and resolved target built-in/game-script indices after initialization. YYToolkit 5's own interface search failed on this executable. No native font replacement or target-function detour has been verified; the installed native executable was unchanged.
 
 A separate independent [VM bytecode audit](../research/evidence/font-rendering-1.5.0-2026-12-12.json) inspected 29 selected font/UI functions and roots without the loader. Main font construction, basic UI text and two outline helpers retain the historical decoded instructions. A new optional Sharp scaling GUI composition path is present. See [rendering comparison](text-rendering-paths.md#150-vm-static-comparison); native-code parity and final pixels remain unverified.
+
+## Font family verification
+
+The [2026-12-13 family check](../research/evidence/font-family-2026-12-13.json) covers the recorded input hashes and the 1.5.0 VM loader fixture. The five default builds match the candidate files byte for byte. Every retained mapping matches its full build in decomposed outline and horizontal metrics. Shared LGC assignments agree across outputs. All five profiles have identical six logical sizes, ascent, baseline shifts and logical line heights. SC increases the largest explicit baseline step from 73 to 75.
+
+All 14 locally discovered CSVs, including a local traditional Chinese translation, passed routed coverage checks. This does not establish the origin or typography of that translation. All five menu checks passed. The normal build reports 26 unavailable IICore characters in SC, 132 in TC and 2 in JP outside required text. GDI privately loaded all files in both modes. The default ZIP matches the package tree. All 149 regressions and both isolated GMLoader cases passed, including serialized output and semantic checks.
+
+These checks do not verify in-game rendering or installation of the new family. Earlier [regional subset measurements](../research/evidence/font-regional-subsets-2026-12-13.json) apply only to their recorded package.
 
 ## Supporting evidence
 
@@ -49,7 +57,7 @@ A separate independent [VM bytecode audit](../research/evidence/font-rendering-1
 - Sharp scaling at physical 1440p/4K output, nested scroll composition, and the full native font backend.
 - Full NPC, PDA, tooltip, map, scroll-surface, and long-text pages.
 - 4K, other platforms, other mod combinations, and moving cameras.
-- Actual traditional Chinese translation text.
+- In-game typography and wrapping of traditional Chinese translation text.
 - Refresh, disable, uninstall, manager, and Workshop end-to-end flows.
 
 Historical runtime reports support only their recorded fonts and inputs. Changing the recipe requires new visual acceptance.

@@ -11,7 +11,7 @@ from urllib.parse import quote
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont, features
 
-from tools.preview.settings import _settings
+from tools.preview.settings import DEFAULT_TEXTS, _settings
 
 WIDTH, MARGIN = 1280, 24
 
@@ -92,8 +92,14 @@ def render_assets(assets: dict[str, Path], output: Path, settings: dict | None =
     engine = ImageFont.Layout.RAQM if raqm else ImageFont.Layout.BASIC
     renderer = "FreeType + HarfBuzz (RAQM)" if raqm else "FreeType (basic layout)"
     sections = []
-    sample_points = {ord(c) for text in texts for c in text if not c.isspace()}
     for index, (path, labels) in enumerate(groups.items(), 1):
+        samples = texts
+        role = labels[0].split(" / ")[-1]
+        if (not settings or "texts" not in settings) and role in ("sc", "tc", "jp", "kr", "lgc"):
+            samples = DEFAULT_TEXTS[4:]
+            if role != "lgc":
+                samples = [DEFAULT_TEXTS[("sc", "tc", "jp", "kr").index(role)], *samples]
+        sample_points = {ord(c) for text in samples for c in text if not c.isspace()}
         filename = path.name
         font_link = quote(os.path.relpath(path, link_dir or output).replace("\\", "/"))
         with TTFont(path) as font:
@@ -104,7 +110,7 @@ def render_assets(assets: dict[str, Path], output: Path, settings: dict | None =
                    if missing else "当前样本文字全部覆盖")
         for size in sizes:
             png = f"font-{index:02d}-{size}px.png"
-            _raster(path, output / png, size, texts, engine)
+            _raster(path, output / png, size, samples, engine)
             sections.append(
                 f'<section class="specimen" data-size="{size}"><header>'
                 f'<h2>{html.escape(" / ".join(labels))} <small>{size} px</small></h2>'
@@ -129,7 +135,7 @@ select{font:inherit;padding:3px 8px;margin-left:8px}.specimen{background:white;b
 header{padding:16px 24px;border-bottom:1px solid #edf0f3}.viewport{overflow:auto}img{display:block;max-width:none}
 .missing{color:#9c4a16;overflow-wrap:anywhere}.coverage{color:#3b725c}header p{font-size:13px}
 [hidden]{display:none!important}
-</style><main><h1>PAGETITLE · 字体样张</h1><p class="intro">同一组文字、同一像素字号，比较各字体的字形、字面和基线。
+</style><main><h1>PAGETITLE · 字体样张</h1><p class="intro">地区样文与公共样文、同一像素字号，比较各字体的字形、字面和基线。
 100% 为原生像素；放大采用整数倍显示。浅线标记基线。此处为本地字体渲染，不模拟游戏。</p>
 <div class="toolbar"><label>字号<select id="size">OPTIONS<option value="all">全部字号</option></select></label>
 <label>显示倍率<select id="zoom"><option value="1">100%</option><option value="2">200%</option><option value="3">300%</option></select></label>

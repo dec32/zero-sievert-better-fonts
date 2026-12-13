@@ -17,9 +17,8 @@ if str(ROOT) not in sys.path:
 
 from tools.fontbuild.builder import DEFAULT_RECIPE, build_fonts
 from tools.fontbuild.compatibility import validate_windows_font
-from tools.fontbuild.recipe import load_recipe
-from tools.fontbuild.subset import subset_fonts
-from tools.game.languages import CJK_LANGUAGES, font_policy
+from tools.fontbuild.subset import validate_language_names
+from tools.game.languages import FONT_REGIONS, REGIONAL_LANGUAGES, font_policy
 from tools.game.paths import game_directory
 from tools.game.profiles import calculate_profile
 from tools.game.shader import compile_outline
@@ -77,24 +76,20 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
     languages = json.loads((game_dir / "ZS_vanilla/gamedata/languages.json").read_text(
         encoding="utf-8-sig"))["data"]["languages"]
     config = {"languages": {}}
-    full_assets = build_fonts(recipe)
-    if set(full_assets) != {"sc", "tc", "jp"}:
-        raise ValueError("Game recipes must provide exactly sc, tc and jp fonts")
-    assets = full_assets
-    if subset_enabled:
-        assets, subset_report = subset_fonts(game_dir, full_assets, load_recipe(recipe).subset)
-        if subset_report.get("enabled"):
-            print("Subset fonts: " + ", ".join(
-                f"{region} {data['bytes']:,} bytes ({data['removed_characters']:,} characters removed)"
-                for region, data in subset_report["regions"].items()),
-                flush=True)
+    # Keep package staging independent of the preview command and full-coverage runs.
+    mode = "release" if subset_enabled else "full"
+    directory = ROOT / ".cache/package-fonts" / recipe.stem / mode
+    assets = build_fonts(recipe, directory, game_dir=game_dir, full=not subset_enabled)
+    if set(assets) != set(FONT_REGIONS):
+        raise ValueError("Game recipes must provide exactly sc, tc, jp, kr and lgc fonts")
+    validate_language_names(game_dir, assets)
     packaged = {}
     for font_file in assets.values():
         key = font_file.name.casefold()
         if key in packaged and packaged[key].read_bytes() != font_file.read_bytes():
             raise ValueError(f"Recipe outputs have conflicting filenames: {font_file.name}")
         packaged[key] = font_file
-    for language in (*CJK_LANGUAGES, "default"):
+    for language in (*REGIONAL_LANGUAGES, "default"):
         region, script = font_policy(language)
         font_file = assets[region]
         relative = f"fonts/{packaged[font_file.name.casefold()].name}"

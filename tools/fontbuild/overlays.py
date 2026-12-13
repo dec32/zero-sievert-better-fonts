@@ -78,6 +78,36 @@ def _bounds(font: TTFont, text: str) -> tuple[float, float]:
     return min(b[1] for b in boxes), max(b[3] for b in boxes)
 
 
+def transform_glyphs(font: TTFont, scale: float, shift: float, upem: int) -> None:
+    # Scale OpenType positioning and font-wide metrics with the geometry.
+    ScalerVisitor(scale).visit(font)
+    if "GPOS" in font:
+        _AnchorShift(shift).visit(font["GPOS"])
+    glyphs = font.getGlyphSet()
+    transformed = {}
+    advances = {}
+    for name in font.getGlyphOrder():
+        recording = DecomposingRecordingPen(glyphs)
+        glyphs[name].draw(recording)
+        pen = TTGlyphPen(None)
+        recording.replay(TransformPen(pen, (1, 0, 0, 1, 0, shift)))
+        transformed[name] = pen.glyph()
+        advance, _ = font["hmtx"].metrics[name]
+        transformed[name].recalcBounds(font["glyf"])
+        advances[name] = (advance, getattr(transformed[name], "xMin", 0))
+    font["glyf"].glyphs = transformed
+    font["hmtx"].metrics = advances
+    font["head"].unitsPerEm = upem
+    for tag in ("BASE", "VORG", "vhea", "vmtx", "hdmx", "LTSH"):
+        if tag in font:
+            del font[tag]
+    for field in ("sxHeight", "sCapHeight"):
+        if hasattr(font["OS/2"], field):
+            setattr(font["OS/2"], field, round(getattr(font["OS/2"], field) + shift))
+    for field in ("ascent", "descent"):
+        setattr(font["hhea"], field, round(getattr(font["hhea"], field) + shift))
+
+
 def fit_overlay(source: Path, reference: Path, output: Path, *,
                 characters: str | list[str] = "all", mode: str = "replace",
                 fit: str | dict = "none", scale: float = 1.0,
@@ -109,33 +139,7 @@ def fit_overlay(source: Path, reference: Path, output: Path, *,
         _subset(font, points)
         scale = (top - bottom) / (old_top - old_bottom) * scale
         shift = bottom - old_bottom * scale + shift_em * upem
-        # Scale OpenType positioning and font-wide metrics with the geometry.
-        ScalerVisitor(scale).visit(font)
-        if "GPOS" in font:
-            _AnchorShift(shift).visit(font["GPOS"])
-        glyphs = font.getGlyphSet()
-        transformed = {}
-        advances = {}
-        for name in font.getGlyphOrder():
-            recording = DecomposingRecordingPen(glyphs)
-            glyphs[name].draw(recording)
-            pen = TTGlyphPen(None)
-            recording.replay(TransformPen(pen, (1, 0, 0, 1, 0, shift)))
-            transformed[name] = pen.glyph()
-            advance, _ = font["hmtx"].metrics[name]
-            transformed[name].recalcBounds(font["glyf"])
-            advances[name] = (advance, getattr(transformed[name], "xMin", 0))
-        font["glyf"].glyphs = transformed
-        font["hmtx"].metrics = advances
-        font["head"].unitsPerEm = upem
-        for tag in ("BASE", "VORG", "vhea", "vmtx", "hdmx", "LTSH"):
-            if tag in font:
-                del font[tag]
-        for field in ("sxHeight", "sCapHeight"):
-            if hasattr(font["OS/2"], field):
-                setattr(font["OS/2"], field, round(getattr(font["OS/2"], field) + shift))
-        for field in ("ascent", "descent"):
-            setattr(font["hhea"], field, round(getattr(font["hhea"], field) + shift))
+        transform_glyphs(font, scale, shift, upem)
         output.parent.mkdir(parents=True, exist_ok=True)
         stream = io.BytesIO()
         font.save(stream)

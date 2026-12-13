@@ -122,7 +122,7 @@ research/.venv/Scripts/python.exe research/tools/inspect_recipe_fonts.py `
   --game-dir '<matching-game-data-directory>'
 ```
 
-The inspector verifies output/input hashes including the declared Windows cmap export repair, regional-base outlines and advances, donor fit bounds and optional CSV coverage. Reports and native-size specimens go to `research/.cache/font-inspection/`. These checks do not accept final game pixels. Current selection rationale belongs in [font selection](font-selection.md); new runtime checks use the current VM fixture above.
+The inspector verifies output/input hashes including the declared Windows cmap export repair, exact character assignments, shared outlines and advances, fitted advances, sample bounds and optional CSV coverage. Reports and native-size specimens go to `research/.cache/font-inspection/`. These checks do not accept final game pixels. Current selection rationale belongs in [font selection](font-selection.md); new runtime checks use the current VM fixture above.
 
 ## Evidence ownership
 

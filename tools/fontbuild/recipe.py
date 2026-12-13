@@ -1,4 +1,4 @@
-"""Declarative font sources and ordered overlay recipes."""
+"""Font catalog, family recipes and standalone specimen inputs."""
 from __future__ import annotations
 
 import json
@@ -15,10 +15,11 @@ from fontTools.ttLib import TTFont
 from tools.fontbuild.overlays import PROBES, fit_overlay, select_points
 from tools.fontbuild.processing import build_font, prepare_font, sha
 from tools.fontbuild.sources import CACHE, _atomic_write, download_font, fetch
-from tools.fontbuild.subset import validate_policy
+from tools.fontbuild.coverage import load_coverage, FamilyRecipe
 from tools.preview.settings import _settings
 
 ROOT = Path(__file__).resolve().parents[2]
+SHARED_DIR = ROOT / "recipes" / "shared"
 SOURCE_FIELDS = {"name", "url", "path", "member", "face", "axes", "truetype", "upem", "drop_hints"}
 LAYER_FIELDS = {"source", "mode", "characters", "fit", "scale", "shift_em", "targets"}
 
@@ -52,6 +53,29 @@ def _sources(values: dict, directory: Path) -> dict:
     return result
 
 
+def obtain_source(spec: dict, *, refresh: bool) -> Path:
+    options = {key: spec[key] for key in
+               ("member", "face", "axes", "truetype", "upem", "drop_hints") if key in spec}
+    if "url" in spec:
+        # Collections need face selection before validation as a standalone font.
+        collection = ("face" in spec or spec["url"].split("?")[0].lower().endswith((".ttc", ".otc"))
+                      or str(spec.get("member", "")).lower().endswith((".ttc", ".otc")))
+        if collection:
+            path = fetch(spec["url"], refresh=refresh)
+        else:
+            path = download_font(spec["url"], member=options.pop("member", None), refresh=refresh)
+    else:
+        path = Path(spec["path"])
+    if options or path.read_bytes()[:4] == b"ttcf":
+        path = prepare_font(path, **options)
+    else:
+        with TTFont(path) as font:
+            needs_preparation = "fvar" in font or font.flavor is not None
+        if needs_preparation:
+            path = prepare_font(path)
+    return path
+
+
 def _engine_key() -> str:
     files = ("recipe.py", "overlays.py", "processing.py", "sources.py")
     return sha(b"".join((Path(__file__).parent / file).read_bytes() for file in files)
@@ -63,13 +87,12 @@ def _key(value: dict) -> str:
 
 
 @dataclass
-class Recipe:
+class SpecimenRecipe:
     path: Path
     fonts: dict[str, str]
     sources: dict[str, dict]
     overlays: list[dict]
     specimen: dict | None
-    subset: dict | None
 
     def construct(self, *, refresh: bool = False) -> tuple[dict[str, Path], dict]:
         engine = _engine_key()
@@ -82,25 +105,7 @@ class Recipe:
             if alias in obtained:
                 return obtained[alias]
             spec = self.sources[alias]
-            options = {key: spec[key] for key in
-                       ("member", "face", "axes", "truetype", "upem", "drop_hints") if key in spec}
-            if "url" in spec:
-                # Collections need face selection before validation as a standalone font.
-                collection = ("face" in spec or spec["url"].split("?")[0].lower().endswith((".ttc", ".otc"))
-                              or str(spec.get("member", "")).lower().endswith((".ttc", ".otc")))
-                if collection:
-                    path = fetch(spec["url"], refresh=refresh)
-                else:
-                    path = download_font(spec["url"], member=options.pop("member", None), refresh=refresh)
-            else:
-                path = Path(spec["path"])
-            if options or path.read_bytes()[:4] == b"ttcf":
-                path = prepare_font(path, **options)
-            else:
-                with TTFont(path) as font:
-                    needs_preparation = "fvar" in font or font.flavor is not None
-                if needs_preparation:
-                    path = prepare_font(path)
+            path = obtain_source(spec, refresh=refresh)
             obtained[alias] = path
             return path
 
@@ -189,21 +194,25 @@ class Recipe:
                         "sources": names}
 
 
-def load_recipe(path: Path) -> Recipe:
+def _check_sources(catalog: dict, referenced: set[str]) -> None:
+    for alias in referenced:
+        if alias not in catalog:
+            raise ValueError(f"Unknown source: {alias}")
+        spec = catalog[alias]
+        if ("url" in spec) == ("path" in spec):
+            raise ValueError(f"Source {alias} needs exactly one of url or path")
+        if not isinstance(spec.get("url", spec.get("path")), str):
+            raise ValueError(f"Invalid source location: {alias}")
+        if "axes" in spec and not isinstance(spec["axes"], dict):
+            raise ValueError(f"Source axes must be a table: {alias}")
+
+
+def load_recipe(path: Path) -> SpecimenRecipe | FamilyRecipe:
     path = Path(path).resolve()
     if path.suffix.lower() != ".toml":
         raise ValueError("Recipes are TOML files, e.g. recipes/kosugi.toml")
     data = _read(path)
-    if set(data) - {"fonts", "sources", "overlays", "specimen", "subset"}:
-        raise ValueError(f"Unknown recipe fields: {set(data) - {'fonts', 'sources', 'overlays', 'specimen', 'subset'}}")
-    fonts = data.get("fonts")
-    if (not isinstance(fonts, dict) or not fonts
-            or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", label)
-                   or not isinstance(alias, str) for label, alias in fonts.items())):
-        raise ValueError("fonts must be a nonempty mapping of filename labels to source names")
-    if len({label.casefold() for label in fonts}) != len(fonts):
-        raise ValueError("Font labels must be distinct on case-insensitive filesystems")
-    catalog = _sources(_read(ROOT / "sources.toml"), ROOT)
+    catalog = _sources(_read(SHARED_DIR / "sources.toml"), SHARED_DIR)
     for alias, override in _sources(data.get("sources", {}), path.parent).items():
         original = catalog.get(alias, {})
         merged = original | override
@@ -214,6 +223,40 @@ def load_recipe(path: Path) -> Recipe:
         if "axes" in override and isinstance(override["axes"], dict):
             merged["axes"] = original.get("axes", {}) | override["axes"]
         catalog[alias] = merged
+    if "fonts" not in data:
+        unknown = set(data) - {"lgc", "coverage", "fallback", "variants", "sources", "specimen"}
+        if unknown:
+            raise ValueError(f"Unknown family fields: {unknown}")
+        variants = data.get("variants")
+        if not isinstance(variants, dict) or set(variants) != {"sc", "tc", "jp", "kr"}:
+            raise ValueError("variants must define exactly sc, tc, jp and kr")
+        fonts = {"lgc": data.get("lgc"), **variants}
+        if any(not isinstance(v, str) or not v for v in fonts.values()):
+            raise ValueError("lgc and variants must name source aliases")
+        fallback = data.get("fallback", [])
+        if (not isinstance(fallback, list) or any(not isinstance(k, str) or k not in variants
+                                                 for k in fallback) or len(set(fallback)) != len(fallback)):
+            raise ValueError("fallback must list distinct variant roles")
+        coverage = SHARED_DIR / "coverage.toml"
+        if "coverage" in data:
+            if not isinstance(data["coverage"], str) or not data["coverage"].strip():
+                raise ValueError("coverage must name a TOML file")
+            coverage = path.parent / data["coverage"]
+        _check_sources(catalog, set(fonts.values()))
+        _settings(data.get("specimen"))
+        return FamilyRecipe(path, fonts, catalog, tuple(fallback),
+                            load_coverage(coverage), data.get("specimen"))
+
+    # Standalone specimens can exercise source preparation without any game data.
+    if set(data) - {"fonts", "sources", "overlays", "specimen"}:
+        raise ValueError(f"Unknown recipe fields: {set(data) - {'fonts', 'sources', 'overlays', 'specimen'}}")
+    fonts = data.get("fonts")
+    if (not isinstance(fonts, dict) or not fonts
+            or any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", label)
+                   or not isinstance(alias, str) for label, alias in fonts.items())):
+        raise ValueError("fonts must be a nonempty mapping of filename labels to source names")
+    if len({label.casefold() for label in fonts}) != len(fonts):
+        raise ValueError("Font labels must be distinct on case-insensitive filesystems")
     layers = data.get("overlays", [])
     if not isinstance(layers, list):
         raise ValueError("overlays must be an array of tables")
@@ -240,15 +283,6 @@ def load_recipe(path: Path) -> Recipe:
         if (not isinstance(targets, list) or not targets
                 or any(not isinstance(label, str) or label not in fonts for label in targets)):
             raise ValueError("Overlay targets must name existing font labels")
-    for alias in referenced:
-        if alias not in catalog:
-            raise ValueError(f"Unknown source: {alias}")
-        spec = catalog[alias]
-        if ("url" in spec) == ("path" in spec):
-            raise ValueError(f"Source {alias} needs exactly one of url or path")
-        if not isinstance(spec.get("url", spec.get("path")), str):
-            raise ValueError(f"Invalid source location: {alias}")
-        if "axes" in spec and not isinstance(spec["axes"], dict):
-            raise ValueError(f"Source axes must be a table: {alias}")
+    _check_sources(catalog, referenced)
     _settings(data.get("specimen"))
-    return Recipe(path, fonts, catalog, layers, data.get("specimen"), validate_policy(data.get("subset")))
+    return SpecimenRecipe(path, fonts, catalog, layers, data.get("specimen"))

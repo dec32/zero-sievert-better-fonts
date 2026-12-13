@@ -19,7 +19,7 @@ from tools.preview.render import render_comparison, render_previews
 
 
 def build(recipe: Path, output: Path | None = None, *, refresh: bool = False,
-          preview_only: bool = False) -> Path:
+          preview_only: bool = False, game_dir: Path | None = None) -> Path:
     recipe = Path(recipe).resolve()
     if not recipe.is_file():
         raise ValueError(f"Recipe does not exist: {recipe}")
@@ -39,7 +39,8 @@ def build(recipe: Path, output: Path | None = None, *, refresh: bool = False,
             publish_directory(ready, output / "preview")
         else:
             ready.mkdir()
-            build_fonts(recipe, ready / "fonts", refresh=refresh, preview_dir=ready / "preview")
+            build_fonts(recipe, ready / "fonts", refresh=refresh, game_dir=game_dir,
+                        preview_dir=ready / "preview")
             publish_directory(ready, output)
     return output / "preview" / "index.html"
 
@@ -49,6 +50,7 @@ def main() -> None:
     parser.add_argument("recipes", nargs="+", help="TOML recipes or glob patterns, e.g. recipes/*.toml")
     parser.add_argument("--output", type=Path,
                         help="single recipe: run directory; multiple recipes: parent directory")
+    parser.add_argument("--game-dir", type=Path, help="game reference and language inputs")
     parser.add_argument("--refresh", action="store_true", help="refetch recipe inputs")
     parser.add_argument("--preview-only", action="store_true", help="redraw specimens without building fonts")
     parser.add_argument("--open", action="store_true", help="open the generated local preview page")
@@ -61,14 +63,16 @@ def main() -> None:
         if len({path.stem.casefold() for path in recipes}) != len(recipes):
             raise ValueError("Recipes in one comparison must have distinct filenames")
         if len(recipes) == 1:
-            index = build(recipes[0], args.output, refresh=args.refresh, preview_only=args.preview_only)
+            index = build(recipes[0], args.output, refresh=args.refresh, preview_only=args.preview_only,
+                              game_dir=args.game_dir)
         else:
             if any(path.stem.casefold() == "compare" for path in recipes):
                 raise ValueError("The name compare is reserved for the comparison output")
             parent = (args.output or ROOT / ".cache/font-candidates").resolve()
             runs = {}
             for recipe in recipes:
-                build(recipe, parent / recipe.stem, refresh=args.refresh, preview_only=args.preview_only)
+                build(recipe, parent / recipe.stem, refresh=args.refresh, preview_only=args.preview_only,
+                              game_dir=args.game_dir)
                 runs[recipe.stem] = parent / recipe.stem
             with tempfile.TemporaryDirectory(prefix=".compare-", dir=parent) as temp:
                 ready = Path(temp).resolve() / "ready"

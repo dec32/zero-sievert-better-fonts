@@ -1,0 +1,600 @@
+{
+  "date": "2026-12-13",
+  "scope": "Windows offline family build, preview, native loading, routed CSVs including a local traditional Chinese CSV, and isolated loader checks. No installation or runner launch.",
+  "python": "3.12.2",
+  "fonttools": "4.69.1",
+  "inputs": {
+    "sources.toml": "e18800c602e4c4a7ec29a568432c3ae5847e77dc619ccef7e44e9c5e31bb3bca",
+    "recipes/kosugi.toml": "2ece33d093c95569870eca4ba5a7a538de6ee5bfce777be8551172b47768de6f",
+    "recipes/coverage/game.toml": "c2dcf587232953d8b2c761364ace2560558a57d991af3c040651acd309ba0cc2",
+    "tools/build.py": "49291583c645be3d787eafb22f300054842bf38321b498aed7c4db3191238e1f",
+    "tools/fontbuild/__init__.py": "54f9188301f52b77cf99d4e5a058e423be5ec8f6d39b69850a814565d1628162",
+    "tools/fontbuild/builder.py": "71a398f7754a06afa2fb95d6ab79f2bb52eac756cc4b13ce0337f1b92163d90e",
+    "tools/fontbuild/compatibility.py": "400025a2343ac69a08b91025d20069a95a785bc51b2680279962e85e0ac9f555",
+    "tools/fontbuild/coverage.py": "0496a58676765efc8b0e1523d26da24b20db7eabebedbda57f2f0cc871376489",
+    "tools/fontbuild/family.py": "c9b006a0a050ab37f5a2648171413cc59bec1a8b8502a21123200d0390608ac7",
+    "tools/fontbuild/overlays.py": "3c52b30241dfd7c634b2bb5c25ebc7daed618c0155271e5669772cecf5bf67c4",
+    "tools/fontbuild/processing.py": "270ff72c074ce78ae56d36eccf79f64837f327533e3ce41e74af580680978be3",
+    "tools/fontbuild/recipe.py": "c32445578fe843d62ca0ecc294f969634a7554a0a3cdbf4a644f7794ea13347f",
+    "tools/fontbuild/sources.py": "cb335ba001269410536cfbea91606a55989a0f487690f6678ced10ef5e014264",
+    "tools/fontbuild/subset.py": "eef1faf23ec3c2adf0041c5b0fd90ac4cd9a83331433a4ae908f835cfac1a0a2",
+    "tools/game/metrics.py": "608319592599cf5796e914af7c1d8e879f3e78f6dd537f40045c4dd9fc5bf3d1",
+    "tools/game/languages.py": "9f260674c13e9cc7ea679c402357d42aa6f686b52aa6577435a85b8b19144370",
+    "tools/game/profiles.py": "4d1d3496ae91e68dd2b0d5a1d774925e0d4da26e6c3a36847b63e3195d0a639b",
+    "research/tools/inspect_recipe_fonts.py": "924df69b964df3ef4479734967bb7db7c078619033d5e03f281243f45549d34b"
+  },
+  "source_hashes": {
+    "chill": "7ccfc2cd0e971edeac7f65516df8db379f0f84d0d8ff79ee4dfe377956418d3b",
+    "huninn": "9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825",
+    "kosugi": "4b8d0022c8dadd090ef67cd1f71f130714767af7806cba2eb4ebe4b0271c1d68",
+    "nanumsquareround": "52862fdf05b55ba886ca21998222d9598ef84c975e68046b9a8d8f1af09228a0",
+    "play": "eed0da79005cab35d6ed0eacab594ed67cc643be0b2632fa9e440b3bc5078dc4"
+  },
+  "metadata_sha256": "c26e6b6ddcafac6c9c8ea637fe50ac131f14a399a5630d09459232d8f6493658",
+  "reference_sha256": "41a9a57702127c08e5f56b701ecb9bb774eeaf01099a7b630b429e1642a0160f",
+  "assets": {
+    "lgc": {
+      "sha256": "7b7e0f69f78a30b7e63b71bdaa6ffda18d31e95e5794c7b58d43abb36546cbcc",
+      "bytes": 251768,
+      "full_sha256": "62608f2b48162058c143dc4aa1949aed182cb335d24f08a497079b3749efa229",
+      "full_mapped": 26459,
+      "mapped": 1501,
+      "required": 260,
+      "unavailable": 0,
+      "lgc_assignments": 1483,
+      "ink_bounds": [
+        -230,
+        1045
+      ],
+      "windows_clipping": [
+        -324,
+        1080
+      ]
+    },
+    "sc": {
+      "sha256": "6ea9460d7b582f56416c7d5a04db24a73cf9f589c71b5f7b86df0132e7a750fa",
+      "bytes": 2630000,
+      "full_sha256": "92a38fbce20f3721c437d93c7130dfc2215a4178ea87fbb183639e9bd63b79f4",
+      "full_mapped": 26459,
+      "mapped": 7421,
+      "required": 2067,
+      "unavailable": 26,
+      "lgc_assignments": 1431,
+      "ink_bounds": [
+        -230,
+        1077
+      ],
+      "windows_clipping": [
+        -324,
+        1080
+      ]
+    },
+    "tc": {
+      "sha256": "9c68e605586f641a6b7fa714d5dfde06112ba666c24e28954a9bac5adbc91a5c",
+      "bytes": 3029244,
+      "full_sha256": "4369b6427d65bba7896e25d41598004c9662274a9eb9d52f7ba7b5d49878dd26",
+      "full_mapped": 26459,
+      "mapped": 8124,
+      "required": 1723,
+      "unavailable": 132,
+      "lgc_assignments": 1431,
+      "ink_bounds": [
+        -230,
+        1047
+      ],
+      "windows_clipping": [
+        -324,
+        1080
+      ]
+    },
+    "jp": {
+      "sha256": "4ca5255872e769def04b7097aba7605ae66ffaa1c662aaa871eb4d99c4ab5722",
+      "bytes": 2602404,
+      "full_sha256": "9fa2ee637755821400b5abc29ef49d16a6de8eb60f5e2ceb56edabb1a655eabd",
+      "full_mapped": 26459,
+      "mapped": 6480,
+      "required": 1502,
+      "unavailable": 2,
+      "lgc_assignments": 1431,
+      "ink_bounds": [
+        -230,
+        1047
+      ],
+      "windows_clipping": [
+        -324,
+        1080
+      ]
+    },
+    "kr": {
+      "sha256": "a852f838bdaf94181fce39c5f1bd03417736516561606e3637dd9914612f7c6d",
+      "bytes": 1477892,
+      "full_sha256": "74b38dc2f8a60a5f3fc7f58d4c655aa929e800d8bca472f9b825919178a36797",
+      "full_mapped": 26459,
+      "mapped": 4046,
+      "required": 1089,
+      "unavailable": 0,
+      "lgc_assignments": 1431,
+      "ink_bounds": [
+        -230,
+        1045
+      ],
+      "windows_clipping": [
+        -324,
+        1080
+      ]
+    }
+  },
+  "coverage": {
+    "english": {
+      "region": "lgc",
+      "csv_sha256": "7ce211fda385f321098f95c209ec259cedad6c9513106ca194e34257beb006aa",
+      "total": 93,
+      "missing": ""
+    },
+    "spanish_es": {
+      "region": "lgc",
+      "csv_sha256": "fb3adcbb0b013071b62b0d5627d0545a31d8f788825748502fc36abb08eefd5b",
+      "total": 123,
+      "missing": ""
+    },
+    "spanish_latam": {
+      "region": "lgc",
+      "csv_sha256": "0355fbb9bc3d63ba51465dc6f13800a7a1cb19edfa84dea15c6095eb7f328a21",
+      "total": 100,
+      "missing": ""
+    },
+    "pt_br": {
+      "region": "lgc",
+      "csv_sha256": "e6afaa16467a23b35d74129104d66c0468110ccf294f7c8a607138d6b1772e81",
+      "total": 112,
+      "missing": ""
+    },
+    "german": {
+      "region": "lgc",
+      "csv_sha256": "6688484fd42ed693802dd174cb65920ad92e1945e51f04854424e59987978970",
+      "total": 99,
+      "missing": ""
+    },
+    "chinese_simplified": {
+      "region": "sc",
+      "csv_sha256": "be0fd405e38e7939735e15c4fb4795885d777d91ecd29417ddd02bb28cf5d5e0",
+      "total": 2050,
+      "missing": ""
+    },
+    "japanese": {
+      "region": "jp",
+      "csv_sha256": "ad5353ea794463a8860ab21e37978b6d39bbde21beccba05e553b6d60ca73d85",
+      "total": 1484,
+      "missing": ""
+    },
+    "korean": {
+      "region": "kr",
+      "csv_sha256": "26550ba2869198434f3626dea2f350710b576d3b8e5972ae48ef132812e2f17e",
+      "total": 1065,
+      "missing": ""
+    },
+    "french": {
+      "region": "lgc",
+      "csv_sha256": "04a145c30c25d45ccad752a0325cb5ba6ef6381d0233f05cbfe664266884be94",
+      "total": 113,
+      "missing": ""
+    },
+    "italian": {
+      "region": "lgc",
+      "csv_sha256": "6b9e48c99f82be78a8b2203cda3c20546201dc3d70775610fe725f1b7c04a868",
+      "total": 99,
+      "missing": ""
+    },
+    "russian": {
+      "region": "lgc",
+      "csv_sha256": "1dc3bb2660f56689b69d114614d44939f8fadfae04d4daeb74d59ee2335cb313",
+      "total": 162,
+      "missing": ""
+    },
+    "turkish": {
+      "region": "lgc",
+      "csv_sha256": "bfb00b54f233f9c2fe6c85c81725b6927a35a0ae108f144f4b1f6ed08b92bddb",
+      "total": 104,
+      "missing": ""
+    },
+    "polish": {
+      "region": "lgc",
+      "csv_sha256": "4340b096c9d44f429977ce5ff87460e5acf0bc7dc9c04080d5bc5111cabad1fe",
+      "total": 109,
+      "missing": ""
+    },
+    "chinese_traditional": {
+      "region": "tc",
+      "csv_sha256": "9b0cefb63e77fd7921f2f8378ad35fd384b25df85ba679eaa5227f72e3fd4681",
+      "total": 1705,
+      "missing": ""
+    }
+  },
+  "size_ratio": 0.6247023629582297,
+  "profiles": {
+    "languages": {
+      "chinese_simplified": {
+        "font": "mods/BetterFonts/fonts/sc.ttf",
+        "font_sizes": [
+          8.121130718456989,
+          9.370535444373452,
+          11.244642533248141,
+          16.86696379987221,
+          22.489285066496272,
+          42.479760681159625
+        ],
+        "font_offset": [
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 18
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 20
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "linebreak_height": 23
+          },
+          {
+            "x": 0,
+            "y": 5,
+            "linebreak_height": 32
+          },
+          {
+            "x": 0,
+            "y": 6,
+            "linebreak_height": 41
+          },
+          {
+            "x": 0,
+            "y": 10,
+            "linebreak_height": 75
+          }
+        ],
+        "font_vertical": [
+          {
+            "baseline_shift": 0.0,
+            "line_height": 19
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 22
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 27
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 40
+          },
+          {
+            "baseline_shift": 2.0,
+            "line_height": 53
+          },
+          {
+            "baseline_shift": 4.0,
+            "line_height": 100
+          }
+        ],
+        "font_ascent": 1.2493333333333332,
+        "antialias": true
+      },
+      "chinese_traditional": {
+        "font": "mods/BetterFonts/fonts/tc.ttf",
+        "font_sizes": [
+          8.121130718456989,
+          9.370535444373452,
+          11.244642533248141,
+          16.86696379987221,
+          22.489285066496272,
+          42.479760681159625
+        ],
+        "font_offset": [
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 18
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 20
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "linebreak_height": 23
+          },
+          {
+            "x": 0,
+            "y": 5,
+            "linebreak_height": 32
+          },
+          {
+            "x": 0,
+            "y": 6,
+            "linebreak_height": 41
+          },
+          {
+            "x": 0,
+            "y": 10,
+            "linebreak_height": 73
+          }
+        ],
+        "font_vertical": [
+          {
+            "baseline_shift": 0.0,
+            "line_height": 19
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 22
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 27
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 40
+          },
+          {
+            "baseline_shift": 2.0,
+            "line_height": 53
+          },
+          {
+            "baseline_shift": 4.0,
+            "line_height": 100
+          }
+        ],
+        "font_ascent": 1.2493333333333332,
+        "antialias": true
+      },
+      "japanese": {
+        "font": "mods/BetterFonts/fonts/jp.ttf",
+        "font_sizes": [
+          8.121130718456989,
+          9.370535444373452,
+          11.244642533248141,
+          16.86696379987221,
+          22.489285066496272,
+          42.479760681159625
+        ],
+        "font_offset": [
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 18
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 20
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "linebreak_height": 23
+          },
+          {
+            "x": 0,
+            "y": 5,
+            "linebreak_height": 32
+          },
+          {
+            "x": 0,
+            "y": 6,
+            "linebreak_height": 41
+          },
+          {
+            "x": 0,
+            "y": 10,
+            "linebreak_height": 73
+          }
+        ],
+        "font_vertical": [
+          {
+            "baseline_shift": 0.0,
+            "line_height": 19
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 22
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 27
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 40
+          },
+          {
+            "baseline_shift": 2.0,
+            "line_height": 53
+          },
+          {
+            "baseline_shift": 4.0,
+            "line_height": 100
+          }
+        ],
+        "font_ascent": 1.2493333333333332,
+        "antialias": true
+      },
+      "korean": {
+        "font": "mods/BetterFonts/fonts/kr.ttf",
+        "font_sizes": [
+          8.121130718456989,
+          9.370535444373452,
+          11.244642533248141,
+          16.86696379987221,
+          22.489285066496272,
+          42.479760681159625
+        ],
+        "font_offset": [
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 18
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "linebreak_height": 20
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "linebreak_height": 23
+          },
+          {
+            "x": 0,
+            "y": 5,
+            "linebreak_height": 32
+          },
+          {
+            "x": 0,
+            "y": 6,
+            "linebreak_height": 41
+          },
+          {
+            "x": 0,
+            "y": 10,
+            "linebreak_height": 73
+          }
+        ],
+        "font_vertical": [
+          {
+            "baseline_shift": 0.0,
+            "line_height": 19
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 22
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 27
+          },
+          {
+            "baseline_shift": 1.0,
+            "line_height": 40
+          },
+          {
+            "baseline_shift": 2.0,
+            "line_height": 53
+          },
+          {
+            "baseline_shift": 4.0,
+            "line_height": 100
+          }
+        ],
+        "font_ascent": 1.2493333333333332,
+        "antialias": true
+      }
+    },
+    "default": {
+      "font": "mods/BetterFonts/fonts/lgc.ttf",
+      "font_sizes": [
+        8.121130718456989,
+        9.370535444373452,
+        11.244642533248141,
+        16.86696379987221,
+        22.489285066496272,
+        42.479760681159625
+      ],
+      "font_offset": [
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 18
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "linebreak_height": 20
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "linebreak_height": 23
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "linebreak_height": 32
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "linebreak_height": 41
+        },
+        {
+          "x": 0,
+          "y": 10,
+          "linebreak_height": 73
+        }
+      ],
+      "font_vertical": [
+        {
+          "baseline_shift": 0.0,
+          "line_height": 19
+        },
+        {
+          "baseline_shift": 1.0,
+          "line_height": 22
+        },
+        {
+          "baseline_shift": 1.0,
+          "line_height": 27
+        },
+        {
+          "baseline_shift": 1.0,
+          "line_height": 40
+        },
+        {
+          "baseline_shift": 2.0,
+          "line_height": 53
+        },
+        {
+          "baseline_shift": 4.0,
+          "line_height": 100
+        }
+      ],
+      "font_ascent": 1.2493333333333332,
+      "antialias": true
+    }
+  },
+  "checks": {
+    "unittest": "Ran 149 tests in 14.153s",
+    "gdi_both_modes": true,
+    "preview_matches_package": true,
+    "all_retained_decomposed_outlines_and_hmtx_match_full": true,
+    "shared_lgc_assignments_match_across_outputs": true,
+    "zip_matches_package": true
+  },
+  "package_sha256": "6e0cf5394d9411c4316c98bcd58ded02d5e7a12e8774b12300fae12087b6575d",
+  "gmloader": {
+    "game": "1.5.0 VM",
+    "original_sha256": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "cases": [
+      {
+        "name": "standard",
+        "verified": true,
+        "semantic_audit": true,
+        "output_sha256": "9ba92b9a7590e49ba79bef52081971b2912bd303e6a36a1e3d728512436bf5a9"
+      },
+      {
+        "name": "color-alias",
+        "verified": true,
+        "semantic_audit": true,
+        "output_sha256": "d7dfaf681b8f8bd4740911ad36e3fbeda50eaa785b3defd0e17e8ad68f8d816f"
+      }
+    ]
+  }
+}

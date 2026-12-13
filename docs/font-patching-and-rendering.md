@@ -5,7 +5,7 @@ This document describes the current production contract. Source code and configu
 ## Build and load path
 
 ```text
-sources.toml + recipe + language policy + original game metrics
+recipes/shared/sources.toml + recipe + coverage + language policy + original game metrics
   -> tools/build.py
   -> generated package and shader resource
   -> GMLoader imports CSX and runtime GML
@@ -22,7 +22,7 @@ The CSX entry is intentionally single. It imports one runtime global script, rec
 
 The patch handles two language-construction roots, six outline roots and three scroll-surface roots through structural adapters. Direct font setters, ordinary text and measurement calls use instruction-level callee replacement throughout the game. Unknown fonts, `__uiDefaultFont`, unsupported structures, custom shaders, non-target languages, and invalid outline requests retain their original behavior or fall back.
 
-Language edits are scoped to the named builder function, preserving sibling title-font functions and global initialization in the shared root. Language construction reads generated `languages` and `default` entries. It uses exact language IDs: simplified Chinese maps to SC, Japanese to JP, traditional Chinese to TC, and every other non-empty ID uses the default TC/LGC profile. Empty IDs select no custom configuration.
+Language edits are scoped to the named builder function, preserving sibling title-font functions and global initialization in the shared root. Language construction reads generated `languages` and `default` entries. It uses exact language IDs: simplified Chinese maps to SC, Japanese to JP, traditional Chinese to TC, Korean to KR, and every other non-empty ID uses the standalone LGC default. Empty IDs select no custom configuration.
 
 The runtime preserves CSV, language IDs, display names, logical layout fields, colors, alpha, transforms, and caller state. Font handles are selected only when they belong to the language-font set; an unset helper inherits the caller's font state.
 

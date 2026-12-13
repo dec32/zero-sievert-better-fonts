@@ -18,7 +18,7 @@ function bf_settings() {
     return bf_profile_for(global.language_current);
 }
 
-// Exact game language IDs only. Other IDs take the TC/Latin default.
+// Exact game language IDs only. Other IDs take the standalone LGC default.
 function bf_profile_for(_language) {
     if (_language == "") return undefined;
     var _config = global.better_fonts_config;

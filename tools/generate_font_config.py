@@ -50,7 +50,7 @@ def main() -> None:
     region, script = font_policy(args.language_id)
     if args.font is None:
         from tools.fontbuild.builder import DEFAULT_RECIPE, build_fonts
-        args.font = build_fonts(args.recipe or DEFAULT_RECIPE)[region]
+        args.font = build_fonts(args.recipe or DEFAULT_RECIPE, game_dir=game_dir)[region]
     font_path = "mods/BetterFonts/fonts/" + args.font.name
     config = calculate_profile(game_dir, languages["english"], args.font,
                                font_path, script)

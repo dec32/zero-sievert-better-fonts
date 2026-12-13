@@ -9,18 +9,22 @@ from tools.game.languages import config_key, font_policy
 
 
 class LanguagePolicyTests(unittest.TestCase):
-    def test_cjk_languages(self):
+    def test_regional_fonts_share_family_metrics(self):
         for language, region in [("chinese_simplified", "sc"), ("japanese", "jp"),
                                  ("chinese_traditional", "tc")]:
             with self.subTest(language=language):
-                self.assertEqual(font_policy(language), (region, "cjk"))
+                self.assertEqual(font_policy(language), (region, "lgc"))
                 self.assertEqual(config_key(language), language)
 
+    def test_korean_has_its_own_font_with_lgc_metrics(self):
+        self.assertEqual(font_policy("korean"), ("kr", "lgc"))
+        self.assertEqual(config_key("korean"), "korean")
+
     def test_other_official_languages_use_default(self):
-        for language in ("korean", "english", "spanish_es", "spanish_latam", "pt_br", "german",
+        for language in ("english", "spanish_es", "spanish_latam", "pt_br", "german",
                          "french", "italian", "russian", "turkish", "polish"):
             with self.subTest(language=language):
-                self.assertEqual(font_policy(language), ("tc", "lgc"))
+                self.assertEqual(font_policy(language), ("lgc", "lgc"))
                 self.assertEqual(config_key(language), "default")
 
     def test_translation_mod_ids_are_not_inferred_from_substrings(self):

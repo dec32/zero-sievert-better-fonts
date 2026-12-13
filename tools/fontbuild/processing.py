@@ -29,7 +29,7 @@ def _subset(font: TTFont, codepoints: set[int]) -> None:
     options = subset.Options(layout_features=["*"], notdef_outline=True, glyph_names=True,
                              bidi_closure=False,
                              retain_all_variation_sequences=True)
-    options.drop_tables += ["FFTM", "DSIG"]
+    options.drop_tables += ["FFTM", "DSIG", "meta"]
     worker = subset.Subsetter(options=options)
     worker.populate(unicodes=codepoints)
     worker.subset(font)

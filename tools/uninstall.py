@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.deployment import (
-    InstallationPaths, installation_paths, previous_files, uninstall,
+    InstallationPaths, legacy_runtime, previous_files, uninstall,
 )
 from tools.game.paths import game_directory
 from tools.game.gmloader import (
@@ -68,9 +68,9 @@ def main() -> None:
             game = installation_game_directory(selected_game, loader, require_data=False)
             inputs = mod_installation_paths(game, loader)
             locations = [inputs]
-            runtime = installation_paths(game)
-            if inputs.mods != runtime.mods:
-                locations.append(runtime)
+            legacy = legacy_runtime(inputs, game)
+            if legacy is not None:
+                locations.insert(0, legacy)
         # Validate all manifests and destinations before deleting any files.
         for base in locations:
             previous_files(base)

@@ -15,6 +15,20 @@ if (languages == null || !languages.HasValues || defaultConfig == null || !defau
     throw new InvalidOperationException("[better-fonts] missing languages or default font configuration");
 if (String.IsNullOrWhiteSpace(helperSource))
     throw new InvalidOperationException("[better-fonts] missing runtime helper");
+// The loader and the VM may have different working directories. Resolve the
+// portable package paths once, using the loader's own ModsDirectory.
+foreach (JObject profile in languages.Properties().Select(p => (JObject)p.Value).Append(defaultConfig))
+{
+    const string prefix = "mods/BetterFonts/fonts/";
+    string packaged = (string)profile["font"];
+    string name = Path.GetFileName(packaged);
+    if (String.IsNullOrEmpty(name) || packaged != prefix + name)
+        throw new InvalidOperationException("[better-fonts] invalid font path: " + packaged);
+    string installed = Path.GetFullPath(Path.Combine(packagePath, "fonts", name));
+    if (!File.Exists(installed))
+        throw new FileNotFoundException("[better-fonts] missing font", installed);
+    profile["font"] = installed.Replace('\\', '/');
+}
 // Generate only the initialization call. The maintained GML is copied unchanged.
 string configJson = fontConfig.ToString(Newtonsoft.Json.Formatting.None);
 string sharpStateGetter = Data.Functions.ByName("gml_Script_gui_sharp_state") == null

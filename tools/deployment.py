@@ -1,4 +1,4 @@
-"""Manifest ownership and path mapping for runtime and loader-side resources."""
+"""Manifest ownership and path mapping for the configured GMLoader installation."""
 from __future__ import annotations
 
 import json
@@ -157,15 +157,37 @@ def legacy_files(game: Path | InstallationPaths, private: str = PRIVATE) -> list
     return validate_files(game, list(dict.fromkeys(files)), legacy=True)
 
 
-def write_manifest(game: Path | InstallationPaths, files: list[str], state: str, *, runtime_directory: Path | None = None) -> None:
+def legacy_runtime(inputs: InstallationPaths, game: Path) -> InstallationPaths | None:
+    """Recognize only the matching second half of a former split installation."""
+    manifest = checked_path(inputs, MANIFEST)
+    if not manifest.is_file():
+        return None
+    record = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(record, dict) or record.get("schema_version") != 2:
+        return None
+    relative = record.get("runtime_directory")
+    if not isinstance(relative, str) or Path(os.path.abspath(inputs.mods / relative)) != game:
+        return None
+    # Never take a deletion destination from a manifest. The INI selects GameData.
+    runtime = installation_paths(game)
+    if runtime.mods == inputs.mods or not checked_path(runtime, MANIFEST).is_file():
+        return None
+    loader_files = set(previous_files(inputs))
+    runtime_files = set(previous_files(runtime))
+    fonts = {name for name in runtime_files if name.startswith(PRIVATE + "/fonts/")}
+    if (not fonts or ENTRY in runtime_files or runtime_files - fonts != loader_files - {ENTRY}
+            or ENTRY not in loader_files or (runtime.mods / "better-fonts").exists()):
+        raise ValueError("Legacy runtime manifest does not match the loader installation")
+    return runtime
+
+
+def write_manifest(game: Path | InstallationPaths, files: list[str], state: str) -> None:
     validate_files(game, files, legacy=True)
     target = checked_path(game, MANIFEST)
     target.parent.mkdir(parents=True, exist_ok=True)
     paths = installation_paths(game)
     record = {"schema_version": 2, "state": state, "files": files,
               "post_directory": os.path.relpath(paths.post, paths.mods)}
-    if runtime_directory is not None:
-        record["runtime_directory"] = os.path.relpath(runtime_directory.resolve(), paths.mods)
     temporary = checked_path(game, PENDING)
     try:
         with temporary.open("w", encoding="utf-8") as stream:

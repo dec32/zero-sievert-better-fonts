@@ -57,15 +57,20 @@ class InstallTests(unittest.TestCase):
 
     def test_command_preflights_loader_then_installs_and_compiles(self):
         events = []
+        def compiling(game, loader):
+            self.assertEqual(json.loads((game / deployment.MANIFEST).read_text())["state"], "installing")
+            self.assertTrue((game / self.font).exists())
+            events.append('compile')
+
         with patch.object(sys, 'argv', ['install.py']), \
              patch('tools.install.locate_loader', return_value=(self.game, self.game)), \
              patch('tools.install.PACKAGE', self.package), \
              patch('tools.install.preflight_gmloader', side_effect=lambda game, loader: events.append('preflight')), \
-             patch('tools.install.install', side_effect=lambda game, **kwargs: events.append('install') or 6), \
-             patch('tools.install.run_gmloader', side_effect=lambda game, loader: events.append('compile')), \
+             patch('tools.install.run_gmloader', side_effect=compiling), \
              patch('builtins.print'):
             install.main()
-        self.assertEqual(events, ['preflight', 'install', 'compile'])
+        self.assertEqual(events, ['preflight', 'compile'])
+        self.assertEqual(json.loads((self.game / deployment.MANIFEST).read_text())["state"], "complete")
 
     def test_command_does_not_install_when_loader_is_missing(self):
         with patch.object(sys, 'argv', ['install.py']), \
@@ -84,12 +89,14 @@ class InstallTests(unittest.TestCase):
         with patch.object(sys, 'argv', ['install.py']), \
              patch('tools.install.locate_loader', return_value=(self.game, self.game)), \
              patch('tools.install.PACKAGE', self.package), \
-             patch('tools.install.preflight_gmloader'), patch('tools.install.install', return_value=6), \
+             patch('tools.install.preflight_gmloader'), patch('tools.install.PACKAGE', self.package), \
              patch('tools.install.run_gmloader', side_effect=RuntimeError('script failed')), \
              patch('builtins.print'), patch('sys.stderr'):
             with self.assertRaises(SystemExit) as error:
                 install.main()
         self.assertEqual(error.exception.code, 1)
+        self.assertFalse((self.game / deployment.MANIFEST).exists())
+        self.assertFalse((self.game / self.font).exists())
 
     def test_upgrade_removes_previous_paths_and_uninstall_is_repeatable(self):
         other = self.put(self.game, "mods/csx/post/other.csx", "other mod")
@@ -120,6 +127,24 @@ class InstallTests(unittest.TestCase):
         )))
         return loader
 
+    def split_installation(self, game, paths):
+        # Reproduce the old v2 pair without keeping a split deployment API.
+        for dest in (deployment.installation_paths(game), paths):
+            names = []
+            for file in self.package.rglob('*'):
+                relative = file.relative_to(self.package).as_posix()
+                if not file.is_file():
+                    continue
+                if dest == paths and '/fonts/' in relative or dest != paths and relative == deployment.ENTRY:
+                    continue
+                self.put(deployment.checked_path(dest, relative).parent, file.name, file.read_text())
+                names.append(relative)
+            deployment.write_manifest(dest, names, "complete")
+        manifest = deployment.checked_path(paths, deployment.MANIFEST)
+        record = json.loads(manifest.read_text())
+        record['runtime_directory'] = os.path.relpath(game, paths.mods)
+        manifest.write_text(json.dumps(record))
+
     def test_standalone_install_and_uninstall_follow_independent_inputs_without_steam(self):
         mods, post = self.root / 'shared assets', self.root / 'scripts/post'
         loader = self.configured_loader(mods, post)
@@ -133,7 +158,8 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(kwargs['cwd'], loader)
             self.assertIn('AutoGameStart=false', ini.read_text())
             self.assertTrue((post / 'better_fonts.csx').is_file())
-            self.assertTrue((self.game / self.font).is_file())
+            self.assertTrue((mods / 'BetterFonts/fonts/old.ttf').is_file())
+            self.assertFalse((self.game / 'mods').exists())
             return SimpleNamespace(stdout=SUCCESS, stderr='', returncode=0)
 
         with patch.dict(os.environ, {'GAME_DIR': ''}), \
@@ -144,9 +170,10 @@ class InstallTests(unittest.TestCase):
             install.main()
         self.assertEqual(ini.read_bytes(), original)
         self.assertFalse((self.game / deployment.ENTRY).exists())
-        self.assertFalse((mods / 'BetterFonts/fonts').exists())
-        runtime_manifest = json.loads((self.game / deployment.MANIFEST).read_text())
-        self.assertNotIn(deployment.ENTRY, runtime_manifest['files'])
+        record = json.loads((mods / 'BetterFonts/install-manifest.json').read_text())
+        self.assertIn(self.font, record['files'])
+        self.assertIn(deployment.ENTRY, record['files'])
+        self.assertNotIn('runtime_directory', record)
         (loader / 'GMLoader.exe').unlink()
         (self.game / 'data.win').unlink()
         with patch.dict(os.environ, {'GAME_DIR': ''}), \
@@ -181,9 +208,7 @@ class InstallTests(unittest.TestCase):
         mods, post = self.root / 'shared assets', self.root / 'scripts/post'
         paths = deployment.InstallationPaths(mods, post)
         loader = self.configured_loader(mods, post)
-        install.install(self.game, self.package, include_entry=False)
-        install.install(paths, self.package, require_data=False, include_fonts=False,
-                        runtime_directory=self.game)
+        self.split_installation(self.game, paths)
         ini = loader / 'GMLoader.ini'
         original = ini.read_text()
         for broken in ('post-config', 'runtime-manifest'):
@@ -223,9 +248,7 @@ class InstallTests(unittest.TestCase):
         self.put(loader, 'GMLoader.exe', 'fixture')
         self.put(loader, 'GMLoader.ini', 'AutoGameStart=false\nGameData=../data.win\n')
         other = self.put(loader, 'mods/csx/post/other.csx', 'other mod')
-        install.install(self.game, self.package)
-        install.install(loader, self.package, require_data=False, include_fonts=False,
-                        runtime_directory=self.game)
+        self.split_installation(self.game, deployment.installation_paths(loader))
         self.assertTrue((self.game / self.font).is_file())
         self.assertFalse((loader / self.font).exists())
         self.assertTrue((loader / deployment.ENTRY).is_file())
@@ -243,26 +266,56 @@ class InstallTests(unittest.TestCase):
         self.put(loader, 'GMLoader.exe', 'fixture')
         self.put(loader, 'GMLoader.ini', 'AutoGameStart=false\nGameData=../data.win\n')
         self.put(loader, deployment.ENTRY, 'untracked user file')
-        validate = install.validate_installation
-        def validate_package(game, **kwargs):
-            return validate(game, self.package, **kwargs)
         with patch.object(sys, 'argv', ['install.py', '--game-dir', str(self.game)]), \
-             patch('tools.install.validate_installation', side_effect=validate_package), \
-             patch('tools.install.install') as deploy, patch('sys.stderr'), patch('builtins.print'):
+             patch('tools.install.PACKAGE', self.package), \
+             patch('tools.install.run_gmloader') as compile_game, patch('sys.stderr'), patch('builtins.print'):
             with self.assertRaises(SystemExit) as error:
                 install.main()
         self.assertEqual(error.exception.code, 1)
-        deploy.assert_not_called()
+        compile_game.assert_not_called()
+        self.assertEqual((loader / deployment.ENTRY).read_text(), 'untracked user file')
         self.assertTrue((self.game / self.font).is_file())
+
+    def test_upgrade_migrates_only_the_paired_runtime_after_success(self):
+        loader = self.game / 'GMLoader'
+        vm = self.game / 'VM'
+        self.put(vm, 'data.win', 'original')
+        self.put(loader, 'GMLoader.exe')
+        self.put(loader, 'GMLoader.ini', 'AutoGameStart=false\nGameData=../VM/data.win\nModsDirectory=mods\n')
+        self.split_installation(vm, deployment.installation_paths(loader))
+        previous = (loader / deployment.MANIFEST).read_bytes()
+        note = self.put(vm, deployment.PRIVATE + '/note.txt', 'keep')
+        self.put(self.package, deployment.PRIVATE + '/runtime.gml', 'updated')
+        with patch.object(sys, 'argv', ['install.py', '--game-dir', str(self.game), '--loader-dir', str(loader)]), \
+             patch('tools.install.PACKAGE', self.package), patch('tools.install.run_gmloader') as compile_game, \
+             patch('sys.stderr'), patch('builtins.print'):
+            compile_game.side_effect = RuntimeError('compiler failed')
+            with self.assertRaises(SystemExit):
+                install.main()
+            self.assertEqual((loader / deployment.MANIFEST).read_bytes(), previous)
+            self.assertEqual((loader / deployment.PRIVATE / 'runtime.gml').read_text(), 'test')
+            self.assertTrue((vm / self.font).exists())
+            self.assertFalse((loader / self.font).exists())
+            compile_game.side_effect = None
+            install.main()
+            self.assertFalse((vm / deployment.MANIFEST).exists())
+            self.assertFalse((vm / self.font).exists())
+            self.assertTrue((loader / self.font).exists())
+            self.assertEqual(note.read_text(), 'keep')
+            # Once migrated, even an unrelated manifest beside GameData is off limits.
+            independent = self.put(vm, deployment.MANIFEST, 'unrelated')
+            install.main()
+            with patch.object(sys, 'argv', ['uninstall.py', '--game-dir', str(self.game), '--loader-dir', str(loader)]):
+                uninstall_cli.main()
+            self.assertEqual(independent.read_text(), 'unrelated')
+            self.assertFalse((loader / deployment.PRIVATE).exists())
 
     def test_vm_and_loader_manifests_remain_uninstallable_after_moving_game(self):
         vm, loader = self.game / 'VM', self.game / 'mod-tools'
         self.put(vm, 'data.win', 'original vm')
-        install.install(vm, self.package)
         # The loader executable may have been removed; ownership alone is enough.
         loader.mkdir(exist_ok=True)
-        install.install(loader, self.package, require_data=False, include_fonts=False,
-                        runtime_directory=vm)
+        self.split_installation(vm, deployment.installation_paths(loader))
         (self.game / 'GMLoader.ini').unlink()
         (self.game / 'GMLoader.exe').unlink()
         moved = self.root / 'moved'

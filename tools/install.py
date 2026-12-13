@@ -7,6 +7,7 @@ import json
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +20,10 @@ from tools.game.gmloader import (
 )
 from tools.game.paths import game_directory
 from tools.deployment import (
-    InstallationPaths, installation_paths,
+    InstallationPaths, legacy_runtime,
     ENTRY,
+    MANIFEST,
+    OLD_PRIVATE,
     PRIVATE,
     checked_path,
     previous_files,
@@ -33,8 +36,7 @@ PACKAGE = ROOT / "dist/better-fonts"
 
 
 def validate_installation(game: Path | InstallationPaths, package: Path | None = None, *,
-                          require_data: bool = True, include_fonts: bool = True,
-                          include_entry: bool = True) -> dict[str, Path]:
+                          require_data: bool = True) -> dict[str, Path]:
     if isinstance(game, Path):
         game = game_directory(str(game), require_data=require_data)
     package = (PACKAGE if package is None else package).resolve()
@@ -58,11 +60,6 @@ def validate_installation(game: Path | InstallationPaths, package: Path | None =
     for profile in (*languages.values(), default):
         if profile["font"] not in sources:
             raise ValueError("Release package is missing a configured font: " + profile["font"])
-    if not include_fonts:
-        sources = {relative: source for relative, source in sources.items()
-                   if not relative.startswith(PRIVATE + "/fonts/")}
-    if not include_entry:
-        sources.pop(ENTRY)
     validate_files(game, list(sources))
     old_files = {path.casefold() for path in previous_files(game)}
     for relative, source in sources.items():
@@ -75,25 +72,34 @@ def validate_installation(game: Path | InstallationPaths, package: Path | None =
 
 
 def install(game: Path | InstallationPaths, package: Path | None = None, *, require_data: bool = True,
-            include_fonts: bool = True, include_entry: bool = True,
-            runtime_directory: Path | None = None) -> int:
+            compile_game: Callable[[], None] | None = None) -> int:
     if isinstance(game, Path):
         game = game_directory(str(game), require_data=require_data)
-    sources = validate_installation(game, package, require_data=require_data,
-                                    include_fonts=include_fonts, include_entry=include_entry)
+    sources = validate_installation(game, package, require_data=require_data)
     files = list(sources)
+    # Preserve the old package and its ownership record until the loader succeeds.
+    old = {}
+    for relative in [*previous_files(game), MANIFEST, OLD_PRIVATE + "/install-manifest.json"]:
+        path = checked_path(game, relative, legacy=True)
+        if path.is_file():
+            old[relative] = path.read_bytes()
     uninstall(game)
-    # Write ownership before copying so an interrupted install is uninstallable.
-    write_manifest(game, files, "installing", runtime_directory=runtime_directory)
     try:
+        write_manifest(game, files, "installing")
         for relative, source in sources.items():
             target = checked_path(game, relative)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
-        write_manifest(game, files, "complete", runtime_directory=runtime_directory)
+        if compile_game is not None:
+            compile_game()
+        write_manifest(game, files, "complete")
     except BaseException as error:
         try:
             uninstall(game)
+            for relative, content in old.items():
+                target = checked_path(game, relative, legacy=True)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
         except (OSError, ValueError) as cleanup_error:
             error.add_note(f"Cleanup incomplete; retry uninstall: {cleanup_error}")
         raise
@@ -110,23 +116,21 @@ def main() -> None:
         game = installation_game_directory(selected_game, loader)
         preflight_gmloader(game, loader)
         inputs = mod_installation_paths(game, loader)
-        runtime = installation_paths(game)
-        # A single package is sufficient when all paths coincide.
-        separate = inputs.mods != runtime.mods
+        legacy = legacy_runtime(inputs, game)
         print(f"GMLoader: {loader / 'GMLoader.exe'}", flush=True)
         print(f"Target data: {game / 'data.win'}", flush=True)
-        # Validate both destinations before replacing either one.
-        if separate:
-            validate_installation(game, include_entry=False)
-            validate_installation(inputs, require_data=False, include_fonts=False)
-            print(f"Installed {install(game, include_entry=False)} runtime files into {game}", flush=True)
-            count = install(inputs, require_data=False, include_fonts=False, runtime_directory=game)
-        else:
-            validate_installation(inputs, require_data=False)
-            count = install(inputs, require_data=False, runtime_directory=game)
-        print(f"Installed {count} loader input files into {inputs.mods} and {inputs.post}", flush=True)
-        print("Running GMLoader to recompile data.win...", flush=True)
-        run_gmloader(game, loader)
+        print(f"ModsDirectory: {inputs.mods}", flush=True)
+        print(f"ImportPostCSX: {inputs.post}", flush=True)
+
+        def compile_game() -> None:
+            print("Running GMLoader to recompile data.win...", flush=True)
+            run_gmloader(game, loader)
+
+        count = install(inputs, compile_game=compile_game)
+        print(f"Installed {count} Better Fonts files.", flush=True)
+        if legacy is not None:
+            removed = uninstall(legacy)
+            print(f"Removed {removed} legacy Better Fonts files from {legacy.mods}", flush=True)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"Install failed: {error}\n")
     print("GMLoader completed successfully. The game has not been started.")

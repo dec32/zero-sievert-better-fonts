@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-13",
+  "command": "just install",
+  "game": "1.5.0 VM",
+  "game_launched": false,
+  "unchanged_sha256": {
+    "data.win": "10103d3355efe4ef18ba4d0653010978ea8f008195e9e5006785507ea96bbf50",
+    "VM/backup.win": "23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165",
+    "GMLoader/GMLoader.ini": "27eb0692bd93ebe287de06678c52e0e0739d6e19bdfce4369fd6e671fd2b8e38",
+    "GMLoader/mods/csx/post/better_mousewheel.csx": "debdef31211c1562398584a2db9a9942bea09851b5c2c410d4565542033d4280"
+  },
+  "vm_data_sha256": "7a5e0ea8071358620e84731a332e468e4c2f55c2015e93e054c61a63b938a63d",
+  "package_sha256": "9b7a313ef469b74b4c5b469aae5e663344ad7feb79a8b916fbf74a9d84430640",
+  "installed_sha256": {
+    "GMLoader/mods/BetterFonts/font-config.json": "7518ba343ad4280245c851b6288cee4a3bb45709b1bd9849bebba71f8fe8e628",
+    "GMLoader/mods/BetterFonts/fonts/jp.ttf": "2cdfbd9a3cdde864ab7090dd01c362cbaa9d957de3720c9a331485ba1302f784",
+    "GMLoader/mods/BetterFonts/fonts/kr.ttf": "ffc9973aacb8163351634a5b004e143260654bb82c384486c9e1b58c5e1e9446",
+    "GMLoader/mods/BetterFonts/fonts/lgc.ttf": "e0150803018aabea4a9f109c4802c8b3771eceb683abc987ff3e92492c4e0b68",
+    "GMLoader/mods/BetterFonts/fonts/sc.ttf": "40ff21d3b51ca5ca41228d2cca2c8dd6547cfdbbc5365776d43d3a7f73420cdc",
+    "GMLoader/mods/BetterFonts/fonts/tc.ttf": "76e60bdb17e2344ce8e1eb07a0e30b03c04550693afd26e33aa926ff9dbcd1e3",
+    "GMLoader/mods/BetterFonts/outline.bin": "74f3e1ba818844d47f90468ff3c764dce453916accce184ae48337ce77da37cc",
+    "GMLoader/mods/BetterFonts/runtime.gml": "dd10a23c5a8fa1a28721e1358308d69c6fa9b3765d7de0512fede98bb62e96ff",
+    "GMLoader/mods/BetterFonts/VERSION": "d5ef22f1d06d8afc8b31c601303c52108b712aabeb0130f901440e73104b1fc6",
+    "GMLoader/mods/csx/post/better_fonts.csx": "522afe42b0e95e3357ef41114337904d696232a17cf9364bf8d16f5c9ea8fb26"
+  },
+  "manifest": "GMLoader/mods/BetterFonts/install-manifest.json",
+  "state": "complete",
+  "embedded_font_paths_checked": [
+    "GMLoader/mods/BetterFonts/fonts/jp.ttf",
+    "GMLoader/mods/BetterFonts/fonts/kr.ttf",
+    "GMLoader/mods/BetterFonts/fonts/lgc.ttf",
+    "GMLoader/mods/BetterFonts/fonts/sc.ttf",
+    "GMLoader/mods/BetterFonts/fonts/tc.ttf"
+  ],
+  "vm_mod_copy": false,
+  "root_mod_copy": false,
+  "isolated_cases": [
+    {
+      "case": "standard",
+      "serialized": true,
+      "audit": true
+    },
+    {
+      "case": "color-alias",
+      "serialized": true,
+      "audit": true
+    }
+  ],
+  "tests": "Ran 157 tests in 14.149s",
+  "isolated_migration": {
+    "previous_runtime_files_removed": 9,
+    "installations": 2,
+    "installed_files": 10,
+    "uninstalled_files": 10,
+    "companion_preserved": true
+  }
+}

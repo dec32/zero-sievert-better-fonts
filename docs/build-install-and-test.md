@@ -50,13 +50,21 @@ python tools/uninstall.py --loader-dir 'D:/Tools/GMLoader'
 
 With only `--loader-dir`, the INI supplies `GameData` without Steam discovery. A non-empty `GAME_DIR` remains an explicit game selection and validates that target. For example, `$env:GAME_DIR = 'D:/SteamLibrary/steamapps/common/ZERO Sievert'` applies to build, installation, release and research tools.
 
-The INI must select the correct data and backup, for example `../VM/data.win` and `../VM/backup.win` from a root `GMLoader/` folder. The installer preserves that configuration and requires post-CSX compilation to be enabled. `ModsDirectory` and `ImportPostCSX` resolve independently, accepting absolute paths or paths relative to the loader; neither requires a particular folder name. The entry goes only into `ImportPostCSX`, while loader inputs go into `ModsDirectory/BetterFonts/`. Runtime fonts always go beside the target game data in `mods/BetterFonts/`. If resource directories differ, a second manifest tracks loader inputs without duplicating fonts. Shared resource directories use one complete manifest even when the entry is elsewhere. Both destinations are checked before replacement. Select Legacy VM in Steam. The native runner requires a separate runtime backend. See [migration and verified limits](game-version-migration.md).
+GMLoader.ini controls deployment. The installer resolves relative paths from the folder containing the INI and also accepts absolute paths.
+
+- `ModsDirectory` contains one `BetterFonts/` directory with all three fonts, the generated configuration, runtime GML, shader, version and one ownership manifest.
+- `ImportPostCSX` receives the single `better_fonts.csx` entry. Both paths are tracked by the same manifest.
+- `GameData` and `BackupData` select the game files for compilation, for example `../VM/data.win` and `../VM/backup.win`. The installer creates no additional resource tree beside them.
+
+Keep post-CSX compilation enabled. During compilation the CSX resolves each packaged font against the configured mods folder and embeds its absolute path into the language configuration in `data.win`. Run GMLoader again after moving the mods folder. Select Legacy VM in Steam. See [migration and verified limits](game-version-migration.md).
 
 The build writes `dist/better-fonts/` and `dist/better-fonts.zip`. Both contain `mods/BetterFonts/VERSION`, plus the generated language configuration, runtime files, `outline.bin`, and the SC, TC, and JP fonts. `VERSION` contains the complete dated package version and a trailing newline. The version file is installed and tracked with the other mod resources, and removed on uninstall. They do not contain the loader, development tools, game data, Python, or FontTools.
 
 The production recipe is [recipes/kosugi.toml](../recipes/kosugi.toml). Generated configuration belongs in `dist/`; edit `sources.toml` or a recipe when the input or build behavior needs to change.
 
-`just install` builds, validates the package, deploys it, and runs GMLoader. It does not start the game. Manifests retain relative resource/entry associations and accept existing version-1 manifests in their original layout. A changed entry location that disagrees with ownership is rejected before deletion. A missing loader or invalid package fails before the previous installation is removed. The runner temporarily disables auto-start, restores the original INI on success, failure or timeout, and requires successful execution of this mod as well as serialized game data.
+`just install` validates the package and destinations, deploys the files, then runs GMLoader without starting the game. The manifest stays in `installing` state until compilation succeeds. Copy or compiler errors trigger restoration of the previous owned mod files. This recovery covers the package only. GMLoader manages the game data and backup. The runner restores the original auto-start setting on success, failure or timeout.
+
+Version-1 manifests are accepted in their original layout. A changed entry location that disagrees with ownership fails before replacement. When upgrading from the former two-directory layout, the installer checks the paired manifests against the INI target and removes the old runtime copy only after successful compilation. Unrelated files remain in place.
 
 ## Uninstall
 
@@ -70,7 +78,7 @@ The direct form is:
 .venv/Scripts/python.exe tools/uninstall.py --game-dir 'D:\SteamLibrary\steamapps\common\ZERO Sievert'
 ```
 
-Uninstall uses the selected loader's INI to locate its inputs and runtime resources, validates both manifests before deleting either, and removes only owned files and empty project directories. It can be run repeatedly. With `--loader-dir`, the INI is sufficient even if the loader EXE, game EXE or target data has been removed. If no loader INI is found, it recursively recovers local manifests and recognizable older installations below the game tree, skipping links. External post directories require the original INI so their ownership can be checked against configuration. Shared mod files and `data.win` remain intact. After removing files, run GMLoader from the matching backup to rebuild a `data.win` without Better Fonts.
+Uninstall uses the selected loader's INI and the manifest under `ModsDirectory/BetterFonts/`. It also recognizes paired manifests from the former split layout. It removes owned files and empty project directories and can be run repeatedly. With `--loader-dir`, the INI is sufficient even if the loader EXE, game EXE or target data has been removed. If no loader INI is found, it recursively recovers local manifests and recognizable older installations below the game tree, skipping links. External post directories require the original INI. Shared mod files and `data.win` remain intact. Run GMLoader from the matching backup to rebuild a `data.win` without Better Fonts.
 
 ## GitHub release
 

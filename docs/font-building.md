@@ -30,6 +30,8 @@ On Windows, package construction requires GDI `AddFontResourceExW` to load every
 
 ## Recipe model
 
+The [family design notes](font-family-design.md) explain the mixed-script measurements and the proposed changes to calibration and coverage. The following settings describe the current builder.
+
 Family recipes use the [shared source catalog](../recipes/shared/sources.toml) and [shared coverage](../recipes/shared/coverage.toml) automatically. A typical recipe only selects fonts and fallback order.
 
 ```toml

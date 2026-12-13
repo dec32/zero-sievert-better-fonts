@@ -34,9 +34,11 @@ A separate independent [VM bytecode audit](../research/evidence/font-rendering-1
 
 ## Font family verification
 
-The [2026-12-13 family check](../research/evidence/font-family-2026-12-13.json) covers the recorded input hashes and the 1.5.0 VM loader fixture. The five default builds match the candidate files byte for byte. Every retained mapping matches its full build in decomposed outline and horizontal metrics. Shared LGC assignments agree across outputs. All five profiles have identical six logical sizes, ascent, baseline shifts and logical line heights. SC increases the largest explicit baseline step from 73 to 75.
+The [2026-12-13 coverage check](../research/evidence/font-coverage-2026-12-13.json) covers the recorded input hashes and the 1.5.0 VM loader fixture. The five default builds match the candidate files byte for byte. Every retained mapping matches its full build in decomposed outline and horizontal metrics. Shared LGC assignments agree across outputs. All five profiles have identical six logical sizes, ascent, baseline shifts and logical line heights. SC increases the largest explicit baseline step from 73 to 75.
 
-All 14 locally discovered CSVs, including a local traditional Chinese translation, passed routed coverage checks. This does not establish the origin or typography of that translation. All five menu checks passed. The normal build reports 26 unavailable IICore characters in SC, 132 in TC and 2 in JP outside required text. GDI privately loaded all files in both modes. The default ZIP matches the package tree. All 149 regressions and both isolated GMLoader cases passed, including serialized output and semantic checks.
+All 14 locally discovered CSVs and the game menu labels passed coverage checks. Every font has visible outlines for the four Better Translation language labels in the shared coverage file. The check does not cover Better Translation's separate CSVs.
+
+The normal build reports 26 unavailable IICore characters in SC, 132 in TC and 2 in JP outside required text. GDI privately loaded all files in both modes. The default ZIP matches the package tree. All 156 regressions and both isolated GMLoader cases passed, including serialized output and semantic checks.
 
 These checks do not verify in-game rendering or installation of the new family. Earlier [regional subset measurements](../research/evidence/font-regional-subsets-2026-12-13.json) apply only to their recorded package.
 

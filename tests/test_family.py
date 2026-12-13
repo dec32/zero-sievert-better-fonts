@@ -10,7 +10,7 @@ from fontTools.ttLib import TTFont
 from test_build_fonts import source_font
 from tools import build
 from tools.fontbuild.builder import build_fonts
-from tools.fontbuild.coverage import HANGUL, plan_family, required_text
+from tools.fontbuild.coverage import HANGUL, plan_family, repertoire, required_text
 from tools.fontbuild.recipe import SHARED_DIR, load_recipe
 from tools.game.metrics import CJK_FALLBACK_CHARACTERS
 from tools.game.profiles import calculate_profile
@@ -95,6 +95,49 @@ ranges = ["U+FF21"]
             with self.subTest(recipe=path):
                 self.assertIn("lgc", load_recipe(path).fonts)
 
+    def test_blocks_select_available_points_and_respect_exclusions(self):
+        spec = {"blocks": ["CJK Symbols and Punctuation", "Emoticons"],
+                "scripts": ["Latn"], "ranges": ["U+30FB"], "exclude": ["U+3001"]}
+        available = set(map(ord, "A\u2fff\u3000、。\u303f\u3040・😀"))
+        self.assertEqual(repertoire(spec, available, {}), set(map(ord, "A\u3000。\u303f・😀")))
+
+    def test_required_text_is_additive_and_scoped_to_outputs(self):
+        self.coverage.write_text(self.coverage.read_text() + """
+[required]
+shared = ["華", "華한"]
+tc = ["あ"]
+lgc = ["Ａ"]
+""", encoding="utf-8")
+        recipe = load_recipe(self.path)
+        routed = required_text(self.root)
+        for full in (False, True):
+            plans = plan_family(recipe, self.maps, routed, full=full)
+            for role, plan in plans.items():
+                with self.subTest(role=role, full=full):
+                    self.assertIn(ord("華"), plan.layers["tw", "han"])
+                    self.assertNotIn(ord("華"), routed[role])
+                    self.assertTrue(set(map(ord, "华華한")) <= plan.required)
+                    self.assertEqual(ord("あ") in plan.required, role == "tc")
+                    self.assertEqual(ord("Ａ") in plan.required, role == "lgc")
+                    if not full:
+                        self.assertEqual(ord("あ") in set.union(*plan.layers.values()), role in ("tc", "jp"))
+
+    def test_missing_configured_text_fails_even_outside_source_maps(self):
+        self.coverage.write_text(self.coverage.read_text() + '\n[required]\ntc = ["雪"]\n', encoding="utf-8")
+        recipe = load_recipe(self.path)
+        for full in (False, True):
+            with self.subTest(full=full), self.assertRaisesRegex(ValueError, r"tc: U\+96EA"):
+                plan_family(recipe, self.maps, required_text(self.root), full=full)
+
+    def test_invalid_block_names_and_required_text_are_rejected(self):
+        base = self.coverage.read_text()
+        for bad in ('blocks = "Arrows"', 'blocks = ["No_Block"]', 'blocks = ["Unknown"]',
+                    'blocks = [1]', 'blocks = ["High Surrogates"]', '[required]\nxx = ["test"]',
+                    '[required]\nshared = "test"', '[required]\nsc = [""]', '[required]\njp = [1]'):
+            self.coverage.write_text(base + bad)
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "block|required"):
+                load_recipe(self.path)
+
     def test_routed_exceptions_and_role_order(self):
         recipe = load_recipe(self.path)
         self.assertEqual(recipe.chain("jp"), ("ja", "tw", "ko", "cn"))
@@ -141,6 +184,7 @@ ranges = ["U+FF21"]
 
     def test_package_applies_coverage_and_no_subset_bypasses_it(self):
         self.local_fonts()
+        self.coverage.write_text(self.coverage.read_text() + '\n[required]\nshared = ["華"]\n', encoding="utf-8")
         package = self.root / "package"
         # Keep the test independent of shader tools and the user's package cache.
         with patch("tools.build.ROOT", self.root), patch("tools.build.compile_outline", return_value=b"shader"), \
@@ -153,6 +197,7 @@ ranges = ["U+FF21"]
                 with TTFont(package / "mods/BetterFonts/fonts/lgc.ttf") as font:
                     self.assertEqual(ord("あ") in font.getBestCmap(), full)
                     self.assertIn(ord("华"), font.getBestCmap())
+                    self.assertIn(ord("華"), font.getBestCmap())
 
     def test_real_merge_common_metrics_and_cache(self):
         self.local_fonts()

@@ -58,7 +58,9 @@ GMLoader.ini controls deployment. The installer resolves relative paths from the
 
 Keep post-CSX compilation enabled. During compilation the CSX resolves each packaged font against the configured mods folder and embeds its absolute path into the language configuration in `data.win`. Run GMLoader again after moving the mods folder. Select Legacy VM in Steam. See [migration and verified limits](game-version-migration.md).
 
-The build writes `dist/better-fonts/` and `dist/better-fonts.zip`. Both contain `mods/BetterFonts/VERSION`, plus the generated language configuration, runtime files, `outline.bin`, and the SC, TC, and JP fonts. `VERSION` contains the complete dated package version and a trailing newline. The version file is installed and tracked with the other mod resources, and removed on uninstall. They do not contain the loader, development tools, game data, Python, or FontTools.
+The build writes the development payload to `dist/better-fonts/mods/` and the player archive to `dist/better-fonts.zip`. The ZIP prefixes every payload path with `VM/`: merging it into the game installation places the resources in `VM/mods/BetterFonts/` and the entry at `VM/mods/csx/post/better_fonts.csx`. The development installer continues to use the unprefixed payload and follows the selected loader's INI, including custom paths.
+
+The payload contains `mods/BetterFonts/VERSION`, plus the generated language configuration, runtime files, `outline.bin`, and the regional fonts. `VERSION` contains the complete dated package version and a trailing newline. The version file is installed and tracked with the other mod resources, and removed on uninstall. Neither output contains the loader, development tools, game data, Python, or FontTools.
 
 The production recipe is [recipes/kosugi.toml](../recipes/kosugi.toml). Generated configuration belongs in `dist/`; edit `sources.toml` or a recipe when the input or build behavior needs to change.
 

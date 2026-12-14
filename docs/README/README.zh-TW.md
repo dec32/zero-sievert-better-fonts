@@ -24,7 +24,7 @@ Better Fonts 是讓 ZERO Sievert 遊戲文字更易閱讀的字型模組。
 
 > [!IMPORTANT]
 >
-> 本模組依賴 [GMLoader](https://www.nexusmods.com/zerosievert/mods/34)。
+> ZERO Sievert 1.5 請使用 [GMLoader 1.5 或更新版本](https://www.nexusmods.com/zerosievert/mods/34)，並在 Steam 啟動遊戲時選擇 **Legacy VM**。
 >
 > 請先安裝並啟用 GMLoader，否則本模組無法載入。
 
@@ -40,8 +40,8 @@ Better Fonts 是讓 ZERO Sievert 遊戲文字更易閱讀的字型模組。
 
 1. 關閉 ZERO Sievert，解壓縮 `better-fonts.zip`。
 2. 開啟遊戲安裝資料夾。在 Steam 中可透過 **管理 → 瀏覽本機檔案** 找到。
-3. 將解壓縮後的 `mods` 資料夾複製到遊戲資料夾，與 `ZERO Sievert.exe` 放在同一層。
-   如果已有 `mods` 資料夾，請合併兩個資料夾的內容。
+3. 將解壓縮後的 `VM` 資料夾複製到遊戲安裝資料夾，與既有的 `VM` 資料夾合併。
+   模組檔案應位於 `VM/mods/BetterFonts/` 和 `VM/mods/csx/post/better_fonts.csx`。
 4. 執行 `GMLoader.exe`，將模組載入遊戲。
 
 ## 另請參閱

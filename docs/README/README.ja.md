@@ -24,7 +24,7 @@ Better Fonts は、ZERO Sievert の文字を読みやすくする MOD です。
 
 > [!IMPORTANT]
 >
-> 本 MOD を使用するには、[GMLoader](https://www.nexusmods.com/zerosievert/mods/34) が必要です。
+> ZERO Sievert 1.5 では [GMLoader 1.5 以降](https://www.nexusmods.com/zerosievert/mods/34) を使用し、Steam でゲームを起動する際に **Legacy VM** を選択してください。
 >
 > あらかじめインストールし、有効にしてください。
 
@@ -40,8 +40,8 @@ Better Fonts は、ZERO Sievert の文字を読みやすくする MOD です。
 
 1. ZERO Sievert を終了し、`better-fonts.zip` を展開します。
 2. ゲームのインストール先のフォルダーを開きます。Steam では **管理 → ローカルファイルを閲覧** から開けます。
-3. 展開した `mods` フォルダーを、`ZERO Sievert.exe` と同じ階層にコピーします。
-   既に `mods` フォルダーがある場合は、既存のフォルダーに内容をコピーしてください。
+3. 展開した `VM` フォルダーをゲームのインストール先にコピーし、既存の `VM` フォルダーと統合します。
+   MOD のファイルが `VM/mods/BetterFonts/` と `VM/mods/csx/post/better_fonts.csx` に配置されていることを確認してください。
 4. `GMLoader.exe` を実行して、MOD をゲームに読み込みます。
 
 ## 関連項目

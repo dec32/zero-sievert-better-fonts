@@ -25,11 +25,14 @@ dist/better-fonts/
         ├── runtime.gml
         ├── font-config.json
         ├── outline.bin
+        ├── VERSION
         └── fonts/
             ├── sc.ttf
             ├── tc.ttf
             └── jp.ttf
 ```
+
+This is the development payload. The player ZIP wraps this tree in `VM/` so it can be merged into the game installation folder, placing the mod under `VM/mods/`. Font paths in the generated configuration remain relative to the VM directory; the CSX resolves them through the loader's configured mods directory during compilation.
 
 `font-config.json` has two top-level fields:
 

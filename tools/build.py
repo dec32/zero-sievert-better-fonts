@@ -127,7 +127,7 @@ def build(game_dir: Path, output: Path = OUTPUT, recipe: Path = DEFAULT_RECIPE,
         with ZipFile(staged_archive, "w", compression=ZIP_DEFLATED) as release:
             for source in sorted(staging.rglob("*")):
                 if source.is_file():
-                    release.write(source, source.relative_to(staging).as_posix())
+                    release.write(source, "VM/" + source.relative_to(staging).as_posix())
         if output.exists():
             shutil.rmtree(output)
         staging.rename(output)

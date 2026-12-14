@@ -30,7 +30,7 @@ It replaces the game’s default pixel font with a clean sans-serif typeface, co
 
 > [!IMPORTANT]
 > 
-> This mod depends on [GMLoader](https://www.nexusmods.com/zerosievert/mods/34) to function.
+> For ZERO Sievert 1.5, install [GMLoader 1.5 or later](https://www.nexusmods.com/zerosievert/mods/34) and select **Legacy VM** in Steam when launching the game.
 >
 > Without GMLoader installed and enabled first, the mod simply won't load.
 
@@ -46,8 +46,8 @@ Coming soon.
 
 1. Close ZERO Sievert and extract `better-fonts.zip`.
 2. Open the game installation folder. In Steam, use **Manage → Browse local files**.
-3. Copy the extracted `mods` folder into the game folder, alongside `ZERO Sievert.exe`.
-   If a `mods` folder already exists, merge the folders.
+3. Copy the extracted `VM` folder into the game installation folder and merge it with the existing `VM` folder.
+   The mod files should be under `VM/mods/BetterFonts/` and `VM/mods/csx/post/better_fonts.csx`.
 4. Run `GMLoader.exe` to load the mod into the game.
 
 ## See also

@@ -61,7 +61,7 @@ class PackageTests(unittest.TestCase):
                 build.build(game, output, recipe, version="2.0.0-dev.20261213+zs1.5.0")
             self.assertEqual((output / "mods/BetterFonts/VERSION").read_text(), "2.0.0-dev.20261213+zs1.5.0\n")
             with ZipFile(output.with_suffix(".zip")) as archive:
-                self.assertEqual(archive.read("mods/BetterFonts/VERSION"), b"2.0.0-dev.20261213+zs1.5.0\n")
+                self.assertEqual(archive.read("VM/mods/BetterFonts/VERSION"), b"2.0.0-dev.20261213+zs1.5.0\n")
             builder.assert_called_once_with(recipe)
             self.assertEqual(list((output / "mods/BetterFonts/fonts").iterdir()),
                              [output / "mods/BetterFonts/fonts/single.otf"])
@@ -144,15 +144,25 @@ class PackageTests(unittest.TestCase):
                 archive = output.with_name(output.name + ".zip")
                 first_archive = archive.read_bytes()
                 with ZipFile(archive) as release:
-                    files = {p.relative_to(output).as_posix(): p.read_bytes()
+                    files = {"VM/" + p.relative_to(output).as_posix(): p.read_bytes()
                              for p in output.rglob("*") if p.is_file()}
                     self.assertEqual(set(release.namelist()), set(files))
                     self.assertEqual({name.split("/")[0] for name in release.namelist()},
-                                     {"mods"})
-                    self.assertEqual(release.read("mods/BetterFonts/VERSION"), b"1.0.0-dev.20261212+zs1.5.0\n")
+                                     {"VM"})
+                    self.assertTrue(all(name.startswith("VM/mods/") for name in release.namelist()))
+                    self.assertEqual(release.read("VM/mods/BetterFonts/VERSION"), b"1.0.0-dev.20261212+zs1.5.0\n")
                     self.assertIsNone(release.testzip())
                     for name, content in files.items():
                         self.assertEqual(release.read(name), content)
+                    installed = base / "installed game"
+                    installed.mkdir()
+                    (installed / "data.win").write_bytes(b"native data")
+                    release.extractall(installed)
+                    self.assertEqual((installed / "data.win").read_bytes(), b"native data")
+                    self.assertTrue((installed / "VM/mods/csx/post/better_fonts.csx").is_file())
+                    for row in rows:
+                        self.assertTrue((installed / "VM" / row["font"]).is_file())
+                    self.assertFalse((installed / "mods").exists())
                 with patch("tools.build.ZipFile", side_effect=OSError("archive failed")):
                     with self.assertRaisesRegex(OSError, "archive failed"):
                         build.build(game, output)

@@ -18,10 +18,12 @@ def validate_log(log: str, returncode: int) -> None:
         raise RuntimeError("GMLoader reported a patch error/warning before the exit prompt")
     for marker in ("Attempting to execute 'better_fonts.csx'",
                    "Finished executing 'better_fonts.csx'",
-                   "[better-fonts] patched 6 SDF outline roots",
-                   "Game Data has been recompiled"):
+                   "[better-fonts] patched 6 SDF outline roots"):
         if before.count(marker) != 1:
             raise RuntimeError(f"Missing/duplicate GMLoader success stage: {marker}")
+    # GMLoader 1.1.0 changed the final serialization message.
+    if len(re.findall(r"Game Data has been (?:recompiled|written)\b", before)) != 1:
+        raise RuntimeError("Missing/duplicate GMLoader data write confirmation")
     # A redirected final ReadKey may fail after successful data serialization.
     readkey = (bool(prompt) and "Cannot read keys when either" in tail
                and "System.ConsolePal.ReadKey" in tail)

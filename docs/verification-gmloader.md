@@ -44,7 +44,7 @@ A run passes only when all of the following are true:
 - named HUD/quest/registration adapters retain optional-call argument counts; all six scoped quest capture calls must be intercepted;
 - a loader message such as `All good` is supported by the output checks rather than used as the only result.
 
-The only tolerated non-zero exit is the known `Console.ReadKey` failure after every successful write and sanity check. Any earlier error fails the run.
+The runner requires exactly one write confirmation before the exit prompt. It accepts both `Game Data has been recompiled` and GMLoader 1.1.0's `Game Data has been written`. The only tolerated non-zero exit is the known `Console.ReadKey` failure after every successful write and sanity check. Any earlier error fails the run.
 
 ## Output inspection
 

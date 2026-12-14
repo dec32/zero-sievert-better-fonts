@@ -167,10 +167,21 @@ class GmloaderGateTests(unittest.TestCase):
             validate_log(failure, 0)
 
     def test_success_and_known_redirected_readkey_exit(self):
-        validate_log(SUCCESS, 0)
-        validate_log(SUCCESS + "\n[INF] Press any key to close...\n"
-                     "[ERR] Cannot read keys when either input or output is redirected\n"
-                     "at System.ConsolePal.ReadKey(Boolean intercept)", 1)
+        for message in ("recompiled", "written, you can now launch the modded data through the game executable."):
+            with self.subTest(message=message):
+                log = SUCCESS.replace("recompiled", message)
+                validate_log(log, 0)
+                validate_log(log + "\n[INF] Press any key to close...\n"
+                             "[ERR] Cannot read keys when either input or output is redirected\n"
+                             "at System.ConsolePal.ReadKey(Boolean intercept)", 1)
+
+    def test_requires_exactly_one_data_write_before_prompt(self):
+        incomplete = SUCCESS.rsplit("\n", 1)[0]
+        written = "\n[INF] Game Data has been written"
+        for log in (incomplete, incomplete + "\nPress any key to close" + written,
+                    SUCCESS + written, incomplete + written * 2):
+            with self.subTest(log=log), self.assertRaisesRegex(RuntimeError, "data write"):
+                validate_log(log, 0)
 
     def test_only_readkey_exit_is_allowed_after_success(self):
         for log, code in ((SUCCESS, 1), (SUCCESS + "\nPress any key to close\n[ERR] unrelated failure", 0),

@@ -1,12 +1,14 @@
-# Original Text Rendering Paths
+# Text rendering in ZERO Sievert 1.5.0 VM
 
-The historical sections below record the original game's text paths for the fixed input in [research/inputs.json](../research/inputs.json). The [1.5.0 comparison](#150-vm-static-comparison) separately covers the newer supplied VM distribution. This is a reference for tracing a visible string back to its font, GUI space, transform, and render target. Runtime acceptance belongs in [project status](project-status.md); current patch behavior belongs in [patch implementation](font-patching-and-rendering.md).
+The game can select an embedded font even when the active language provides a replacement. The caller decides whether to resolve the font. To trace a label, follow the font used for measurement, the font selected at the draw, and the surface that receives the pixels. A cached label can stay blurry even when both operations use the correct language font.
 
-## Font roles and language handles
+This guide covers the original `VM/data.win` from Steam build `27326069`, depot `1782121`, manifest `5026752691418931828`. The [game layout](game-layout.md) identifies the separate native distribution. The [patch implementation](font-patching-and-rendering.md) describes Better Fonts, and [project status](project-status.md) records runtime verification.
 
-The original data contains 16 embedded FONT resources. The language system creates six external handles and maps 15 font roles to them; `__uiDefaultFont` remains separate.
+## Font selection
 
-| Profile | Original roles | Request size |
+The FONT table contains 17 embedded assets. The language system maps 15 of them to six entries in `global.language_fonts`. The other two are `__uiDefaultFont` and `font_key_cap`. The [builder audit](../research/evidence/font-rendering-1.5.0-2026-12-12.json) shows that `gamedata_build_languages` disables font anti-aliasing and creates bitmap fonts at the configured sizes. The sizes below are the original English requests.
+
+| Slot | Embedded roles accepted by `language_resolve_font` | Size |
 | --- | --- | ---: |
 | 0 | `font_quest`, `font_munro_8px`, `font_credits_small` | 13 |
 | 1 | `font_name_speaker`, `font_minuscolo_16px`, `font_credits_big` | 15 |
@@ -15,103 +17,107 @@ The original data contains 16 embedded FONT resources. The language system creat
 | 4 | `font_munro_32px`, `font_quest_32px`, `font_credits_32px` | 36 |
 | 5 | `font_munro_64px`, `font_credits_64px` | 68 |
 
-`language_set_font(n)` selects a dynamic handle; `draw_set_font_language` also updates the language offset. UI text, text boxes, buttons, and tooltips usually resolve a role before measuring or drawing and restore the previous font afterward. Some controller, logo, and installer paths select embedded fonts directly.
+### Which function changes the active font?
 
-The static evidence is recorded in [font-resolution.txt](../research/evidence/font-resolution.txt), [text-language-and-rendering.txt](../research/evidence/text-language-and-rendering.txt), [text-paths.tsv](../research/evidence/text-paths.tsv), and [ui-font-refs.tsv](../research/evidence/ui-font-refs.tsv).
+| Entry point | Effect |
+| --- | --- |
+| `language_resolve_font(role)` | Looks up a role name or embedded asset and returns a handle. The caller still has to select it. |
+| `language_set_font(slot)` | Reads the handle from `global.language_fonts` and passes it to `draw_set_font_language`. The default slot is 1. |
+| `draw_set_font_language(handle)` | Calls native `draw_set_font` with the supplied value, then searches the language and title arrays for a matching handle. A match updates `global.language_font_offset`. |
+| `draw_set_font(value)` | Selects the supplied font directly. It performs no language lookup or offset update. |
 
-## Coordinate spaces
+The order inside `draw_set_font_language` matters. Passing an embedded asset directly selects that asset. If neither array contains it, the previous offset remains in effect. Likewise, restoring a saved handle with the native setter alone can leave the offset from the intervening draw.
 
-| Path | Coordinate space | Typical behavior |
+The strings `font_title` and `font_title_small` go to `language_title_font` before ordinary role lookup. The title path supports separate 48 and 36 size requests and its own offsets. The bundled English data defines a title font. Simplified Chinese and Japanese lack that separate definition. Check the returned handle before attributing a title to one of the six slots.
+
+### Direct selections that bypass language resolution
+
+The [complete setter inventory](../research/evidence/font-resolution-2026-12-15.json) contains 50 direct calls to native `draw_set_font`. One is the implementation of `draw_set_font_language` itself. Better Fonts leaves that call intact and redirects the other 49.
+
+| Argument reaching the native setter | Sites | Interpretation |
+| --- | ---: | --- |
+| Embedded role with a language mapping | 13 | At least one branch passes the asset directly. |
+| `font_key_cap` | 2 | Dedicated keyboard label measurement and drawing. |
+| Computed value | 34 | Includes saved handles, array entries, arguments and local variables. Determine their values from the caller. |
+
+The 13 mapped selections occur in these roots. Counts refer to instructions, so a single site can run many times or only on a fallback branch.
+
+| CODE root or event | Role | Slot | Sites |
+| --- | --- | ---: | ---: |
+| `obj_controller` Draw 64 | `font_quest` | 0 | 1 |
+| `ux_wheel` | `font_munro_8px` | 0 | 2 |
+| `end_shell` | `font_credits_big` | 1 | 3 |
+| `obj_logo_screen` Draw 64 | `font_main_menu` | 2 | 2 |
+| `menu_home` | `font_main_menu` | 2 | 1 |
+| `coop_modapi`, `coop_style`, `mods_api5_net` | `font_munro_24` | 3 | 1 + 1 + 2 |
+
+For example, `ux_wheel` selects the small embedded font before `string_width`. Correcting only the final draw would leave the width calculation unchanged. The logo event uses the embedded menu font for transformed text. The menu fallback and an ASCII branch in `end_shell` illustrate why the count alone cannot establish how many localized labels are affected.
+
+[The CSX redirect](../src/better_fonts.csx) sends these calls to [`bf_draw_set_font`](../src/runtime.gml). Once the language state and profile are available, the wrapper resolves recognized roles and selects valid results through the language setter. It also passes existing language handles through that setter to restore offsets. Unknown fonts retain the native selection.
+
+## Measurement and drawing
+
+| Visible element | Path to inspect | What determines layout |
 | --- | --- | --- |
-| Menus, settings, saves, pause, inventory, PDA, tooltip, and modal UI | 1920×1080 GUI or UI host | Text and icons have separate paths; local content may enter a scroll surface |
-| NPC markers, interaction prompts, HUD, loading tips, train text, and toasts | 480×270 GUI | Some calls add local scale or outline distance |
-| NPC bark, reload text, damage numbers, and world debug text | World coordinates | Camera and application surface determine final output scale |
-| Scroll boxes, credits, and map text | Local surface inside a UI host | Surface size comes from the control, not a fixed full-screen size |
-| Prologue and legacy helpers without a GUI setter | Inherited or unresolved | Requires runtime confirmation |
+| UI paragraph | `uiClassText` → `draw_text_ext` | Existing language font, offsets, line height and wrap width. Centering can produce fractional coordinates. |
+| UI label | `class_ui_text` | Check keyed text and ellipsis branches before following the ordinary foreground draw. |
+| Trade amount | `inv_kit_trade_head` → `inv_money_text` → width and draw calls | `menu_text_width` measures the formatted amount and `__menu_text` draws it. The adjacent `s_roubles_8x8` goes through `draw_sprite_ext`. |
+| Cinematic prompt | `cinema_bars_draw` → `ui_key_prompt_draw` | The unoutlined label reaches `draw_text_transformed_colour` in a 480×270 GUI. The logo continue prompt also uses the prompt helper. |
+| Keyboard keycap | `ui_key_width`, `ui_key_draw` → `__ui_key_world_text_w` | Trace the width returned to the caller, the centering measurement and the fixed-color draw together. |
+| HUD counter | `obj_controller` → `ux_hud_ammo_count_draw` | Slot 0, outlined text at logical y = 260. Check whether the frame draws live text or reuses a surface. |
 
-A GUI size is a virtual coordinate range, not a font texture size or a promise that all content is rendered through a fixed surface. World text follows the dynamic application surface and camera. Trace the last font setter, transform, target surface, and blend/filter state instead of inferring them from resource names.
-
-## Text and sprites
-
-The inventory currency number is ordinary `UiText` and enters the language-font path. The adjacent `s_roubles_8x8` is an independent sprite; it is outside font selection, measurement, and text drawing. The same boundary applies to icons, meters, backgrounds, and controller glyphs. A sprite that represents a symbol requires a sprite or draw-path change.
-
-The fixed input contains no second confirmed case where a readable label is entirely replaced by a sprite. This conclusion does not cover dynamically loaded mods, newer game data, or resources outside the audited exports.
-
-## Original pixel evidence
-
-The fixed original input disables font anti-aliasing for the embedded fonts and uses Munro/Munro Small for most roles; `font_main_menu` uses Arial Black. The English and simplified Chinese Silver inputs are identical in the recorded version. The `H`, `x`, `0`, `g`, and `水` probes support the pixel-font interpretation, but do not prove that every character and resolution is pixel aligned.
-
-The static audit covered 3,284 original CODE roots, 174 direct text calls, 24 surface roots, and the recorded UI declarations. These are source and call-site counts, not visible screen counts. Dynamic calls, other mods, and runtime viewport changes remain outside the static conclusion.
-
-## Evidence and limits
-
-Use [research reproduction](research-reproduction.md) for the audit commands and sampling probes. Use [font metrics](font-metrics.md) for baseline and line-height formulas. Use [project status](project-status.md) for the current accepted scope.
-
-This document is complete when a text path can be classified by its original font role and coordinate/render-target path, with unresolved dynamic cases explicitly marked as unresolved.
-
-## 1.5.0 VM static comparison
-
-The 2026-12-12 [bytecode audit](../research/evidence/font-rendering-1.5.0-2026-12-12.json) inspected 29 selected functions/roots from Steam build `27326069`'s `VM/data.win` (SHA-256 `23b50da0f238c42267d3892ceac903e5ff5853bfb60f08609c558158049b5165`). It uses the independent reader in [disassemble.py](../research/tools/disassemble.py), avoiding the installed loader's deserialization failure. This is static VM evidence, not native executable disassembly or runtime rendering acceptance.
-
-### Font and drawing paths retained
-
-- `gamedata_build_languages` has exactly the same decoded instruction sequence as the historical input, after excluding the header's file address and whitespace. It still disables font AA and creates six configured-size bitmap handles. The six English sizes remain 13, 15, 18, 27, 36 and 68. Language switching retains that font construction and adds an API 5 language-loaded callback.
-- `uiClassText` also has an identical decoded sequence. It uses the existing language font, fixed offsets and line heights, draws through `draw_text_ext`, and computes center coordinates without target-pixel rounding in that class. Equal local instructions do not prove that every callee or referenced resource is unchanged.
-- `scr_draw_text_outlined` and `_ext` have identical decoded instructions, including eight shifted outline draws plus the body draw. They have not been replaced by a single-pass SDF outline.
-- `class_ui_text` still uses four shifted copies for its outline, with distance `4 * outlineThickness`, and ordinary bitmap text for the body. Its keyed-label and ellipsis dispatches are separate paths.
-- The three scroll classes still render children into transparent local surfaces and composite with `draw_surface`. No direct GPU blend/filter or shader calls occur in those three bodies. Inherited state and the new outer GUI composition must be evaluated separately.
-
-There are also changed/new routes: separate title font handles use sizes 48 and 36 with AA disabled; input prompts use shared key-layout helpers but still dispatch outlined text to the old outline helper. The co-op HUD's text helper likewise draws eight neighbouring outline copies in a loop before its body. The old NPC-above-character helper now calls the standard outline helper instead of its previous two text draws.
-
-### New Sharp scaling path
-
-The new `gui_sharp` root and its GUI begin/end object events add a real change outside the font helpers. The Display settings include `sharp_scaling` (Chinese label: 锐利缩放), defined with default `false`. This is the code default, not the player's saved setting.
-
-For positive 16:9 logical GUI dimensions, the helper calculates:
-
-```text
-scale = min(window_width / 1920, window_height / 1080)
-```
-
-Near-integer scales bypass the path, as does a disabled setting. Otherwise `factor = max(1, ceil(scale))`. The GUI is captured into a `1920*factor` by `1080*factor` surface with separate color/alpha blending, then composited once with texture filtering enabled. The code preserves GPU state and resets/restores the active shader around composition. `gui_set_size` updates the projection while capturing and warns about direct GUI-size changes that bypass it.
-
-For a 2560×1440 window, this means a 3840×2160 intermediate surface followed by reduction to the window; for 1280×720, the intermediate is 1920×1080. At 1920×1080 or 3840×2160 the near-integer test skips this additional path. These are calculations from the code, not measured screenshots.
-
-This targets fractional scaling of pixel-art menus/HUD as a whole. It does not regenerate language-font glyphs at output density, change the repeated outline algorithm, or establish correct composition inside every nested scroll surface. World text is outside this GUI capture's documented scope. The new option can improve a different part of the image while the older bitmap-font limitations remain.
-
-### Coverage and cache boundaries
-
-The [coverage investigation](../research/evidence/text-coverage-2026-12-12.json) scans all 3,622 original VM roots and identifies 259 roots with direct text calls, native text references, font dependencies, surface operations or known text helpers. Targeted source exports cover those 259 roots; this is a static inventory, not visual acceptance of 259 screens.
-
-The original has 220 direct native text calls, including 24 British `colour` variants in six roots. The earlier call redirection missed those variants. `cinema_bars_draw` uses a 480×270 GUI and `ui_key_prompt_draw` with `outline: false`; its label reaches `draw_text_transformed_colour`, explaining a concrete unredirected cinematic-prompt path. The logo-screen continue prompt also uses the key-prompt helper. General keyed labels, fixed-color helpers, co-op icons/downed-player labels and wheel text share these variants. Current source redirects both spellings to the same helpers; serialized candidate inspection finds no remaining original native text calls in original roots. This is call coverage, not universal pixel quality.
-
-The original ammunition counter has a separate low-resolution bottleneck: `obj_controller` calls `ux_hud_ammo_count_draw`, which selects language slot 0 and calls the outlined-text helper at logical y=260. When the HUD is stable, `ux_hud_surf_begin(_ac, 200, 270)` requests default `k=1`, and later frames reuse the cached surface. Transient animations can draw through the uncached path. Higher-resolution font input cannot preserve detail after rasterization into that fixed-resolution target. Current adapters promote this capture, retain cache reuse, and track the effective matrix scale; see [HUD rendering repair](../research/evidence/hud-rendering-repair-2026-12-12.json).
-
-Related paths and current boundaries:
-
-- The original needs HUD requests a 112×31 cache at `k=1`; quickbar caching explicitly requests `k=4`. Capture adapters promote these as needed and expose the effective matrix scale to font rasterization.
-- Quest cards use a 1920×1080 design scale and composite through `_hud_k`. Their adapter now follows target density while preserving logical card bounds; motion and cached paths still need scene-specific acceptance.
-- Title fonts, the co-op bold font and failed-start-page font remain separate roles. In the inspected bundled language data, English has a separate title font while simplified Chinese/Japanese do not.
-- In 1.5, `ui_key_width` and `ui_key_draw` measure low-resolution keyboard labels through `__ui_key_world_text_w`. The game selects `font_key_cap` for that measurement, the final centering measurement and the fixed-color draw. When the UI unit exceeds one, Better Fonts uses the menu language role for those operations at reciprocal unit scale. The original code still sets the minimum width, adds 24 design units of padding, stretches the background and draws hold progress. The vertical anchor sits two design units above the cap midpoint before applying the menu font's language offset and baseline correction. Menu labels and controller icons keep their own paths.
-- Five UI/Catspeak roots hold 40 native text references outside direct calls. Original pointer operands remain unchanged. Active UI native registration and drawing-preset getters now return registered font wrappers; runtime checks exercise UI, Catspeak and Katspeak callables. The legacy `__katspeak_get_gml_interface` factory has no direct callers in this input and still contains 20 native text references. A forced research invocation fails in its original VM code on missing `is_vec3`; the mod neither initializes nor rewrites this legacy factory.
-- Keyed-text and co-op helpers have their own repeated-offset outlines. Named call adapters route supported outlined runs to SDF, retaining the original helper as fallback. Independent extraction/title and wheel helpers require the scoped group handling described below.
-- Unsupported/custom-shader paths retain their original behavior; sprite/video content is outside text-call interception.
-
-HUD adapters account for capture scale, transforms, composition and invalidation on density/language changes. They replace call targets without recompiling the entire HUD or globally disabling its caches. Current acceptance limits are tracked in [project status](project-status.md).
+The world keycap path uses `font_key_cap` as a marker. At UI units above one, Better Fonts resolves `font_munro_24` (slot 3) and uses reciprocal unit scaling for measurement and drawing. The game retains the minimum width, 24 design units of padding, stretched background and hold progress. The vertical anchor is two design units above the midpoint before font offsets and baseline correction. Menu labels and controller icons follow separate branches. The [keycap probe](../research/evidence/keycap-layout-2026-12-13.json) compares returned widths at units 1 and 4.
 
 ### Independent outline groups
 
-Redirecting ordinary text calls improves each individual draw, but leaves a helper's repeated-offset outline intact. The 1.5.0 extraction flow uses `exit_text_outlined` in `exit_screen_haul`, with eight border draws followed by its body. Its radius follows the requested local scale, including four-pixel offsets at scale four. The following additional helpers bypass the standard outline entry point:
+The original `scr_draw_text_outlined` and `_ext` draw eight displaced copies and a body. The ordinary `class_ui_text` outline uses four copies at a distance of `4 * outlineThickness`. Keyed runs and co-op HUD text have separate helpers. A search limited to the standard outline scripts misses the following groups.
 
-| Original function | Border geometry | Static drawing sites |
+| Function | Border geometry | Static text calls |
 | --- | --- | ---: |
 | `exit_text_outlined` | Eight neighbours in a loop | 2 |
-| `end_big`, `end_big_pop` | Eight neighbours in a loop, separate body | 2 each |
+| `end_big`, `end_big_pop` | Eight neighbours in a loop | 2 each |
 | `ux_wheel_num` | Eight neighbours in a loop | 2 |
 | `death_card_title` | Eight neighbours in a loop | 2 |
 | `__down_t`, `coop_ui_text_ol` | Four cardinal neighbours | 5 each |
 | `coop_count_ring` | Two alternative four-neighbour groups | 10 |
 
-Current source replaces these 30 call sites inside the eight named functions, preserving their original instructions and layout calculations. A supported group becomes one SDF draw at its body call. The co-op counter's independent ASCII bold font remains outside the six language handles and retains its original pixel treatment; a scoped call replacement does not imply that every font branch uses SDF. Title-font ownership likewise depends on language and the helper's font selection.
+A loop can execute one border instruction eight times before the body. In `exit_screen_haul`, for example, `exit_text_outlined` scales its radius with the text, reaching four pixels at scale four. Better Fonts adapts the 30 instructions above so a supported group can draw once with SDF. The co-op counter's separate ASCII bold font, custom shaders and unsupported groups retain their original passes. Single displaced shadows on boss bars and item counts remain separate draws. See the [outline probes](../research/evidence/outline-group-migration-2026-12-12.json).
 
-Single displaced shadows, such as boss-bar and item-count shadows, remain separate draws. They are not four/eight-neighbour outline groups. Custom shaders, unsupported fonts or invalid groups also retain multipass fallback. [Outline migration evidence](../research/evidence/outline-group-migration-2026-12-12.json) records actual-helper runtime checks and their controlled-scene limits.
+## Render targets and scaling
+
+Start at the draw and work outward through each active surface. The logical GUI dimensions describe coordinates. The surface dimensions and transform determine how many pixels are available when the glyph is first drawn. Later filtering affects those pixels at composition.
+
+### Local surfaces and HUD caches
+
+| Target | Original capture | What to check |
+| --- | --- | --- |
+| Ammunition counter | 200×270 at default `k=1` | Stable frames reuse the cache. Animation can take an uncached path. |
+| Needs HUD | 112×31 at `k=1` | Inspect the effective capture scale before final composition. |
+| Quickbar | Explicit `k=4` | Preserve the requested minimum when comparing densities. |
+| Quest cards | 1920×1080 design frame, composited through `_hud_k` | Distinguish logical card bounds from physical texture size. |
+| Scroll boxes, credits and map | Transparent surfaces sized by the control | Follow child draws, view/projection restoration and the final `draw_surface`. Check inherited blend and filter state. |
+
+A higher-resolution font cannot recover detail already lost in a small cache. Compare a freshly drawn frame with a reused one after changing language or output density. The [HUD investigation](../research/evidence/hud-rendering-repair-2026-12-12.json) covers capture scale, composition and invalidation. World-space text follows the camera and application surface outside the GUI capture described below.
+
+### Sharp scaling
+
+The controller and cinematic bars switch between 480×270 and 1920×1080 within their drawing code. Follow the active `gui_set_size` at the label. During Sharp capture this helper also updates the projection.
+
+The Display setting `sharp_scaling` (锐利缩放) defaults to false in code. For positive 16:9 logical GUI dimensions, `gui_sharp` computes the smaller of `window_width / 1920` and `window_height / 1080`. Disabled and near-integer scales skip the extra capture. Otherwise the factor is the ceiling of that scale, with a minimum of one.
+
+| Window | Intermediate GUI surface predicted by the code when enabled |
+| --- | --- |
+| 1280×720 | 1920×1080 |
+| 1920×1080 | Bypassed |
+| 2560×1440 | 3840×2160 |
+| 3840×2160 | Bypassed |
+
+The GUI begin/end events capture with separate color and alpha blending, then composite once with filtering enabled and restore GPU and shader state. This outer pass neither regenerates language glyphs nor changes the resolution of an existing child cache. Compare the [static calculations](../research/evidence/font-rendering-1.5.0-2026-12-12.json) with the [runtime capture measurements](../research/evidence/vm-font-runtime-2026-12-12.json).
+
+## Coverage and cache boundaries
+
+The [VM inventory](../research/evidence/text-coverage-2026-12-12.json) scanned 3,622 CODE roots and selected 259 for inspection. It counted 220 direct native text draws, including 24 British `colour` variants across six roots. These counts are separate from the 50 font setters. The serialized patch audit found no remaining direct native text draws in original roots.
+
+Five UI and Catspeak roots also store 40 native text references. Trace the callable returned by registration or a preset getter when there is no direct call. The legacy `__katspeak_get_gml_interface` factory accounts for 20 references and has no direct caller in this build. A forced invocation failed on missing `is_vec3`. Pointer presence alone cannot establish that a visible label uses that path.
+
+To investigate a new label, use [bytecode inspection](game-bytecode.md) to locate the setter and both text operations. Record the active target and any cached surface, then compare the final composite using [runtime verification](verification-runtime.md). See [font metrics](font-metrics.md) for baseline calculations and [research reproduction](research-reproduction.md) for audit commands.

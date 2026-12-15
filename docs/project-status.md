@@ -32,7 +32,7 @@ The earlier [standalone-loader](../research/evidence/gmloader-discovery-2026-12-
 
 The [native bootstrap experiment](../research/evidence/aot-bootstrap-2026-12-12.json) captured an 800-byte runner interface through an Aurie hook on the Steamworks extension initialization export and resolved target built-in/game-script indices after initialization. YYToolkit 5's own interface search failed on this executable. No native font replacement or target-function detour has been verified; the installed native executable was unchanged.
 
-A separate independent [VM bytecode audit](../research/evidence/font-rendering-1.5.0-2026-12-12.json) inspected 29 selected font/UI functions and roots without the loader. Main font construction, basic UI text and two outline helpers retain the historical decoded instructions. A new optional Sharp scaling GUI composition path is present. See [rendering comparison](text-rendering-paths.md#150-vm-static-comparison); native-code parity and final pixels remain unverified.
+A separate independent [VM bytecode audit](../research/evidence/font-rendering-1.5.0-2026-12-12.json) inspected 29 selected font/UI functions and roots without the loader. Main font construction, basic UI text and two outline helpers retain the historical decoded instructions. A new optional Sharp scaling GUI composition path is present. See [Sharp scaling](text-rendering-paths.md#sharp-scaling); native-code parity and final pixels remain unverified.
 
 ## Supporting evidence
 

@@ -26,7 +26,9 @@ Better Fonts is a mod that makes text in ZERO Sievert easier to read.
 
 It replaces the game’s default pixel font with a clean sans-serif typeface, complete with custom text-rendering tweaks.
 
-## Install
+<a id="install"></a>
+
+## Installation
 
 > [!IMPORTANT]
 > 
@@ -34,15 +36,15 @@ It replaces the game’s default pixel font with a clean sans-serif typeface, co
 >
 > Without GMLoader installed and enabled first, the mod simply won't load.
 
-Choose **one** of the following installation methods; you do not need both.
+### Download
 
-### Nexus Mods
+Download Better Fonts from either source.
 
-Coming soon.
+| Nexus Mods | GitHub |
+| :---: | :---: |
+| [![Download on Nexus Mods](asset/nexus-mods-download.svg)](https://www.nexusmods.com/zerosievert/mods/281) | [![Download on GitHub](asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip) |
 
-### GitHub 
-
-[![Download on GitHub](asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip)
+### Install
 
 1. Close ZERO Sievert and extract `better-fonts.zip`.
 2. Open the game installation folder. In Steam, use **Manage → Browse local files**.

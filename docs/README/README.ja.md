@@ -20,7 +20,9 @@ Better Fonts は、ZERO Sievert の文字を読みやすくする MOD です。
 
 標準のドット絵風のフォントを、すっきりとしたゴシック体に変更します。文字の描画にも調整を加え、視認性の向上を図っています。
 
-## インストール
+<a id="install"></a>
+
+## インストール方法
 
 > [!IMPORTANT]
 >
@@ -28,15 +30,15 @@ Better Fonts は、ZERO Sievert の文字を読みやすくする MOD です。
 >
 > あらかじめインストールし、有効にしてください。
 
-以下の方法から**何れか一つ**を選んでください。
+### ダウンロード
 
-### Nexus Mods
+以下のいずれかのサイトから Better Fonts をダウンロードしてください。
 
-近日公開予定です。今暫くお待ちください。
+| Nexus Mods | GitHub |
+| :---: | :---: |
+| [![Nexus Mods からダウンロード](../../asset/nexus-mods-download.svg)](https://www.nexusmods.com/zerosievert/mods/281) | [![GitHub からダウンロード](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip) |
 
-### GitHub
-
-[![GitHub からダウンロード](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip)
+### インストール
 
 1. ZERO Sievert を終了し、`better-fonts.zip` を展開します。
 2. ゲームのインストール先のフォルダーを開きます。Steam では **管理 → ローカルファイルを閲覧** から開けます。

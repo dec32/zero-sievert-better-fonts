@@ -20,7 +20,9 @@ Better Fonts 是讓 ZERO Sievert 遊戲文字更易閱讀的字型模組。
 
 本模組將遊戲預設的像素字型替換為清晰的無襯線字型，並對文字繪製進行客製調整。
 
-## 安裝
+<a id="install"></a>
+
+## 安裝指南
 
 > [!IMPORTANT]
 >
@@ -28,15 +30,15 @@ Better Fonts 是讓 ZERO Sievert 遊戲文字更易閱讀的字型模組。
 >
 > 請先安裝並啟用 GMLoader，否則本模組無法載入。
 
-以下安裝方式**擇一即可**，無須同時安裝。
+### 下載
 
-### Nexus Mods
+從以下任一平台下載 Better Fonts。
 
-即將推出。
+| Nexus Mods | GitHub |
+| :---: | :---: |
+| [![從 Nexus Mods 下載](../../asset/nexus-mods-download.svg)](https://www.nexusmods.com/zerosievert/mods/281) | [![從 GitHub 下載](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip) |
 
-### GitHub
-
-[![從 GitHub 下載](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip)
+### 安裝
 
 1. 關閉 ZERO Sievert，解壓縮 `better-fonts.zip`。
 2. 開啟遊戲安裝資料夾。在 Steam 中可透過 **管理 → 瀏覽本機檔案** 找到。

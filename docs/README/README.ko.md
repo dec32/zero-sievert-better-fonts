@@ -20,7 +20,9 @@ Better Fonts는 ZERO Sievert의 글자를 더 읽기 쉽게 만드는 글꼴 모
 
 게임의 기본 픽셀 글꼴을 깔끔한 산세리프 글꼴로 교체하고, 글자 렌더링도 조정합니다.
 
-## 설치
+<a id="install"></a>
+
+## 설치 방법
 
 > [!IMPORTANT]
 >
@@ -28,15 +30,15 @@ Better Fonts는 ZERO Sievert의 글자를 더 읽기 쉽게 만드는 글꼴 모
 >
 > 먼저 GMLoader를 설치하고 활성화하세요. GMLoader가 활성화되어 있지 않으면 모드가 로드되지 않습니다.
 
-아래 설치 방법 중 **하나만** 선택하세요. 두 방법을 모두 사용할 필요는 없습니다.
+### 다운로드
 
-### Nexus Mods
+아래 두 사이트 중 한 곳에서 Better Fonts를 다운로드하세요.
 
-곧 공개됩니다.
+| Nexus Mods | GitHub |
+| :---: | :---: |
+| [![Nexus Mods에서 다운로드](../../asset/nexus-mods-download.svg)](https://www.nexusmods.com/zerosievert/mods/281) | [![GitHub에서 다운로드](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip) |
 
-### GitHub
-
-[![GitHub에서 다운로드](../../asset/github-release-download.svg)](https://github.com/dec32/zero-sievert-better-fonts/releases/latest/download/better-fonts.zip)
+### 설치
 
 1. ZERO Sievert를 종료하고 `better-fonts.zip`의 압축을 풉니다.
 2. 게임 설치 폴더를 엽니다. Steam에서는 **관리 → 로컬 파일 탐색**으로 열 수 있습니다.
